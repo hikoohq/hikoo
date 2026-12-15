@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { delimiter, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { test } from "node:test";
-import { PINNED_REPOS, validatePinsDoc } from "./checkout-pinned-repos.mjs";
+import { buildGitAuthEnv, PINNED_REPOS, validatePinsDoc } from "./checkout-pinned-repos.mjs";
 
 const cli = fileURLToPath(new URL("./checkout-pinned-repos.mjs", import.meta.url));
 const gitEnv = {
@@ -94,4 +94,58 @@ test("probe names all unavailable repositories and checkout never persists its c
   assert.equal(badPin.status, 1);
   assert.match(badPin.stderr, /fixture\/vortex-of-ai/);
   for (const candidate of [token, encoded]) assert.ok(!(badPin.stdout + badPin.stderr).includes(candidate));
+});
+
+test("authentication is passed via GIT_CONFIG_* env vars and never exposed in git argv", (t) => {
+  const token = "secret-org-token-123";
+  const { env: authEnv, encoded } = buildGitAuthEnv({
+    PATH: process.env.PATH,
+    HIKOO_ORG_READ_TOKEN: token,
+    GIT_ASKPASS: "/bin/true",
+    GIT_CONFIG_COUNT: "9",
+    GIT_CONFIG_KEY_0: "stale.key",
+    GIT_CONFIG_VALUE_0: "stale-value",
+  }, token);
+  assert.equal(authEnv.HIKOO_ORG_READ_TOKEN, undefined);
+  assert.equal(authEnv.GIT_ASKPASS, undefined);
+  assert.equal(authEnv.GIT_CONFIG_COUNT, "4");
+  assert.equal(authEnv.GIT_CONFIG_KEY_0, "credential.helper");
+  assert.equal(authEnv.GIT_CONFIG_VALUE_0, "");
+  assert.equal(authEnv.GIT_CONFIG_KEY_1, "core.askPass");
+  assert.equal(authEnv.GIT_CONFIG_VALUE_1, "");
+  assert.equal(authEnv.GIT_CONFIG_KEY_2, "http.https://github.com/.extraheader");
+  assert.equal(authEnv.GIT_CONFIG_VALUE_2, "");
+  assert.equal(authEnv.GIT_CONFIG_KEY_3, "http.https://github.com/.extraheader");
+  assert.equal(authEnv.GIT_CONFIG_VALUE_3, `AUTHORIZATION: basic ${encoded}`);
+
+  if (process.platform === "win32") return;
+  const { root, pins, run, env } = makeRemoteFixture(t);
+  const realGit = execFileSync("/usr/bin/which", ["git"], { env, encoding: "utf8" }).trim();
+  const shimDir = join(root, "bin");
+  const logFile = join(root, "git-argv.log");
+  mkdirSync(shimDir);
+  const shimPath = join(shimDir, "git");
+  writeFileSync(shimPath, [
+    "#!/bin/sh",
+    'has_auth=no',
+    'case "${GIT_CONFIG_VALUE_3:-}" in "AUTHORIZATION: basic "*) has_auth=yes ;; esac',
+    `printf 'ARGV:%s|COUNT:%s|KEY3:%s|HAS_AUTH:%s\\n' "$*" "\${GIT_CONFIG_COUNT:-}" "\${GIT_CONFIG_KEY_3:-}" "$has_auth" >> "${logFile}"`,
+    `exec "${realGit}" "$@"`,
+  ].join("\n") + "\n");
+  chmodSync(shimPath, 0o755);
+
+  const out = join(root, "env-auth-checkout");
+  const res = run(["--mode", "checkout", "--only", "vortex-of-ai", "--dest", out], {
+    HIKOO_ORG_READ_TOKEN: token,
+    PATH: `${shimDir}${delimiter}${env.PATH ?? ""}`,
+  });
+  assert.equal(res.status, 0, res.stderr);
+  assert.equal(git(["-C", out, "rev-parse", "HEAD"], env), pins["vortex-of-ai"]);
+  const logged = readFileSync(logFile, "utf8");
+  const argvLines = logged.trim().split("\n").map((line) => line.split("|")[0]);
+  for (const leaked of [token, encoded, "extraheader", "AUTHORIZATION"]) {
+    assert.ok(!argvLines.some((line) => line.includes(leaked)), `git argv must not contain ${leaked}`);
+  }
+  assert.match(logged, /ARGV:fetch .*\|COUNT:4\|KEY3:http\.https:\/\/github\.com\/\.extraheader\|HAS_AUTH:yes/);
+  assert.match(logged, /ARGV:init .*\|COUNT:\|KEY3:\|HAS_AUTH:no/);
 });

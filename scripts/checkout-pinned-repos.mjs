@@ -26,9 +26,41 @@ export function validatePinsDoc(doc) {
   return repos;
 }
 
-function git(args, { cwd, env, auth, operation }) {
+function stripGitAuthEnv(baseEnv) {
+  const env = { ...baseEnv, GIT_TERMINAL_PROMPT: "0" };
+  delete env.HIKOO_ORG_READ_TOKEN;
+  delete env.GIT_ASKPASS;
+  delete env.GIT_CONFIG_PARAMETERS;
+  delete env.GIT_CONFIG_COUNT;
+  for (const key of Object.keys(env)) {
+    if (/^GIT_CONFIG_(?:KEY|VALUE)_\d+$/.test(key)) delete env[key];
+  }
+  return env;
+}
+
+export function buildGitAuthEnv(baseEnv, token) {
+  const env = stripGitAuthEnv(baseEnv);
+  const entries = [
+    ["credential.helper", ""],
+    ["core.askPass", ""],
+    ["http.https://github.com/.extraheader", ""],
+  ];
+  let encoded;
+  if (token) {
+    encoded = Buffer.from(`x-access-token:${token}`).toString("base64");
+    entries.push(["http.https://github.com/.extraheader", `AUTHORIZATION: basic ${encoded}`]);
+  }
+  env.GIT_CONFIG_COUNT = String(entries.length);
+  entries.forEach(([key, value], index) => {
+    env[`GIT_CONFIG_KEY_${index}`] = key;
+    env[`GIT_CONFIG_VALUE_${index}`] = value;
+  });
+  return { env, encoded };
+}
+
+function git(args, { cwd, env, operation }) {
   try {
-    return execFileSync("git", [...auth, ...args], {
+    return execFileSync("git", args, {
       cwd, env, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"],
     }).trim();
   } catch (error) {
@@ -48,15 +80,9 @@ function main() {
   if (!/^[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?$/.test(values.org)) throw new Error("Invalid HIKOO_GITHUB_ORG.");
   const pins = validatePinsDoc(JSON.parse(readFileSync(values.pins, "utf8")));
   const token = process.env.HIKOO_ORG_READ_TOKEN?.trim();
-  const env = { ...process.env, GIT_TERMINAL_PROMPT: "0" };
-  delete env.HIKOO_ORG_READ_TOKEN;
-  delete env.GIT_ASKPASS;
-  const auth = ["-c", "credential.helper=", "-c", "core.askPass=", "-c", "http.https://github.com/.extraheader="];
-  if (token) {
-    const encoded = Buffer.from(`x-access-token:${token}`).toString("base64");
-    if (env.GITHUB_ACTIONS === "true") console.log(`::add-mask::${encoded}`);
-    auth.push("-c", `http.https://github.com/.extraheader=AUTHORIZATION: basic ${encoded}`);
-  }
+  const localEnv = stripGitAuthEnv(process.env);
+  const { env: authEnv, encoded } = buildGitAuthEnv(process.env, token);
+  if (encoded && authEnv.GITHUB_ACTIONS === "true") console.log(`::add-mask::${encoded}`);
 
   const fullName = (repo) => `${values.org}/${repo}`;
   const url = (repo) => `https://github.com/${fullName(repo)}.git`;
@@ -64,7 +90,7 @@ function main() {
     const unreachable = [];
     for (const repo of PINNED_REPOS) {
       try {
-        git(["ls-remote", "--exit-code", url(repo), "HEAD"], { env, auth, operation: `Probe ${fullName(repo)}` });
+        git(["ls-remote", "--exit-code", url(repo), "HEAD"], { env: authEnv, operation: `Probe ${fullName(repo)}` });
       } catch {
         unreachable.push(fullName(repo));
       }
@@ -82,11 +108,11 @@ function main() {
     const cwd = values.only ? dest : join(dest, repo);
     mkdirSync(dirname(cwd), { recursive: true });
     mkdirSync(cwd);
-    const local = { cwd, env, auth: [], operation: `Checkout ${fullName(repo)}` };
+    const local = { cwd, env: localEnv, operation: `Checkout ${fullName(repo)}` };
     try {
       git(["init", "--quiet", "--object-format=sha1"], local);
       git(["remote", "add", "origin", url(repo)], local);
-      git(["fetch", "--quiet", "--no-tags", "--depth=1", "origin", pins[repo]], { ...local, auth });
+      git(["fetch", "--quiet", "--no-tags", "--depth=1", "origin", pins[repo]], { ...local, env: authEnv });
       git(["checkout", "--quiet", "--detach", "FETCH_HEAD"], local);
       const actual = git(["rev-parse", "HEAD"], local);
       if (actual !== pins[repo]) throw new Error(`Commit pin mismatch for ${fullName(repo)}: expected ${pins[repo]}, got ${actual}.`);
