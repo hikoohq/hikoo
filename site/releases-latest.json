@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "version": null,
+  "tag": null,
+  "channel": "stable",
+  "publishedAt": null,
+  "releaseUrl": "https://github.com/hikoohq/hikoo/releases",
+  "notes": "",
+  "apps": {
+    "desktop-main": {
+      "name": "Hikoo",
+      "version": null,
+      "artifacts": []
+    },
+    "sub-gateway": {
+      "name": "Gate of AI",
+      "version": null,
+      "artifacts": []
+    },
+    "sub-skill-mcp": {
+      "name": "Hand of AI",
+      "version": null,
+      "artifacts": []
+    },
+    "sub-identity": {
+      "name": "Path of AI",
+      "version": null,
+      "artifacts": []
+    },
+    "sub-workspace": {
+      "name": "Library of AI",
+      "version": null,
+      "artifacts": []
+    },
+    "sub-session": {
+      "name": "Echoes of AI",
+      "version": null,
+      "artifacts": []
+    }
+  }
+}

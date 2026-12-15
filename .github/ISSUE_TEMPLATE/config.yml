@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerabilities / 安全漏洞
+    url: https://github.com/hikoohq/hikoo/blob/main/SECURITY.md
+    about: Report vulnerabilities privately using the security policy. / 请按安全政策私下披露漏洞。
+  - name: Marketplace submissions / 市场投稿
+    url: https://github.com/hikoohq/market-of-ai/issues
+    about: Submit resources and plugins to Market of AI. / 请前往 AI市集提交资源和插件。

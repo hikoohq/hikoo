@@ -1,0 +1,68 @@
+name: Bug report / 缺陷报告
+description: Report a reproducible problem. / 报告可复现的问题。
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Version / 版本
+      description: Include the affected Hikoo or plugin version. / 请填写受影响的 Hikoo 或插件版本。
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform / 平台与架构
+      options:
+        - macOS Apple Silicon
+        - macOS Intel
+        - Windows x64
+        - Linux x64
+    validations:
+      required: true
+  - type: dropdown
+    id: module
+    attributes:
+      label: Affected module / 所属模块
+      options:
+        - vortex-of-ai
+        - as-ai-has-written
+        - gate-of-ai
+        - path-of-ai
+        - hand-of-ai
+        - echoes-of-ai
+        - library-of-ai
+        - market-of-ai
+        - Installers and updates / 安装包与自动更新
+        - Other / 其他
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / 复现步骤
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior / 预期行为
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior / 实际行为
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Logs or screenshots / 日志或截图
+      description: Remove credentials, personal paths, and private data before attaching files. / 附件上传前请移除凭据、个人路径和私密数据。
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy / 隐私确认
+      options:
+        - label: I have removed credentials and private data from this report. / 我已移除本报告中的凭据和私密数据。
+          required: true

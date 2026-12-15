@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "description": "Pinned commit SHAs for all 8 Hikoo repositories used by hikoohq/hikoo unified releases.",
+  "repos": {
+    "vortex-of-ai": "107f9018cab4fa68ad72ac8f1ba0c0b4ccfee7a2",
+    "as-ai-has-written": "89ec30ebf32cf3ad7324c4c947fffdade6f45095",
+    "gate-of-ai": "304adf4a7d7ec541d62905632ab003b0b9e14d92",
+    "hand-of-ai": "176fd90131138a6b30f41e1759ab4007e0b0ca76",
+    "path-of-ai": "89c8d086f9edf689fa0aab1f37955720ecc31d23",
+    "library-of-ai": "e630c74b7a9a73b2bc162e94f298d6c7012871e2",
+    "echoes-of-ai": "3bd659570d44ffeb040b560d65464b14a5b9259e",
+    "market-of-ai": "fce27c24fb2f263a5579a6aaa672ced32b77c9da"
+  }
+}

@@ -1,0 +1,47 @@
+name: Feature request / 功能建议
+description: Propose a change to Hikoo or a plugin. / 为 Hikoo 或插件提出改进建议。
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Use case and problem / 使用场景与痛点
+      description: Describe the workflow and where it falls short. / 请说明当前工作流程及遇到的问题。
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change / 方案建议
+    validations:
+      required: true
+  - type: dropdown
+    id: cross_repo
+    attributes:
+      label: Spans multiple repositories? / 是否跨仓
+      options:
+        - No / 否
+        - Yes / 是
+        - Unsure / 不确定
+    validations:
+      required: true
+  - type: dropdown
+    id: modules
+    attributes:
+      label: Affected modules / 涉及模块
+      multiple: true
+      options:
+        - vortex-of-ai
+        - as-ai-has-written
+        - gate-of-ai
+        - path-of-ai
+        - hand-of-ai
+        - echoes-of-ai
+        - library-of-ai
+        - market-of-ai
+        - Installers and updates / 安装包与自动更新
+        - Other / 其他
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context / 补充信息
+      description: Add related issues or redacted examples. / 可附相关 Issue 或脱敏后的示例。

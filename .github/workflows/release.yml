@@ -1,0 +1,570 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+    inputs:
+      apps:
+        description: Apps to build (all six or main app for a quick dry run)
+        type: choice
+        options: [all, main-only]
+        default: all
+        required: true
+      channel:
+        description: Release channel
+        type: choice
+        options: [stable, beta]
+        default: stable
+        required: true
+      min_supported_version:
+        description: Optional minimum supported desktop SemVer
+        type: string
+        default: ""
+      dry_run:
+        description: Assemble and verify without publishing
+        type: boolean
+        default: false
+      allow_unsigned_dry_run:
+        description: Allow ephemeral signing keys and unsigned installers for a dry run
+        type: boolean
+        default: false
+      allow_unsigned_publish:
+        description: Allow uploading OS installers without platform code signing
+        type: boolean
+        default: false
+      skip_platform_register:
+        description: Skip platform registration after uploading to GitHub
+        type: boolean
+        default: false
+      version:
+        description: Optional release SemVer override
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  HIKOO_GITHUB_ORG: ${{ vars.HIKOO_GITHUB_ORG || 'hikoohq' }}
+  HIKOO_RELEASE_REPO: ${{ vars.HIKOO_RELEASE_REPO || github.repository }}
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: release
+    outputs:
+      hikoo_sha: ${{ steps.check.outputs.hikoo_sha }}
+      release_version: ${{ steps.check.outputs.release_version }}
+      release_tag: ${{ steps.check.outputs.release_tag }}
+      apps_mode: ${{ steps.check.outputs.apps_mode }}
+      channel: ${{ steps.check.outputs.channel }}
+      min_supported_version: ${{ steps.check.outputs.min_supported_version }}
+      dry_run: ${{ steps.check.outputs.dry_run }}
+      unsigned_build: ${{ steps.check.outputs.unsigned_build }}
+      macos_signed: ${{ steps.check.outputs.macos_signed }}
+      windows_signed: ${{ steps.check.outputs.windows_signed }}
+      skip_platform: ${{ steps.check.outputs.skip_platform }}
+      release_repo: ${{ steps.check.outputs.release_repo }}
+      is_same_repo: ${{ steps.check.outputs.is_same_repo }}
+    steps:
+      - name: Check out the triggering Hikoo commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: _hikoo
+          persist-credentials: false
+      - name: Verify the Hikoo commit
+        id: hikoo
+        run: |
+          set -euo pipefail
+          if [[ ! "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ || "$(git -C _hikoo rev-parse HEAD)" != "$GITHUB_SHA" ]]; then
+            echo "::error::Hikoo checkout does not match GITHUB_SHA."
+            exit 1
+          fi
+          printf 'hikoo_sha=%s\n' "$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Probe pinned repositories and check out Vortex
+        env:
+          HIKOO_ORG_READ_TOKEN: ${{ secrets.HIKOO_ORG_READ_TOKEN }}
+        run: |
+          set -euo pipefail
+          node _hikoo/scripts/checkout-pinned-repos.mjs --mode probe --pins _hikoo/release-pins.json
+          node _hikoo/scripts/checkout-pinned-repos.mjs --mode checkout --pins _hikoo/release-pins.json --only vortex-of-ai --dest _vortex
+      - name: Validate the release and its credentials
+        id: check
+        env:
+          HIKOO_SHA: ${{ steps.hikoo.outputs.hikoo_sha }}
+          APPS: ${{ inputs.apps }}
+          RELEASE_VERSION: ${{ inputs.version }}
+          CHANNEL: ${{ inputs.channel }}
+          MIN_SUPPORTED_VERSION: ${{ inputs.min_supported_version }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          ALLOW_UNSIGNED_DRY_RUN: ${{ inputs.allow_unsigned_dry_run }}
+          ALLOW_UNSIGNED_PUBLISH: ${{ inputs.allow_unsigned_publish }}
+          SKIP_PLATFORM_REGISTER: ${{ inputs.skip_platform_register }}
+          HAS_HIKOO_RELEASES_TOKEN: ${{ secrets.HIKOO_RELEASES_TOKEN != '' }}
+          HAS_HIKOO_RELEASE_PRIVATE_KEY_PEM: ${{ secrets.HIKOO_RELEASE_PRIVATE_KEY_PEM != '' }}
+          HAS_HIKOO_RELEASE_PUBLIC_KEY_PEM: ${{ secrets.HIKOO_RELEASE_PUBLIC_KEY_PEM != '' }}
+          HAS_HIKOO_PLATFORM_ORIGIN: ${{ secrets.HIKOO_PLATFORM_ORIGIN != '' }}
+          HAS_HIKOO_INTERNAL_SECRET: ${{ secrets.HIKOO_INTERNAL_SECRET != '' }}
+          HAS_MACOS_CERTIFICATE_P12: ${{ secrets.MACOS_CERTIFICATE_P12 != '' }}
+          HAS_MACOS_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD != '' }}
+          HAS_MACOS_SIGN_IDENTITY: ${{ secrets.MACOS_SIGN_IDENTITY != '' && secrets.MACOS_SIGN_IDENTITY != '-' }}
+          HAS_APPLE_API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 != '' }}
+          HAS_APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID != '' }}
+          HAS_APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER != '' }}
+          HAS_WIN_CSC_LINK: ${{ secrets.WIN_CSC_LINK != '' }}
+          HAS_WIN_CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD != '' }}
+        run: |
+          set -euo pipefail
+          node _vortex/scripts/release/preflight-check.mjs --pins _hikoo/release-pins.json --vortex-dir _vortex --github-output "$GITHUB_OUTPUT"
+          if ! grep -Fxq "hikoo_sha=$HIKOO_SHA" "$GITHUB_OUTPUT"; then
+            echo "::error::Preflight did not confirm the Hikoo commit. Check the Vortex pin in release-pins.json."
+            exit 1
+          fi
+
+  build:
+    name: Build ${{ matrix.os }} (${{ matrix.arch }})
+    needs: preflight
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 180
+    environment: release
+    env:
+      HIKOO_SHA: ${{ needs.preflight.outputs.hikoo_sha }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { runner: macos-latest, os: macos, platform: darwin, arch: arm64 }
+          - { runner: macos-15-intel, os: macos, platform: darwin, arch: x64 }
+          - { runner: windows-latest, os: windows, platform: win32, arch: x64 }
+          - { runner: ubuntu-latest, os: linux, platform: linux, arch: x64 }
+    steps:
+      - &checkout_pinned_hikoo
+        name: Check out the Hikoo commit from preflight
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.preflight.outputs.hikoo_sha }}
+          path: _hikoo
+          persist-credentials: false
+      - &verify_pinned_hikoo
+        name: Verify the Hikoo commit from preflight
+        run: |
+          set -euo pipefail
+          if [[ ! "$HIKOO_SHA" =~ ^[0-9a-f]{40}$ || "$HIKOO_SHA" != "$GITHUB_SHA" || "$(git -C _hikoo rev-parse HEAD)" != "$HIKOO_SHA" ]]; then
+            echo "::error::Hikoo checkout, preflight SHA and GITHUB_SHA must match."
+            exit 1
+          fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check out pinned sources
+        env:
+          HIKOO_ORG_READ_TOKEN: ${{ secrets.HIKOO_ORG_READ_TOKEN }}
+        run: |
+          set -euo pipefail
+          node _hikoo/scripts/checkout-pinned-repos.mjs --mode checkout --pins _hikoo/release-pins.json --dest .
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+        id: pnpm
+        with:
+          package_json_file: vortex-of-ai/package.json
+      - name: Install and build Vortex
+        working-directory: vortex-of-ai
+        run: |
+          set -euo pipefail
+          pnpm install --frozen-lockfile
+          pnpm run build
+      - name: Install pinned plugin dependencies
+        run: |
+          set -euo pipefail
+          repos="$(node --input-type=module -e 'import { CORE_PLUGIN_REPOS } from "./vortex-of-ai/scripts/release/release-catalog.mjs"; console.log([...CORE_PLUGIN_REPOS, "market-of-ai"].join(" "));')"
+          read -r -a plugin_repos <<< "$repos"
+          for repo in "${plugin_repos[@]}"; do
+            (cd "$repo" && pnpm install --frozen-lockfile)
+          done
+          (cd market-of-ai && pnpm run build)
+      - name: Install NSIS and locate Windows signing tools
+        if: matrix.platform == 'win32'
+        shell: pwsh
+        env:
+          WINDOWS_SIGNED: ${{ needs.preflight.outputs.windows_signed }}
+        run: |
+          choco install nsis -y
+          if ($LASTEXITCODE -ne 0) { throw "NSIS installation failed" }
+          foreach ($programFiles in @(${env:ProgramFiles(x86)}, $env:ProgramFiles)) {
+            $dir = Join-Path $programFiles "NSIS"
+            if (Test-Path (Join-Path $dir "makensis.exe")) {
+              Add-Content -Path $env:GITHUB_PATH -Value $dir -Encoding utf8
+              break
+            }
+          }
+          if ($env:WINDOWS_SIGNED -eq "true" -and -not (Get-Command signtool -ErrorAction SilentlyContinue)) {
+            $kits = Get-ItemPropertyValue 'HKLM:\SOFTWARE\Microsoft\Windows Kits\Installed Roots' KitsRoot10
+            $sdk = Get-ChildItem (Join-Path $kits "bin") -Directory |
+              Where-Object { Test-Path (Join-Path $_.FullName "x64\signtool.exe") } |
+              Sort-Object { [version]$_.Name } -Descending |
+              Select-Object -First 1
+            if (-not $sdk) { throw "Windows SDK signtool.exe is missing" }
+            Add-Content -Path $env:GITHUB_PATH -Value (Join-Path $sdk.FullName "x64") -Encoding utf8
+          }
+      - name: Import macOS Developer ID
+        if: matrix.platform == 'darwin' && needs.preflight.outputs.macos_signed == 'true'
+        env:
+          MACOS_CERTIFICATE_P12: ${{ secrets.MACOS_CERTIFICATE_P12 }}
+          MACOS_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+          keychain="$RUNNER_TEMP/hikoo-signing.keychain-db"
+          password="$(openssl rand -hex 24)"
+          printf '%s' "$MACOS_CERTIFICATE_P12" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          security create-keychain -p "$password" "$keychain"
+          security set-keychain-settings -lut 21600 "$keychain"
+          security unlock-keychain -p "$password" "$keychain"
+          security import "$RUNNER_TEMP/cert.p12" -P "$MACOS_CERTIFICATE_PASSWORD" -A -t cert -f pkcs12 -k "$keychain"
+          security set-key-partition-list -S apple-tool:,apple: -k "$password" "$keychain"
+          security list-keychains -d user -s "$keychain"
+          rm -f "$RUNNER_TEMP/cert.p12"
+      - name: Assemble apps with one signed plugin build
+        env:
+          APPS_MODE: ${{ needs.preflight.outputs.apps_mode }}
+          RELEASE_VERSION: ${{ needs.preflight.outputs.release_version }}
+          MIN_SUPPORTED_VERSION: ${{ needs.preflight.outputs.min_supported_version }}
+          DRY_RUN: ${{ needs.preflight.outputs.dry_run }}
+          UNSIGNED_BUILD: ${{ needs.preflight.outputs.unsigned_build }}
+          MACOS_SIGNED: ${{ needs.preflight.outputs.macos_signed }}
+          WINDOWS_SIGNED: ${{ needs.preflight.outputs.windows_signed }}
+          RELEASE_OS: ${{ matrix.os }}
+          RELEASE_PLATFORM: ${{ matrix.platform }}
+          RELEASE_ARCH: ${{ matrix.arch }}
+          PNPM_DIR: ${{ steps.pnpm.outputs.dest }}
+          HIKOO_RELEASE_PRIVATE_KEY_PEM: ${{ (needs.preflight.outputs.dry_run == 'false' || needs.preflight.outputs.unsigned_build == 'false') && secrets.HIKOO_RELEASE_PRIVATE_KEY_PEM || '' }}
+          HIKOO_RELEASE_PUBLIC_KEY_PEM: ${{ (needs.preflight.outputs.dry_run == 'false' || needs.preflight.outputs.unsigned_build == 'false') && secrets.HIKOO_RELEASE_PUBLIC_KEY_PEM || '' }}
+          MACOS_SIGN_IDENTITY: ${{ matrix.platform == 'darwin' && needs.preflight.outputs.macos_signed == 'true' && secrets.MACOS_SIGN_IDENTITY || '' }}
+          APPLE_API_KEY_P8: ${{ matrix.platform == 'darwin' && needs.preflight.outputs.macos_signed == 'true' && secrets.APPLE_API_KEY_P8 || '' }}
+          APPLE_API_KEY_ID: ${{ matrix.platform == 'darwin' && needs.preflight.outputs.macos_signed == 'true' && secrets.APPLE_API_KEY_ID || '' }}
+          APPLE_API_ISSUER: ${{ matrix.platform == 'darwin' && needs.preflight.outputs.macos_signed == 'true' && secrets.APPLE_API_ISSUER || '' }}
+          WIN_CSC_LINK: ${{ matrix.platform == 'win32' && needs.preflight.outputs.windows_signed == 'true' && secrets.WIN_CSC_LINK || '' }}
+          WIN_CSC_KEY_PASSWORD: ${{ matrix.platform == 'win32' && needs.preflight.outputs.windows_signed == 'true' && secrets.WIN_CSC_KEY_PASSWORD || '' }}
+        run: |
+          set -euo pipefail
+          previous_umask="$(umask)"
+          umask 077
+          trap 'rm -f "$RUNNER_TEMP/release-key.pem" "$RUNNER_TEMP/AuthKey.p8" "$RUNNER_TEMP/release-pub.pem"' EXIT
+          if [[ "$DRY_RUN" == true && "$UNSIGNED_BUILD" == true ]]; then
+            node -e '
+              const { generateKeyPairSync } = require("node:crypto");
+              const { writeFileSync } = require("node:fs");
+              const { join } = require("node:path");
+              const { privateKey, publicKey } = generateKeyPairSync("ed25519");
+              const dir = process.env.RUNNER_TEMP;
+              writeFileSync(join(dir, "release-key.pem"), privateKey.export({type:"pkcs8",format:"pem"}), {mode:0o600});
+              writeFileSync(join(dir, "release-pub.pem"), publicKey.export({type:"spki",format:"pem"}));
+            '
+          else
+            if [[ -z "$HIKOO_RELEASE_PRIVATE_KEY_PEM" || -z "$HIKOO_RELEASE_PUBLIC_KEY_PEM" ]]; then
+              echo "::error::Release signing keypair is missing."
+              exit 1
+            fi
+            printf '%s\n' "$HIKOO_RELEASE_PRIVATE_KEY_PEM" > "$RUNNER_TEMP/release-key.pem"
+            printf '%s\n' "$HIKOO_RELEASE_PUBLIC_KEY_PEM" > "$RUNNER_TEMP/release-pub.pem"
+          fi
+          unset HIKOO_RELEASE_PRIVATE_KEY_PEM HIKOO_RELEASE_PUBLIC_KEY_PEM
+          export electron_config_cache="$RUNNER_TEMP/electron-cache"
+          if [[ "$RELEASE_PLATFORM" == win32 ]]; then
+            pnpm_cjs="$(find "$PNPM_DIR" -maxdepth 5 -name pnpm.cjs -type f -print -quit)"
+            if [[ ! -f "$pnpm_cjs" ]]; then
+              echo "::error::Windows release build requires pnpm.cjs in the pnpm setup directory."
+              exit 1
+            fi
+            npm_execpath="$(cygpath -m "$pnpm_cjs")"
+            export npm_execpath
+          fi
+          common=(--pub "$RUNNER_TEMP/release-pub.pem" --workspace "$PWD"
+            --platform "$RELEASE_PLATFORM" --arch "$RELEASE_ARCH" --app-version "$RELEASE_VERSION")
+          if [[ -n "$MIN_SUPPORTED_VERSION" ]]; then
+            common+=(--min-supported-version "$MIN_SUPPORTED_VERSION")
+          fi
+          case "$RELEASE_PLATFORM" in
+            darwin)
+              common+=(--dmg --zip)
+              if [[ "$MACOS_SIGNED" == true ]]; then
+                MACOS_SIGN_IDENTITY="${MACOS_SIGN_IDENTITY#"${MACOS_SIGN_IDENTITY%%[![:space:]]*}"}"
+                MACOS_SIGN_IDENTITY="${MACOS_SIGN_IDENTITY%"${MACOS_SIGN_IDENTITY##*[![:space:]]}"}"
+                if [[ -z "$MACOS_SIGN_IDENTITY" || "$MACOS_SIGN_IDENTITY" == "-" ]]; then
+                  echo "::error::MACOS_SIGN_IDENTITY must identify a Developer ID certificate."
+                  exit 1
+                fi
+                printf '%s\n' "$APPLE_API_KEY_P8" > "$RUNNER_TEMP/AuthKey.p8"
+                export APPLE_API_KEY="$RUNNER_TEMP/AuthKey.p8"
+                common+=(--identity "$MACOS_SIGN_IDENTITY" --notarize --require-signed)
+              fi
+              ;;
+            win32)
+              if [[ "$WINDOWS_SIGNED" == true ]]; then
+                common+=(--win-sign --require-signed)
+              else
+                unset WIN_CSC_LINK WIN_CSC_KEY_PASSWORD
+              fi
+              ;;
+            linux) common+=(--installer-formats tar.gz,deb) ;;
+          esac
+          unset APPLE_API_KEY_P8
+          umask "$previous_umask"
+          apps="$(node --input-type=module -e '
+            import { APPS } from "./vortex-of-ai/scripts/release/release-catalog.mjs";
+            const selected = process.env.APPS_MODE === "all" ? APPS : APPS.slice(0, 1);
+            console.log(selected.map(app => [app.appCode, app.name, app.bundleId, app.pluginId].join("\t")).join("\n"));
+          ')"
+          out="out/$RELEASE_OS-$RELEASE_ARCH"
+          while IFS=$'\t' read -r app name bundle plugin; do
+            app_out="$out/$app"
+            args=(--out "$app_out" --app-name "$name" --bundle-id "$bundle")
+            if [[ -n "$plugin" ]]; then
+              args+=(--reuse-plugins "$out/desktop-main/plugins" --standalone-plugin "$plugin")
+            else
+              args+=(--key "$RUNNER_TEMP/release-key.pem")
+            fi
+            node vortex-of-ai/scripts/release/assemble-release.mjs "${common[@]}" "${args[@]}"
+            if [[ -z "$plugin" ]]; then
+              rm -f "$RUNNER_TEMP/release-key.pem"
+            else
+              rm -rf -- "$app_out/plugins"
+            fi
+            for dir in "$app_out"/desktop/*/; do
+              if [[ -d "$dir" ]]; then rm -rf -- "$dir"; fi
+            done
+          done <<< "$apps"
+      - name: Delete temporary macOS signing files
+        if: always() && matrix.platform == 'darwin' && needs.preflight.outputs.macos_signed == 'true'
+        run: |
+          set -euo pipefail
+          rm -f "$RUNNER_TEMP/cert.p12"
+          keychain="$RUNNER_TEMP/hikoo-signing.keychain-db"
+          if [[ -f "$keychain" ]]; then security delete-keychain "$keychain"; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ matrix.os }}-${{ matrix.arch }}
+          path: out/${{ matrix.os }}-${{ matrix.arch }}/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+  publish:
+    needs: [preflight, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: release
+    permissions:
+      contents: write
+      actions: write
+    concurrency:
+      group: release-publish-${{ needs.preflight.outputs.dry_run == 'true' && github.run_id || needs.preflight.outputs.release_repo }}
+      cancel-in-progress: false
+    env:
+      HIKOO_SHA: ${{ needs.preflight.outputs.hikoo_sha }}
+    steps:
+      - *checkout_pinned_hikoo
+      - *verify_pinned_hikoo
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check out pinned release scripts
+        env:
+          HIKOO_ORG_READ_TOKEN: ${{ secrets.HIKOO_ORG_READ_TOKEN }}
+        run: |
+          set -euo pipefail
+          node _hikoo/scripts/checkout-pinned-repos.mjs --mode checkout --pins _hikoo/release-pins.json --only vortex-of-ai --dest _vortex
+      - uses: actions/download-artifact@v4
+        with:
+          path: assembled
+          pattern: release-*
+      - name: Verify release artifacts, upload to GitHub, and register on the platform
+        env:
+          TAG: ${{ needs.preflight.outputs.release_tag }}
+          RELEASE_VERSION: ${{ needs.preflight.outputs.release_version }}
+          APPS_MODE: ${{ needs.preflight.outputs.apps_mode }}
+          CHANNEL: ${{ needs.preflight.outputs.channel }}
+          MIN_SUPPORTED_VERSION: ${{ needs.preflight.outputs.min_supported_version }}
+          DRY_RUN: ${{ needs.preflight.outputs.dry_run }}
+          UNSIGNED_BUILD: ${{ needs.preflight.outputs.unsigned_build }}
+          MACOS_SIGNED: ${{ needs.preflight.outputs.macos_signed }}
+          WINDOWS_SIGNED: ${{ needs.preflight.outputs.windows_signed }}
+          SKIP_PLATFORM: ${{ needs.preflight.outputs.skip_platform }}
+          RELEASE_REPO: ${{ needs.preflight.outputs.release_repo }}
+          SAME_REPO: ${{ needs.preflight.outputs.is_same_repo }}
+          GH_TOKEN: >-
+            ${{ needs.preflight.outputs.dry_run == 'false' &&
+            (needs.preflight.outputs.is_same_repo == 'true' && github.token ||
+             needs.preflight.outputs.is_same_repo == 'false' && secrets.HIKOO_RELEASES_TOKEN) || '' }}
+          HIKOO_PLATFORM_ORIGIN: ${{ needs.preflight.outputs.dry_run == 'false' && needs.preflight.outputs.skip_platform == 'false' && secrets.HIKOO_PLATFORM_ORIGIN || '' }}
+          HIKOO_INTERNAL_SECRET: ${{ needs.preflight.outputs.dry_run == 'false' && needs.preflight.outputs.skip_platform == 'false' && secrets.HIKOO_INTERNAL_SECRET || '' }}
+          HIKOO_RELEASE_PRIVATE_KEY_PEM: ${{ (needs.preflight.outputs.dry_run == 'false' || needs.preflight.outputs.unsigned_build == 'false') && secrets.HIKOO_RELEASE_PRIVATE_KEY_PEM || '' }}
+          HIKOO_RELEASE_PUBLIC_KEY_PEM: ${{ (needs.preflight.outputs.dry_run == 'false' || needs.preflight.outputs.unsigned_build == 'false') && secrets.HIKOO_RELEASE_PUBLIC_KEY_PEM || '' }}
+        run: |
+          set -euo pipefail
+          if [[ "$DRY_RUN" == false || "$UNSIGNED_BUILD" == false ]]; then
+            if [[ -z "${HIKOO_RELEASE_PRIVATE_KEY_PEM//[[:space:]]/}" || -z "${HIKOO_RELEASE_PUBLIC_KEY_PEM//[[:space:]]/}" ]]; then
+              echo "::error::Release signing keypair is missing."
+              exit 1
+            fi
+          fi
+          if [[ "$DRY_RUN" == false && "$CHANNEL" == stable ]]; then
+            node --input-type=module -e '
+              import { spawnSync } from "node:child_process";
+              import { compareSemver } from "./_vortex/scripts/release/release-catalog.mjs";
+              const { RELEASE_REPO, RELEASE_VERSION } = process.env;
+              const result = spawnSync("gh", ["api", "-H", "Accept: application/vnd.github.raw+json",
+                "repos/" + RELEASE_REPO + "/contents/site/releases-latest.json?ref=main"], { encoding: "utf8" });
+              if (result.error) throw result.error;
+              if (result.status === 1 && /\(HTTP 404\)\s*$/.test(result.stderr)) process.exit(0);
+              if (result.status !== 0) {
+                throw new Error("Could not read the stable download index: " + result.stderr.trim());
+              }
+              const index = JSON.parse(result.stdout);
+              if (!index || typeof index !== "object" || Array.isArray(index)) {
+                throw new Error("The stable download index must be a JSON object.");
+              }
+              const { version } = index;
+              if (version != null && version !== "" && compareSemver(RELEASE_VERSION, version) < 0) {
+                console.error("::error::Stable version " + RELEASE_VERSION + " is older than " + version + ".");
+                process.exitCode = 1;
+              }
+            '
+          fi
+          notes="$RUNNER_TEMP/release-notes.md"
+          printf '## Hikoo %s\n\n- macOS（Apple Silicon / Intel）、Windows x64、Linux x64\n' "$TAG" > "$notes"
+          if [[ "$APPS_MODE" == all ]]; then
+            printf '%s\n' '- 包含 Hikoo 主应用与 5 款独立应用安装包' >> "$notes"
+          fi
+          if [[ "$MACOS_SIGNED" == true ]]; then printf '%s\n' '- macOS 安装包已签名及公证' >> "$notes"; fi
+          if [[ "$WINDOWS_SIGNED" == true ]]; then printf '%s\n' '- Windows 安装包已签名' >> "$notes"; fi
+          paths="$(node --input-type=module -e '
+            import { APPS, RELEASE_TARGETS } from "./_vortex/scripts/release/release-catalog.mjs";
+            const apps = process.env.APPS_MODE === "all" ? APPS : APPS.slice(0, 1);
+            for (const target of RELEASE_TARGETS) {
+              for (const app of apps) console.log("assembled/release-" + target.os + "-" + target.arch + "/" + app.appCode);
+            }
+          ')"
+          args=(--channel "$CHANNEL" --tag "$TAG" --github-repo "$RELEASE_REPO" --notes-file "$notes"
+            --releases-latest-out releases-latest.json)
+          while IFS= read -r dir; do
+            for file in release-manifest.json SHA256SUMS.txt; do
+              if [[ ! -s "$dir/$file" ]]; then
+                echo "::error::Missing release file $dir/$file"
+                exit 1
+              fi
+            done
+            args+=(--release-dir "$dir")
+          done <<< "$paths"
+          if [[ "$APPS_MODE" == all ]]; then args+=(--require-all-apps); fi
+          if [[ "$UNSIGNED_BUILD" != true ]]; then args+=(--require-signed); fi
+          if [[ -n "$MIN_SUPPORTED_VERSION" ]]; then args+=(--min-supported-version "$MIN_SUPPORTED_VERSION"); fi
+          if [[ "$DRY_RUN" == true ]]; then
+            args+=(--dry-run)
+          else
+            args+=(--upload-github)
+            if [[ "$SAME_REPO" == true ]]; then
+              args+=(--github-target "$HIKOO_SHA")
+              if [[ "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" == "$TAG" ]]; then args+=(--verify-tag); fi
+            fi
+            if [[ "$SKIP_PLATFORM" == true ]]; then args+=(--skip-platform); fi
+          fi
+          node _vortex/scripts/release/publish-release.mjs "${args[@]}" | tee release-payloads.json
+      - name: Upload release metadata
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-metadata
+          path: |
+            release-payloads.json
+            releases-latest.json
+          retention-days: 7
+      - name: Update the stable download index
+        if: >-
+          needs.preflight.outputs.dry_run == 'false' &&
+          needs.preflight.outputs.channel == 'stable' &&
+          needs.preflight.outputs.apps_mode == 'all'
+        env:
+          TAG: ${{ needs.preflight.outputs.release_tag }}
+          RELEASE_VERSION: ${{ needs.preflight.outputs.release_version }}
+          RELEASE_REPO: ${{ needs.preflight.outputs.release_repo }}
+          GH_TOKEN: >-
+            ${{ needs.preflight.outputs.is_same_repo == 'true' && github.token ||
+            needs.preflight.outputs.is_same_repo == 'false' && secrets.HIKOO_RELEASES_TOKEN || '' }}
+          GIT_TERMINAL_PROMPT: "0"
+        run: |
+          set -euo pipefail
+          sync_dir="$(mktemp -d "$RUNNER_TEMP/site-sync.XXXXXX")"
+          git_remote() {
+            git -C "$sync_dir" -c credential.helper= -c 'credential.helper=!gh auth git-credential' "$@"
+          }
+          check_index_version() {
+            if ! git -C "$sync_dir" cat-file -e origin/main:site/releases-latest.json 2>/dev/null; then
+              echo "The release repository has no stable download index."
+              exit 0
+            fi
+            local newer
+            newer="$(git -C "$sync_dir" show origin/main:site/releases-latest.json | node --input-type=module -e '
+              import { readFileSync } from "node:fs";
+              import { compareSemver } from "./_vortex/scripts/release/release-catalog.mjs";
+              const index = JSON.parse(readFileSync(0, "utf8"));
+              if (!index || typeof index !== "object" || Array.isArray(index)) {
+                throw new Error("The stable download index must be a JSON object.");
+              }
+              const { version } = index;
+              if (version != null && version !== "" && compareSemver(process.env.RELEASE_VERSION, version) < 0) {
+                process.stdout.write(version);
+              }
+            ')"
+            if [[ -n "$newer" ]]; then
+              echo "::warning::Keeping the stable download index at $newer. Release $RELEASE_VERSION is older."
+              exit 0
+            fi
+          }
+          git -C "$sync_dir" init -q
+          git -C "$sync_dir" config user.name 'github-actions[bot]'
+          git -C "$sync_dir" config user.email 'github-actions[bot]@users.noreply.github.com'
+          git -C "$sync_dir" remote add origin "https://github.com/$RELEASE_REPO.git"
+          git_remote fetch --depth=1 origin main
+          git -C "$sync_dir" checkout -q -b main origin/main
+          check_index_version
+          cp releases-latest.json "$sync_dir/site/releases-latest.json"
+          git -C "$sync_dir" add -- site/releases-latest.json
+          if git -C "$sync_dir" diff --cached --quiet -- site/releases-latest.json; then
+            echo "The stable download index already matches $TAG."
+          else
+            git -C "$sync_dir" commit -m "chore(release): update site/releases-latest.json for $TAG"
+            for attempt in 1 2 3; do
+              if git_remote push origin HEAD:refs/heads/main; then break; fi
+              if [[ "$attempt" == 3 ]]; then
+                echo "::error::Cannot update the stable download index on main. Check the publishing token and branch protection."
+                exit 1
+              fi
+              git_remote fetch origin main
+              check_index_version
+              git -C "$sync_dir" rebase origin/main
+            done
+          fi
+      - name: Dispatch site deployment
+        if: needs.preflight.outputs.dry_run == 'false' && needs.preflight.outputs.is_same_repo == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_REPO: ${{ needs.preflight.outputs.release_repo }}
+        run: |
+          set -euo pipefail
+          if result="$(gh api --silent "repos/$RELEASE_REPO/contents/.github/workflows/deploy-site.yml?ref=main" 2>&1)"; then
+            gh workflow run deploy-site.yml --repo "$RELEASE_REPO" --ref main
+          elif [[ "$result" != *"(HTTP 404)" ]]; then
+            printf '%s\n' "$result" >&2
+            exit 1
+          fi

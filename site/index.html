@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hikoo — 本地优先的多 Agent 协作桌面工作台</title>
+  <meta name="description" content="Hikoo 是一款本地优先的多 Agent 协作桌面工作台：秘书统筹、多 Agent 项目组、多身份隔离、本机模型网关与开放格式 ~/.hikoo。">
+  <link rel="icon" type="image/png" sizes="64x64" href="./assets/favicon.png">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
+  <script src="./assets/scripts/theme-init.js"></script>
+  <link rel="stylesheet" href="./assets/styles/tokens.css">
+  <link rel="stylesheet" href="./assets/styles/main.css">
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main-content" data-i18n="nav_skip">跳至正文内容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="./" aria-label="Hikoo">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="var(--ink-primary)"/>
+          <rect x="3.5" y="3.5" width="25" height="25" rx="4.5" stroke="var(--ink-inverse)" stroke-opacity="0.24" stroke-width="1"/>
+          <path d="M9.5 8.5V23.5M22.5 8.5V23.5M9.5 16H22.5" stroke="var(--ink-inverse)" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="22.5" cy="9.5" r="2.2" fill="var(--accent)"/>
+        </svg>
+        <span class="brand-name">Hikoo</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <a class="nav-link is-current" href="#overview" data-i18n="nav_overview">概览</a>
+        <a class="nav-link" href="#modules" data-i18n="nav_modules">能力模块</a>
+        <a class="nav-link" href="#ecosystem" data-i18n="nav_ecosystem">开放生态</a>
+        <a class="nav-link nav-link-accent" href="./download/" data-i18n="nav_download">下载</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="utility-links">
+          <a class="nav-link" href="https://hikoohq.com/market" target="_blank" rel="noopener noreferrer" data-i18n="nav_market">平台市场</a>
+          <a class="nav-link" href="https://hikoohq.com/eval" target="_blank" rel="noopener noreferrer" data-i18n="nav_eval">评测入口</a>
+          <a class="nav-link" href="https://github.com/hikoohq/hikoo" target="_blank" rel="noopener noreferrer" data-i18n="nav_github">GitHub</a>
+        </div>
+
+        <button class="control-btn" type="button" data-lang-toggle data-i18n-aria="lang_toggle_label" aria-label="切换为英文">
+          <span data-i18n="lang_toggle_text">EN</span>
+        </button>
+
+        <button class="control-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="切换至夜间墨色主题">
+          <svg class="theme-icon-sun" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="10" cy="10" r="3.5" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M10 2.5V4.2M10 15.8V17.5M2.5 10H4.2M15.8 10H17.5M4.7 4.7L5.9 5.9M14.1 14.1L15.3 15.3M15.3 4.7L14.1 5.9M5.9 14.1L4.7 15.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <svg class="theme-icon-moon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M15.8 12.6A6.5 6.5 0 0 1 7.4 4.2A6.5 6.5 0 1 0 15.8 12.6Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span data-theme-label>日</span>
+        </button>
+
+        <button class="control-btn menu-toggle-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav-drawer" data-i18n-aria="nav_menu_open" aria-label="打开导航菜单">
+          <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3.5 6H16.5M3.5 10H16.5M3.5 14H16.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-nav-drawer" class="mobile-drawer" hidden>
+      <div class="mobile-drawer-list">
+        <a class="mobile-drawer-link is-accent" href="./download/" data-i18n="nav_download">下载</a>
+        <a class="mobile-drawer-link" href="#overview" data-i18n="nav_overview">概览</a>
+        <a class="mobile-drawer-link" href="#modules" data-i18n="nav_modules">能力模块</a>
+        <a class="mobile-drawer-link" href="#ecosystem" data-i18n="nav_ecosystem">开放生态</a>
+        <a class="mobile-drawer-link" href="https://hikoohq.com/market" target="_blank" rel="noopener noreferrer" data-i18n="nav_market">平台市场</a>
+        <a class="mobile-drawer-link" href="https://hikoohq.com/eval" target="_blank" rel="noopener noreferrer" data-i18n="nav_eval">评测入口</a>
+        <a class="mobile-drawer-link" href="https://github.com/hikoohq/hikoo" target="_blank" rel="noopener noreferrer" data-i18n="nav_github">GitHub</a>
+        <a class="mobile-drawer-link" href="https://github.com/hikoohq/hikoo/issues" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_issues">开源问题反馈</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section id="overview" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-meta-bar">
+            <span class="hero-eyebrow" data-i18n="hero_eyebrow">本地优先 · 多 AGENT 协作桌面工作台</span>
+            <span id="hero-release-badge" class="badge badge-accent" data-i18n="hero_badge_pending">开源工作台 · 即将发布首个公开版本</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="hero-title-break" data-i18n="hero_title_line1">把多 Agent 协作，</span>
+            <span class="hero-title-break" data-i18n="hero_title_line2">安放回你自己的桌面。</span>
+          </h1>
+
+          <p class="hero-lead" data-i18n="hero_lead">
+            Hikoo 以开放本地目录 ~/.hikoo 为基石，将秘书统筹、多 Agent 项目组、多身份隔离与本机模型网关收拢进一座可审计的桌面工作台。核心运行时与六大官方能力模块开源交付，数据与工作流始终归你所有。
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="./download/">
+              <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M10 3.5V12.5M10 12.5L6.5 9M10 12.5L13.5 9M4 15.5H16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span data-i18n="hero_cta_download">前往发布下载页</span>
+            </a>
+            <a class="btn btn-secondary btn-lg" href="https://github.com/hikoohq/hikoo" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="hero_cta_github">浏览开源仓库</span>
+              <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M11.5 4H16V8.5M15.5 4.5L9.5 10.5M14 11.5V15C14 15.55 13.55 16 13 16H5C4.45 16 4 15.55 4 15V7C4 6.45 4.45 6 5 6H8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+          <p id="hero-os-hint" class="hero-os-hint" data-i18n="hero_all_platforms">支持 macOS / Windows / Linux</p>
+
+          <dl class="hero-stats">
+            <div class="stat-item">
+              <dt class="stat-value" data-i18n="hero_stat1_value">6</dt>
+              <dd class="stat-label" data-i18n="hero_stat1_label">官方桌面应用（主工作台 + 5 独立插件窗口）</dd>
+            </div>
+            <div class="stat-item">
+              <dt class="stat-value" data-i18n="hero_stat2_value">38 · 9 · 48</dt>
+              <dd class="stat-label" data-i18n="hero_stat2_label">Harness 适配器 · 外部渠道 · 供应商预设</dd>
+            </div>
+            <div class="stat-item">
+              <dt class="stat-value" data-i18n="hero_stat3_value">~/.hikoo</dt>
+              <dd class="stat-label" data-i18n="hero_stat3_label">纯本地开放目录，无云端锁定</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Interactive Workbench Specimen -->
+        <div class="specimen-wrap">
+          <div class="workbench-window">
+            <div class="workbench-chrome">
+              <div class="window-dots" aria-hidden="true">
+                <span class="window-dot"></span>
+                <span class="window-dot"></span>
+                <span class="window-dot"></span>
+              </div>
+              <span id="specimen-path" class="workbench-path">~/.hikoo/workspaces/release-group</span>
+            </div>
+
+            <div class="workbench-body">
+              <div class="specimen-rail" role="tablist" data-i18n-aria="specimen_rail_label" aria-label="Hikoo 桌面工作台导航示意">
+                <button id="specimen-tab-main" class="specimen-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="specimen-pane" data-specimen-tab="main">
+                  <span class="specimen-tab-dot" aria-hidden="true"></span>
+                  <span data-i18n="specimen_nav_main">如AI所书</span>
+                </button>
+                <button id="specimen-tab-workspace" class="specimen-tab" type="button" role="tab" aria-selected="false" aria-controls="specimen-pane" data-specimen-tab="workspace" tabindex="-1">
+                  <span class="specimen-tab-dot" aria-hidden="true"></span>
+                  <span data-i18n="specimen_nav_workspace">工作区</span>
+                </button>
+                <button id="specimen-tab-session" class="specimen-tab" type="button" role="tab" aria-selected="false" aria-controls="specimen-pane" data-specimen-tab="session" tabindex="-1">
+                  <span class="specimen-tab-dot" aria-hidden="true"></span>
+                  <span data-i18n="specimen_nav_session">历史会话</span>
+                </button>
+                <button id="specimen-tab-knowledge" class="specimen-tab" type="button" role="tab" aria-selected="false" aria-controls="specimen-pane" data-specimen-tab="knowledge" tabindex="-1">
+                  <span class="specimen-tab-dot" aria-hidden="true"></span>
+                  <span data-i18n="specimen_nav_knowledge">知识库</span>
+                </button>
+                <button id="specimen-tab-gateway" class="specimen-tab" type="button" role="tab" aria-selected="false" aria-controls="specimen-pane" data-specimen-tab="gateway" tabindex="-1">
+                  <span class="specimen-tab-dot" aria-hidden="true"></span>
+                  <span data-i18n="specimen_nav_gateway">网关</span>
+                </button>
+                <button id="specimen-tab-identity" class="specimen-tab" type="button" role="tab" aria-selected="false" aria-controls="specimen-pane" data-specimen-tab="identity" tabindex="-1">
+                  <span class="specimen-tab-dot" aria-hidden="true"></span>
+                  <span data-i18n="specimen_nav_identity">身份</span>
+                </button>
+                <button id="specimen-tab-tools" class="specimen-tab" type="button" role="tab" aria-selected="false" aria-controls="specimen-pane" data-specimen-tab="tools" tabindex="-1">
+                  <span class="specimen-tab-dot" aria-hidden="true"></span>
+                  <span data-i18n="specimen_nav_tools">工具</span>
+                </button>
+              </div>
+
+              <div id="specimen-pane" class="specimen-pane" role="tabpanel" aria-labelledby="specimen-tab-main">
+                <div>
+                  <p id="specimen-tag" class="specimen-tag">主应用 · 多 Agent 项目组</p>
+                  <h2 id="specimen-title" class="specimen-title">秘书统筹与项目组接力</h2>
+                  <p id="specimen-desc" class="specimen-desc">秘书负责建组、排期与里程碑把关；前端、后端与验收角色在同一工作区内以结构化文档和可靠消息协同推进。</p>
+                </div>
+                <div id="specimen-rows" class="specimen-rows">
+                  <div class="specimen-row">
+                    <span class="specimen-row-key">秘书统筹</span>
+                    <span class="specimen-row-val">任务拆解、推仓闸门与异常唤醒</span>
+                  </div>
+                  <div class="specimen-row">
+                    <span class="specimen-row-key">项目组消息</span>
+                    <span class="specimen-row-val">成员 MCP 认证投递，上下文持久化落盘</span>
+                  </div>
+                  <div class="specimen-row">
+                    <span class="specimen-row-key">多身份接力</span>
+                    <span class="specimen-row-val">跨席位独立运行，按需无缝交棒</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="specimen-caption" data-i18n="specimen_caption">交互示意 · 点击白名导航切换模块视图</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 01: Design Pillars -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker" data-i18n="pillars_kicker">01 / 设计哲学</p>
+          <h2 class="section-title" data-i18n="pillars_heading">像精装工具书一样克制，像工程台一样可靠</h2>
+          <p class="section-sub" data-i18n="pillars_sub">不制造黑盒托管，也不堆砌眩目特效。Hikoo 将多 Agent 协作拆解为可验证的本地原语。</p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <span class="pillar-num">01</span>
+            <h3 class="pillar-title" data-i18n="pillar1_title">秘书统筹与多 Agent 项目组</h3>
+            <p class="pillar-desc" data-i18n="pillar1_desc">在一个工作区内同时组织主笔、开发、审查等独立席位，通过持久化群聊、文档编号与任务进度条推进复杂交付。</p>
+          </article>
+          <article class="pillar-card">
+            <span class="pillar-num">02</span>
+            <h3 class="pillar-title" data-i18n="pillar2_title">多身份与本机引擎清晰隔离</h3>
+            <p class="pillar-desc" data-i18n="pillar2_desc">不同角色可绑定各自账号与本地 Harness 引擎，原生登录态与浏览器数据互不串味，支持平滑接力。</p>
+          </article>
+          <article class="pillar-card">
+            <span class="pillar-num">03</span>
+            <h3 class="pillar-title" data-i18n="pillar3_title">本机多协议模型网关与容灾</h3>
+            <p class="pillar-desc" data-i18n="pillar3_desc">把分散在各工具里的上游密钥与路由规则收回本机网关，统一适配协议、监控健康度并在异常时自动回退。</p>
+          </article>
+          <article class="pillar-card">
+            <span class="pillar-num">04</span>
+            <h3 class="pillar-title" data-i18n="pillar4_title">开放格式 ~/.hikoo 与零锁定</h3>
+            <p class="pillar-desc" data-i18n="pillar4_desc">工作区、会话记录、知识库笔记与 Skill/MCP 组合全部采用透明本地目录格式，你可以随时用 Git 或任意编辑器查看与迁移。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02: Main Workbench + Six Core Capabilities -->
+    <section id="modules" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker" data-i18n="modules_kicker">02 / 核心能力与独立插件模块</p>
+          <h2 class="section-title" data-i18n="modules_heading">一座主工作台，六大官方能力体系</h2>
+          <p class="section-sub" data-i18n="modules_sub">全部采用直白统一的导航命名。除主工作台外，五大专业能力均可作为独立桌面窗口按需启动。</p>
+        </div>
+
+        <article class="module-lead-card">
+          <div>
+            <span class="badge badge-accent" data-i18n="module_main_badge">主桌面应用 · As AI Has Written</span>
+            <h3 class="module-lead-title" data-i18n="module_main_name">如AI所书</h3>
+            <p class="module-lead-desc" data-i18n="module_main_desc">Hikoo 桌面主工作台：集成秘书统筹、多 Agent 项目组协作、认证成员 MCP、多身份接力与统一插件宿主，开箱即用。</p>
+          </div>
+          <div class="module-lead-actions">
+            <a class="btn btn-primary" href="./download/#desktop-main" data-i18n="module_main_cta_dl">下载主应用</a>
+            <a class="btn btn-secondary" href="https://github.com/hikoohq/as-ai-has-written" target="_blank" rel="noopener noreferrer" data-i18n="module_main_cta_repo">查看仓库</a>
+          </div>
+        </article>
+
+        <div class="modules-grid">
+          <!-- Knowledge Base · Yiting -->
+          <article class="module-card is-builtin">
+            <div>
+              <div class="module-card-top">
+                <span class="module-icon-box" aria-hidden="true">
+                  <svg class="icon-lg" viewBox="0 0 20 20" fill="none">
+                    <path d="M4 4.5C4 3.95 4.45 3.5 5 3.5H15C15.55 3.5 16 3.95 16 4.5V16.5L10 13.5L4 16.5V4.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                    <path d="M7.5 7.5H12.5M7.5 10H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <span class="badge badge-accent" data-i18n="module_builtin_tag">内置核心能力 · 角色名「忆庭」</span>
+              </div>
+              <h3 class="module-card-name" data-i18n="mod_knowledge_name">知识库 · 忆庭</h3>
+              <p class="module-card-en" data-i18n="mod_knowledge_en">Knowledge Base · Memory Court</p>
+              <p class="module-card-desc" data-i18n="mod_knowledge_desc">导航显示「知识库」，协作角色名为「忆庭」。沉淀工作区长期事实、设计规约与复盘结论，让新加入的 Agent 即刻拥有清晰脉络。</p>
+            </div>
+            <div class="module-card-foot">
+              <span class="module-foot-muted" data-i18n="module_link_included">随 Hikoo 主应用内置</span>
+              <a class="text-link" href="./download/#desktop-main" data-i18n="module_main_cta_dl">下载主应用</a>
+            </div>
+          </article>
+
+          <!-- Workspaces · Library of AI -->
+          <article class="module-card">
+            <div>
+              <div class="module-card-top">
+                <span class="module-icon-box" aria-hidden="true">
+                  <svg class="icon-lg" viewBox="0 0 20 20" fill="none">
+                    <path d="M3.5 5.5C3.5 4.95 3.95 4.5 4.5 4.5H8L9.5 6.5H15.5C16.05 6.5 16.5 6.95 16.5 7.5V14.5C16.5 15.05 16.05 15.5 15.5 15.5H4.5C3.95 15.5 3.5 15.05 3.5 14.5V5.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                    <path d="M7.5 10.5H12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <span class="badge badge-neutral" data-i18n="module_standalone_tag">独立插件窗口</span>
+              </div>
+              <h3 class="module-card-name" data-i18n="mod_workspace_name">工作区</h3>
+              <p class="module-card-en" data-i18n="mod_workspace_en">Library of AI · 友AI之馆</p>
+              <p class="module-card-desc" data-i18n="mod_workspace_desc">管理开放工作区、Git worktree 并行分支与安全导出，确保多角色并发开发互不踩踏。</p>
+            </div>
+            <div class="module-card-foot">
+              <a class="text-link" href="./download/#sub-workspace" data-i18n="module_link_download">下载此应用</a>
+              <a class="module-foot-muted" href="https://github.com/hikoohq/library-of-ai" target="_blank" rel="noopener noreferrer" data-i18n="module_link_repo">源码仓库</a>
+            </div>
+          </article>
+
+          <!-- Sessions · Echoes of AI -->
+          <article class="module-card">
+            <div>
+              <div class="module-card-top">
+                <span class="module-icon-box" aria-hidden="true">
+                  <svg class="icon-lg" viewBox="0 0 20 20" fill="none">
+                    <circle cx="10" cy="10" r="6.5" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M10 6.5V10L12.5 11.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span class="badge badge-neutral" data-i18n="module_standalone_tag">独立插件窗口</span>
+              </div>
+              <h3 class="module-card-name" data-i18n="mod_session_name">历史会话</h3>
+              <p class="module-card-en" data-i18n="mod_session_en">Echoes of AI · AI的回响</p>
+              <p class="module-card-desc" data-i18n="mod_session_desc">统一归档多引擎历史会话，提供全文检索、上下文抽取与跨引擎续接交接。</p>
+            </div>
+            <div class="module-card-foot">
+              <a class="text-link" href="./download/#sub-session" data-i18n="module_link_download">下载此应用</a>
+              <a class="module-foot-muted" href="https://github.com/hikoohq/echoes-of-ai" target="_blank" rel="noopener noreferrer" data-i18n="module_link_repo">源码仓库</a>
+            </div>
+          </article>
+
+          <!-- Gateway · Gate of AI -->
+          <article class="module-card">
+            <div>
+              <div class="module-card-top">
+                <span class="module-icon-box" aria-hidden="true">
+                  <svg class="icon-lg" viewBox="0 0 20 20" fill="none">
+                    <path d="M4 15.5V7.5C4 5.57 5.57 4 7.5 4H12.5C14.43 4 16 5.57 16 7.5V15.5M7.5 15.5V9.5C7.5 8.4 8.4 7.5 9.5 7.5H10.5C11.6 7.5 12.5 8.4 12.5 9.5V15.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <span class="badge badge-neutral" data-i18n="module_standalone_tag">独立插件窗口</span>
+              </div>
+              <h3 class="module-card-name" data-i18n="mod_gateway_name">网关</h3>
+              <p class="module-card-en" data-i18n="mod_gateway_en">Gate of AI · 万径通</p>
+              <p class="module-card-desc" data-i18n="mod_gateway_desc">本机多协议模型网关，承载上游代理、协议适配、请求头补齐、容灾切换与 Vault 凭据隔离。</p>
+            </div>
+            <div class="module-card-foot">
+              <a class="text-link" href="./download/#sub-gateway" data-i18n="module_link_download">下载此应用</a>
+              <a class="module-foot-muted" href="https://github.com/hikoohq/gate-of-ai" target="_blank" rel="noopener noreferrer" data-i18n="module_link_repo">源码仓库</a>
+            </div>
+          </article>
+
+          <!-- Identities · Path of AI -->
+          <article class="module-card">
+            <div>
+              <div class="module-card-top">
+                <span class="module-icon-box" aria-hidden="true">
+                  <svg class="icon-lg" viewBox="0 0 20 20" fill="none">
+                    <circle cx="10" cy="7.2" r="2.7" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M4.8 15.8C5.4 13.3 7.4 12 10 12C12.6 12 14.6 13.3 15.2 15.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <span class="badge badge-neutral" data-i18n="module_standalone_tag">独立插件窗口</span>
+              </div>
+              <h3 class="module-card-name" data-i18n="mod_identity_name">身份</h3>
+              <p class="module-card-en" data-i18n="mod_identity_en">Path of AI · 命途</p>
+              <p class="module-card-desc" data-i18n="mod_identity_desc">管理开放身份声明与本机引擎纳管，原生登录态和浏览器数据严格留存于对应客户端。</p>
+            </div>
+            <div class="module-card-foot">
+              <a class="text-link" href="./download/#sub-identity" data-i18n="module_link_download">下载此应用</a>
+              <a class="module-foot-muted" href="https://github.com/hikoohq/path-of-ai" target="_blank" rel="noopener noreferrer" data-i18n="module_link_repo">源码仓库</a>
+            </div>
+          </article>
+
+          <!-- Tools · Hand of AI -->
+          <article class="module-card">
+            <div>
+              <div class="module-card-top">
+                <span class="module-icon-box" aria-hidden="true">
+                  <svg class="icon-lg" viewBox="0 0 20 20" fill="none">
+                    <rect x="3.5" y="3.5" width="5.5" height="5.5" rx="1.2" stroke="currentColor" stroke-width="1.5"/>
+                    <rect x="11" y="3.5" width="5.5" height="5.5" rx="1.2" stroke="currentColor" stroke-width="1.5"/>
+                    <rect x="3.5" y="11" width="5.5" height="5.5" rx="1.2" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M13.75 11V16.5M11 13.75H16.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <span class="badge badge-neutral" data-i18n="module_standalone_tag">独立插件窗口</span>
+              </div>
+              <h3 class="module-card-name" data-i18n="mod_tools_name">工具</h3>
+              <p class="module-card-en" data-i18n="mod_tools_en">Hand of AI · AI之手</p>
+              <p class="module-card-desc" data-i18n="mod_tools_desc">集中管理 Skill 技能包、MCP 服务器与场景化工具组合，支持跨工作区安全复用。</p>
+            </div>
+            <div class="module-card-foot">
+              <a class="text-link" href="./download/#sub-skill-mcp" data-i18n="module_link_download">下载此应用</a>
+              <a class="module-foot-muted" href="https://github.com/hikoohq/hand-of-ai" target="_blank" rel="noopener noreferrer" data-i18n="module_link_repo">源码仓库</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03: Open Ecosystem & Vortex -->
+    <section id="ecosystem" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker" data-i18n="eco_kicker">03 / 开源生态与架构基座</p>
+          <h2 class="section-title" data-i18n="eco_heading">开放市集、开放基座、透明许可</h2>
+          <p class="section-sub" data-i18n="eco_sub">从 L0–L4 无环核心基座到官方开源市集，每一层契约都在 GitHub 公开可审。</p>
+        </div>
+
+        <div class="ecosystem-grid">
+          <article class="eco-card">
+            <div>
+              <h3 class="eco-title" data-i18n="eco_market_title">Market of AI · 官方开源市集</h3>
+              <p class="eco-desc" data-i18n="eco_market_desc">覆盖主流编码引擎、团队通讯渠道与模型服务商的官方开放资源目录，社区可持续投稿扩展。</p>
+              <dl class="eco-metrics">
+                <div>
+                  <dt class="eco-metric-num" data-i18n="eco_m1_num">38</dt>
+                  <dd class="eco-metric-label" data-i18n="eco_m1_label">Harness 适配器</dd>
+                </div>
+                <div>
+                  <dt class="eco-metric-num" data-i18n="eco_m2_num">9</dt>
+                  <dd class="eco-metric-label" data-i18n="eco_m2_label">外部消息渠道</dd>
+                </div>
+                <div>
+                  <dt class="eco-metric-num" data-i18n="eco_m3_num">48</dt>
+                  <dd class="eco-metric-label" data-i18n="eco_m3_label">供应商预设</dd>
+                </div>
+              </dl>
+            </div>
+            <div class="eco-actions">
+              <a class="btn btn-secondary btn-sm" href="https://hikoohq.com/market" target="_blank" rel="noopener noreferrer" data-i18n="eco_cta_market">进入平台市场</a>
+              <a class="btn btn-secondary btn-sm" href="https://hikoohq.com/eval" target="_blank" rel="noopener noreferrer" data-i18n="eco_cta_eval">查看评测入口</a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/hikoohq/market-of-ai" target="_blank" rel="noopener noreferrer" data-i18n="eco_cta_market_repo">Market of AI 仓库</a>
+            </div>
+          </article>
+
+          <article class="eco-card">
+            <div>
+              <h3 class="eco-title" data-i18n="eco_vortex_title">Vortex of AI · L0–L4 无环基座与许可边界</h3>
+              <p class="eco-desc" data-i18n="eco_vortex_desc">底层契约（ai-law-contracts）、开放格式规范（ai-scroll-spec）、核心原语与 UI 组件（Apache-2.0 / CC-BY-4.0）和桌面运行时（AGPL-3.0-only）边界清晰；Hikoo 名称与标识保留商标权利，正式条款以各仓库根目录文件为准。</p>
+            </div>
+            <div class="eco-actions">
+              <a class="btn btn-secondary btn-sm" href="https://github.com/hikoohq/hikoo#repository-architecture" target="_blank" rel="noopener noreferrer" data-i18n="eco_vortex_cta_source">查看八仓源码架构与构建指南</a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/hikoohq/hikoo/issues" target="_blank" rel="noopener noreferrer" data-i18n="eco_vortex_cta_issues">前往 GitHub Issues 反馈</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 04: Download Bridge -->
+    <section class="section">
+      <div class="container">
+        <div class="bridge-box">
+          <div class="bridge-copy">
+            <p class="section-kicker" data-i18n="bridge_kicker">04 / 获取桌面端</p>
+            <h2 class="section-title" data-i18n="bridge_heading">一次前往发布页，获取全量六大桌面应用</h2>
+            <p class="section-sub" data-i18n="bridge_desc">提供 macOS（Apple Silicon / Intel）、Windows（x64）与 Linux（deb / tar.gz）安装包与 SHA256 校验值，支持按系统自动推荐。</p>
+          </div>
+          <div class="bridge-actions">
+            <a class="btn btn-primary btn-lg" href="./download/" data-i18n="bridge_cta_primary">打开 Web 发布下载页</a>
+            <a class="btn btn-secondary btn-lg" href="https://github.com/hikoohq/hikoo/releases" target="_blank" rel="noopener noreferrer" data-i18n="bridge_cta_secondary">查看 GitHub Releases</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-link" href="./" aria-label="Hikoo">
+            <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <rect width="32" height="32" rx="7" fill="var(--ink-primary)"/>
+              <rect x="3.5" y="3.5" width="25" height="25" rx="4.5" stroke="var(--ink-inverse)" stroke-opacity="0.24" stroke-width="1"/>
+              <path d="M9.5 8.5V23.5M22.5 8.5V23.5M9.5 16H22.5" stroke="var(--ink-inverse)" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="22.5" cy="9.5" r="2.2" fill="var(--accent)"/>
+            </svg>
+            <span class="brand-name">Hikoo</span>
+          </a>
+          <p class="footer-tagline" data-i18n="footer_tagline">本地优先的多 Agent 协作桌面工作台。开放格式，开源透明。</p>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title" data-i18n="footer_col_product">产品与发布</h3>
+          <ul class="footer-links">
+            <li><a href="./" data-i18n="footer_link_home">产品首页</a></li>
+            <li><a href="./download/" data-i18n="footer_link_download">六应用下载页</a></li>
+            <li><a href="https://github.com/hikoohq/hikoo/releases" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_releases">GitHub Releases</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title" data-i18n="footer_col_ecosystem">生态与平台</h3>
+          <ul class="footer-links">
+            <li><a href="https://hikoohq.com/market" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_market">平台市场 (Market)</a></li>
+            <li><a href="https://hikoohq.com/eval" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_eval">能力评测 (Eval)</a></li>
+            <li><a href="https://github.com/hikoohq/hikoo#repository-architecture" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_arch">八仓开源架构</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title" data-i18n="footer_col_community">社区与源码</h3>
+          <ul class="footer-links">
+            <li><a href="https://github.com/hikoohq/hikoo" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_repo">GitHub 主仓库</a></li>
+            <li><a href="https://github.com/hikoohq/hikoo/issues" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_issues">开源问题反馈</a></li>
+            <li><a href="https://github.com/hikoohq/hikoo/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_contributing">贡献指南</a></li>
+            <li><a href="https://github.com/hikoohq/hikoo/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_security">安全政策</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© Hikoo</span>
+        <span data-i18n="footer_legal_note">各组件正式许可条款以对应 GitHub 仓库根目录 LICENSE / NOTICE / LICENSING.md / PRIVACY.md 为准。</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./assets/scripts/site-chrome.js"></script>
+</body>
+</html>
