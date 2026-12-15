@@ -281,12 +281,16 @@ jobs:
           unset HIKOO_RELEASE_PRIVATE_KEY_PEM HIKOO_RELEASE_PUBLIC_KEY_PEM
           export electron_config_cache="$RUNNER_TEMP/electron-cache"
           if [[ "$RELEASE_PLATFORM" == win32 ]]; then
-            pnpm_cjs="$(find "$PNPM_DIR" -maxdepth 5 -name pnpm.cjs -type f -print -quit)"
-            if [[ ! -f "$pnpm_cjs" ]]; then
-              echo "::error::Windows release build requires pnpm.cjs in the pnpm setup directory."
+            pnpm_dir_unix="$(cygpath -u "$PNPM_DIR")"
+            pnpm_entry="$(find "$pnpm_dir_unix" -maxdepth 6 \( -name pnpm.cjs -o -name pnpm.exe \) -type f -print -quit 2>/dev/null || true)"
+            if [[ -z "$pnpm_entry" || ! -f "$pnpm_entry" ]]; then
+              pnpm_entry="$(command -v pnpm.exe 2>/dev/null || true)"
+            fi
+            if [[ -z "$pnpm_entry" || ! -f "$pnpm_entry" ]]; then
+              echo "::error::Windows release build requires pnpm.cjs or pnpm.exe in the pnpm setup directory."
               exit 1
             fi
-            npm_execpath="$(cygpath -m "$pnpm_cjs")"
+            npm_execpath="$(cygpath -m "$pnpm_entry")"
             export npm_execpath
           fi
           common=(--pub "$RUNNER_TEMP/release-pub.pem" --workspace "$PWD"
