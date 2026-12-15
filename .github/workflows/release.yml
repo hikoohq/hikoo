@@ -281,17 +281,22 @@ jobs:
           unset HIKOO_RELEASE_PRIVATE_KEY_PEM HIKOO_RELEASE_PUBLIC_KEY_PEM
           export electron_config_cache="$RUNNER_TEMP/electron-cache"
           if [[ "$RELEASE_PLATFORM" == win32 ]]; then
-            pnpm_dir_unix="$(cygpath -u "$PNPM_DIR")"
-            pnpm_entry="$(find "$pnpm_dir_unix" -maxdepth 6 \( -name pnpm.cjs -o -name pnpm.exe \) -type f -print -quit 2>/dev/null || true)"
-            if [[ -z "$pnpm_entry" || ! -f "$pnpm_entry" ]]; then
-              pnpm_entry="$(command -v pnpm.exe 2>/dev/null || true)"
-            fi
-            if [[ -z "$pnpm_entry" || ! -f "$pnpm_entry" ]]; then
-              echo "::error::Windows release build requires pnpm.cjs or pnpm.exe in the pnpm setup directory."
+            pnpm_probe="$RUNNER_TEMP/pnpm-probe"
+            mkdir -p "$pnpm_probe"
+            printf '{"scripts":{"probe":"node -e \\"process.stdout.write(process.env.npm_execpath || String())\\""}}\n' > "$pnpm_probe/package.json"
+            raw_execpath="$(cd "$pnpm_probe" && pnpm -s run probe | tr -d '\r\n')"
+            rm -rf "$pnpm_probe"
+            if [[ -z "$raw_execpath" ]]; then
+              echo "::error::Windows release build could not resolve npm_execpath from pnpm."
               exit 1
             fi
-            npm_execpath="$(cygpath -m "$pnpm_entry")"
+            npm_execpath="$(cygpath -m "$raw_execpath")"
+            if [[ ! -f "$npm_execpath" ]]; then
+              echo "::error::Resolved Windows npm_execpath does not exist: $npm_execpath"
+              exit 1
+            fi
             export npm_execpath
+            echo "Resolved Windows npm_execpath=$npm_execpath"
           fi
           common=(--pub "$RUNNER_TEMP/release-pub.pem" --workspace "$PWD"
             --platform "$RELEASE_PLATFORM" --arch "$RELEASE_ARCH" --app-version "$RELEASE_VERSION")
