@@ -34,6 +34,10 @@ on:
         description: Allow uploading OS installers without platform code signing
         type: boolean
         default: false
+      allow_unsigned_windows:
+        description: Allow unsigned Windows installers while still requiring signed and notarized macOS builds
+        type: boolean
+        default: false
       skip_platform_register:
         description: Skip platform registration after uploading to GitHub
         type: boolean
@@ -70,6 +74,10 @@ jobs:
       unsigned_build: ${{ steps.check.outputs.unsigned_build }}
       macos_signed: ${{ steps.check.outputs.macos_signed }}
       windows_signed: ${{ steps.check.outputs.windows_signed }}
+      require_macos_signed: ${{ steps.check.outputs.require_macos_signed }}
+      require_windows_signed: ${{ steps.check.outputs.require_windows_signed }}
+      require_metadata_signed: ${{ steps.check.outputs.require_metadata_signed }}
+      use_release_app_token: ${{ steps.check.outputs.use_release_app_token }}
       skip_platform: ${{ steps.check.outputs.skip_platform }}
       release_repo: ${{ steps.check.outputs.release_repo }}
       is_same_repo: ${{ steps.check.outputs.is_same_repo }}
@@ -110,8 +118,11 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run }}
           ALLOW_UNSIGNED_DRY_RUN: ${{ inputs.allow_unsigned_dry_run }}
           ALLOW_UNSIGNED_PUBLISH: ${{ inputs.allow_unsigned_publish }}
+          ALLOW_UNSIGNED_WINDOWS: ${{ inputs.allow_unsigned_windows }}
           SKIP_PLATFORM_REGISTER: ${{ inputs.skip_platform_register }}
           HAS_HIKOO_RELEASES_TOKEN: ${{ secrets.HIKOO_RELEASES_TOKEN != '' }}
+          HAS_HIKOO_RELEASE_APP_ID: ${{ secrets.HIKOO_RELEASE_APP_ID != '' }}
+          HAS_HIKOO_RELEASE_APP_PRIVATE_KEY: ${{ secrets.HIKOO_RELEASE_APP_PRIVATE_KEY != '' }}
           HAS_HIKOO_RELEASE_PRIVATE_KEY_PEM: ${{ secrets.HIKOO_RELEASE_PRIVATE_KEY_PEM != '' }}
           HAS_HIKOO_RELEASE_PUBLIC_KEY_PEM: ${{ secrets.HIKOO_RELEASE_PUBLIC_KEY_PEM != '' }}
           HAS_HIKOO_PLATFORM_ORIGIN: ${{ secrets.HIKOO_PLATFORM_ORIGIN != '' }}
@@ -252,14 +263,15 @@ jobs:
           MIN_SUPPORTED_VERSION: ${{ needs.preflight.outputs.min_supported_version }}
           DRY_RUN: ${{ needs.preflight.outputs.dry_run }}
           UNSIGNED_BUILD: ${{ needs.preflight.outputs.unsigned_build }}
+          REQUIRE_METADATA_SIGNED: ${{ needs.preflight.outputs.require_metadata_signed }}
           MACOS_SIGNED: ${{ needs.preflight.outputs.macos_signed }}
           WINDOWS_SIGNED: ${{ needs.preflight.outputs.windows_signed }}
           RELEASE_OS: ${{ matrix.os }}
           RELEASE_PLATFORM: ${{ matrix.platform }}
           RELEASE_ARCH: ${{ matrix.arch }}
           PNPM_DIR: ${{ steps.pnpm.outputs.dest }}
-          HIKOO_RELEASE_PRIVATE_KEY_PEM: ${{ (needs.preflight.outputs.dry_run == 'false' || needs.preflight.outputs.unsigned_build == 'false') && secrets.HIKOO_RELEASE_PRIVATE_KEY_PEM || '' }}
-          HIKOO_RELEASE_PUBLIC_KEY_PEM: ${{ (needs.preflight.outputs.dry_run == 'false' || needs.preflight.outputs.unsigned_build == 'false') && secrets.HIKOO_RELEASE_PUBLIC_KEY_PEM || '' }}
+          HIKOO_RELEASE_PRIVATE_KEY_PEM: ${{ needs.preflight.outputs.require_metadata_signed == 'true' && secrets.HIKOO_RELEASE_PRIVATE_KEY_PEM || '' }}
+          HIKOO_RELEASE_PUBLIC_KEY_PEM: ${{ needs.preflight.outputs.require_metadata_signed == 'true' && secrets.HIKOO_RELEASE_PUBLIC_KEY_PEM || '' }}
           MACOS_SIGN_IDENTITY: ${{ matrix.platform == 'darwin' && needs.preflight.outputs.macos_signed == 'true' && secrets.MACOS_SIGN_IDENTITY || '' }}
           APPLE_API_KEY_P8: ${{ matrix.platform == 'darwin' && needs.preflight.outputs.macos_signed == 'true' && secrets.APPLE_API_KEY_P8 || '' }}
           APPLE_API_KEY_ID: ${{ matrix.platform == 'darwin' && needs.preflight.outputs.macos_signed == 'true' && secrets.APPLE_API_KEY_ID || '' }}
@@ -271,7 +283,7 @@ jobs:
           previous_umask="$(umask)"
           umask 077
           trap 'rm -f "$RUNNER_TEMP/release-key.pem" "$RUNNER_TEMP/AuthKey.p8" "$RUNNER_TEMP/release-pub.pem"' EXIT
-          if [[ "$DRY_RUN" == true && "$UNSIGNED_BUILD" == true ]]; then
+          if [[ "$REQUIRE_METADATA_SIGNED" != true ]]; then
             node -e '
               const { generateKeyPairSync } = require("node:crypto");
               const { writeFileSync } = require("node:fs");
@@ -408,6 +420,14 @@ jobs:
         with:
           path: assembled
           pattern: release-*
+      - name: Mint Hikoo release GitHub App token
+        id: release_app_token
+        if: needs.preflight.outputs.use_release_app_token == 'true'
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          app-id: ${{ secrets.HIKOO_RELEASE_APP_ID }}
+          private-key: ${{ secrets.HIKOO_RELEASE_APP_PRIVATE_KEY }}
+          repositories: ${{ github.event.repository.name }}
       - name: Verify release artifacts, upload to GitHub, and register on the platform
         env:
           TAG: ${{ needs.preflight.outputs.release_tag }}
@@ -419,20 +439,23 @@ jobs:
           UNSIGNED_BUILD: ${{ needs.preflight.outputs.unsigned_build }}
           MACOS_SIGNED: ${{ needs.preflight.outputs.macos_signed }}
           WINDOWS_SIGNED: ${{ needs.preflight.outputs.windows_signed }}
+          REQUIRE_MACOS_SIGNED: ${{ needs.preflight.outputs.require_macos_signed }}
+          REQUIRE_WINDOWS_SIGNED: ${{ needs.preflight.outputs.require_windows_signed }}
+          REQUIRE_METADATA_SIGNED: ${{ needs.preflight.outputs.require_metadata_signed }}
           SKIP_PLATFORM: ${{ needs.preflight.outputs.skip_platform }}
           RELEASE_REPO: ${{ needs.preflight.outputs.release_repo }}
           SAME_REPO: ${{ needs.preflight.outputs.is_same_repo }}
           GH_TOKEN: >-
             ${{ needs.preflight.outputs.dry_run == 'false' &&
-            (needs.preflight.outputs.is_same_repo == 'true' && github.token ||
+            (needs.preflight.outputs.is_same_repo == 'true' && (steps.release_app_token.outputs.token || github.token) ||
              needs.preflight.outputs.is_same_repo == 'false' && secrets.HIKOO_RELEASES_TOKEN) || '' }}
           HIKOO_PLATFORM_ORIGIN: ${{ needs.preflight.outputs.dry_run == 'false' && needs.preflight.outputs.skip_platform == 'false' && secrets.HIKOO_PLATFORM_ORIGIN || '' }}
           HIKOO_INTERNAL_SECRET: ${{ needs.preflight.outputs.dry_run == 'false' && needs.preflight.outputs.skip_platform == 'false' && secrets.HIKOO_INTERNAL_SECRET || '' }}
-          HIKOO_RELEASE_PRIVATE_KEY_PEM: ${{ (needs.preflight.outputs.dry_run == 'false' || needs.preflight.outputs.unsigned_build == 'false') && secrets.HIKOO_RELEASE_PRIVATE_KEY_PEM || '' }}
-          HIKOO_RELEASE_PUBLIC_KEY_PEM: ${{ (needs.preflight.outputs.dry_run == 'false' || needs.preflight.outputs.unsigned_build == 'false') && secrets.HIKOO_RELEASE_PUBLIC_KEY_PEM || '' }}
+          HIKOO_RELEASE_PRIVATE_KEY_PEM: ${{ needs.preflight.outputs.require_metadata_signed == 'true' && secrets.HIKOO_RELEASE_PRIVATE_KEY_PEM || '' }}
+          HIKOO_RELEASE_PUBLIC_KEY_PEM: ${{ needs.preflight.outputs.require_metadata_signed == 'true' && secrets.HIKOO_RELEASE_PUBLIC_KEY_PEM || '' }}
         run: |
           set -euo pipefail
-          if [[ "$DRY_RUN" == false || "$UNSIGNED_BUILD" == false ]]; then
+          if [[ "$REQUIRE_METADATA_SIGNED" == true ]]; then
             if [[ -z "${HIKOO_RELEASE_PRIVATE_KEY_PEM//[[:space:]]/}" || -z "${HIKOO_RELEASE_PUBLIC_KEY_PEM//[[:space:]]/}" ]]; then
               echo "::error::Release signing keypair is missing."
               exit 1
@@ -487,7 +510,9 @@ jobs:
             args+=(--release-dir "$dir")
           done <<< "$paths"
           if [[ "$APPS_MODE" == all ]]; then args+=(--require-all-apps); fi
-          if [[ "$UNSIGNED_BUILD" != true ]]; then args+=(--require-signed); fi
+          if [[ "$REQUIRE_MACOS_SIGNED" == true ]]; then args+=(--require-macos-signed); fi
+          if [[ "$REQUIRE_WINDOWS_SIGNED" == true ]]; then args+=(--require-windows-signed); fi
+          if [[ "$REQUIRE_METADATA_SIGNED" == true ]]; then args+=(--require-metadata-signed); fi
           if [[ -n "$MIN_SUPPORTED_VERSION" ]]; then args+=(--min-supported-version "$MIN_SUPPORTED_VERSION"); fi
           if [[ "$DRY_RUN" == true ]]; then
             args+=(--dry-run)
@@ -519,7 +544,7 @@ jobs:
           RELEASE_VERSION: ${{ needs.preflight.outputs.release_version }}
           RELEASE_REPO: ${{ needs.preflight.outputs.release_repo }}
           GH_TOKEN: >-
-            ${{ needs.preflight.outputs.is_same_repo == 'true' && github.token ||
+            ${{ needs.preflight.outputs.is_same_repo == 'true' && (steps.release_app_token.outputs.token || github.token) ||
             needs.preflight.outputs.is_same_repo == 'false' && secrets.HIKOO_RELEASES_TOKEN || '' }}
           GIT_TERMINAL_PROMPT: "0"
         run: |
@@ -578,7 +603,7 @@ jobs:
       - name: Dispatch site deployment
         if: needs.preflight.outputs.dry_run == 'false' && needs.preflight.outputs.is_same_repo == 'true'
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ steps.release_app_token.outputs.token || github.token }}
           RELEASE_REPO: ${{ needs.preflight.outputs.release_repo }}
         run: |
           set -euo pipefail
