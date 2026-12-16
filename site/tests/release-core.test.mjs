@@ -24,18 +24,36 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const VALID_SHA = 'a'.repeat(64);
 const VALID_SHA_2 = '0123456789abcdef'.repeat(4);
 
-test('committed releases-latest.json adheres to frozen schemaVersion 1 contract and honest empty state', () => {
+test('committed releases-latest.json adheres to frozen schemaVersion 1 contract (empty or populated)', () => {
   const raw = JSON.parse(fs.readFileSync(path.join(SITE_ROOT, 'releases-latest.json'), 'utf8'));
   assert.equal(raw.schemaVersion, 1);
   assert.equal(raw.channel, 'stable');
-  assert.equal(raw.releaseUrl, GITHUB_RELEASES_URL);
 
   const normalized = normalizeReleaseManifest(raw);
-  assert.equal(normalized.hasArtifacts, false);
-  assert.equal(normalized.totalArtifacts, 0);
   for (const app of APP_CATALOG) {
     assert.ok(normalized.apps[app.id], `missing app ${app.id}`);
-    assert.deepEqual(normalized.apps[app.id].artifacts, []);
+  }
+
+  if (raw.version === null) {
+    assert.equal(raw.releaseUrl, GITHUB_RELEASES_URL);
+    assert.equal(normalized.hasArtifacts, false);
+    assert.equal(normalized.totalArtifacts, 0);
+    for (const app of APP_CATALOG) {
+      assert.deepEqual(normalized.apps[app.id].artifacts, []);
+    }
+  } else {
+    assert.equal(typeof raw.version, 'string');
+    assert.equal(raw.tag, `v${raw.version}`);
+    assert.equal(raw.releaseUrl, `${GITHUB_RELEASES_URL}/tag/${encodeURIComponent(raw.tag)}`);
+    assert.equal(normalized.hasArtifacts, true);
+    assert.ok(normalized.totalArtifacts >= APP_CATALOG.length);
+    for (const app of APP_CATALOG) {
+      assert.ok(normalized.apps[app.id].artifacts.length > 0, `expected populated artifacts for ${app.id}`);
+      for (const art of normalized.apps[app.id].artifacts) {
+        assert.match(art.sha256, /^[0-9a-f]{64}$/);
+        assert.ok(isSafeHttpsUrl(art.url), `unsafe artifact url for ${app.id}: ${art.url}`);
+      }
+    }
   }
 });
 

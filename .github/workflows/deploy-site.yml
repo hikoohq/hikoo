@@ -7,15 +7,10 @@ on:
     paths:
       - 'site/**'
       - '.github/workflows/deploy-site.yml'
-  release:
-    types:
-      - published
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -23,24 +18,52 @@ concurrency:
 
 jobs:
   build:
-    name: Validate & Stage Static Site
+    name: Validate & Build Static Site
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: main
+          persist-credentials: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Run static site unit tests
         run: node --test site/tests/*.test.mjs
 
       - name: Validate & build public static site
         run: node site/scripts/build.mjs --out dist/site
+
+      - name: Upload static site bundle
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: hikoo-site-dist
+          path: dist/site
+          if-no-files-found: error
+          retention-days: 14
+
+  deploy-pages:
+    name: Deploy to GitHub Pages (Optional)
+    needs: build
+    if: ${{ vars.ENABLE_GITHUB_PAGES == 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Download built static site
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: hikoo-site-dist
+          path: dist/site
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
@@ -50,14 +73,6 @@ jobs:
         with:
           path: dist/site
 
-  deploy-pages:
-    name: Deploy to GitHub Pages
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
@@ -68,18 +83,11 @@ jobs:
     if: ${{ vars.CLOUDFLARE_PAGES_PROJECT != '' }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - name: Download built static site
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
-          ref: main
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-
-      - name: Build static output
-        run: node site/scripts/build.mjs --out dist/site
+          name: hikoo-site-dist
+          path: dist/site
 
       - name: Publish to Cloudflare Pages
         uses: cloudflare/wrangler-action@9acf94ace14e7dc412b076f2c5c20b8ce93c79cd # v3.15.0
