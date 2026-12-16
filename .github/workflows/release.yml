@@ -30,10 +30,6 @@ on:
         description: Allow ephemeral signing keys and unsigned installers for a dry run
         type: boolean
         default: false
-      allow_unsigned_publish:
-        description: Allow uploading OS installers without platform code signing
-        type: boolean
-        default: false
       allow_unsigned_windows:
         description: Allow unsigned Windows installers while still requiring signed and notarized macOS builds
         type: boolean
@@ -117,8 +113,8 @@ jobs:
           MIN_SUPPORTED_VERSION: ${{ inputs.min_supported_version }}
           DRY_RUN: ${{ inputs.dry_run }}
           ALLOW_UNSIGNED_DRY_RUN: ${{ inputs.allow_unsigned_dry_run }}
-          ALLOW_UNSIGNED_PUBLISH: ${{ inputs.allow_unsigned_publish }}
           ALLOW_UNSIGNED_WINDOWS: ${{ inputs.allow_unsigned_windows }}
+          REQUIRE_RELEASE_APP_TOKEN: "true"
           SKIP_PLATFORM_REGISTER: ${{ inputs.skip_platform_register }}
           HAS_HIKOO_RELEASES_TOKEN: ${{ secrets.HIKOO_RELEASES_TOKEN != '' }}
           HAS_HIKOO_RELEASE_APP_ID: ${{ secrets.HIKOO_RELEASE_APP_ID != '' }}
@@ -535,6 +531,7 @@ jobs:
             releases-latest.json
           retention-days: 7
       - name: Update the stable download index
+        id: update_index
         if: >-
           needs.preflight.outputs.dry_run == 'false' &&
           needs.preflight.outputs.channel == 'stable' &&
@@ -587,10 +584,14 @@ jobs:
           git -C "$sync_dir" add -- site/releases-latest.json
           if git -C "$sync_dir" diff --cached --quiet -- site/releases-latest.json; then
             echo "The stable download index already matches $TAG."
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
           else
             git -C "$sync_dir" commit -m "chore(release): update site/releases-latest.json for $TAG"
             for attempt in 1 2 3; do
-              if git_remote push origin HEAD:refs/heads/main; then break; fi
+              if git_remote push origin HEAD:refs/heads/main; then
+                echo "pushed=true" >> "$GITHUB_OUTPUT"
+                break
+              fi
               if [[ "$attempt" == 3 ]]; then
                 echo "::error::Cannot update the stable download index on main. Check the publishing token and branch protection."
                 exit 1
@@ -601,7 +602,10 @@ jobs:
             done
           fi
       - name: Dispatch site deployment
-        if: needs.preflight.outputs.dry_run == 'false' && needs.preflight.outputs.is_same_repo == 'true'
+        if: >-
+          needs.preflight.outputs.dry_run == 'false' &&
+          needs.preflight.outputs.is_same_repo == 'true' &&
+          !(steps.update_index.outputs.pushed == 'true' && needs.preflight.outputs.use_release_app_token == 'true')
         env:
           GH_TOKEN: ${{ steps.release_app_token.outputs.token || github.token }}
           RELEASE_REPO: ${{ needs.preflight.outputs.release_repo }}
