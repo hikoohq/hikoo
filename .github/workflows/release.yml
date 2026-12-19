@@ -416,6 +416,17 @@ jobs:
         with:
           path: assembled
           pattern: release-*
+      - name: Resolve release target repositories
+        id: release_repos
+        env:
+          RELEASE_REPO: ${{ needs.preflight.outputs.release_repo }}
+          APPS_MODE: ${{ needs.preflight.outputs.apps_mode }}
+        run: |
+          node --input-type=module -e '
+            import { releaseRepositories } from "./_vortex/scripts/release/release-catalog.mjs";
+            const { RELEASE_REPO, APPS_MODE } = process.env;
+            console.log("repositories=" + releaseRepositories(RELEASE_REPO, APPS_MODE).join(","));
+          ' >> "$GITHUB_OUTPUT"
       - name: Mint Hikoo release GitHub App token
         id: release_app_token
         if: needs.preflight.outputs.use_release_app_token == 'true'
@@ -423,7 +434,7 @@ jobs:
         with:
           app-id: ${{ secrets.HIKOO_RELEASE_APP_ID }}
           private-key: ${{ secrets.HIKOO_RELEASE_APP_PRIVATE_KEY }}
-          repositories: ${{ github.event.repository.name }}
+          repositories: ${{ steps.release_repos.outputs.repositories }}
       - name: Verify release artifacts, upload to GitHub, and register on the platform
         env:
           TAG: ${{ needs.preflight.outputs.release_tag }}
@@ -483,7 +494,16 @@ jobs:
           notes="$RUNNER_TEMP/release-notes.md"
           printf '## Hikoo %s\n\n- macOS（Apple Silicon / Intel）、Windows x64、Linux x64\n' "$TAG" > "$notes"
           if [[ "$APPS_MODE" == all ]]; then
-            printf '%s\n' '- 包含 Hikoo 主应用与 5 款独立应用安装包' >> "$notes"
+            printf '%s\n' '- 主应用安装包见下方，5 款独立应用安装包在各自源码仓发布' >> "$notes"
+            node --input-type=module -e '
+              import { APPS, releaseRepoForApp } from "./_vortex/scripts/release/release-catalog.mjs";
+              const { RELEASE_REPO, TAG } = process.env;
+              for (const { appCode, appRepo, name } of APPS) {
+                if (!appRepo) continue;
+                const repo = releaseRepoForApp(RELEASE_REPO, appCode);
+                console.log("  - [" + name + "](https://github.com/" + repo + "/releases/tag/" + encodeURIComponent(TAG) + ")");
+              }
+            ' >> "$notes"
           fi
           if [[ "$MACOS_SIGNED" == true ]]; then printf '%s\n' '- macOS 安装包已签名及公证' >> "$notes"; fi
           if [[ "$WINDOWS_SIGNED" == true ]]; then printf '%s\n' '- Windows 安装包已签名' >> "$notes"; fi
@@ -496,6 +516,7 @@ jobs:
           ')"
           args=(--channel "$CHANNEL" --tag "$TAG" --github-repo "$RELEASE_REPO" --notes-file "$notes"
             --releases-latest-out releases-latest.json)
+          args+=(--pins _hikoo/release-pins.json)
           while IFS= read -r dir; do
             for file in release-manifest.json SHA256SUMS.txt; do
               if [[ ! -s "$dir/$file" ]]; then

@@ -8,7 +8,7 @@
 
 Hikoo is a local-first desktop workbench for coordinating agents, managing AI identities, and connecting models through a local gateway.
 
-[![Releases](https://img.shields.io/badge/Desktop-Releases-blue)](https://github.com/hikoohq/hikoo/releases)
+[![Releases](https://img.shields.io/badge/Desktop-Releases-blue)](https://github.com/hikoohq/hikoo/releases/latest)
 [![Website](https://img.shields.io/badge/Hikoo-Website-555)](https://hikoohq.com)
 [![License](https://img.shields.io/badge/License-AGPL--3.0%20%2F%20Apache--2.0-green)](#licensing-overview)
 
@@ -37,7 +37,7 @@ flowchart LR
 
 ## Download & Install
 
-Choose the app, operating system, and architecture on [GitHub Releases](https://github.com/hikoohq/hikoo/releases) or the [Hikoo download page](https://hikoohq.com/download).
+This repository's [GitHub Releases](https://github.com/hikoohq/hikoo/releases/latest) provide the `Hikoo-` main app installers. Each standalone app publishes installers in its own source repository's Releases, linked below. You can also choose the app, operating system, and architecture on the [Hikoo download page](https://hikoohq.com/download).
 
 | Platform | Architecture | Package |
 | --- | --- | --- |
@@ -48,17 +48,17 @@ Choose the app, operating system, and architecture on [GitHub Releases](https://
 | Desktop app | Role |
 | --- | --- |
 | Hikoo | Main workbench integrating As AI Has Written and all five tools below |
-| Gate of AI | Standalone local model gateway |
-| Hand of AI | Standalone Skill and MCP manager |
-| Path of AI | Standalone identity and engine workbench |
-| Library of AI | Standalone workspace and Git worktree manager |
-| Echoes of AI | Standalone session archive and handoff tool |
+| [Gate of AI](https://github.com/hikoohq/gate-of-ai/releases/latest) | Standalone local model gateway |
+| [Hand of AI](https://github.com/hikoohq/hand-of-ai/releases/latest) | Standalone Skill and MCP manager |
+| [Path of AI](https://github.com/hikoohq/path-of-ai/releases/latest) | Standalone identity and engine workbench |
+| [Library of AI](https://github.com/hikoohq/library-of-ai/releases/latest) | Standalone workspace and Git worktree manager |
+| [Echoes of AI](https://github.com/hikoohq/echoes-of-ai/releases/latest) | Standalone session archive and handoff tool |
 
 ## Repository Architecture
 
 | Repository | Role | License |
 | --- | --- | --- |
-| [hikoo](https://github.com/hikoohq/hikoo) | Product overview, website, and unified desktop releases | Licenses apply per component |
+| [hikoo](https://github.com/hikoohq/hikoo) | Main app and website | Licenses apply per component |
 | [vortex-of-ai](https://github.com/hikoohq/vortex-of-ai) | Acyclic TypeScript foundation, resident runtime, and Electron desktop shell | AGPL-3.0-only / Apache-2.0 / CC-BY-4.0 |
 | [as-ai-has-written](https://github.com/hikoohq/as-ai-has-written) | Chief secretary, project group collaboration, and cross-engine handoffs | AGPL-3.0-only |
 | [gate-of-ai](https://github.com/hikoohq/gate-of-ai) | Local model gateway and usage tracking | Apache-2.0 |

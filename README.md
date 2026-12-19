@@ -8,7 +8,7 @@
 
 Hikoo 是本地优先的多 Agent 桌面工作台，用于组织项目协作、管理 AI 身份，并通过本机网关连接模型。
 
-[![Releases](https://img.shields.io/badge/Desktop-Releases-blue)](https://github.com/hikoohq/hikoo/releases)
+[![Releases](https://img.shields.io/badge/Desktop-Releases-blue)](https://github.com/hikoohq/hikoo/releases/latest)
 [![Website](https://img.shields.io/badge/Hikoo-Website-555)](https://hikoohq.com)
 [![License](https://img.shields.io/badge/License-AGPL--3.0%20%2F%20Apache--2.0-green)](#开源协议概览)
 
@@ -37,7 +37,7 @@ flowchart LR
 
 ## 下载与安装
 
-从 [GitHub Releases](https://github.com/hikoohq/hikoo/releases) 或 [Hikoo 下载页](https://hikoohq.com/download) 选择应用、系统和架构。
+本仓的 [GitHub Releases](https://github.com/hikoohq/hikoo/releases/latest) 提供 `Hikoo-` 主应用安装包。五款独立应用的安装包在各自源码仓的 Releases 发布，见下表。也可在 [Hikoo 下载页](https://hikoohq.com/download) 按应用、系统和架构选择安装包。
 
 | 系统 | 架构 | 安装包 |
 | --- | --- | --- |
@@ -48,11 +48,11 @@ flowchart LR
 | 桌面应用 | 用途 |
 | --- | --- |
 | Hikoo | 主工作台，集成如AI所书（As AI Has Written）与下方全部五款工具 |
-| 万径通 · Gate of AI | 独立本机模型网关 |
-| AI之手 · Hand of AI | 独立 Skill 与 MCP 管理器 |
-| 命途 · Path of AI | 独立身份与引擎工作台 |
-| 友AI之馆 · Library of AI | 独立工作区与 Git Worktree 管理器 |
-| AI的回响 · Echoes of AI | 独立会话归档与交接工具 |
+| [万径通 · Gate of AI](https://github.com/hikoohq/gate-of-ai/releases/latest) | 独立本机模型网关 |
+| [AI之手 · Hand of AI](https://github.com/hikoohq/hand-of-ai/releases/latest) | 独立 Skill 与 MCP 管理器 |
+| [命途 · Path of AI](https://github.com/hikoohq/path-of-ai/releases/latest) | 独立身份与引擎工作台 |
+| [友AI之馆 · Library of AI](https://github.com/hikoohq/library-of-ai/releases/latest) | 独立工作区与 Git Worktree 管理器 |
+| [AI的回响 · Echoes of AI](https://github.com/hikoohq/echoes-of-ai/releases/latest) | 独立会话归档与交接工具 |
 
 <a id="repository-architecture"></a>
 
@@ -60,7 +60,7 @@ flowchart LR
 
 | 仓库 | 职责 | 许可 |
 | --- | --- | --- |
-| [hikoo](https://github.com/hikoohq/hikoo) | 产品总览、官网与统一桌面发版 | 各组件适用各自的许可 |
+| [hikoo](https://github.com/hikoohq/hikoo) | 主应用与官网 | 各组件适用各自的许可 |
 | [vortex-of-ai](https://github.com/hikoohq/vortex-of-ai) | 无环 TypeScript 基座、常驻运行时与 Electron 桌面壳 | AGPL-3.0-only / Apache-2.0 / CC-BY-4.0 |
 | [as-ai-has-written](https://github.com/hikoohq/as-ai-has-written) | 首席秘书、项目组协作与跨引擎接力 | AGPL-3.0-only |
 | [gate-of-ai](https://github.com/hikoohq/gate-of-ai) | 本机模型网关与用量统计 | Apache-2.0 |

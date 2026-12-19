@@ -161,6 +161,56 @@ test('normalizeReleaseManifest parses full 6-app populated contract and drops un
   assert.deepEqual(linuxArtifacts.map((a) => a.format), ['deb', 'tar.gz']);
 });
 
+test('normalizeReleaseManifest retains all split v0.1.2 installer URLs across four platforms', () => {
+  const version = '0.1.2';
+  const tag = `v${version}`;
+  const layout = [
+    ['macos', 'arm64', 'dmg', 'darwin-arm64.dmg'],
+    ['macos', 'arm64', 'zip', 'darwin-arm64.zip'],
+    ['macos', 'x64', 'dmg', 'darwin-x64.dmg'],
+    ['macos', 'x64', 'zip', 'darwin-x64.zip'],
+    ['windows', 'x64', 'exe', 'win32-x64-setup.exe'],
+    ['linux', 'x64', 'deb', 'linux-x64.deb'],
+    ['linux', 'x64', 'tar.gz', 'linux-x64-installer.tar.gz'],
+  ];
+  const repos = ['hikoo', 'gate-of-ai', 'hand-of-ai', 'path-of-ai', 'library-of-ai', 'echoes-of-ai'];
+  const apps = Object.fromEntries(APP_CATALOG.map(({ id, contractName }, index) => [id, {
+    name: contractName,
+    version,
+    artifacts: layout.map(([os, arch, format, suffix]) => {
+      const filename = `${contractName.replaceAll(' ', '-')}-${suffix}`;
+      return {
+        os, arch, format, filename,
+        url: `https://github.com/hikoohq/${repos[index]}/releases/download/${tag}/${filename}`,
+        sha256: VALID_SHA, sizeBytes: 100,
+      };
+    }),
+  }]));
+  const raw = {
+    schemaVersion: 1, version, tag, channel: 'stable',
+    publishedAt: '2026-12-19T00:00:00Z',
+    releaseUrl: `${GITHUB_RELEASES_URL}/tag/${tag}`,
+    apps: structuredClone(apps),
+  };
+  raw.apps['sub-gateway'].artifacts.push({
+    ...apps['sub-gateway'].artifacts[0],
+    filename: 'unsafe.dmg',
+    url: 'javascript:alert(1)',
+  });
+
+  const manifest = normalizeReleaseManifest(raw);
+  assert.equal(manifest.schemaVersion, 1);
+  assert.equal(manifest.tag, tag);
+  assert.equal(manifest.releaseUrl, raw.releaseUrl);
+  assert.equal(manifest.totalArtifacts, 42);
+  for (const { id } of APP_CATALOG) {
+    const { artifacts } = manifest.apps[id];
+    assert.deepEqual(artifacts, apps[id].artifacts);
+    assert.deepEqual(PLATFORM_SLOTS.map((slot) => matchArtifactsForSlot(artifacts, slot).map(({ format }) => format)),
+      [['dmg', 'zip'], ['dmg', 'zip'], ['exe'], ['deb', 'tar.gz']]);
+  }
+});
+
 test('parseGitHubRelease classifies all 6 apps, architectures, digests, and skips non-installers', () => {
   const ghPayload = {
     tag_name: 'v0.4.2',
