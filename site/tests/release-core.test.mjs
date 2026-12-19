@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 import {
   APP_CATALOG,
+  GITHUB_LATEST_API_URL,
   GITHUB_RELEASES_URL,
   PLATFORM_SLOTS,
   detectPlatform,
@@ -161,7 +162,7 @@ test('normalizeReleaseManifest parses full 6-app populated contract and drops un
   assert.deepEqual(linuxArtifacts.map((a) => a.format), ['deb', 'tar.gz']);
 });
 
-test('normalizeReleaseManifest retains all split v0.1.2 installer URLs across four platforms', () => {
+function splitReleaseFixture() {
   const version = '0.1.2';
   const tag = `v${version}`;
   const layout = [
@@ -186,26 +187,31 @@ test('normalizeReleaseManifest retains all split v0.1.2 installer URLs across fo
       };
     }),
   }]));
-  const raw = {
+  return {
     schemaVersion: 1, version, tag, channel: 'stable',
     publishedAt: '2026-12-19T00:00:00Z',
     releaseUrl: `${GITHUB_RELEASES_URL}/tag/${tag}`,
-    apps: structuredClone(apps),
+    apps,
   };
+}
+
+test('normalizeReleaseManifest retains all split v0.1.2 installer URLs across four platforms', () => {
+  const raw = splitReleaseFixture();
+  const expectedApps = structuredClone(raw.apps);
   raw.apps['sub-gateway'].artifacts.push({
-    ...apps['sub-gateway'].artifacts[0],
+    ...expectedApps['sub-gateway'].artifacts[0],
     filename: 'unsafe.dmg',
     url: 'javascript:alert(1)',
   });
 
   const manifest = normalizeReleaseManifest(raw);
   assert.equal(manifest.schemaVersion, 1);
-  assert.equal(manifest.tag, tag);
+  assert.equal(manifest.tag, raw.tag);
   assert.equal(manifest.releaseUrl, raw.releaseUrl);
   assert.equal(manifest.totalArtifacts, 42);
   for (const { id } of APP_CATALOG) {
     const { artifacts } = manifest.apps[id];
-    assert.deepEqual(artifacts, apps[id].artifacts);
+    assert.deepEqual(artifacts, expectedApps[id].artifacts);
     assert.deepEqual(PLATFORM_SLOTS.map((slot) => matchArtifactsForSlot(artifacts, slot).map(({ format }) => format)),
       [['dmg', 'zip'], ['dmg', 'zip'], ['exe'], ['deb', 'tar.gz']]);
   }
@@ -348,6 +354,74 @@ test('loadReleaseData prefers static manifest when populated, falls back to GitH
   assert.equal(offlineRes.status, 'unavailable');
   assert.equal(offlineRes.fallbackReason, 'network_error');
   assert.equal(offlineRes.manifest.releaseUrl, GITHUB_RELEASES_URL);
+});
+
+function mainAppReleaseFixture(baseline, tag = baseline.tag) {
+  return {
+    tag_name: tag,
+    html_url: `${GITHUB_RELEASES_URL}/tag/${tag}`,
+    assets: baseline.apps['desktop-main'].artifacts.map(({ filename, sizeBytes }) => ({
+      name: filename,
+      browser_download_url: `${GITHUB_RELEASES_URL}/download/${tag}/${filename}`,
+      size: sizeBytes + 1,
+      digest: `sha256:${VALID_SHA_2}`,
+    })),
+  };
+}
+
+function loadManualRefresh(baseline, fetchGitHub) {
+  const manifestUrl = '/releases-latest.json';
+  return loadReleaseData({
+    manifestUrl,
+    forceGitHub: true,
+    fetchImpl: async (url) => {
+      if (url === manifestUrl) return Response.json(baseline);
+      assert.equal(url, GITHUB_LATEST_API_URL);
+      return fetchGitHub();
+    },
+  });
+}
+
+test('manual refresh uses the GitHub main app and fills five empty apps from the same version', async () => {
+  const baseline = splitReleaseFixture();
+  const apiRelease = mainAppReleaseFixture(baseline);
+  const result = await loadManualRefresh(baseline, () => Response.json(apiRelease));
+  assert.equal(result.source, 'github-api');
+  assert.equal(result.status, 'ready');
+  assert.equal(result.manifest.totalArtifacts, 42);
+  assert.equal(result.manifest.hasArtifacts, true);
+  const apiMain = parseGitHubRelease(apiRelease).apps['desktop-main'];
+  assert.equal(apiMain.artifacts.length, 7);
+  assert.deepEqual(result.manifest.apps['desktop-main'], apiMain);
+  for (const { id } of APP_CATALOG.filter(({ primary }) => !primary)) {
+    assert.equal(result.manifest.apps[id].version, baseline.apps[id].version);
+    assert.deepEqual(result.manifest.apps[id].artifacts, baseline.apps[id].artifacts);
+  }
+});
+
+test('manual refresh retains all 42 static artifacts if GitHub fails', async () => {
+  const baseline = splitReleaseFixture();
+  for (const fetchGitHub of [
+    () => { throw new Error('ECONNREFUSED'); },
+    () => new Response(null, { status: 503 }),
+  ]) {
+    const result = await loadManualRefresh(baseline, fetchGitHub);
+    assert.equal(result.source, 'static');
+    assert.equal(result.fallbackAttempted, true);
+    assert.equal(result.manifest.totalArtifacts, 42);
+    assert.equal(result.manifest.hasArtifacts, true);
+  }
+});
+
+test('manual refresh keeps GitHub assets together when the static version differs', async () => {
+  const baseline = splitReleaseFixture();
+  const apiRelease = mainAppReleaseFixture(baseline, 'v0.1.3');
+  const result = await loadManualRefresh(baseline, () => Response.json(apiRelease));
+  assert.equal(result.source, 'github-api');
+  assert.equal(result.status, 'ready');
+  assert.equal(result.manifest.version, '0.1.3');
+  assert.equal(result.manifest.totalArtifacts, 7);
+  assert.deepEqual(result.manifest, parseGitHubRelease(apiRelease));
 });
 
 test('detectPlatform accurately recommends macOS arm64/x64, Windows x64, Linux x64, and handles mobile', () => {

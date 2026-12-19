@@ -425,7 +425,7 @@ jobs:
           node --input-type=module -e '
             import { releaseRepositories } from "./_vortex/scripts/release/release-catalog.mjs";
             const { RELEASE_REPO, APPS_MODE } = process.env;
-            console.log("repositories=" + releaseRepositories(RELEASE_REPO, APPS_MODE).join(","));
+            console.log("repositories=" + releaseRepositories(RELEASE_REPO, APPS_MODE).map((repo) => repo.split("/")[1]).join(","));
           ' >> "$GITHUB_OUTPUT"
       - name: Mint Hikoo release GitHub App token
         id: release_app_token

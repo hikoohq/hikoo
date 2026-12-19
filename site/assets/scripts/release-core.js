@@ -455,13 +455,13 @@ export async function loadReleaseData({
 } = {}) {
   let staticManifest = null;
 
-  if (!forceGitHub && typeof fetchImpl === 'function' && manifestUrl) {
+  if (typeof fetchImpl === 'function' && manifestUrl) {
     const res = await fetchJsonWithTimeout(manifestUrl, fetchImpl, timeoutMs, {
       Accept: 'application/json',
     });
     if (res.ok && res.data && typeof res.data === 'object') {
       staticManifest = normalizeReleaseManifest(res.data);
-      if (staticManifest.hasArtifacts) {
+      if (!forceGitHub && staticManifest.hasArtifacts) {
         return {
           manifest: staticManifest,
           source: 'static',
@@ -470,7 +470,7 @@ export async function loadReleaseData({
           fallbackReason: null,
         };
       }
-      if (!fallbackOnEmptyManifest) {
+      if (!forceGitHub && !fallbackOnEmptyManifest) {
         return {
           manifest: staticManifest,
           source: 'static',
@@ -488,6 +488,18 @@ export async function loadReleaseData({
     });
     if (ghRes.ok && ghRes.data) {
       const ghManifest = parseGitHubRelease(ghRes.data);
+      if (staticManifest?.hasArtifacts && staticManifest.version === ghManifest.version) {
+        for (const { id } of APP_CATALOG) {
+          const app = ghManifest.apps[id];
+          if (app.artifacts.length === 0) {
+            const { artifacts, version } = staticManifest.apps[id];
+            app.artifacts = artifacts;
+            app.version = version;
+          }
+        }
+        ghManifest.totalArtifacts = Object.values(ghManifest.apps).reduce((total, app) => total + app.artifacts.length, 0);
+        ghManifest.hasArtifacts = ghManifest.totalArtifacts > 0;
+      }
       if (ghManifest.hasArtifacts || ghManifest.version) {
         return {
           manifest: ghManifest,
