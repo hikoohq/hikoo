@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "description": "Pinned commit SHAs for all 8 Hikoo repositories used by hikoohq/hikoo unified releases.",
   "repos": {
-    "vortex-of-ai": "b103accd6bd8a4a8fbcfe3e181c10aa242e99622",
-    "as-ai-has-written": "15ee32f516ca6808daaa000cf35351e9ae4fcc3a",
-    "gate-of-ai": "244839294ba43ddba7b11eae1cb52ede54bdfe4b",
-    "hand-of-ai": "09a9600f031300e1f9e29bdfec6316d256504fe5",
-    "path-of-ai": "cc63b4344233befbfa3ff13e32b18e5371ed8e8e",
-    "library-of-ai": "fd79ce58fb635974b20229115828d45a89c0e55a",
-    "echoes-of-ai": "cc49a35940994c1feedab895df906b3b8b3ac0b8",
-    "market-of-ai": "874109b959f8b417257eb0e7769953310915999e"
+    "vortex-of-ai": "5d0aeb211d411bdca7bbde8404a22fb7fd68e47c",
+    "as-ai-has-written": "163459d4c5e842aa64f106ccd7f9a55181d2c498",
+    "gate-of-ai": "dff80616d4247a855546995be433fb4a0e6c9a70",
+    "hand-of-ai": "a0e064b9106c36e475d52e240c112963f7e37ed8",
+    "path-of-ai": "c8e0691d0a4fd4faab45bb2c5703e7c0d75e40ae",
+    "library-of-ai": "a30b44ff09138a14c1c9f48fcf55046a8d374252",
+    "echoes-of-ai": "790a53da05b830c39fbd2435b01ed4daa49a6d9e",
+    "market-of-ai": "499afb0f391c5d26cabbf4a555cc2ec3bbcd3325"
   }
 }
