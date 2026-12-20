@@ -3,19 +3,646 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hikoo — 本地优先的多 Agent 协作桌面工作台</title>
-  <meta name="description" content="Hikoo 是一款本地优先的多 Agent 协作桌面工作台：秘书统筹、多 Agent 项目组、多身份隔离、本机模型网关与开放格式 ~/.hikoo。">
+  <title>Hikoo — 本地优先的多 Agent 协作桌面工作台 · 开源我们内部的研发流程</title>
+  <meta name="description" content="Hikoo 开源了我们团队日常使用的多 Agent 协作桌面工作台与六大官方应用：首席秘书、项目组接力、多身份隔离、本机模型网关与开放目录 ~/.hikoo。">
   <link rel="icon" type="image/png" sizes="64x64" href="./assets/favicon.png">
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
   <script src="./assets/scripts/theme-init.js"></script>
   <link rel="stylesheet" href="./assets/styles/tokens.css">
   <link rel="stylesheet" href="./assets/styles/main.css">
+  <link rel="stylesheet" href="./assets/styles/monograph.css">
+  <style>
+    .origin-cover {
+      padding: clamp(32px, 4.8vw, 66px) 0 clamp(32px, 4.4vw, 56px);
+      position: relative;
+    }
+
+    .origin-cover-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .origin-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .origin-edition-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      max-width: 100%;
+      padding: 6px 15px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.45;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-align: center;
+      color: var(--bronze);
+      background: var(--surface-pill);
+      border: 1px solid var(--gold-border);
+      box-shadow: var(--shadow-card);
+    }
+
+    .origin-edition-pill::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--seal);
+      flex-shrink: 0;
+    }
+
+    .origin-cover-title {
+      margin: 20px auto 0;
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: clamp(1.85rem, 3.8vw, 3.15rem);
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    html[lang="en"] .origin-cover-title {
+      font-size: clamp(1.72rem, 3.2vw, 2.75rem);
+      line-height: 1.18;
+    }
+
+    .origin-cover-title .accent-line {
+      display: block;
+      margin-top: 6px;
+      color: var(--seal);
+    }
+
+    .origin-ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 24px auto 20px;
+      max-width: 240px;
+      color: var(--bronze);
+      font-size: 11px;
+      opacity: 0.85;
+    }
+
+    .origin-ornament::before,
+    .origin-ornament::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--rule-mid), transparent);
+    }
+
+    .origin-cover-deck {
+      margin: 0 auto;
+      max-width: 700px;
+      font-size: clamp(15.5px, 1.35vw, 17px);
+      line-height: 1.86;
+      color: var(--ink-2);
+      text-wrap: pretty;
+    }
+
+    .origin-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .origin-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 10px 22px;
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform var(--duration-quick) var(--ease-press),
+        background-color var(--duration-fast) var(--ease-smooth-out),
+        border-color var(--duration-fast) var(--ease-smooth-out),
+        color var(--duration-fast) var(--ease-smooth-out);
+    }
+
+    .origin-btn:active {
+      transform: scale(0.97);
+    }
+
+    .origin-btn--ink {
+      background: var(--ink-cta-bg);
+      color: var(--ink-cta-fg);
+      border: 1px solid var(--ink-cta-border);
+      box-shadow: var(--vellum-shadow);
+    }
+
+    .origin-btn--ghost {
+      background: var(--surface-pill);
+      color: var(--ink);
+      border: 1px solid var(--rule-mid);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .origin-btn--ink:hover {
+        background: var(--ink-cta-hover);
+        border-color: var(--seal);
+        color: var(--seal-on);
+      }
+
+      .origin-btn--ghost:hover {
+        border-color: var(--seal);
+        color: var(--seal);
+      }
+    }
+
+    .origin-os-hint {
+      margin: 14px auto 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-3);
+    }
+
+    .origin-stats {
+      margin: 28px auto 0;
+      max-width: 780px;
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--rule);
+      background: var(--surface-card);
+      box-shadow: var(--shadow-card);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      text-align: left;
+    }
+
+    .origin-stat dt {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .origin-stat dd {
+      margin-top: 3px;
+      font-size: 12.5px;
+      color: var(--ink-3);
+      line-height: 1.5;
+    }
+
+    .story-band {
+      padding: clamp(50px, 6.5vw, 82px) 0;
+      scroll-margin-top: var(--chrome-offset);
+    }
+
+    .story-head {
+      max-width: 840px;
+      margin: 0 auto 38px;
+      text-align: center;
+    }
+
+    .story-kicker {
+      margin: 0 0 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--bronze);
+    }
+
+    .story-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: clamp(1.6rem, 3vw, 2.35rem);
+      line-height: 1.28;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    .story-lead {
+      margin: 14px auto 0;
+      max-width: 660px;
+      font-size: 15.5px;
+      line-height: 1.85;
+      color: var(--ink-2);
+    }
+
+    .qa-stack {
+      display: grid;
+      gap: 20px;
+    }
+
+    .qa-plate {
+      position: relative;
+      padding: clamp(24px, 3.2vw, 34px) clamp(24px, 3.6vw, 38px);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--rule);
+      border-left: 3.5px solid var(--seal);
+      background: var(--surface-card);
+      box-shadow: var(--vellum-shadow);
+      display: grid;
+      grid-template-columns: minmax(240px, 0.92fr) minmax(0, 1.38fr);
+      gap: 20px 36px;
+      align-items: start;
+    }
+
+    .qa-plate--jade {
+      border-left-color: var(--jade);
+    }
+
+    .qa-plate--bronze {
+      border-left-color: var(--bronze);
+    }
+
+    .qa-q-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .qa-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--bronze);
+    }
+
+    .qa-plate h3 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(19px, 1.9vw, 23px);
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    .qa-a-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-left: 26px;
+      border-left: 1px dashed var(--rule-mid);
+    }
+
+    .qa-a-col p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.86;
+      color: var(--ink-2);
+    }
+
+    .openness-sheet {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--rule);
+      border-top: 2.5px solid transparent;
+      background:
+        var(--surface-card) padding-box,
+        var(--accent-thread) border-box;
+      box-shadow: var(--vellum-shadow);
+      padding: clamp(26px, 4vw, 48px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(240px, 0.85fr);
+      gap: clamp(26px, 4vw, 50px);
+      align-items: start;
+    }
+
+    .openness-prose {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .openness-lead {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(18.5px, 1.9vw, 22px);
+      font-weight: 600;
+      line-height: 1.56;
+      color: var(--ink);
+    }
+
+    .openness-prose p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.9;
+      color: var(--ink-2);
+    }
+
+    .openness-pull {
+      margin: 6px 0;
+      padding: 16px 22px;
+      border-left: 3px solid var(--seal);
+      background: var(--seal-soft);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      line-height: 1.75;
+      color: var(--ink);
+    }
+
+    .openness-margin {
+      padding-left: 26px;
+      border-left: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .open-note {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-bottom: 16px;
+      border-bottom: 1px dashed var(--rule-mid);
+    }
+
+    .open-note:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .open-note span {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--bronze);
+    }
+
+    .open-note strong {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      color: var(--ink);
+    }
+
+    .open-note p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.72;
+      color: var(--ink-2);
+    }
+
+    .suite-directory {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .suite-tile {
+      padding: 24px 24px 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--rule);
+      background: var(--surface-card);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+      transition: transform var(--duration-fast) var(--ease-out),
+        border-color var(--duration-fast) var(--ease-smooth-out),
+        box-shadow var(--duration-fast) var(--ease-smooth-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .suite-tile:hover {
+        transform: translateY(-3px);
+        border-color: var(--seal-border);
+        box-shadow: var(--vellum-lift);
+      }
+    }
+
+    .suite-tile--main {
+      border-top: 2.5px solid var(--seal);
+    }
+
+    .suite-tile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .suite-badge {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      color: var(--bronze);
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+    }
+
+    .suite-tile--main .suite-badge {
+      color: var(--seal);
+      background: var(--seal-soft);
+      border-color: var(--seal-border);
+    }
+
+    .suite-en {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-3);
+    }
+
+    .suite-tile h3 {
+      margin: 2px 0 0;
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .suite-tile p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.74;
+      color: var(--ink-2);
+      flex: 1;
+    }
+
+    .suite-tile-foot {
+      margin-top: 6px;
+      padding-top: 12px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .suite-tile-go {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--seal);
+    }
+
+    .suite-tile-dl {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-2);
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--rule-mid);
+      background: var(--surface-pill);
+      transition: border-color var(--duration-quick) var(--ease-smooth-out),
+        color var(--duration-quick) var(--ease-smooth-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .suite-tile-dl:hover {
+        border-color: var(--seal);
+        color: var(--seal);
+      }
+    }
+
+    .suite-hint {
+      margin: 20px auto 0;
+      text-align: center;
+      font-size: 13px;
+      color: var(--ink-3);
+    }
+
+    .eval-next-card {
+      padding: clamp(28px, 4.2vw, 48px);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--rule-mid);
+      border-top: 3px solid transparent;
+      background:
+        var(--surface-card) padding-box,
+        var(--accent-thread) border-box;
+      box-shadow: var(--vellum-shadow);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) auto;
+      gap: 28px 40px;
+      align-items: center;
+    }
+
+    .eval-next-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--seal);
+      margin: 0 0 12px;
+    }
+
+    .eval-next-card h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.45rem, 2.6vw, 2.05rem);
+      font-weight: 600;
+      line-height: 1.34;
+      color: var(--ink);
+    }
+
+    .eval-next-card p {
+      margin: 14px 0 0;
+      font-size: 15px;
+      line-height: 1.84;
+      color: var(--ink-2);
+    }
+
+    .eval-next-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .eval-quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .eval-quick-chip {
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      color: var(--ink-2);
+      background: var(--surface-pill);
+      border: 1px solid var(--rule-mid);
+      transition: border-color var(--duration-quick) var(--ease-smooth-out),
+        color var(--duration-quick) var(--ease-smooth-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .eval-quick-chip:hover {
+        border-color: var(--seal);
+        color: var(--seal);
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .qa-plate,
+      .openness-sheet,
+      .suite-directory,
+      .eval-next-card {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .qa-a-col {
+        padding-left: 0;
+        padding-top: 16px;
+        border-left: 0;
+        border-top: 1px dashed var(--rule-mid);
+      }
+
+      .openness-margin {
+        padding-left: 0;
+        padding-top: 20px;
+        border-left: 0;
+        border-top: 1px solid var(--rule);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .origin-stats {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .origin-actions {
+        width: 100%;
+      }
+
+      .origin-actions .origin-btn {
+        width: 100%;
+      }
+
+      .qa-plate,
+      .suite-tile,
+      .eval-next-card {
+        padding: 20px;
+      }
+    }
+  </style>
 </head>
-<body data-page="home">
+<body class="page-monograph" data-page="home">
+  <div class="paper-grain" aria-hidden="true"></div>
   <a class="skip-link" href="#main-content" data-i18n="nav_skip">跳至正文内容</a>
 
-  <header class="site-header">
+  <header class="site-header" id="top">
     <div class="container header-inner">
       <a class="brand-link" href="./" aria-label="Hikoo">
         <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
@@ -28,16 +655,17 @@
       </a>
 
       <nav class="primary-nav" aria-label="Primary">
-        <a class="nav-link is-current" href="#overview" data-i18n="nav_overview">概览</a>
-        <a class="nav-link" href="#modules" data-i18n="nav_modules">能力模块</a>
-        <a class="nav-link" href="#ecosystem" data-i18n="nav_ecosystem">开放生态</a>
+        <a class="nav-link" href="#observations" data-i18n="nav.observations">三个真问题</a>
+        <a class="nav-link" href="#openness" data-i18n="nav.openness">开放与共建</a>
+        <a class="nav-link" href="#suite" data-i18n="nav.suite">全系分册</a>
+        <a class="nav-link" href="#next-eval" data-i18n="nav.eval">情景评测</a>
         <a class="nav-link nav-link-accent" href="./download/" data-i18n="nav_download">下载</a>
       </nav>
 
       <div class="header-controls">
         <div class="utility-links">
-          <a class="nav-link" href="https://hikoohq.com/market" data-i18n="nav_market">平台市场</a>
-          <a class="nav-link" href="https://hikoohq.com/eval" data-i18n="nav_eval">评测入口</a>
+          <a class="nav-link" href="https://hikoohq.com/market" target="_blank" rel="noopener noreferrer" data-i18n="nav_market">平台市场</a>
+          <a class="nav-link" href="https://hikoohq.com/eval" target="_blank" rel="noopener noreferrer" data-i18n="nav_eval">评测入口</a>
           <a class="nav-link" href="https://github.com/hikoohq/hikoo" target="_blank" rel="noopener noreferrer" data-i18n="nav_github">GitHub</a>
         </div>
 
@@ -64,399 +692,201 @@
       </div>
     </div>
 
+    <div class="series-bar" id="hikoo-series-bar" data-site-root="./" data-current="index"></div>
+
     <div id="mobile-nav-drawer" class="mobile-drawer" hidden>
-      <div class="mobile-drawer-list">
-        <a class="mobile-drawer-link is-accent" href="./download/" data-i18n="nav_download">下载</a>
-        <a class="mobile-drawer-link" href="#overview" data-i18n="nav_overview">概览</a>
-        <a class="mobile-drawer-link" href="#modules" data-i18n="nav_modules">能力模块</a>
-        <a class="mobile-drawer-link" href="#ecosystem" data-i18n="nav_ecosystem">开放生态</a>
-        <a class="mobile-drawer-link" href="https://hikoohq.com/market" data-i18n="nav_market">平台市场</a>
-        <a class="mobile-drawer-link" href="https://hikoohq.com/eval" data-i18n="nav_eval">评测入口</a>
-        <a class="mobile-drawer-link" href="https://github.com/hikoohq/hikoo" target="_blank" rel="noopener noreferrer" data-i18n="nav_github">GitHub</a>
-        <a class="mobile-drawer-link" href="https://github.com/hikoohq/hikoo/issues" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_issues">开源问题反馈</a>
+      <div class="mobile-drawer-section">
+        <p class="mobile-drawer-heading" data-i18n="nav_drawer_pages">全站导览</p>
+        <div class="mobile-drawer-list" data-mobile-series></div>
+      </div>
+      <div class="mobile-drawer-section">
+        <p class="mobile-drawer-heading" data-i18n="nav_drawer_external">生态与源码</p>
+        <div class="mobile-drawer-list">
+          <a class="mobile-drawer-link" href="https://hikoohq.com/market" target="_blank" rel="noopener noreferrer" data-i18n="nav_market">平台市场</a>
+          <a class="mobile-drawer-link" href="https://hikoohq.com/eval" target="_blank" rel="noopener noreferrer" data-i18n="nav_eval">评测入口</a>
+          <a class="mobile-drawer-link" href="https://github.com/hikoohq/hikoo" target="_blank" rel="noopener noreferrer" data-i18n="nav_github">GitHub</a>
+          <a class="mobile-drawer-link" href="https://github.com/hikoohq/hikoo/issues" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_issues">开源问题反馈</a>
+        </div>
       </div>
     </div>
   </header>
 
   <main id="main-content">
-    <!-- Hero -->
-    <section id="overview" class="hero-section">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="hero-meta-bar">
-            <span class="hero-eyebrow" data-i18n="hero_eyebrow">本地优先 · 多 AGENT 协作桌面工作台</span>
-            <span id="hero-release-badge" class="badge badge-accent" data-i18n="hero_badge_pending">开源工作台 · 即将发布首个公开版本</span>
+    <!-- Band 1 · 3-Second Icebreaker Cover + OS-Aware Primary Download -->
+    <section class="origin-cover" aria-labelledby="cover-title">
+      <div class="sheet">
+        <div class="origin-cover-inner">
+          <div class="origin-meta-row">
+            <span class="origin-edition-pill" data-i18n="cover.pill">本地优先 · 多 AGENT 协作桌面工作台 · OPEN SOURCE</span>
+            <span id="hero-release-badge" class="badge badge-accent" data-i18n="cover.badgePending">开源工作台 · 桌面端六大官方应用</span>
           </div>
 
-          <h1 class="hero-title">
-            <span class="hero-title-break" data-i18n="hero_title_line1">把多 Agent 协作，</span>
-            <span class="hero-title-break" data-i18n="hero_title_line2">安放回你自己的桌面。</span>
+          <h1 class="origin-cover-title" id="cover-title">
+            <span data-i18n="cover.line1">把多 Agent 协作放回本地桌面，</span>
+            <span class="accent-line" data-i18n="cover.line2">开源我们自己的内部研发流程。</span>
           </h1>
 
-          <p class="hero-lead" data-i18n="hero_lead">
-            Hikoo 以开放本地目录 ~/.hikoo 为基石，将秘书统筹、多 Agent 项目组、多身份隔离与本机模型网关收拢进一座可审计的桌面工作台。核心运行时与六大官方能力模块开源交付，数据与工作流始终归你所有。
+          <div class="origin-ornament" aria-hidden="true">◆</div>
+
+          <p class="origin-cover-deck" data-i18n="cover.deck">
+            Hikoo 以开放目录 ~/.hikoo 为基石，把首席秘书统筹、多 Agent 项目组接力、多身份隔离与本机模型容灾网关收拢进一座可审计的桌面工作台。它生长于每天的真实工程实践——由一线研发里的三个真问题塑形，也因此走向可自由替换的开源插件与情景评测。
           </p>
 
-          <div class="hero-actions">
-            <a class="btn btn-primary btn-lg" href="./download/">
+          <div class="origin-actions">
+            <a id="hero-primary-download" class="origin-btn origin-btn--ink" href="./download/">
               <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                 <path d="M10 3.5V12.5M10 12.5L6.5 9M10 12.5L13.5 9M4 15.5H16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
-              <span data-i18n="hero_cta_download">前往发布下载页</span>
+              <span id="hero-primary-download-label" data-i18n="cover.ctaDownloadFallback">下载 Hikoo 桌面端</span>
             </a>
-            <a class="btn btn-secondary btn-lg" href="https://github.com/hikoohq/hikoo" target="_blank" rel="noopener noreferrer">
-              <span data-i18n="hero_cta_github">浏览开源仓库</span>
-              <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <path d="M11.5 4H16V8.5M15.5 4.5L9.5 10.5M14 11.5V15C14 15.55 13.55 16 13 16H5C4.45 16 4 15.55 4 15V7C4 6.45 4.45 6 5 6H8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </a>
+            <a class="origin-btn origin-btn--ghost" href="./download/" data-i18n="cover.ctaAllPlatforms">查看 6 应用与全平台 →</a>
+            <a class="origin-btn origin-btn--ghost" href="#observations" data-i18n="cover.ctaStory">从三个真问题读起 ↓</a>
           </div>
-          <p id="hero-os-hint" class="hero-os-hint" data-i18n="hero_all_platforms">支持 macOS / Windows / Linux</p>
 
-          <dl class="hero-stats">
-            <div class="stat-item">
-              <dt class="stat-value" data-i18n="hero_stat1_value">6</dt>
-              <dd class="stat-label" data-i18n="hero_stat1_label">官方桌面应用（主工作台 + 5 独立插件窗口）</dd>
+          <p id="hero-os-hint" class="origin-os-hint" data-i18n="cover.osHintDefault">支持 macOS（Apple Silicon / Intel）、Windows x64、Linux x64 · 含 SHA256 校验</p>
+
+          <dl class="origin-stats">
+            <div class="origin-stat">
+              <dt data-i18n="cover.stat1Val">6 款应用</dt>
+              <dd data-i18n="cover.stat1Lbl">主工作台 + 5 独立插件窗口</dd>
             </div>
-            <div class="stat-item">
-              <dt class="stat-value" data-i18n="hero_stat2_value">38 · 9 · 48</dt>
-              <dd class="stat-label" data-i18n="hero_stat2_label">Harness 适配器 · 外部渠道 · 供应商预设</dd>
+            <div class="origin-stat">
+              <dt data-i18n="cover.stat2Val">38 · 9 · 48</dt>
+              <dd data-i18n="cover.stat2Lbl">引擎适配器 · 外部渠道 · 供应商预设</dd>
             </div>
-            <div class="stat-item">
-              <dt class="stat-value" data-i18n="hero_stat3_value">~/.hikoo</dt>
-              <dd class="stat-label" data-i18n="hero_stat3_label">纯本地开放目录，无云端锁定</dd>
+            <div class="origin-stat">
+              <dt data-i18n="cover.stat3Val">~/.hikoo</dt>
+              <dd data-i18n="cover.stat3Lbl">纯本地开放目录 · 零云端锁定</dd>
             </div>
           </dl>
         </div>
+      </div>
+    </section>
 
-        <!-- Interactive Workbench Specimen -->
-        <div class="specimen-wrap">
-          <div class="workbench-window">
-            <div class="workbench-chrome">
-              <div class="window-dots" aria-hidden="true">
-                <span class="window-dot"></span>
-                <span class="window-dot"></span>
-                <span class="window-dot"></span>
-              </div>
-              <span id="specimen-path" class="workbench-path">~/.hikoo/workspaces/release-group</span>
+    <div class="chapter-divider" aria-hidden="true"><span class="chapter-divider-fleuron">❧</span></div>
+
+    <!-- Band 2 · Three Real Questions -->
+    <section class="story-band" id="observations" aria-labelledby="obs-heading">
+      <div class="sheet">
+        <header class="story-head">
+          <p class="story-kicker" data-i18n="obs.kicker">THE QUESTIONS BEHIND IT · 缘起与追问</p>
+          <h2 class="story-title" id="obs-heading" data-i18n="obs.heading">在一线研发与协作中，这三个问题塑造了 Hikoo 的选择。</h2>
+          <p class="story-lead" data-i18n="obs.lead">
+            当 AI 成为团队日常研发的一部分，面对编程、排障、文档沉淀与跨职能协作等多元场景，我们开始重新审视几个最根本的问题。
+          </p>
+        </header>
+
+        <div class="qa-stack">
+          <article class="qa-plate">
+            <div class="qa-q-col">
+              <span class="qa-tag" data-i18n="obs.q1Tag">QUESTION 01 · 跑分与协作体感</span>
+              <h3 data-i18n="obs.q1Title">「跑分越高的模型，协作体验就一定越出色吗？」</h3>
             </div>
-
-            <div class="workbench-body">
-              <div class="specimen-rail" role="tablist" data-i18n-aria="specimen_rail_label" aria-label="Hikoo 桌面工作台导航示意">
-                <button id="specimen-tab-main" class="specimen-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="specimen-pane" data-specimen-tab="main">
-                  <span class="specimen-tab-dot" aria-hidden="true"></span>
-                  <span data-i18n="specimen_nav_main">如AI所书</span>
-                </button>
-                <button id="specimen-tab-workspace" class="specimen-tab" type="button" role="tab" aria-selected="false" aria-controls="specimen-pane" data-specimen-tab="workspace" tabindex="-1">
-                  <span class="specimen-tab-dot" aria-hidden="true"></span>
-                  <span data-i18n="specimen_nav_workspace">工作区</span>
-                </button>
-                <button id="specimen-tab-session" class="specimen-tab" type="button" role="tab" aria-selected="false" aria-controls="specimen-pane" data-specimen-tab="session" tabindex="-1">
-                  <span class="specimen-tab-dot" aria-hidden="true"></span>
-                  <span data-i18n="specimen_nav_session">历史会话</span>
-                </button>
-                <button id="specimen-tab-knowledge" class="specimen-tab" type="button" role="tab" aria-selected="false" aria-controls="specimen-pane" data-specimen-tab="knowledge" tabindex="-1">
-                  <span class="specimen-tab-dot" aria-hidden="true"></span>
-                  <span data-i18n="specimen_nav_knowledge">知识库</span>
-                </button>
-                <button id="specimen-tab-gateway" class="specimen-tab" type="button" role="tab" aria-selected="false" aria-controls="specimen-pane" data-specimen-tab="gateway" tabindex="-1">
-                  <span class="specimen-tab-dot" aria-hidden="true"></span>
-                  <span data-i18n="specimen_nav_gateway">网关</span>
-                </button>
-                <button id="specimen-tab-identity" class="specimen-tab" type="button" role="tab" aria-selected="false" aria-controls="specimen-pane" data-specimen-tab="identity" tabindex="-1">
-                  <span class="specimen-tab-dot" aria-hidden="true"></span>
-                  <span data-i18n="specimen_nav_identity">身份</span>
-                </button>
-                <button id="specimen-tab-tools" class="specimen-tab" type="button" role="tab" aria-selected="false" aria-controls="specimen-pane" data-specimen-tab="tools" tabindex="-1">
-                  <span class="specimen-tab-dot" aria-hidden="true"></span>
-                  <span data-i18n="specimen_nav_tools">工具</span>
-                </button>
-              </div>
-
-              <div id="specimen-pane" class="specimen-pane" role="tabpanel" aria-labelledby="specimen-tab-main">
-                <div>
-                  <p id="specimen-tag" class="specimen-tag">主应用 · 多 Agent 项目组</p>
-                  <h2 id="specimen-title" class="specimen-title">秘书统筹与项目组接力</h2>
-                  <p id="specimen-desc" class="specimen-desc">秘书负责建组、排期与里程碑把关；前端、后端与验收角色在同一工作区内以结构化文档和可靠消息协同推进。</p>
-                </div>
-                <div id="specimen-rows" class="specimen-rows">
-                  <div class="specimen-row">
-                    <span class="specimen-row-key">秘书统筹</span>
-                    <span class="specimen-row-val">任务拆解、推仓闸门与异常唤醒</span>
-                  </div>
-                  <div class="specimen-row">
-                    <span class="specimen-row-key">项目组消息</span>
-                    <span class="specimen-row-val">成员 MCP 认证投递，上下文持久化落盘</span>
-                  </div>
-                  <div class="specimen-row">
-                    <span class="specimen-row-key">多身份接力</span>
-                    <span class="specimen-row-val">跨席位独立运行，按需无缝交棒</span>
-                  </div>
-                </div>
-              </div>
+            <div class="qa-a-col">
+              <p data-i18n="obs.q1P1">在长期的工程与项目交付中，我们观察到一个与直觉相悖的现象：基准榜单名列前茅的模型，未必总是最契合当下任务的搭档。</p>
+              <p data-i18n="obs.q1P2">真实工作看重的不只是单次解题能力，更包括上下文理解、修改边界感与沟通默契。架构推演、局部修复、日志排障、文档沉淀与日常协同各具特点，单一模型很难在所有场景下都保持最佳体感。</p>
             </div>
+          </article>
+
+          <article class="qa-plate qa-plate--bronze">
+            <div class="qa-q-col">
+              <span class="qa-tag" data-i18n="obs.q2Tag">QUESTION 02 · 成本平衡与演进节奏</span>
+              <h3 data-i18n="obs.q2Title">「是否必须始终选用最昂贵的模型，或第一时间追逐每一次发版？」</h3>
+            </div>
+            <div class="qa-a-col">
+              <p data-i18n="obs.q2P1">并非每一类任务都需要动用最高规格的旗舰档位，频繁追逐新版本也往往伴随着重新磨合风格与边界的隐性成本，反而打断原本顺畅的交付节奏。</p>
+              <p data-i18n="obs.q2P2">比起将所有工作押注在单一高价或最新模型上，更务实的做法是按场景灵活配置——在速度、稳健度与综合成本之间找到平衡，让合适的模型各展所长。</p>
+            </div>
+          </article>
+
+          <article class="qa-plate qa-plate--jade">
+            <div class="qa-q-col">
+              <span class="qa-tag" data-i18n="obs.q3Tag">QUESTION 03 · 开放接入而非重造底层</span>
+              <h3 data-i18n="obs.q3Title">「为什么选择『接入与编排』，而非从零自研底层引擎？」</h3>
+            </div>
+            <div class="qa-a-col">
+              <p data-i18n="obs.q3P1">基础大模型与一线 AI 编程终端正处于高速演进期，汇聚了行业最顶尖的算力与研发投入。与其在底层能力上重复建设，我们更认同清晰的分工——尊重一线基础设施的持续突破，将精力聚焦在真正贴近业务现场的协作与组织层。</p>
+              <p data-i18n="obs.q3P2">通过开放接入 38 个一线 Harness 引擎与 48 家模型供应商预设，我们将它们编排进统一、可控的本地工作流中。底层能力每前进一步，整套流程便随之自然进化。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="chapter-divider" aria-hidden="true"><span class="chapter-divider-fleuron">❧</span></div>
+
+    <!-- Band 3 · Open By Design -->
+    <section class="story-band" id="openness" aria-labelledby="open-heading">
+      <div class="sheet">
+        <header class="story-head">
+          <p class="story-kicker" data-i18n="open.kicker">OPEN BY DESIGN · 开放理念</p>
+          <h2 class="story-title" id="open-heading" data-i18n="open.heading">彻底开放、自由替换，与社区共同演进。</h2>
+        </header>
+
+        <article class="openness-sheet">
+          <div class="openness-prose">
+            <p class="openness-lead" data-i18n="open.lead">工作场景本就千差万别，AI 工具生态更在日新月异。我们不相信封闭的「全家桶」能给出唯一答案。</p>
+            <p data-i18n="open.p1">这正是我们将整套流程拆解为 1 座主工作台 + 5 款独立插件的初衷——每一件工具边界清晰、职责纯粹，全部落盘于可读的 ~/.hikoo 开放目录，让你能够按需取用、自由组合。</p>
+            <blockquote class="openness-pull" data-i18n="open.pull">「在任意环节，你都可以随时用更称手的工具替代官方插件；同时，我们也由衷欢迎更多开发者与实践者加入，共同建设 Hikoo。」</blockquote>
+            <p data-i18n="open.p2">真正经得起日常检验的工作流，从来都源自一线实践者的持续共创。无论是贡献新适配器、打磨场景方案，还是提出建设性反馈，八仓源码始终向你敞开。</p>
           </div>
-          <p class="specimen-caption" data-i18n="specimen_caption">交互示意 · 点击白名导航切换模块视图</p>
-        </div>
+
+          <aside class="openness-margin" aria-label="Openness principles">
+            <div class="open-note">
+              <span data-i18n="open.m1Kicker">MODULAR BY NATURE</span>
+              <strong data-i18n="open.m1Title">拆分为多插件的初衷</strong>
+              <p data-i18n="open.m1Body">主工作台集成全能力，五大专业工具也可作为独立窗口单装单用，零强绑负担。</p>
+            </div>
+            <div class="open-note">
+              <span data-i18n="open.m2Kicker">FREEDOM TO REPLACE</span>
+              <strong data-i18n="open.m2Title">官方能力随时可替代</strong>
+              <p data-i18n="open.m2Body">基于公开契约与 ~/.hikoo 目录格式，任何环节皆可平滑替换为更契合你的方案。</p>
+            </div>
+            <div class="open-note">
+              <span data-i18n="open.m3Kicker">CO-BUILDING TOGETHER</span>
+              <strong data-i18n="open.m3Title">透明许可与八仓共创</strong>
+              <p data-i18n="open.m3Body">底层契约与组件 Apache-2.0 / CC-BY-4.0、桌面运行时 AGPL-3.0-only，欢迎共建。</p>
+            </div>
+          </aside>
+        </article>
       </div>
     </section>
 
-    <!-- Section 01: Design Pillars -->
-    <section class="section">
-      <div class="container">
-        <div class="section-header">
-          <p class="section-kicker" data-i18n="pillars_kicker">01 / 设计哲学</p>
-          <h2 class="section-title" data-i18n="pillars_heading">像精装工具书一样克制，像工程台一样可靠</h2>
-          <p class="section-sub" data-i18n="pillars_sub">不制造黑盒托管，也不堆砌眩目特效。Hikoo 将多 Agent 协作拆解为可验证的本地原语。</p>
-        </div>
+    <div class="chapter-divider" aria-hidden="true"><span class="chapter-divider-fleuron">❧</span></div>
 
-        <div class="pillars-grid">
-          <article class="pillar-card">
-            <span class="pillar-num">01</span>
-            <h3 class="pillar-title" data-i18n="pillar1_title">秘书统筹与多 Agent 项目组</h3>
-            <p class="pillar-desc" data-i18n="pillar1_desc">在一个工作区内同时组织主笔、开发、审查等独立席位，通过持久化群聊、文档编号与任务进度条推进复杂交付。</p>
-          </article>
-          <article class="pillar-card">
-            <span class="pillar-num">02</span>
-            <h3 class="pillar-title" data-i18n="pillar2_title">多身份与本机引擎清晰隔离</h3>
-            <p class="pillar-desc" data-i18n="pillar2_desc">不同角色可绑定各自账号与本地 Harness 引擎，原生登录态与浏览器数据互不串味，支持平滑接力。</p>
-          </article>
-          <article class="pillar-card">
-            <span class="pillar-num">03</span>
-            <h3 class="pillar-title" data-i18n="pillar3_title">本机多协议模型网关与容灾</h3>
-            <p class="pillar-desc" data-i18n="pillar3_desc">把分散在各工具里的上游密钥与路由规则收回本机网关，统一适配协议、监控健康度并在异常时自动回退。</p>
-          </article>
-          <article class="pillar-card">
-            <span class="pillar-num">04</span>
-            <h3 class="pillar-title" data-i18n="pillar4_title">开放格式 ~/.hikoo 与零锁定</h3>
-            <p class="pillar-desc" data-i18n="pillar4_desc">工作区、会话记录、知识库笔记与 Skill/MCP 组合全部采用透明本地目录格式，你可以随时用 Git 或任意编辑器查看与迁移。</p>
-          </article>
-        </div>
+    <!-- Band 4 · Lightweight Directory of the Six Volumes -->
+    <section class="story-band" id="suite" aria-labelledby="suite-heading">
+      <div class="sheet">
+        <header class="story-head">
+          <p class="story-kicker" data-i18n="suite.kicker">THE SUITE · 全系六大官方应用</p>
+          <h2 class="story-title" id="suite-heading" data-i18n="suite.heading">顺着这些思考，我们沉淀出了六座分工明确的工作台。</h2>
+          <p class="story-lead" data-i18n="suite.lead">这里用一句话说清每一件的定位；点击任意卡片进入对应分册查看真实界面与交互演示，或直接前往下载。</p>
+        </header>
+
+        <div class="suite-directory" id="suite-directory"></div>
+        <p class="suite-hint" data-i18n="suite.hint">每一件均可独立安装与使用，也随时支持用你更偏好的工具替换其中任意一环。</p>
       </div>
     </section>
 
-    <!-- Section 02: Main Workbench + Six Core Capabilities -->
-    <section id="modules" class="section">
-      <div class="container">
-        <div class="section-header">
-          <p class="section-kicker" data-i18n="modules_kicker">02 / 核心能力与独立插件模块</p>
-          <h2 class="section-title" data-i18n="modules_heading">一座主工作台，六大官方能力体系</h2>
-          <p class="section-sub" data-i18n="modules_sub">全部采用直白统一的导航命名。除主工作台外，五大专业能力均可作为独立桌面窗口按需启动。</p>
-        </div>
+    <div class="chapter-divider" aria-hidden="true"><span class="chapter-divider-fleuron">❧</span></div>
 
-        <article class="module-lead-card">
+    <!-- Band 5 · Natural Bridge to Scenario Evaluation -->
+    <section class="story-band" id="next-eval" aria-labelledby="eval-heading">
+      <div class="sheet">
+        <article class="eval-next-card">
           <div>
-            <span class="badge badge-accent" data-i18n="module_main_badge">主桌面应用 · As AI Has Written</span>
-            <h3 class="module-lead-title" data-i18n="module_main_name">如AI所书</h3>
-            <p class="module-lead-desc" data-i18n="module_main_desc">Hikoo 桌面主工作台：集成秘书统筹、多 Agent 项目组协作、认证成员 MCP、多身份接力与统一插件宿主，开箱即用。</p>
+            <p class="eval-next-kicker" data-i18n="nextEval.kicker">NEXT CHAPTER · 由此走向情景评测</p>
+            <h2 id="eval-heading" data-i18n="nextEval.title">既然跑分不代表顺手、贵与新也未必最合适——那到底怎么挑？所以我们做了「情景评测」。</h2>
+            <p data-i18n="nextEval.body">当模型、插件和协作方式都可以自由组合与替换，一个绕不开的问题自然出现：面对具体的工作场景，到底哪套搭配合作起来最稳、最省心、综合成本最划算？顺着最初的追问，我们推出了公开透明的「情景评测」，用真实任务代替纸面跑分，并直连开源配置市场与大众评审席。</p>
           </div>
-          <div class="module-lead-actions">
-            <a class="btn btn-primary" href="./download/#desktop-main" data-i18n="module_main_cta_dl">下载主应用</a>
-            <a class="btn btn-secondary" href="https://github.com/hikoohq/as-ai-has-written" target="_blank" rel="noopener noreferrer" data-i18n="module_main_cta_repo">查看仓库</a>
+          <div class="eval-next-actions">
+            <a class="origin-btn origin-btn--ink" href="./eval/" data-i18n="nextEval.cta">阅读情景评测理念 →</a>
+            <div class="eval-quick-links">
+              <a class="eval-quick-chip" href="https://hikoohq.com/market" target="_blank" rel="noopener noreferrer" data-i18n="nextEval.linkMarket">前往平台市场 (Market) ↗</a>
+              <a class="eval-quick-chip" href="https://hikoohq.com/eval" target="_blank" rel="noopener noreferrer" data-i18n="nextEval.linkEval">前往情景评测大厅 (Eval) ↗</a>
+            </div>
           </div>
         </article>
-
-        <div class="modules-grid">
-          <!-- Knowledge Base · Yiting -->
-          <article class="module-card is-builtin">
-            <div>
-              <div class="module-card-top">
-                <span class="module-icon-box" aria-hidden="true">
-                  <svg class="icon-lg" viewBox="0 0 20 20" fill="none">
-                    <path d="M4 4.5C4 3.95 4.45 3.5 5 3.5H15C15.55 3.5 16 3.95 16 4.5V16.5L10 13.5L4 16.5V4.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-                    <path d="M7.5 7.5H12.5M7.5 10H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                  </svg>
-                </span>
-                <span class="badge badge-accent" data-i18n="module_builtin_tag">内置核心能力 · 角色名「忆庭」</span>
-              </div>
-              <h3 class="module-card-name" data-i18n="mod_knowledge_name">知识库 · 忆庭</h3>
-              <p class="module-card-en" data-i18n="mod_knowledge_en">Knowledge Base · Memory Court</p>
-              <p class="module-card-desc" data-i18n="mod_knowledge_desc">导航显示「知识库」，协作角色名为「忆庭」。沉淀工作区长期事实、设计规约与复盘结论，让新加入的 Agent 即刻拥有清晰脉络。</p>
-            </div>
-            <div class="module-card-foot">
-              <span class="module-foot-muted" data-i18n="module_link_included">随 Hikoo 主应用内置</span>
-              <a class="text-link" href="./download/#desktop-main" data-i18n="module_main_cta_dl">下载主应用</a>
-            </div>
-          </article>
-
-          <!-- Workspaces · Library of AI -->
-          <article class="module-card">
-            <div>
-              <div class="module-card-top">
-                <span class="module-icon-box" aria-hidden="true">
-                  <svg class="icon-lg" viewBox="0 0 20 20" fill="none">
-                    <path d="M3.5 5.5C3.5 4.95 3.95 4.5 4.5 4.5H8L9.5 6.5H15.5C16.05 6.5 16.5 6.95 16.5 7.5V14.5C16.5 15.05 16.05 15.5 15.5 15.5H4.5C3.95 15.5 3.5 15.05 3.5 14.5V5.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-                    <path d="M7.5 10.5H12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                  </svg>
-                </span>
-                <span class="badge badge-neutral" data-i18n="module_standalone_tag">独立插件窗口</span>
-              </div>
-              <h3 class="module-card-name" data-i18n="mod_workspace_name">工作区</h3>
-              <p class="module-card-en" data-i18n="mod_workspace_en">Library of AI · 友AI之馆</p>
-              <p class="module-card-desc" data-i18n="mod_workspace_desc">管理开放工作区、Git worktree 并行分支与安全导出，确保多角色并发开发互不踩踏。</p>
-            </div>
-            <div class="module-card-foot">
-              <a class="text-link" href="./download/#sub-workspace" data-i18n="module_link_download">下载此应用</a>
-              <a class="module-foot-muted" href="https://github.com/hikoohq/library-of-ai" target="_blank" rel="noopener noreferrer" data-i18n="module_link_repo">源码仓库</a>
-            </div>
-          </article>
-
-          <!-- Sessions · Echoes of AI -->
-          <article class="module-card">
-            <div>
-              <div class="module-card-top">
-                <span class="module-icon-box" aria-hidden="true">
-                  <svg class="icon-lg" viewBox="0 0 20 20" fill="none">
-                    <circle cx="10" cy="10" r="6.5" stroke="currentColor" stroke-width="1.5"/>
-                    <path d="M10 6.5V10L12.5 11.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </span>
-                <span class="badge badge-neutral" data-i18n="module_standalone_tag">独立插件窗口</span>
-              </div>
-              <h3 class="module-card-name" data-i18n="mod_session_name">历史会话</h3>
-              <p class="module-card-en" data-i18n="mod_session_en">Echoes of AI · AI的回响</p>
-              <p class="module-card-desc" data-i18n="mod_session_desc">统一归档多引擎历史会话，提供全文检索、上下文抽取与跨引擎续接交接。</p>
-            </div>
-            <div class="module-card-foot">
-              <a class="text-link" href="./download/#sub-session" data-i18n="module_link_download">下载此应用</a>
-              <a class="module-foot-muted" href="https://github.com/hikoohq/echoes-of-ai" target="_blank" rel="noopener noreferrer" data-i18n="module_link_repo">源码仓库</a>
-            </div>
-          </article>
-
-          <!-- Gateway · Gate of AI -->
-          <article class="module-card">
-            <div>
-              <div class="module-card-top">
-                <span class="module-icon-box" aria-hidden="true">
-                  <svg class="icon-lg" viewBox="0 0 20 20" fill="none">
-                    <path d="M4 15.5V7.5C4 5.57 5.57 4 7.5 4H12.5C14.43 4 16 5.57 16 7.5V15.5M7.5 15.5V9.5C7.5 8.4 8.4 7.5 9.5 7.5H10.5C11.6 7.5 12.5 8.4 12.5 9.5V15.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                  </svg>
-                </span>
-                <span class="badge badge-neutral" data-i18n="module_standalone_tag">独立插件窗口</span>
-              </div>
-              <h3 class="module-card-name" data-i18n="mod_gateway_name">网关</h3>
-              <p class="module-card-en" data-i18n="mod_gateway_en">Gate of AI · 万径通</p>
-              <p class="module-card-desc" data-i18n="mod_gateway_desc">本机多协议模型网关，承载上游代理、协议适配、请求头补齐、容灾切换与 Vault 凭据隔离。</p>
-            </div>
-            <div class="module-card-foot">
-              <a class="text-link" href="./download/#sub-gateway" data-i18n="module_link_download">下载此应用</a>
-              <a class="module-foot-muted" href="https://github.com/hikoohq/gate-of-ai" target="_blank" rel="noopener noreferrer" data-i18n="module_link_repo">源码仓库</a>
-            </div>
-          </article>
-
-          <!-- Identities · Path of AI -->
-          <article class="module-card">
-            <div>
-              <div class="module-card-top">
-                <span class="module-icon-box" aria-hidden="true">
-                  <svg class="icon-lg" viewBox="0 0 20 20" fill="none">
-                    <circle cx="10" cy="7.2" r="2.7" stroke="currentColor" stroke-width="1.5"/>
-                    <path d="M4.8 15.8C5.4 13.3 7.4 12 10 12C12.6 12 14.6 13.3 15.2 15.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                  </svg>
-                </span>
-                <span class="badge badge-neutral" data-i18n="module_standalone_tag">独立插件窗口</span>
-              </div>
-              <h3 class="module-card-name" data-i18n="mod_identity_name">身份</h3>
-              <p class="module-card-en" data-i18n="mod_identity_en">Path of AI · 命途</p>
-              <p class="module-card-desc" data-i18n="mod_identity_desc">管理开放身份声明与本机引擎纳管，原生登录态和浏览器数据严格留存于对应客户端。</p>
-            </div>
-            <div class="module-card-foot">
-              <a class="text-link" href="./download/#sub-identity" data-i18n="module_link_download">下载此应用</a>
-              <a class="module-foot-muted" href="https://github.com/hikoohq/path-of-ai" target="_blank" rel="noopener noreferrer" data-i18n="module_link_repo">源码仓库</a>
-            </div>
-          </article>
-
-          <!-- Tools · Hand of AI -->
-          <article class="module-card">
-            <div>
-              <div class="module-card-top">
-                <span class="module-icon-box" aria-hidden="true">
-                  <svg class="icon-lg" viewBox="0 0 20 20" fill="none">
-                    <rect x="3.5" y="3.5" width="5.5" height="5.5" rx="1.2" stroke="currentColor" stroke-width="1.5"/>
-                    <rect x="11" y="3.5" width="5.5" height="5.5" rx="1.2" stroke="currentColor" stroke-width="1.5"/>
-                    <rect x="3.5" y="11" width="5.5" height="5.5" rx="1.2" stroke="currentColor" stroke-width="1.5"/>
-                    <path d="M13.75 11V16.5M11 13.75H16.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                  </svg>
-                </span>
-                <span class="badge badge-neutral" data-i18n="module_standalone_tag">独立插件窗口</span>
-              </div>
-              <h3 class="module-card-name" data-i18n="mod_tools_name">工具</h3>
-              <p class="module-card-en" data-i18n="mod_tools_en">Hand of AI · AI之手</p>
-              <p class="module-card-desc" data-i18n="mod_tools_desc">集中管理 Skill 技能包、MCP 服务器与场景化工具组合，支持跨工作区安全复用。</p>
-            </div>
-            <div class="module-card-foot">
-              <a class="text-link" href="./download/#sub-skill-mcp" data-i18n="module_link_download">下载此应用</a>
-              <a class="module-foot-muted" href="https://github.com/hikoohq/hand-of-ai" target="_blank" rel="noopener noreferrer" data-i18n="module_link_repo">源码仓库</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 03: Open Ecosystem & Vortex -->
-    <section id="ecosystem" class="section">
-      <div class="container">
-        <div class="section-header">
-          <p class="section-kicker" data-i18n="eco_kicker">03 / 开源生态与架构基座</p>
-          <h2 class="section-title" data-i18n="eco_heading">开放市集、开放基座、透明许可</h2>
-          <p class="section-sub" data-i18n="eco_sub">从 L0–L4 无环核心基座到官方开源市集，每一层契约都在 GitHub 公开可审。</p>
-        </div>
-
-        <div class="ecosystem-grid">
-          <article class="eco-card">
-            <div>
-              <h3 class="eco-title" data-i18n="eco_market_title">Market of AI · 官方开源市集</h3>
-              <p class="eco-desc" data-i18n="eco_market_desc">覆盖主流编码引擎、团队通讯渠道与模型服务商的官方开放资源目录，社区可持续投稿扩展。</p>
-              <dl class="eco-metrics">
-                <div>
-                  <dt class="eco-metric-num" data-i18n="eco_m1_num">38</dt>
-                  <dd class="eco-metric-label" data-i18n="eco_m1_label">Harness 适配器</dd>
-                </div>
-                <div>
-                  <dt class="eco-metric-num" data-i18n="eco_m2_num">9</dt>
-                  <dd class="eco-metric-label" data-i18n="eco_m2_label">外部消息渠道</dd>
-                </div>
-                <div>
-                  <dt class="eco-metric-num" data-i18n="eco_m3_num">48</dt>
-                  <dd class="eco-metric-label" data-i18n="eco_m3_label">供应商预设</dd>
-                </div>
-              </dl>
-            </div>
-            <div class="eco-actions">
-              <a class="btn btn-secondary btn-sm" href="https://hikoohq.com/market" data-i18n="eco_cta_market">进入平台市场</a>
-              <a class="btn btn-secondary btn-sm" href="https://hikoohq.com/eval" data-i18n="eco_cta_eval">查看评测入口</a>
-              <a class="btn btn-ghost btn-sm" href="https://github.com/hikoohq/market-of-ai" target="_blank" rel="noopener noreferrer" data-i18n="eco_cta_market_repo">Market of AI 仓库</a>
-            </div>
-          </article>
-
-          <article class="eco-card">
-            <div>
-              <h3 class="eco-title" data-i18n="eco_vortex_title">Vortex of AI · L0–L4 无环基座与许可边界</h3>
-              <p class="eco-desc" data-i18n="eco_vortex_desc">底层契约（ai-law-contracts）、开放格式规范（ai-scroll-spec）、核心原语与 UI 组件（Apache-2.0 / CC-BY-4.0）和桌面运行时（AGPL-3.0-only）边界清晰；Hikoo 名称与标识保留商标权利，正式条款以各仓库根目录文件为准。</p>
-            </div>
-            <div class="eco-actions">
-              <a class="btn btn-secondary btn-sm" href="https://github.com/hikoohq/hikoo#repository-architecture" target="_blank" rel="noopener noreferrer" data-i18n="eco_vortex_cta_source">查看八仓源码架构与构建指南</a>
-              <a class="btn btn-ghost btn-sm" href="https://github.com/hikoohq/hikoo/issues" target="_blank" rel="noopener noreferrer" data-i18n="eco_vortex_cta_issues">前往 GitHub Issues 反馈</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 04: Download Bridge -->
-    <section class="section">
-      <div class="container">
-        <div class="bridge-box">
-          <div class="bridge-copy">
-            <p class="section-kicker" data-i18n="bridge_kicker">04 / 获取桌面端</p>
-            <h2 class="section-title" data-i18n="bridge_heading">一次前往发布页，获取全量六大桌面应用</h2>
-            <p class="section-sub" data-i18n="bridge_desc">提供 macOS（Apple Silicon / Intel）、Windows（x64）与 Linux（deb / tar.gz）安装包与 SHA256 校验值，支持按系统自动推荐。</p>
-          </div>
-          <div class="bridge-actions">
-            <a class="btn btn-primary btn-lg" href="./download/" data-i18n="bridge_cta_primary">打开 Web 发布下载页</a>
-            <a class="btn btn-secondary btn-lg" href="https://github.com/hikoohq/hikoo/releases" target="_blank" rel="noopener noreferrer" data-i18n="bridge_cta_secondary">查看 GitHub Releases</a>
-          </div>
-        </div>
       </div>
     </section>
   </main>
@@ -474,13 +904,14 @@
             </svg>
             <span class="brand-name">Hikoo</span>
           </a>
-          <p class="footer-tagline" data-i18n="footer_tagline">本地优先的多 Agent 协作桌面工作台。开放格式，开源透明。</p>
+          <p class="footer-tagline" data-i18n="footer_tagline">本地优先的多 Agent 协作桌面工作台。开放格式 ~/.hikoo，开源透明。</p>
         </div>
 
         <div>
-          <h3 class="footer-col-title" data-i18n="footer_col_product">产品与发布</h3>
+          <h3 class="footer-col-title" data-i18n="footer_col_product">产品分册与下载</h3>
           <ul class="footer-links">
-            <li><a href="./" data-i18n="footer_link_home">产品首页</a></li>
+            <li><a href="./" data-i18n="footer_link_home">全系总览</a></li>
+            <li><a href="./as-ai-has-written/" data-i18n="footer_link_main_app">如AI所书（主应用）</a></li>
             <li><a href="./download/" data-i18n="footer_link_download">六应用下载页</a></li>
             <li><a href="https://github.com/hikoohq/hikoo/releases" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_releases">GitHub Releases</a></li>
           </ul>
@@ -489,8 +920,9 @@
         <div>
           <h3 class="footer-col-title" data-i18n="footer_col_ecosystem">生态与平台</h3>
           <ul class="footer-links">
-            <li><a href="https://hikoohq.com/market" data-i18n="footer_link_market">平台市场 (Market)</a></li>
-            <li><a href="https://hikoohq.com/eval" data-i18n="footer_link_eval">能力评测 (Eval)</a></li>
+            <li><a href="./eval/" data-i18n="footer_link_eval_page">情景评测理念</a></li>
+            <li><a href="https://hikoohq.com/market" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_market">平台市场 (Market)</a></li>
+            <li><a href="https://hikoohq.com/eval" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_eval">评测大厅 (Eval)</a></li>
             <li><a href="https://github.com/hikoohq/hikoo#repository-architecture" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_arch">八仓开源架构</a></li>
           </ul>
         </div>
@@ -514,5 +946,7 @@
   </footer>
 
   <script type="module" src="./assets/scripts/site-chrome.js"></script>
+  <script type="module" src="./assets/scripts/motion.js"></script>
+  <script type="module" src="./assets/scripts/overview.js"></script>
 </body>
 </html>

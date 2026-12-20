@@ -1,6 +1,6 @@
 /* Hikoo Static Site — Design System Tokens
  * Single source of truth for palette, typography, radii, shadows, and motion.
- * All theme-aware surfaces and inks live here; main.css never hardcodes hex colors.
+ * All theme-aware surfaces and inks live here; no other CSS or HTML hardcodes hex colors.
  */
 
 :root {
@@ -8,6 +8,7 @@
 
   /* Typography */
   --font-display: "Iowan Old Style", "Palatino Linotype", Georgia, "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", serif;
+  --font-serif: "Iowan Old Style", "Baskerville", "Palatino Linotype", "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
   --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Segoe UI", system-ui, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
 
@@ -16,7 +17,7 @@
   --bg-surface: #FDFCF9;
   --bg-subtle: #EFECE4;
   --bg-elevated: #FFFFFF;
-  --bg-header: rgba(247, 245, 240, 0.86);
+  --bg-header: rgba(247, 245, 240, 0.90);
   --bg-code: #F1EEE6;
 
   --ink-primary: #171614;
@@ -24,7 +25,7 @@
   --ink-muted: #5F5B53;
   --ink-inverse: #FDFCF9;
 
-  /* Editorial Accent — Bookbinder Vermilion & Archival Pine */
+  /* Editorial Accent — Bookbinder Vermilion, Archival Pine & Antique Bronze */
   --accent: #A63A24;
   --accent-hover: #8E2F1C;
   --accent-on: #FDFCF9;
@@ -34,6 +35,22 @@
   --accent-alt: #1E5B55;
   --accent-alt-soft: rgba(30, 91, 85, 0.10);
   --accent-alt-border: rgba(30, 91, 85, 0.28);
+
+  --bronze: #6E4E24;
+  --gold-soft: rgba(110, 78, 36, 0.12);
+  --gold-border: rgba(110, 78, 36, 0.30);
+
+  --slate: #2D4A63;
+  --slate-soft: rgba(45, 74, 99, 0.09);
+  --slate-border: rgba(45, 74, 99, 0.30);
+
+  --olive: #415431;
+  --olive-soft: rgba(65, 84, 49, 0.10);
+  --olive-border: rgba(65, 84, 49, 0.30);
+
+  --amber-deep: #8A4322;
+  --amber-soft: rgba(138, 67, 34, 0.10);
+  --amber-border: rgba(138, 67, 34, 0.30);
 
   --status-warn-ink: #7A4B11;
   --status-warn-soft: rgba(122, 75, 17, 0.09);
@@ -58,7 +75,71 @@
 
   /* Layout Scale */
   --container-max: 1180px;
-  --header-height: 64px;
+  --sheet-max: 1240px;
+  --sheet-pad: clamp(16px, 3.2vw, 40px);
+  --header-height: 60px;
+  --series-height: 38px;
+  --chrome-offset: 108px;
+
+  /* Monograph & Parchment Semantic Aliases (Light) */
+  --paper: var(--bg-canvas);
+  --paper-linen: var(--bg-subtle);
+  --paper-vellum: var(--bg-surface);
+  --paper-hover: #E9E4D8;
+
+  --ink: var(--ink-primary);
+  --ink-2: var(--ink-secondary);
+  --ink-3: var(--ink-muted);
+  --ink-faint: rgba(23, 22, 20, 0.36);
+
+  --rule: rgba(110, 78, 36, 0.18);
+  --rule-mid: rgba(110, 78, 36, 0.32);
+  --rule-ink: rgba(45, 34, 24, 0.72);
+
+  --seal: var(--accent);
+  --seal-deep: var(--accent-hover);
+  --seal-on: var(--accent-on);
+  --seal-soft: var(--accent-soft);
+  --seal-border: var(--accent-border);
+  --seal-pulse-a: rgba(166, 58, 36, 0.36);
+  --seal-pulse-b: rgba(166, 58, 36, 0);
+
+  --jade: var(--accent-alt);
+  --jade-soft: var(--accent-alt-soft);
+  --jade-border: var(--accent-alt-border);
+  --jade-pulse-a: rgba(30, 91, 85, 0.38);
+  --jade-pulse-b: rgba(30, 91, 85, 0);
+
+  /* Adaptive Parchment Surfaces (Zero hardcoded light rgba in stylesheets) */
+  --series-bg: rgba(239, 236, 228, 0.94);
+  --series-border: rgba(110, 78, 36, 0.16);
+  --surface-card: linear-gradient(160deg, #FDFCF9 0%, #F5F1E8 100%);
+  --surface-card-flat: #FDFCF9;
+  --surface-tint: rgba(239, 236, 228, 0.56);
+  --surface-band: linear-gradient(180deg, rgba(239, 236, 228, 0) 0%, rgba(239, 236, 228, 0.48) 12%, rgba(239, 236, 228, 0.48) 88%, rgba(239, 236, 228, 0) 100%);
+  --surface-bar: linear-gradient(90deg, rgba(239, 236, 228, 0.88) 0%, rgba(247, 245, 240, 0.76) 100%);
+  --surface-pill: rgba(253, 252, 249, 0.90);
+  --surface-track: rgba(235, 229, 217, 0.88);
+  --surface-seal-bg: linear-gradient(145deg, #FDFCF9 0%, #F2EBDC 100%);
+  --surface-verso-line: rgba(110, 78, 36, 0.08);
+  --surface-inset-hi: rgba(255, 255, 255, 0.85);
+  --surface-backdrop: rgba(23, 22, 20, 0.72);
+  --surface-spotlight: rgba(180, 128, 66, 0.08);
+  --surface-paper-glow: radial-gradient(ellipse 68% 42% at 88% 2%, rgba(219, 180, 120, 0.20) 0%, rgba(219, 180, 120, 0) 68%),
+    radial-gradient(ellipse 52% 36% at 10% 10%, rgba(166, 58, 36, 0.06) 0%, rgba(166, 58, 36, 0) 68%),
+    linear-gradient(90deg, rgba(110, 78, 36, 0.05) 0%, rgba(110, 78, 36, 0) 10%, rgba(110, 78, 36, 0) 90%, rgba(110, 78, 36, 0.05) 100%);
+
+  --ink-cta-bg: linear-gradient(135deg, #27201A 0%, #443226 100%);
+  --ink-cta-hover: linear-gradient(135deg, #A63A24 0%, #8E2F1C 100%);
+  --ink-cta-fg: #FDFCF9;
+  --ink-cta-border: rgba(110, 78, 36, 0.36);
+
+  --accent-thread: linear-gradient(90deg, #A63A24 0%, #B88642 58%, rgba(184, 134, 66, 0.22) 100%);
+  --accent-progress: linear-gradient(90deg, #A63A24 0%, #B88642 100%);
+  --vellum-shadow: 0 18px 40px -28px rgba(45, 32, 18, 0.26), 0 4px 12px -6px rgba(45, 32, 18, 0.10);
+  --vellum-lift: 0 24px 48px -26px rgba(45, 32, 18, 0.34), 0 8px 16px -8px rgba(166, 58, 36, 0.14);
+  --wax-glow: 0 10px 24px -12px rgba(166, 58, 36, 0.42);
+  --showcase-frame-bg: #F3EFE6;
 
   /* Motion Tokens (transitions.dev / emil-design-eng) */
   --duration-stagger: 40ms;
@@ -66,8 +147,18 @@
   --duration-quick: 150ms;
   --duration-fast: 220ms;
   --duration-medium: 320ms;
+  --dur-fast: 150ms;
+  --dur-mid: 220ms;
+  --dur-enter: 280ms;
   --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-press: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-stamp: cubic-bezier(0.18, 1.24, 0.32, 1);
 }
 
 [data-theme="dark"] {
@@ -78,7 +169,7 @@
   --bg-surface: #1A1916;
   --bg-subtle: #23211D;
   --bg-elevated: #21201C;
-  --bg-header: rgba(18, 18, 16, 0.86);
+  --bg-header: rgba(18, 18, 16, 0.90);
   --bg-code: #1E1D19;
 
   --ink-primary: #F3EFE6;
@@ -96,6 +187,22 @@
   --accent-alt-soft: rgba(107, 194, 184, 0.14);
   --accent-alt-border: rgba(107, 194, 184, 0.32);
 
+  --bronze: #D9B074;
+  --gold-soft: rgba(217, 176, 116, 0.14);
+  --gold-border: rgba(217, 176, 116, 0.34);
+
+  --slate: #8FB6D9;
+  --slate-soft: rgba(143, 182, 217, 0.14);
+  --slate-border: rgba(143, 182, 217, 0.32);
+
+  --olive: #9EC086;
+  --olive-soft: rgba(158, 192, 134, 0.14);
+  --olive-border: rgba(158, 192, 134, 0.32);
+
+  --amber-deep: #E8A07D;
+  --amber-soft: rgba(232, 160, 125, 0.14);
+  --amber-border: rgba(232, 160, 125, 0.34);
+
   --status-warn-ink: #E5B96F;
   --status-warn-soft: rgba(229, 185, 111, 0.13);
   --status-warn-border: rgba(229, 185, 111, 0.30);
@@ -107,4 +214,62 @@
   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.24), 0 8px 24px rgba(0, 0, 0, 0.24);
   --shadow-window: 0 2px 6px rgba(0, 0, 0, 0.35), 0 18px 46px rgba(0, 0, 0, 0.42);
   --shadow-toast: 0 10px 32px rgba(0, 0, 0, 0.48);
+
+  /* Monograph & Parchment Semantic Aliases (Dark) */
+  --paper: var(--bg-canvas);
+  --paper-linen: var(--bg-subtle);
+  --paper-vellum: var(--bg-surface);
+  --paper-hover: #2C2924;
+
+  --ink: var(--ink-primary);
+  --ink-2: var(--ink-secondary);
+  --ink-3: var(--ink-muted);
+  --ink-faint: rgba(243, 239, 230, 0.36);
+
+  --rule: rgba(217, 176, 116, 0.15);
+  --rule-mid: rgba(217, 176, 116, 0.28);
+  --rule-ink: rgba(243, 239, 230, 0.48);
+
+  --seal: var(--accent);
+  --seal-deep: var(--accent-hover);
+  --seal-on: var(--accent-on);
+  --seal-soft: var(--accent-soft);
+  --seal-border: var(--accent-border);
+  --seal-pulse-a: rgba(226, 122, 96, 0.42);
+  --seal-pulse-b: rgba(226, 122, 96, 0);
+
+  --jade: var(--accent-alt);
+  --jade-soft: var(--accent-alt-soft);
+  --jade-border: var(--accent-alt-border);
+  --jade-pulse-a: rgba(107, 194, 184, 0.40);
+  --jade-pulse-b: rgba(107, 194, 184, 0);
+
+  --series-bg: rgba(26, 25, 22, 0.94);
+  --series-border: rgba(243, 239, 230, 0.10);
+  --surface-card: linear-gradient(160deg, #1E1C19 0%, #171613 100%);
+  --surface-card-flat: #1C1B18;
+  --surface-tint: rgba(35, 33, 29, 0.72);
+  --surface-band: linear-gradient(180deg, rgba(35, 33, 29, 0) 0%, rgba(35, 33, 29, 0.48) 12%, rgba(35, 33, 29, 0.48) 88%, rgba(35, 33, 29, 0) 100%);
+  --surface-bar: linear-gradient(90deg, rgba(35, 33, 29, 0.94) 0%, rgba(26, 25, 22, 0.90) 100%);
+  --surface-pill: rgba(33, 32, 28, 0.92);
+  --surface-track: rgba(38, 36, 31, 0.92);
+  --surface-seal-bg: linear-gradient(145deg, #24211D 0%, #1B1915 100%);
+  --surface-verso-line: rgba(217, 176, 116, 0.06);
+  --surface-inset-hi: rgba(255, 255, 255, 0.04);
+  --surface-backdrop: rgba(8, 8, 7, 0.84);
+  --surface-spotlight: rgba(217, 176, 116, 0.08);
+  --surface-paper-glow: radial-gradient(ellipse 68% 42% at 88% 2%, rgba(217, 176, 116, 0.07) 0%, rgba(217, 176, 116, 0) 68%),
+    radial-gradient(ellipse 52% 36% at 10% 10%, rgba(226, 122, 96, 0.05) 0%, rgba(226, 122, 96, 0) 68%);
+
+  --ink-cta-bg: linear-gradient(135deg, #E27A60 0%, #CC644A 100%);
+  --ink-cta-hover: linear-gradient(135deg, #ED8F77 0%, #E27A60 100%);
+  --ink-cta-fg: #141311;
+  --ink-cta-border: rgba(226, 122, 96, 0.45);
+
+  --accent-thread: linear-gradient(90deg, #E27A60 0%, #D9B074 58%, rgba(217, 176, 116, 0.22) 100%);
+  --accent-progress: linear-gradient(90deg, #E27A60 0%, #D9B074 100%);
+  --vellum-shadow: 0 20px 44px -26px rgba(0, 0, 0, 0.62), 0 4px 12px -6px rgba(0, 0, 0, 0.42);
+  --vellum-lift: 0 26px 52px -24px rgba(0, 0, 0, 0.72), 0 8px 18px -8px rgba(226, 122, 96, 0.22);
+  --wax-glow: 0 10px 26px -12px rgba(226, 122, 96, 0.44);
+  --showcase-frame-bg: #25231E;
 }

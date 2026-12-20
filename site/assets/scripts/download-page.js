@@ -68,6 +68,7 @@ function createIcon(type) {
 
 const state = {
   releaseResult: null,
+  loading: true,
   platform: detectPlatform({
     userAgent: navigator.userAgent,
     platform: navigator.platform,
@@ -82,6 +83,7 @@ function getEffectiveManifest() {
 }
 
 function getSourceBannerCopy(lang) {
+  if (state.loading) return t('dl_source_loading', null, lang);
   const res = state.releaseResult;
   if (!res) return t('dl_source_static', null, lang);
   if (res.status === 'ready' && res.source === 'github-api') return t('dl_source_github', null, lang);
@@ -521,6 +523,62 @@ function renderAppMatrix(lang) {
   container.appendChild(companion);
 }
 
+const RELEASE_NOTE_EN_TRANSLATIONS = [
+  [
+    /macOS（Apple Silicon \/ Intel）、Windows x64、Linux x64/g,
+    'macOS (Apple Silicon / Intel), Windows x64, Linux x64',
+  ],
+  [
+    /主应用安装包见下方[，,]\s*5\s*款独立应用安装包在各自源码仓发布/g,
+    'Main app installers are listed below; the 5 standalone apps are published in their respective repositories:',
+  ],
+  [
+    /macOS\s*安装包已签名及公证/g,
+    'macOS installers are Developer ID signed and notarized',
+  ],
+];
+
+function localizeNoteLine(text, lang) {
+  if (lang !== 'en') return text;
+  let out = text;
+  for (const [pattern, replacement] of RELEASE_NOTE_EN_TRANSLATIONS) {
+    out = out.replace(pattern, replacement);
+  }
+  return out;
+}
+
+function appendInlineMarkdown(parent, text) {
+  const tokenRe = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|`([^`]+)`/g;
+  let lastIndex = 0;
+  let match;
+  while ((match = tokenRe.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      parent.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+    }
+    if (match[1] && match[2]) {
+      if (isSafeHttpsUrl(match[2])) {
+        const a = document.createElement('a');
+        a.className = 'text-link';
+        a.href = match[2];
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = match[1];
+        parent.appendChild(a);
+      } else {
+        parent.appendChild(document.createTextNode(match[1]));
+      }
+    } else if (match[3]) {
+      const code = document.createElement('code');
+      code.textContent = match[3];
+      parent.appendChild(code);
+    }
+    lastIndex = tokenRe.lastIndex;
+  }
+  if (lastIndex < text.length) {
+    parent.appendChild(document.createTextNode(text.slice(lastIndex)));
+  }
+}
+
 function renderSafeNotes(notesText, lang) {
   const container = document.getElementById('release-notes-body');
   if (!container) return;
@@ -542,40 +600,69 @@ function renderSafeNotes(notesText, lang) {
 
   const lines = cleaned.split(/\r?\n/);
   let currentList = null;
+  let currentSubList = null;
+  let lastTopItem = null;
 
   for (const rawLine of lines) {
-    const line = rawLine.trim();
-    if (!line) {
+    const trimmed = rawLine.trim();
+    if (!trimmed) {
       currentList = null;
+      currentSubList = null;
+      lastTopItem = null;
       continue;
     }
 
-    if (/^#{1,3}\s+/.test(line)) {
+    const indent = rawLine.length - rawLine.trimStart().length;
+
+    if (/^#{1,3}\s+/.test(trimmed)) {
       currentList = null;
+      currentSubList = null;
+      lastTopItem = null;
       const h = document.createElement('h4');
       h.className = 'notes-subheading';
-      h.textContent = line.replace(/^#{1,3}\s+/, '');
+      appendInlineMarkdown(h, localizeNoteLine(trimmed.replace(/^#{1,3}\s+/, ''), lang));
       container.appendChild(h);
-    } else if (/^[-*]\s+/.test(line)) {
-      if (!currentList) {
-        currentList = document.createElement('ul');
-        currentList.className = 'notes-list';
-        container.appendChild(currentList);
+    } else if (/^[-*]\s+/.test(trimmed)) {
+      const itemText = localizeNoteLine(trimmed.replace(/^[-*]\s+/, ''), lang);
+      if (indent >= 2 && lastTopItem) {
+        if (!currentSubList) {
+          currentSubList = document.createElement('ul');
+          currentSubList.className = 'notes-sublist';
+          lastTopItem.appendChild(currentSubList);
+        }
+        const subLi = document.createElement('li');
+        appendInlineMarkdown(subLi, itemText);
+        currentSubList.appendChild(subLi);
+      } else {
+        currentSubList = null;
+        if (!currentList) {
+          currentList = document.createElement('ul');
+          currentList.className = 'notes-list';
+          container.appendChild(currentList);
+        }
+        const li = document.createElement('li');
+        appendInlineMarkdown(li, itemText);
+        currentList.appendChild(li);
+        lastTopItem = li;
       }
-      const li = document.createElement('li');
-      li.textContent = line.replace(/^[-*]\s+/, '');
-      currentList.appendChild(li);
     } else {
       currentList = null;
+      currentSubList = null;
+      lastTopItem = null;
       const p = document.createElement('p');
       p.className = 'notes-para';
-      p.textContent = line;
+      appendInlineMarkdown(p, localizeNoteLine(trimmed, lang));
       container.appendChild(p);
     }
   }
 }
 
 function renderAll() {
+  if (state.loading) return;
+  const recCard = document.getElementById('recommended-release-card');
+  const grid = document.getElementById('app-matrix-grid');
+  recCard?.removeAttribute('aria-busy');
+  grid?.removeAttribute('aria-busy');
   const lang = getCurrentLang();
   renderReleaseStatus(lang);
   renderRecommendedCard(lang);
@@ -684,21 +771,22 @@ async function initDownloadPage() {
   }
   initVerifyCopyButtons();
 
+  window.addEventListener('hashchange', scrollToHashTarget);
+  window.addEventListener('hikoo:lang', () => {
+    renderAll();
+  });
+
   state.releaseResult = await loadReleaseData({
     manifestUrl,
     allowGitHubFallback: true,
     fallbackOnEmptyManifest: liveMode,
     timeoutMs: 4000,
   });
+  state.loading = false;
 
   renderAll();
   scrollToHashTarget();
   refinePlatformFromClientHints();
-
-  window.addEventListener('hashchange', scrollToHashTarget);
-  window.addEventListener('hikoo:langchange', () => {
-    renderAll();
-  });
 }
 
 if (document.readyState === 'loading') {

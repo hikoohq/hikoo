@@ -15,7 +15,7 @@
 <body data-page="download" data-manifest-url="../releases-latest.json">
   <a class="skip-link" href="#main-content" data-i18n="nav_skip">跳至正文内容</a>
 
-  <header class="site-header">
+  <header class="site-header" id="top">
     <div class="container header-inner">
       <a class="brand-link" href="../" aria-label="Hikoo">
         <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
@@ -29,15 +29,15 @@
 
       <nav class="primary-nav" aria-label="Primary">
         <a class="nav-link" href="../" data-i18n="nav_overview">概览</a>
-        <a class="nav-link" href="../#modules" data-i18n="nav_modules">能力模块</a>
-        <a class="nav-link" href="../#ecosystem" data-i18n="nav_ecosystem">开放生态</a>
+        <a class="nav-link" href="#app-matrix" data-i18n="nav_modules">能力模块</a>
+        <a class="nav-link" href="#verify-section" data-i18n="dl_verify_heading">SHA256 完整性校验</a>
         <a class="nav-link nav-link-accent is-current" href="./" aria-current="page" data-i18n="nav_download">下载</a>
       </nav>
 
       <div class="header-controls">
         <div class="utility-links">
-          <a class="nav-link" href="https://hikoohq.com/market" data-i18n="nav_market">平台市场</a>
-          <a class="nav-link" href="https://hikoohq.com/eval" data-i18n="nav_eval">评测入口</a>
+          <a class="nav-link" href="https://hikoohq.com/market" target="_blank" rel="noopener noreferrer" data-i18n="nav_market">平台市场</a>
+          <a class="nav-link" href="https://hikoohq.com/eval" target="_blank" rel="noopener noreferrer" data-i18n="nav_eval">评测入口</a>
           <a class="nav-link" href="https://github.com/hikoohq/hikoo" target="_blank" rel="noopener noreferrer" data-i18n="nav_github">GitHub</a>
         </div>
 
@@ -64,16 +64,21 @@
       </div>
     </div>
 
+    <div class="series-bar" id="hikoo-series-bar" data-site-root="../" data-current="download"></div>
+
     <div id="mobile-nav-drawer" class="mobile-drawer" hidden>
-      <div class="mobile-drawer-list">
-        <a class="mobile-drawer-link is-accent" href="./" data-i18n="nav_download">下载</a>
-        <a class="mobile-drawer-link" href="../" data-i18n="nav_overview">概览</a>
-        <a class="mobile-drawer-link" href="../#modules" data-i18n="nav_modules">能力模块</a>
-        <a class="mobile-drawer-link" href="../#ecosystem" data-i18n="nav_ecosystem">开放生态</a>
-        <a class="mobile-drawer-link" href="https://hikoohq.com/market" data-i18n="nav_market">平台市场</a>
-        <a class="mobile-drawer-link" href="https://hikoohq.com/eval" data-i18n="nav_eval">评测入口</a>
-        <a class="mobile-drawer-link" href="https://github.com/hikoohq/hikoo" target="_blank" rel="noopener noreferrer" data-i18n="nav_github">GitHub</a>
-        <a class="mobile-drawer-link" href="https://github.com/hikoohq/hikoo/issues" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_issues">开源问题反馈</a>
+      <div class="mobile-drawer-section">
+        <p class="mobile-drawer-heading" data-i18n="nav_drawer_pages">全站导览</p>
+        <div class="mobile-drawer-list" data-mobile-series></div>
+      </div>
+      <div class="mobile-drawer-section">
+        <p class="mobile-drawer-heading" data-i18n="nav_drawer_external">生态与源码</p>
+        <div class="mobile-drawer-list">
+          <a class="mobile-drawer-link" href="https://hikoohq.com/market" target="_blank" rel="noopener noreferrer" data-i18n="nav_market">平台市场</a>
+          <a class="mobile-drawer-link" href="https://hikoohq.com/eval" target="_blank" rel="noopener noreferrer" data-i18n="nav_eval">评测入口</a>
+          <a class="mobile-drawer-link" href="https://github.com/hikoohq/hikoo" target="_blank" rel="noopener noreferrer" data-i18n="nav_github">GitHub</a>
+          <a class="mobile-drawer-link" href="https://github.com/hikoohq/hikoo/issues" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_issues">开源问题反馈</a>
+        </div>
       </div>
     </div>
   </header>
@@ -85,7 +90,7 @@
           <div class="dl-hero-heading-col">
             <p class="section-kicker" data-i18n="dl_kicker">WEB 发布下载中心 · 六大桌面应用</p>
             <h1 class="dl-title" data-i18n="dl_heading">下载 Hikoo 桌面工作台与独立插件</h1>
-            <p class="section-sub" data-i18n="dl_sub">纯静态发布清单优先读取 releases-latest.json，并支持实时回退查询 GitHub Releases。所有安装包均附带 SHA256 校验值。</p>
+            <p class="section-sub" data-i18n="dl_sub">自动识别当前系统与架构，所有安装包均附带 SHA256 完整性校验值，并可一键核查 GitHub 最新版本。</p>
           </div>
 
           <div class="dl-hero-controls">
@@ -96,21 +101,21 @@
 
         <div class="release-status-strip">
           <div class="release-status-badges">
-            <span id="release-version-pill" class="badge badge-mono" data-i18n="dl_version_pending">即将发布</span>
+            <span id="release-version-pill" class="badge badge-mono" data-i18n="dl_version_loading">加载中…</span>
             <span id="release-channel-pill" class="badge badge-neutral" data-i18n="dl_channel_stable">稳定版</span>
             <span id="release-published-date" class="badge badge-neutral" hidden></span>
           </div>
-          <span id="release-source-status" class="release-source-text" data-state="pending" data-i18n="dl_source_pending">状态：首个公开版本筹备中 · 尚无正式安装包</span>
+          <span id="release-source-status" class="release-source-text" data-state="loading" data-i18n="dl_source_loading">正在获取最新版本清单与校验信息…</span>
         </div>
 
-        <section id="recommended-release-card" class="recommended-card" aria-live="polite">
+        <section id="recommended-release-card" class="recommended-card" aria-live="polite" aria-busy="true">
           <div class="rec-info">
             <p class="rec-detect-line">macOS / Windows / Linux</p>
             <h2 class="rec-title" data-i18n="dl_app_main_title">Hikoo 主应用（如AI所书）</h2>
-            <p class="rec-desc" data-i18n="dl_rec_pending_desc">当前仓库正准备首个统一六应用公开 Release。发布完成后，此页将自动展示一键下载、安装包体积与 SHA256 校验值；你也可以点击右侧按钮立即核查最新状态。</p>
+            <p class="rec-desc" data-i18n="dl_rec_loading_desc">正在识别当前系统并匹配最新安装包与 SHA256 校验值…</p>
           </div>
           <div class="rec-actions">
-            <a class="btn btn-primary btn-lg" href="https://github.com/hikoohq/hikoo/releases" target="_blank" rel="noopener noreferrer" data-i18n="dl_rec_cta_pending">前往 GitHub Releases 查看</a>
+            <a class="btn btn-primary btn-lg" href="https://github.com/hikoohq/hikoo/releases" target="_blank" rel="noopener noreferrer" data-i18n="dl_rec_cta_loading">正在准备下载…</a>
           </div>
         </section>
 
@@ -135,18 +140,17 @@
           <div id="platform-filter-bar" class="filter-bar" role="group" data-i18n-aria="dl_filter_label" aria-label="按操作系统筛选"></div>
         </div>
 
-        <div id="app-matrix-grid" class="app-matrix-grid"></div>
+        <div id="app-matrix-grid" class="app-matrix-grid" aria-busy="true"></div>
       </div>
     </section>
 
     <!-- Release Notes & SHA256 Verification -->
-    <section class="section">
+    <section id="verify-section" class="section">
       <div class="container notes-verify-grid">
         <article class="folio-panel">
           <h2 class="folio-panel-title" data-i18n="dl_notes_heading">版本更新说明</h2>
           <div id="release-notes-body">
-            <p class="notes-empty-title" data-i18n="dl_notes_empty_title">首个公开版本即将发布</p>
-            <p class="notes-empty-body" data-i18n="dl_notes_empty_body">Hikoo 正通过统一发版流水线同步构建主应用与五大独立插件安装包。首版上线后，此处将自动呈现完整更新日志与变更摘要；你也可以随时在 GitHub Releases 关注实时动态，或从八仓源码本地构建体验。</p>
+            <p class="notes-para" data-i18n="dl_notes_loading">正在载入版本更新说明…</p>
           </div>
         </article>
 
@@ -187,13 +191,14 @@
             </svg>
             <span class="brand-name">Hikoo</span>
           </a>
-          <p class="footer-tagline" data-i18n="footer_tagline">本地优先的多 Agent 协作桌面工作台。开放格式，开源透明。</p>
+          <p class="footer-tagline" data-i18n="footer_tagline">本地优先的多 Agent 协作桌面工作台。开放格式 ~/.hikoo，开源透明。</p>
         </div>
 
         <div>
-          <h3 class="footer-col-title" data-i18n="footer_col_product">产品与发布</h3>
+          <h3 class="footer-col-title" data-i18n="footer_col_product">产品分册与下载</h3>
           <ul class="footer-links">
-            <li><a href="../" data-i18n="footer_link_home">产品首页</a></li>
+            <li><a href="../" data-i18n="footer_link_home">全系总览</a></li>
+            <li><a href="../as-ai-has-written/" data-i18n="footer_link_main_app">如AI所书（主应用）</a></li>
             <li><a href="./" data-i18n="footer_link_download">六应用下载页</a></li>
             <li><a href="https://github.com/hikoohq/hikoo/releases" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_releases">GitHub Releases</a></li>
           </ul>
@@ -202,8 +207,9 @@
         <div>
           <h3 class="footer-col-title" data-i18n="footer_col_ecosystem">生态与平台</h3>
           <ul class="footer-links">
-            <li><a href="https://hikoohq.com/market" data-i18n="footer_link_market">平台市场 (Market)</a></li>
-            <li><a href="https://hikoohq.com/eval" data-i18n="footer_link_eval">能力评测 (Eval)</a></li>
+            <li><a href="../eval/" data-i18n="footer_link_eval_page">情景评测理念</a></li>
+            <li><a href="https://hikoohq.com/market" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_market">平台市场 (Market)</a></li>
+            <li><a href="https://hikoohq.com/eval" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_eval">评测大厅 (Eval)</a></li>
             <li><a href="https://github.com/hikoohq/hikoo#repository-architecture" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_arch">八仓开源架构</a></li>
           </ul>
         </div>

@@ -1,15 +1,31 @@
 /**
- * Hikoo Static Site — Shared Chrome & Interactive Controls
- * Handles theme switching, bilingual switching, mobile navigation drawer,
- * accessible clipboard toast, and homepage workbench specimen tabs.
+ * Hikoo Static Site — Shared Chrome & Single State Controller
+ * Sole owner of:
+ *  - Theme (`hikoo-site-theme`) & Language (`hikoo-site-lang`) state + events (`hikoo:theme`, `hikoo:lang`)
+ *  - Unified 9-item Series Tab Bar (`#hikoo-series-bar`) + mobile drawer directory
+ *  - Scroll-spy for `.primary-nav` section anchors
+ *  - Shared showcase lightbox (`#showcase-lightbox`) & launch-tip toggle (`#btn-get-started`)
+ *  - Accessible clipboard copy + toast feedback
  */
 
-import { applyI18nToDom, formatPlatformLabel, getCurrentLang, t } from './i18n.js';
-import { detectPlatform, loadReleaseData } from './release-core.js';
+import { applyI18nToDom, getCurrentLang, t } from './i18n.js';
+
+export const SERIES_ITEMS = Object.freeze([
+  Object.freeze({ id: 'index', href: '', zh: '全系总览', en: 'Overview' }),
+  Object.freeze({ id: 'as-ai-has-written', href: 'as-ai-has-written/', zh: '如AI所书', en: 'As AI Has Written' }),
+  Object.freeze({ id: 'library-of-ai', href: 'library-of-ai/', zh: '友AI之馆', en: 'Library of AI' }),
+  Object.freeze({ id: 'echoes-of-ai', href: 'echoes-of-ai/', zh: 'AI的回响', en: 'Echoes of AI' }),
+  Object.freeze({ id: 'gate-of-ai', href: 'gate-of-ai/', zh: '万径通', en: 'Gate of AI' }),
+  Object.freeze({ id: 'path-of-ai', href: 'path-of-ai/', zh: '命途', en: 'Path of AI' }),
+  Object.freeze({ id: 'hand-of-ai', href: 'hand-of-ai/', zh: 'AI之手', en: 'Hand of AI' }),
+  Object.freeze({ id: 'eval', href: 'eval/', zh: '情景评测', en: 'Scenario Eval' }),
+  Object.freeze({ id: 'download', href: 'download/', zh: '下载', en: 'Download' }),
+]);
 
 let toastTimer = null;
 
 export function showToast(message) {
+  if (typeof document === 'undefined') return;
   let el = document.getElementById('hikoo-toast');
   if (!el) {
     el = document.createElement('div');
@@ -28,7 +44,7 @@ export function showToast(message) {
 }
 
 export async function copyToClipboard(text) {
-  if (!text) return false;
+  if (!text || typeof document === 'undefined') return false;
   try {
     if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
       await navigator.clipboard.writeText(text);
@@ -54,7 +70,8 @@ export async function copyToClipboard(text) {
   }
 }
 
-function getCurrentTheme() {
+export function getCurrentTheme() {
+  if (typeof document === 'undefined') return 'light';
   return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
 }
 
@@ -69,7 +86,7 @@ function updateThemeButton(btn, theme, lang) {
   }
 }
 
-function setTheme(theme) {
+export function setTheme(theme) {
   const next = theme === 'dark' ? 'dark' : 'light';
   document.documentElement.dataset.theme = next;
   try {
@@ -79,20 +96,144 @@ function setTheme(theme) {
   document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
     updateThemeButton(btn, next, lang);
   });
+  window.dispatchEvent(new CustomEvent('hikoo:theme', { detail: { theme: next } }));
 }
 
-function setLang(lang) {
+export function setLang(lang) {
   const next = lang === 'en' ? 'en' : 'zh';
   try {
     window.localStorage.setItem('hikoo-site-lang', next);
   } catch (_) {}
   applyI18nToDom(next);
+  renderSeriesBar(next, false);
+  renderMobileDrawerSections(next);
+  renderMobileDrawerSeries(next);
   const theme = getCurrentTheme();
   document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
     updateThemeButton(btn, theme, next);
   });
-  updateHomeDynamicMeta(next);
-  window.dispatchEvent(new CustomEvent('hikoo:langchange', { detail: { lang: next } }));
+  window.dispatchEvent(new CustomEvent('hikoo:lang', { detail: { lang: next } }));
+}
+
+function resolveSeriesHref(base, itemHref) {
+  const normalizedBase = base || './';
+  return itemHref ? `${normalizedBase}${itemHref}` : normalizedBase;
+}
+
+export function renderSeriesBar(lang = getCurrentLang(), centerCurrent = true) {
+  const mount = document.getElementById('hikoo-series-bar');
+  if (!mount) return;
+
+  const base = mount.dataset.siteRoot || './';
+  const current = mount.dataset.current || '';
+  const isEn = lang === 'en';
+
+  const inner = document.createElement('div');
+  inner.className = 'container series-inner';
+
+  const kicker = document.createElement('span');
+  kicker.className = 'series-kicker';
+  kicker.textContent = t('series_kicker', null, lang);
+
+  const nav = document.createElement('nav');
+  nav.className = 'series-links';
+  nav.setAttribute('aria-label', t('series_nav_aria', null, lang));
+
+  let activeEl = null;
+  for (const item of SERIES_ITEMS) {
+    const a = document.createElement('a');
+    a.href = resolveSeriesHref(base, item.href);
+    a.textContent = isEn ? item.en : item.zh;
+    if (item.id === current) {
+      a.className = 'is-current';
+      a.setAttribute('aria-current', 'page');
+      activeEl = a;
+    }
+    nav.appendChild(a);
+  }
+
+  inner.append(kicker, nav);
+  mount.replaceChildren(inner);
+
+  if (centerCurrent && activeEl) {
+    window.requestAnimationFrame(() => {
+      if (inner.scrollWidth > inner.clientWidth + 2) {
+        const targetLeft = activeEl.offsetLeft - (inner.clientWidth - activeEl.offsetWidth) / 2;
+        inner.scrollLeft = Math.max(0, targetLeft);
+      }
+    });
+  }
+}
+
+function renderMobileDrawerSections(lang = getCurrentLang()) {
+  const drawer = document.getElementById('mobile-nav-drawer');
+  if (!drawer) return;
+  const anchorLinks = Array.from(document.querySelectorAll('.primary-nav a[href^="#"]'));
+  const existing = drawer.querySelector('[data-mobile-sections-wrap]');
+  if (!anchorLinks.length) {
+    if (existing) existing.remove();
+    return;
+  }
+
+  let wrap = existing;
+  if (!wrap) {
+    wrap = document.createElement('div');
+    wrap.className = 'mobile-drawer-section';
+    wrap.setAttribute('data-mobile-sections-wrap', '');
+
+    const heading = document.createElement('p');
+    heading.className = 'mobile-drawer-heading';
+    heading.setAttribute('data-i18n', 'nav_drawer_sections');
+
+    const list = document.createElement('div');
+    list.className = 'mobile-drawer-list';
+    list.setAttribute('data-mobile-sections', '');
+
+    wrap.append(heading, list);
+    drawer.prepend(wrap);
+  }
+
+  const headingEl = wrap.querySelector('.mobile-drawer-heading');
+  if (headingEl) headingEl.textContent = t('nav_drawer_sections', null, lang);
+
+  const listEl = wrap.querySelector('[data-mobile-sections]');
+  if (!listEl) return;
+  listEl.replaceChildren();
+
+  for (const src of anchorLinks) {
+    const a = document.createElement('a');
+    a.className = 'mobile-drawer-link';
+    a.href = src.getAttribute('href') || '#';
+    const i18nKey = src.getAttribute('data-i18n');
+    if (i18nKey) a.setAttribute('data-i18n', i18nKey);
+    a.textContent = src.textContent?.trim() || '';
+    listEl.appendChild(a);
+  }
+}
+
+function renderMobileDrawerSeries(lang = getCurrentLang()) {
+  const host = document.querySelector('[data-mobile-series]');
+  const mount = document.getElementById('hikoo-series-bar');
+  if (!host || !mount) return;
+
+  const base = mount.dataset.siteRoot || './';
+  const current = mount.dataset.current || '';
+  const isEn = lang === 'en';
+  host.replaceChildren();
+
+  for (const item of SERIES_ITEMS) {
+    const a = document.createElement('a');
+    a.className = 'mobile-drawer-link';
+    if (item.id === current) {
+      a.classList.add('is-current');
+      a.setAttribute('aria-current', 'page');
+    } else if (item.id === 'download') {
+      a.classList.add('is-accent');
+    }
+    a.href = resolveSeriesHref(base, item.href);
+    a.textContent = isEn ? item.en : item.zh;
+    host.appendChild(a);
+  }
 }
 
 function initMobileMenu() {
@@ -112,8 +253,8 @@ function initMobileMenu() {
     setOpen(!isOpen);
   });
 
-  drawer.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => setOpen(false));
+  drawer.addEventListener('click', (ev) => {
+    if (ev.target.closest('a')) setOpen(false);
   });
 
   document.addEventListener('keydown', (ev) => {
@@ -124,147 +265,103 @@ function initMobileMenu() {
   });
 
   window.addEventListener('resize', () => {
-    if (window.innerWidth >= 900 && !drawer.hidden) {
+    if (window.innerWidth > 960 && !drawer.hidden) {
       setOpen(false);
     }
   });
 }
 
-const SPECIMEN_MODULES = [
-  { id: 'main', path: '~/.hikoo/workspaces/release-group', prefix: 'specimen_main', hasYitingBadge: false },
-  { id: 'workspace', path: '~/.hikoo/workspaces/worktrees', prefix: 'specimen_workspace', hasYitingBadge: false },
-  { id: 'session', path: '~/.hikoo/echoes/index.sqlite', prefix: 'specimen_session', hasYitingBadge: false },
-  { id: 'knowledge', path: '~/.hikoo/knowledge/yiting/', prefix: 'specimen_knowledge', hasYitingBadge: true },
-  { id: 'gateway', path: '127.0.0.1:4100 · gate-of-ai', prefix: 'specimen_gateway', hasYitingBadge: false },
-  { id: 'identity', path: '~/.hikoo/identities.json', prefix: 'specimen_identity', hasYitingBadge: false },
-  { id: 'tools', path: '~/.hikoo/tools/mcp-bundles.json', prefix: 'specimen_tools', hasYitingBadge: false },
-];
+function initScrollSpy() {
+  const navLinks = Array.from(document.querySelectorAll('.primary-nav a[href^="#"]'));
+  if (!navLinks.length) return;
 
-let activeSpecimenId = 'main';
+  const sections = navLinks
+    .map((link) => {
+      const id = link.getAttribute('href')?.slice(1);
+      const el = id ? document.getElementById(id) : null;
+      return el ? { link, el } : null;
+    })
+    .filter(Boolean);
+  if (!sections.length) return;
 
-function renderSpecimenPanel(id, lang) {
-  const mod = SPECIMEN_MODULES.find((item) => item.id === id) || SPECIMEN_MODULES[0];
-  activeSpecimenId = mod.id;
-
-  const pathEl = document.getElementById('specimen-path');
-  const tagEl = document.getElementById('specimen-tag');
-  const titleEl = document.getElementById('specimen-title');
-  const descEl = document.getElementById('specimen-desc');
-  const rowsEl = document.getElementById('specimen-rows');
-  const paneEl = document.getElementById('specimen-pane');
-
-  if (pathEl) pathEl.textContent = mod.path;
-  if (tagEl) tagEl.textContent = t(`${mod.prefix}_tag`, null, lang);
-  if (titleEl) titleEl.textContent = t(`${mod.prefix}_title`, null, lang);
-  if (descEl) descEl.textContent = t(`${mod.prefix}_desc`, null, lang);
-
-  if (rowsEl) {
-    rowsEl.replaceChildren();
-    for (let i = 1; i <= 3; i += 1) {
-      const row = document.createElement('div');
-      row.className = 'specimen-row';
-      const k = document.createElement('span');
-      k.className = 'specimen-row-key';
-      k.textContent = t(`${mod.prefix}_row${i}_k`, null, lang);
-      const v = document.createElement('span');
-      v.className = 'specimen-row-val';
-      v.textContent = t(`${mod.prefix}_row${i}_v`, null, lang);
-      row.append(k, v);
-      rowsEl.appendChild(row);
+  let raf = 0;
+  const syncActiveNav = () => {
+    raf = 0;
+    if (window.scrollY < 90) {
+      navLinks.forEach((l) => l.classList.remove('is-current'));
+      return;
     }
-  }
-
-  document.querySelectorAll('[data-specimen-tab]').forEach((btn) => {
-    const selected = btn.getAttribute('data-specimen-tab') === mod.id;
-    btn.setAttribute('aria-selected', String(selected));
-    btn.tabIndex = selected ? 0 : -1;
-    btn.classList.toggle('is-active', selected);
-  });
-
-  if (paneEl) {
-    paneEl.setAttribute('aria-labelledby', `specimen-tab-${mod.id}`);
-  }
-}
-
-function initWorkbenchSpecimen() {
-  const tabs = Array.from(document.querySelectorAll('[data-specimen-tab]'));
-  if (!tabs.length) return;
-
-  tabs.forEach((btn, idx) => {
-    btn.addEventListener('click', () => {
-      const id = btn.getAttribute('data-specimen-tab');
-      if (id) renderSpecimenPanel(id, getCurrentLang());
-    });
-    btn.addEventListener('keydown', (ev) => {
-      if (ev.key === 'ArrowDown' || ev.key === 'ArrowRight') {
-        ev.preventDefault();
-        const next = tabs[(idx + 1) % tabs.length];
-        next.focus();
-        renderSpecimenPanel(next.getAttribute('data-specimen-tab'), getCurrentLang());
-      } else if (ev.key === 'ArrowUp' || ev.key === 'ArrowLeft') {
-        ev.preventDefault();
-        const prev = tabs[(idx - 1 + tabs.length) % tabs.length];
-        prev.focus();
-        renderSpecimenPanel(prev.getAttribute('data-specimen-tab'), getCurrentLang());
-      }
-    });
-  });
-
-  renderSpecimenPanel(activeSpecimenId, getCurrentLang());
-}
-
-let cachedHomeVersion = null;
-let cachedDetectedPlatform = null;
-
-function updateHomeDynamicMeta(lang) {
-  if (document.body?.dataset?.page !== 'home') return;
-
-  renderSpecimenPanel(activeSpecimenId, lang);
-
-  const badgeEl = document.getElementById('hero-release-badge');
-  if (badgeEl) {
-    badgeEl.textContent = cachedHomeVersion
-      ? t('hero_badge_live', { version: `v${cachedHomeVersion}` }, lang)
-      : t('hero_badge_pending', null, lang);
-  }
-
-  const osHintEl = document.getElementById('hero-os-hint');
-  if (osHintEl) {
-    osHintEl.textContent = cachedDetectedPlatform?.isDesktop
-      ? t('hero_detected_os', { platform: formatPlatformLabel(cachedDetectedPlatform, lang) }, lang)
-      : t('hero_all_platforms', null, lang);
-  }
-}
-
-async function hydrateHomeMeta() {
-  if (document.body?.dataset?.page !== 'home') return;
-  cachedDetectedPlatform = detectPlatform({
-    userAgent: navigator.userAgent,
-    platform: navigator.platform,
-    userAgentData: navigator.userAgentData,
-  });
-  updateHomeDynamicMeta(getCurrentLang());
-
-  try {
-    const result = await loadReleaseData({
-      manifestUrl: './releases-latest.json',
-      allowGitHubFallback: false,
-      timeoutMs: 2500,
-    });
-    if (result?.manifest?.hasArtifacts && result.manifest.version) {
-      cachedHomeVersion = result.manifest.version;
-      updateHomeDynamicMeta(getCurrentLang());
+    const anchorY = window.scrollY + 170;
+    let active = sections[0];
+    for (const s of sections) {
+      if (s.el.offsetTop <= anchorY) active = s;
     }
-  } catch (_) {
-    // Stay quietly in default pending badge state
-  }
+    navLinks.forEach((l) => l.classList.toggle('is-current', l === active.link));
+  };
+
+  const schedule = () => {
+    if (!raf) raf = window.requestAnimationFrame(syncActiveNav);
+  };
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule, { passive: true });
+  syncActiveNav();
 }
+
+function initLightboxAndTip() {
+  const lightbox = document.getElementById('showcase-lightbox');
+  let lastTrigger = null;
+
+  const openLightbox = (ev) => {
+    if (!lightbox) return;
+    lastTrigger = ev?.currentTarget || document.activeElement;
+    lightbox.hidden = false;
+    document.body.style.overflow = 'hidden';
+    document.getElementById('btn-close-lightbox')?.focus();
+  };
+
+  const closeLightbox = () => {
+    if (!lightbox || lightbox.hidden) return;
+    lightbox.hidden = true;
+    document.body.style.overflow = '';
+    if (lastTrigger && typeof lastTrigger.focus === 'function') {
+      lastTrigger.focus();
+    }
+  };
+
+  document.getElementById('showcase-zoom-trigger')?.addEventListener('click', openLightbox);
+  document.getElementById('showcase-zoom-btn')?.addEventListener('click', openLightbox);
+  document.getElementById('btn-close-lightbox')?.addEventListener('click', closeLightbox);
+  document.querySelectorAll('[data-close-lightbox]').forEach((el) => el.addEventListener('click', closeLightbox));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeLightbox();
+  });
+
+  const getStartedBtn = document.getElementById('btn-get-started');
+  const launchTip = document.getElementById('launch-tip');
+  const closeTipBtn = document.getElementById('btn-close-tip');
+  const setTipOpen = (open) => {
+    if (!launchTip || !getStartedBtn) return;
+    launchTip.hidden = !open;
+    getStartedBtn.setAttribute('aria-expanded', String(open));
+  };
+  getStartedBtn?.addEventListener('click', () => setTipOpen(Boolean(launchTip?.hidden)));
+  closeTipBtn?.addEventListener('click', () => setTipOpen(false));
+}
+
+let initialized = false;
 
 export function initSiteChrome() {
+  if (initialized || typeof document === 'undefined') return;
+  initialized = true;
+
   const lang = getCurrentLang();
   const theme = getCurrentTheme();
 
   applyI18nToDom(lang);
+  renderSeriesBar(lang, true);
+  renderMobileDrawerSections(lang);
+  renderMobileDrawerSeries(lang);
+
   document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
     updateThemeButton(btn, theme, lang);
     btn.addEventListener('click', () => {
@@ -279,12 +376,14 @@ export function initSiteChrome() {
   });
 
   initMobileMenu();
-  initWorkbenchSpecimen();
-  hydrateHomeMeta();
+  initScrollSpy();
+  initLightboxAndTip();
 }
 
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initSiteChrome);
-} else {
-  initSiteChrome();
+if (typeof document !== 'undefined') {
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initSiteChrome);
+  } else {
+    initSiteChrome();
+  }
 }

@@ -1,20 +1,29 @@
 #!/usr/bin/env node
 /**
  * Hikoo Static Site Integrity & Craft Audit (Zero external dependencies)
- * Checks:
+ * Synchronous checks across all 9 pages + 404:
  *  1. Frozen releases-latest.json contract (schemaVersion 1 + all 6 required app keys)
- *  2. Zero legacy/forbidden terms across all site files
- *  3. CSS rules: zero `transition: all`, zero raw hex colors in main.css
- *  4. WCAG AA contrast (>= 4.5:1) for Light & Dark theme token pairs in tokens.css
+ *  2. Zero legacy/forbidden terms across all public file contents AND relative file paths
+ *  3. CSS & HTML discipline: zero `transition: all` across all CSS/HTML/JS, zero raw hex colors outside tokens.css
+ *  4. WCAG AA contrast (>= 4.5:1) for Light & Dark theme token pairs in tokens.css (incl. --bronze)
  *  5. Public static asset budget <= 4 MiB
- *  6. Relative HTML asset/route links exist + i18n key parity (zh & en)
+ *  6. Relative HTML & PAGE_COPY links exist within site root + SERIES_ITEMS targets + full zh/en i18n parity
  */
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { COPY } from '../assets/scripts/i18n.js';
+import { PAGE_COPY as OVERVIEW_COPY } from '../assets/scripts/overview.js';
 import { APP_CATALOG, normalizeReleaseManifest } from '../assets/scripts/release-core.js';
+import { SERIES_ITEMS } from '../assets/scripts/site-chrome.js';
+import { PAGE_COPY as AS_AI_COPY } from '../as-ai-has-written/app.js';
+import { PAGE_COPY as ECHOES_COPY } from '../echoes-of-ai/app.js';
+import { PAGE_COPY as EVAL_COPY } from '../eval/app.js';
+import { PAGE_COPY as GATE_COPY } from '../gate-of-ai/app.js';
+import { PAGE_COPY as HAND_COPY } from '../hand-of-ai/app.js';
+import { PAGE_COPY as LIBRARY_COPY } from '../library-of-ai/app.js';
+import { PAGE_COPY as PATH_COPY } from '../path-of-ai/app.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const SITE_ROOT = path.resolve(__dirname, '..');
@@ -25,8 +34,28 @@ export const PUBLIC_ENTRIES = [
   'index.html',
   '404.html',
   'releases-latest.json',
+  'as-ai-has-written',
+  'library-of-ai',
+  'echoes-of-ai',
+  'gate-of-ai',
+  'path-of-ai',
+  'hand-of-ai',
+  'eval',
   'download',
   'assets',
+];
+
+const HTML_PAGE_CONFIGS = [
+  { relPath: 'index.html', pageCopy: OVERVIEW_COPY },
+  { relPath: 'as-ai-has-written/index.html', pageCopy: AS_AI_COPY },
+  { relPath: 'library-of-ai/index.html', pageCopy: LIBRARY_COPY },
+  { relPath: 'echoes-of-ai/index.html', pageCopy: ECHOES_COPY },
+  { relPath: 'gate-of-ai/index.html', pageCopy: GATE_COPY },
+  { relPath: 'path-of-ai/index.html', pageCopy: PATH_COPY },
+  { relPath: 'hand-of-ai/index.html', pageCopy: HAND_COPY },
+  { relPath: 'eval/index.html', pageCopy: EVAL_COPY },
+  { relPath: 'download/index.html', pageCopy: null },
+  { relPath: '404.html', pageCopy: null },
 ];
 
 const FORBIDDEN_PATTERNS = [
@@ -97,6 +126,48 @@ function extractCssVars(cssBlock) {
   return vars;
 }
 
+function flattenCopyEntries(obj, prefix = '', out = new Map()) {
+  if (!obj || typeof obj !== 'object') return out;
+  for (const [k, v] of Object.entries(obj)) {
+    const fullKey = prefix ? `${prefix}.${k}` : k;
+    if (v && typeof v === 'object' && !Array.isArray(v)) {
+      flattenCopyEntries(v, fullKey, out);
+    } else {
+      out.set(fullKey, v);
+    }
+  }
+  return out;
+}
+
+function isWithinSiteRoot(siteRoot, resolvedPath) {
+  const rel = path.relative(siteRoot, resolvedPath);
+  return rel === '' || (!rel.startsWith('..') && !path.isAbsolute(rel));
+}
+
+function checkRelativeTarget(siteRoot, pageDir, rawTarget, sourceLabel, errors) {
+  if (/^(https?:|mailto:|tel:|data:|#)/i.test(rawTarget)) return;
+  const cleanTarget = rawTarget.split('#')[0].split('?')[0];
+  if (!cleanTarget) return;
+
+  if (cleanTarget.startsWith('/')) {
+    errors.push(`Root-absolute link "${rawTarget}" escapes relative static site root in ${sourceLabel}`);
+    return;
+  }
+
+  const resolved = path.resolve(pageDir, cleanTarget);
+  if (!isWithinSiteRoot(siteRoot, resolved)) {
+    errors.push(`Link "${rawTarget}" escapes site root in ${sourceLabel}`);
+    return;
+  }
+
+  const exists = fs.existsSync(resolved)
+    || (cleanTarget.endsWith('/') && fs.existsSync(path.join(resolved, 'index.html')))
+    || fs.existsSync(path.join(resolved, 'index.html'));
+  if (!exists) {
+    errors.push(`Broken local link "${rawTarget}" in ${sourceLabel}`);
+  }
+}
+
 export function runSiteChecks(siteRoot = SITE_ROOT) {
   const errors = [];
 
@@ -127,7 +198,7 @@ export function runSiteChecks(siteRoot = SITE_ROOT) {
     }
   }
 
-  // 2. Public static size budget & forbidden terms scan
+  // 2. Public static size budget & forbidden terms scan (contents + relative file paths)
   const publicFiles = collectPublicFiles(siteRoot);
   let totalBytes = 0;
   const textExts = new Set(['.html', '.css', '.js', '.mjs', '.json', '.svg', '.txt']);
@@ -136,11 +207,29 @@ export function runSiteChecks(siteRoot = SITE_ROOT) {
     const stat = fs.statSync(file);
     totalBytes += stat.size;
     const rel = path.relative(siteRoot, file);
-    if (textExts.has(path.extname(file).toLowerCase())) {
+
+    for (const pat of FORBIDDEN_PATTERNS) {
+      if (pat.re.test(rel)) {
+        errors.push(`Forbidden term (${pat.label}) found in file path ${rel}`);
+      }
+    }
+
+    const ext = path.extname(file).toLowerCase();
+    if (textExts.has(ext)) {
       const text = fs.readFileSync(file, 'utf8');
       for (const pat of FORBIDDEN_PATTERNS) {
         if (pat.re.test(text)) {
           errors.push(`Forbidden term (${pat.label}) found in ${rel}`);
+        }
+      }
+      if (ext === '.js' || ext === '.mjs') {
+        const jsNoComments = text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|\s)\/\/[^\n]*/g, '');
+        if (/transition(?:-property)?\s*:[^;\n]*\ball\b/i.test(jsNoComments)) {
+          errors.push(`Forbidden \`transition: all\` found in ${rel}`);
+        }
+        const wrongEvent = jsNoComments.match(/\bHikoo:(?:lang|theme)\b/);
+        if (wrongEvent) {
+          errors.push(`Wrong event casing "${wrongEvent[0]}" found in ${rel} (must be lowercase hikoo:lang / hikoo:theme)`);
         }
       }
     }
@@ -150,28 +239,28 @@ export function runSiteChecks(siteRoot = SITE_ROOT) {
     errors.push(`Static assets exceed 4 MiB budget: ${totalBytes} bytes > ${MAX_STATIC_BYTES} bytes`);
   }
 
-  // 3. CSS discipline checks
-  const mainCssPath = path.join(siteRoot, 'assets/styles/main.css');
-  const tokensCssPath = path.join(siteRoot, 'assets/styles/tokens.css');
-  const mainCss = fs.readFileSync(mainCssPath, 'utf8');
+  // 3. CSS discipline checks across all stylesheets in assets/styles/
+  const stylesDir = path.join(siteRoot, 'assets/styles');
+  const cssFiles = walkFiles(stylesDir).filter((f) => f.endsWith('.css'));
+  const tokensCssPath = path.join(stylesDir, 'tokens.css');
+
+  for (const cssFile of cssFiles) {
+    const relCss = path.relative(siteRoot, cssFile);
+    const cssText = fs.readFileSync(cssFile, 'utf8');
+    const noComments = cssText.replace(/\/\*[\s\S]*?\*\//g, '');
+    if (/transition(?:-property)?\s*:[^;]*\ball\b/i.test(noComments)) {
+      errors.push(`Forbidden \`transition: all\` found in ${relCss}`);
+    }
+    if (path.resolve(cssFile) !== path.resolve(tokensCssPath)) {
+      const hexMatch = noComments.match(/#[0-9a-fA-F]{3,8}\b/);
+      if (hexMatch) {
+        errors.push(`Hardcoded hex color ${hexMatch[0]} found in ${relCss} (must live in tokens.css)`);
+      }
+    }
+  }
+
+  // 4. WCAG AA contrast checks (>= 4.5:1) including --bronze
   const tokensCss = fs.readFileSync(tokensCssPath, 'utf8');
-
-  const mainCssNoComments = mainCss.replace(/\/\*[\s\S]*?\*\//g, '');
-  const tokensCssNoComments = tokensCss.replace(/\/\*[\s\S]*?\*\//g, '');
-
-  if (/transition(?:-property)?\s*:[^;]*\ball\b/i.test(mainCssNoComments)) {
-    errors.push('Forbidden `transition: all` found in assets/styles/main.css');
-  }
-  if (/transition(?:-property)?\s*:[^;]*\ball\b/i.test(tokensCssNoComments)) {
-    errors.push('Forbidden `transition: all` found in assets/styles/tokens.css');
-  }
-
-  const hexMatch = mainCssNoComments.match(/#[0-9a-fA-F]{3,8}\b/);
-  if (hexMatch) {
-    errors.push(`Hardcoded hex color ${hexMatch[0]} found in main.css (must live in tokens.css)`);
-  }
-
-  // 4. WCAG AA contrast checks (>= 4.5:1)
   const rootBlockMatch = tokensCss.match(/:root\s*\{([\s\S]*?)\}/);
   const darkBlockMatch = tokensCss.match(/\[data-theme="dark"\]\s*\{([\s\S]*?)\}/);
   if (!rootBlockMatch || !darkBlockMatch) {
@@ -191,6 +280,8 @@ export function runSiteChecks(siteRoot = SITE_ROOT) {
       ['--accent-on', '--accent'],
       ['--accent-alt', '--bg-canvas'],
       ['--accent-alt', '--bg-surface'],
+      ['--bronze', '--bg-canvas'],
+      ['--bronze', '--bg-surface'],
     ];
 
     for (const [themeName, vars] of [['light', lightVars], ['dark', darkVars]]) {
@@ -209,53 +300,86 @@ export function runSiteChecks(siteRoot = SITE_ROOT) {
     }
   }
 
-  // 5. HTML relative links & i18n key parity
-  const htmlPages = [
-    path.join(siteRoot, 'index.html'),
-    path.join(siteRoot, 'download/index.html'),
-    path.join(siteRoot, '404.html'),
-  ];
-
-  const zhKeys = new Set(Object.keys(COPY.zh));
-  const enKeys = new Set(Object.keys(COPY.en));
-  for (const key of zhKeys) {
-    if (!enKeys.has(key)) errors.push(`i18n key missing in en: ${key}`);
+  // 5. Shared COPY parity + SERIES_ITEMS targets
+  const sharedZh = flattenCopyEntries(COPY.zh);
+  const sharedEn = flattenCopyEntries(COPY.en);
+  for (const key of sharedZh.keys()) {
+    if (!sharedEn.has(key)) errors.push(`Shared i18n key missing in en: ${key}`);
   }
-  for (const key of enKeys) {
-    if (!zhKeys.has(key)) errors.push(`i18n key missing in zh: ${key}`);
+  for (const key of sharedEn.keys()) {
+    if (!sharedZh.has(key)) errors.push(`Shared i18n key missing in zh: ${key}`);
   }
 
-  for (const pageFile of htmlPages) {
-    const relPage = path.relative(siteRoot, pageFile);
-    const html = fs.readFileSync(pageFile, 'utf8');
-    const pageDir = path.dirname(pageFile);
+  for (const item of SERIES_ITEMS) {
+    const target = item.href ? path.join(siteRoot, item.href, 'index.html') : path.join(siteRoot, 'index.html');
+    if (!fs.existsSync(target)) {
+      errors.push(`SERIES_ITEMS target missing for "${item.id}": ${path.relative(siteRoot, target)}`);
+    }
+  }
 
-    // Check data-i18n keys
-    for (const match of html.matchAll(/data-i18n(?:-aria)?="([^"]+)"/g)) {
-      const key = match[1];
-      if (!zhKeys.has(key)) errors.push(`Missing zh i18n key "${key}" referenced in ${relPage}`);
-      if (!enKeys.has(key)) errors.push(`Missing en i18n key "${key}" referenced in ${relPage}`);
+  // 6. All 9 pages + 404: PAGE_COPY parity, HTML i18n bindings, relative links, inline hex & transition:all
+  for (const { relPath, pageCopy } of HTML_PAGE_CONFIGS) {
+    const pageFile = path.join(siteRoot, relPath);
+    if (!fs.existsSync(pageFile)) {
+      errors.push(`Missing expected HTML page: ${relPath}`);
+      continue;
     }
 
-    // Check relative href / src paths
-    for (const match of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
-      const rawTarget = match[1];
-      if (/^(https?:|mailto:|#)/i.test(rawTarget)) continue;
-      const cleanTarget = rawTarget.split('#')[0].split('?')[0];
-      if (!cleanTarget) continue;
-      const resolved = path.resolve(pageDir, cleanTarget);
-      const exists = fs.existsSync(resolved)
-        || (cleanTarget.endsWith('/') && fs.existsSync(path.join(resolved, 'index.html')))
-        || fs.existsSync(path.join(resolved, 'index.html'));
-      if (!exists) {
-        errors.push(`Broken local link "${rawTarget}" in ${relPage}`);
+    const pageDir = path.dirname(pageFile);
+    const pageZh = pageCopy ? flattenCopyEntries(pageCopy.zh) : new Map();
+    const pageEn = pageCopy ? flattenCopyEntries(pageCopy.en) : new Map();
+
+    if (pageCopy) {
+      for (const key of pageZh.keys()) {
+        if (!pageEn.has(key)) errors.push(`Page i18n key missing in en (${relPath}): ${key}`);
+      }
+      for (const key of pageEn.keys()) {
+        if (!pageZh.has(key)) errors.push(`Page i18n key missing in zh (${relPath}): ${key}`);
+      }
+      // Check relative links embedded inside PAGE_COPY HTML strings
+      for (const [langCode, map] of [['zh', pageZh], ['en', pageEn]]) {
+        for (const [k, val] of map.entries()) {
+          if (typeof val !== 'string' || !val.includes('href=')) continue;
+          for (const m of val.matchAll(/\bhref="([^"]+)"/g)) {
+            checkRelativeTarget(siteRoot, pageDir, m[1], `${relPath} PAGE_COPY.${langCode}.${k}`, errors);
+          }
+        }
       }
     }
 
-    // Check inline hex colors in HTML
-    const htmlNoSvgHead = html;
-    if (/#[0-9a-fA-F]{3,8}\b/.test(htmlNoSvgHead.replace(/href="#[^"]*"/g, ''))) {
-      errors.push(`Hardcoded hex color found in ${relPage}`);
+    const htmlRaw = fs.readFileSync(pageFile, 'utf8');
+    const html = htmlRaw.replace(/<!--[\s\S]*?-->/g, '');
+
+    // Check data-i18n* attributes against (pageCopy U shared COPY)
+    for (const match of html.matchAll(/data-i18n(?:-(?:html|aria|alt))?="([^"]+)"/g)) {
+      const key = match[1];
+      const hasZh = pageZh.has(key) || sharedZh.has(key);
+      const hasEn = pageEn.has(key) || sharedEn.has(key);
+      if (!hasZh) errors.push(`Missing zh i18n key "${key}" referenced in ${relPath}`);
+      if (!hasEn) errors.push(`Missing en i18n key "${key}" referenced in ${relPath}`);
+    }
+
+    // Check relative href / src paths (404.html is allowed a single <base href="/"> for deep-path 404 resolution)
+    const htmlForLinks = relPath === '404.html'
+      ? html.replace(/<base\s+href="\/"\s*\/?>/i, '')
+      : html;
+    for (const match of htmlForLinks.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
+      checkRelativeTarget(siteRoot, pageDir, match[1], relPath, errors);
+    }
+
+    // Check inline <style> for transition: all
+    for (const styleMatch of html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)) {
+      const styleNoComments = styleMatch[1].replace(/\/\*[\s\S]*?\*\//g, '');
+      if (/transition(?:-property)?\s*:[^;]*\ball\b/i.test(styleNoComments)) {
+        errors.push(`Forbidden \`transition: all\` found in inline <style> of ${relPath}`);
+      }
+    }
+
+    // Check inline hex colors in HTML (excluding URL anchors like href="...#section")
+    const htmlNoAnchors = html.replace(/\bhref="[^"]*#[^"]*"/g, '');
+    const hexMatch = htmlNoAnchors.match(/#[0-9a-fA-F]{3,8}\b/);
+    if (hexMatch) {
+      errors.push(`Hardcoded hex color ${hexMatch[0]} found in ${relPath}`);
     }
   }
 

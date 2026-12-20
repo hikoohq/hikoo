@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>友AI之馆 · Library of AI — 原仓库不动零拷贝分身，多分支并行不爆盘</title>
+  <meta name="description" content="独立轻量工具 友AI之馆：原有 Git 仓库保持原位不动，平行 Worktree 系统级零拷贝秒开不占额外硬盘；一键拉起终端或桌面端开工，内置安全导出过滤、未提交改动硬拦停清理，并自带忆庭与三层开放本地 Markdown 知识库。">
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+  <script src="../assets/scripts/theme-init.js"></script>
+  <link rel="stylesheet" href="../assets/styles/tokens.css">
+  <link rel="stylesheet" href="../assets/styles/main.css">
+  <link rel="stylesheet" href="../assets/styles/monograph.css">
+  <style>
+
+    /* =====================================================================
+       Library of AI · Page-Specific Parchment Craft
+       Disk/Order Contrast Plate + Guardrail Workbench + Companion Mode + Yiting Diff
+       ===================================================================== */
+    .ws-plate {
+      width: 100%;
+      min-width: 0;
+      flex: 1 1 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--rule-mid);
+      border-top: 2.5px solid transparent;
+      background:
+        linear-gradient(var(--paper-vellum), var(--paper-vellum)) padding-box,
+        var(--accent-thread) border-box;
+      box-shadow: var(--vellum-shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .motion-ready .ws-plate {
+      animation: plateUnfoldIn 740ms var(--ease-expo) 260ms both;
+    }
+
+    .ws-plate-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      padding: 12px 16px;
+      background: linear-gradient(90deg, var(--surface-track) 0%, var(--surface-track) 100%);
+      border-bottom: 1px solid var(--gold-soft);
+    }
+
+    .ws-plate-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--gold-soft);
+      background: var(--surface-tint);
+    }
+
+    .ws-plate-tab {
+      position: relative;
+      padding: 7px 8px;
+      border-radius: 999px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-2);
+      border: 1px solid transparent;
+      transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .ws-plate-tab:hover {
+      color: var(--seal);
+      background: var(--surface-pill);
+    }
+
+    .ws-plate-tab.is-active {
+      color: var(--seal);
+      font-weight: 700;
+      background: var(--paper-vellum);
+      border-color: var(--seal-border);
+      box-shadow: 0 4px 12px -6px rgba(62, 41, 20, 0.3);
+    }
+
+    .ws-compare-stage {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ws-side {
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--rule-mid);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ws-side--before {
+      background: var(--seal-soft);
+      border-color: var(--seal-border);
+      border-left: 3px solid var(--seal);
+    }
+
+    .ws-side--after {
+      background: var(--surface-pill);
+      border-color: var(--jade-border);
+      border-left: 3px solid var(--jade);
+    }
+
+    .ws-side-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 10px;
+    }
+
+    .ws-side-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .ws-side--before .ws-side-tag { color: var(--seal); }
+    .ws-side--after .ws-side-tag { color: var(--jade); }
+
+    .ws-side-metric {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .ws-side--before .ws-side-metric {
+      color: var(--seal);
+      background: var(--seal-soft);
+      border: 1px solid var(--seal-border);
+    }
+
+    .ws-side--after .ws-side-metric {
+      color: var(--jade);
+      background: var(--jade-soft);
+      border: 1px solid var(--jade-border);
+    }
+
+    .ws-meter-track {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      overflow: hidden;
+    }
+
+    .ws-meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 420ms var(--ease-expo);
+    }
+
+    .ws-side--before .ws-meter-fill { background: var(--seal); }
+    .ws-side--after .ws-meter-fill { background: var(--jade); }
+
+    .ws-folder-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .ws-folder-item {
+      padding: 7px 9px;
+      border-radius: 8px;
+      background: var(--paper-vellum);
+      border: 1px solid var(--rule-mid);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .ws-folder-item strong {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink);
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    .ws-folder-item span {
+      font-size: 11px;
+      color: var(--ink-3);
+      line-height: 1.35;
+    }
+
+    .ws-side--after .ws-folder-item {
+      border-color: var(--jade-border);
+      background: var(--surface-pill);
+    }
+
+    .ws-side--after .ws-folder-item span { color: var(--jade); font-weight: 500; }
+
+    .ws-side-note {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--ink-2);
+    }
+
+    .ws-plate-foot {
+      padding: 10px 16px 12px;
+      border-top: 1px solid var(--gold-soft);
+      background: var(--surface-track);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 12px;
+      font-size: 11.5px;
+      color: var(--ink-3);
+    }
+
+    .ws-plate-foot strong {
+      color: var(--jade);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    /* Contrast Strip (Library Act I) */
+    .contrast-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .contrast-pain,
+    .contrast-solution {
+      border-radius: 14px;
+      padding: 24px 26px;
+      border: 1px solid var(--rule-mid);
+    }
+
+    .contrast-pain {
+      background: var(--surface-tint);
+    }
+
+    .contrast-solution {
+      background: var(--surface-card);
+      border-color: var(--seal-border);
+      border-top: 2.5px solid var(--seal);
+      box-shadow: var(--vellum-shadow), inset 0 1px 0 var(--surface-pill);
+    }
+
+    .contrast-tag--accent { color: var(--seal); }
+
+    .pain-list {
+      list-style: none;
+      margin: 12px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .pain-list li strong {
+      display: block;
+      font-size: 14.5px;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .pain-list li span {
+      display: block;
+      font-size: 13.5px;
+      line-height: 1.68;
+      color: var(--ink-2);
+    }
+
+    /* Workbench Custom Polish */
+    .mock-pending-btn {
+      border: 0;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--ink-cta-hover);
+      color: var(--seal-on);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      transition: transform 160ms var(--ease-out), box-shadow 160ms ease;
+    }
+
+    .mock-pending-btn:hover {
+      box-shadow: 0 6px 14px -6px var(--seal-border);
+      transform: translateY(-1px);
+    }
+
+    .mock-alert-box {
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--seal-border);
+      border-left: 3px solid var(--seal);
+      background: var(--seal-soft);
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: var(--ink);
+    }
+
+    .mock-ok-box {
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--jade-border);
+      border-left: 3px solid var(--jade);
+      background: var(--jade-soft);
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: var(--ink);
+    }
+
+    .live-dot--warn {
+      background: var(--seal);
+      box-shadow: 0 0 0 3px var(--seal-soft);
+    }
+
+    .mock-reset-btn { white-space: nowrap; flex-shrink: 0; }
+
+    /* Act II · Companion Stage (Multi-Open + Path of AI) */
+    .companion-stage {
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--paper-vellum);
+      border: 1px solid var(--rule-mid);
+      box-shadow: var(--vellum-shadow);
+    }
+
+    .companion-bar {
+      padding: 14px 22px;
+      border-bottom: 1px solid var(--gold-soft);
+      background: linear-gradient(90deg, var(--surface-track) 0%, var(--surface-track) 100%);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+    }
+
+    .companion-mode-tabs {
+      display: inline-flex;
+      padding: 3px;
+      gap: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--rule-mid);
+      background: var(--surface-track);
+    }
+
+    .companion-mode-btn {
+      padding: 6px 15px;
+      border: 0 !important;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--ink-2);
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    .companion-mode-btn + .companion-mode-btn { border-left: 0 !important; }
+    .companion-mode-btn:hover { color: var(--seal); }
+
+    .companion-mode-btn.is-active {
+      background: var(--ink-cta-bg);
+      color: var(--seal-on);
+    }
+
+    .companion-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      align-items: stretch;
+    }
+
+    .companion-col {
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .companion-col--left { border-right: 1px solid var(--gold-soft); }
+
+    .companion-col h3 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      line-height: 1.38;
+      color: var(--ink);
+    }
+
+    .companion-col p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.72;
+      color: var(--ink-2);
+    }
+
+    .companion-points {
+      list-style: none;
+      margin: 2px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .companion-points li {
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: var(--paper-linen);
+      border: 1px solid var(--rule-mid);
+      border-left: 3px solid var(--jade);
+      font-size: 13px;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+
+    .companion-points li.is-accent {
+      border-left-color: var(--seal);
+      background: var(--seal-soft);
+    }
+
+    .companion-points li strong { display: block; color: var(--ink); margin-bottom: 2px; }
+
+    .launch-lanes {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .launch-lane {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--paper-linen);
+      border: 1px solid var(--rule-mid);
+      border-left: 3px solid var(--jade);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .launch-lane.is-upgraded {
+      border-left-color: var(--seal);
+      background: var(--paper-vellum);
+    }
+
+    .launch-lane-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 10px;
+    }
+
+    .launch-lane-top strong {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--ink);
+    }
+
+    .launch-lane-pill {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--jade-border);
+      background: var(--jade-soft);
+      color: var(--jade);
+      white-space: nowrap;
+    }
+
+    .launch-lane.is-upgraded .launch-lane-pill {
+      border-color: var(--seal-border);
+      background: var(--seal-soft);
+      color: var(--seal);
+    }
+
+    .launch-lane-meta { font-size: 12px; line-height: 1.55; color: var(--ink-2); }
+
+    .companion-foot {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Act III · Solo Yiting vs Flagship Yiting Diff */
+    .historian-diff {
+      margin-top: 24px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--paper-vellum);
+      border: 1px solid var(--rule-mid);
+      box-shadow: var(--vellum-shadow);
+    }
+
+    .historian-diff-head {
+      padding: 13px 22px;
+      background: linear-gradient(90deg, var(--surface-track) 0%, var(--surface-track) 100%);
+      border-bottom: 1px solid var(--gold-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
+
+    .historian-diff-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .historian-diff-col {
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .historian-diff-col--solo {
+      border-right: 1px solid var(--gold-soft);
+      background: var(--surface-tint);
+    }
+
+    .historian-diff-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--jade);
+    }
+
+    .historian-diff-tag--flagship { color: var(--seal); }
+
+    .historian-diff-col h3 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 17px;
+      color: var(--ink);
+    }
+
+    .historian-diff-col ul {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--ink-2);
+    }
+
+    .historian-diff-col li strong { color: var(--ink); }
+
+    #kb-ledger .habit-domain { white-space: nowrap; }
+
+    @media (max-width: 960px) {
+      .ws-folder-list,
+      .contrast-strip,
+      .companion-grid,
+      .historian-diff-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .contrast-pain,
+      .contrast-solution {
+        padding: 20px 18px;
+      }
+
+      .companion-col--left,
+      .historian-diff-col--solo {
+        border-right: 0;
+        border-bottom: 1px solid var(--gold-soft);
+      }
+    }
+  
+  </style>
+</head>
+<body class="page-monograph" data-page="library-of-ai">
+  <div class="paper-grain" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content" data-i18n="nav_skip">跳至正文内容</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand-link" href="../" aria-label="Hikoo">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="var(--ink-primary)"/>
+          <rect x="3.5" y="3.5" width="25" height="25" rx="4.5" stroke="var(--ink-inverse)" stroke-opacity="0.24" stroke-width="1"/>
+          <path d="M9.5 8.5V23.5M22.5 8.5V23.5M9.5 16H22.5" stroke="var(--ink-inverse)" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="22.5" cy="9.5" r="2.2" fill="var(--accent)"/>
+        </svg>
+        <span class="brand-name">Hikoo</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <a class="nav-link" href="#workbench" data-i18n="nav.workbench">壹 · 零拷贝隔离</a>
+        <a class="nav-link" href="#multi-open" data-i18n="nav.multiOpen">贰 · 多开协同</a>
+        <a class="nav-link" href="#knowledge" data-i18n="nav.knowledge">叁 · 知识库·忆庭</a>
+        <a class="nav-link" href="#showcase" data-i18n="nav.showcase">真实小窗</a>
+        <a class="nav-link" href="#start" data-i18n="nav.start">三步上手</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="utility-links">
+          <a class="nav-link" href="https://hikoohq.com/market" target="_blank" rel="noopener noreferrer" data-i18n="nav_market">平台市场</a>
+          <a class="nav-link" href="https://hikoohq.com/eval" target="_blank" rel="noopener noreferrer" data-i18n="nav_eval">评测入口</a>
+          <a class="nav-link" href="https://github.com/hikoohq/hikoo" target="_blank" rel="noopener noreferrer" data-i18n="nav_github">GitHub</a>
+        </div>
+
+        <button class="control-btn" type="button" data-lang-toggle data-i18n-aria="lang_toggle_label" aria-label="切换为英文">
+          <span data-i18n="lang_toggle_text">EN</span>
+        </button>
+
+        <button class="control-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="切换至夜间墨色主题">
+          <svg class="theme-icon-sun" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="10" cy="10" r="3.5" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M10 2.5V4.2M10 15.8V17.5M2.5 10H4.2M15.8 10H17.5M4.7 4.7L5.9 5.9M14.1 14.1L15.3 15.3M15.3 4.7L14.1 5.9M5.9 14.1L4.7 15.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <svg class="theme-icon-moon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M15.8 12.6A6.5 6.5 0 0 1 7.4 4.2A6.5 6.5 0 1 0 15.8 12.6Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span data-theme-label>日</span>
+        </button>
+
+        <button class="control-btn menu-toggle-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav-drawer" data-i18n-aria="nav_menu_open" aria-label="打开导航菜单">
+          <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3.5 6H16.5M3.5 10H16.5M3.5 14H16.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="series-bar" id="hikoo-series-bar" data-site-root="../" data-current="library-of-ai"></div>
+
+    <div id="mobile-nav-drawer" class="mobile-drawer" hidden>
+      <div class="mobile-drawer-section">
+        <p class="mobile-drawer-heading" data-i18n="nav_drawer_pages">全站导览</p>
+        <div class="mobile-drawer-list" data-mobile-series></div>
+      </div>
+      <div class="mobile-drawer-section">
+        <p class="mobile-drawer-heading" data-i18n="nav_drawer_external">生态与源码</p>
+        <div class="mobile-drawer-list">
+          <a class="mobile-drawer-link" href="https://hikoohq.com/market" target="_blank" rel="noopener noreferrer" data-i18n="nav_market">平台市场</a>
+          <a class="mobile-drawer-link" href="https://hikoohq.com/eval" target="_blank" rel="noopener noreferrer" data-i18n="nav_eval">评测入口</a>
+          <a class="mobile-drawer-link" href="https://github.com/hikoohq/hikoo" target="_blank" rel="noopener noreferrer" data-i18n="nav_github">GitHub</a>
+          <a class="mobile-drawer-link" href="https://github.com/hikoohq/hikoo/issues" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_issues">开源问题反馈</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+<main id="main-content">
+    <!-- ==================================================================
+         COVER SPREAD · SUNLIT LETTER FRONTISPIECE + DISK/ORDER CONTRAST PLATE
+         ================================================================== -->
+    <section class="spread-cover" aria-labelledby="cover-title">
+      <div class="sheet">
+        <div class="cover-headline-band">
+          <svg class="hero-botanical-crest" viewBox="0 0 380 200" fill="none" aria-hidden="true">
+            <defs>
+              <radialGradient id="sun-halo-lib" cx="72%" cy="44%" r="48%">
+                <stop offset="0%" stop-color="var(--bronze)" stop-opacity="0.32" />
+                <stop offset="55%" stop-color="var(--bronze)" stop-opacity="0.11" />
+                <stop offset="100%" stop-color="var(--bronze)" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="ink-stem-lib" x1="130" y1="168" x2="352" y2="28" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="var(--bronze)" stop-opacity="0.2" />
+                <stop offset="48%" stop-color="var(--bronze)" stop-opacity="0.65" />
+                <stop offset="100%" stop-color="var(--seal)" stop-opacity="0.58" />
+              </linearGradient>
+            </defs>
+            <circle cx="272" cy="86" r="88" fill="url(#sun-halo-lib)" />
+            <path d="M126 164 C186 142, 236 112, 344 38" stroke="url(#ink-stem-lib)" stroke-width="1.25" stroke-linecap="round" />
+            <path d="M158 174 C224 156, 286 128, 358 76" stroke="var(--bronze)" stroke-opacity="0.28" stroke-width="0.9" stroke-dasharray="3 5" stroke-linecap="round" />
+            <path d="M204 130 C190 112, 198 94, 218 96 C217 112, 212 122, 204 130 Z" stroke="var(--bronze)" stroke-opacity="0.56" stroke-width="1.05" fill="var(--bronze)" fill-opacity="0.16" />
+            <path d="M234 112 C252 108, 266 118, 260 132 C246 130, 238 122, 234 112 Z" stroke="var(--bronze)" stroke-opacity="0.52" stroke-width="1.05" fill="var(--bronze)" fill-opacity="0.14" />
+            <path d="M262 94 C250 74, 260 56, 280 62 C278 78, 271 87, 262 94 Z" stroke="var(--bronze)" stroke-opacity="0.56" stroke-width="1.05" fill="var(--bronze)" fill-opacity="0.15" />
+            <path d="M294 74 C312 72, 326 82, 318 96 C305 92, 298 84, 294 74 Z" stroke="var(--bronze)" stroke-opacity="0.5" stroke-width="1.05" fill="var(--bronze)" fill-opacity="0.14" />
+            <g transform="translate(324 52)" stroke="var(--seal)" stroke-opacity="0.62" stroke-width="1">
+              <path d="M0 -14 C5 -9, 5 -3, 0 0 C-5 -3, -5 -9, 0 -14 Z" fill="var(--seal)" fill-opacity="0.09" />
+              <path d="M13 -4 C9 2, 3 2, 0 0 C3 -5, 9 -7, 13 -4 Z" fill="var(--seal)" fill-opacity="0.09" />
+              <path d="M8 12 C2 10, 0 5, 0 0 C5 1, 9 6, 8 12 Z" fill="var(--seal)" fill-opacity="0.09" />
+              <path d="M-8 12 C-9 6, -5 1, 0 0 C0 5, -2 10, -8 12 Z" fill="var(--seal)" fill-opacity="0.09" />
+              <path d="M-13 -4 C-9 -7, -3 -5, 0 0 C-3 2, -9 2, -13 -4 Z" fill="var(--seal)" fill-opacity="0.09" />
+              <circle cx="0" cy="0" r="2.2" fill="var(--seal)" fill-opacity="0.58" stroke="none" />
+            </g>
+            <g transform="translate(242 74) scale(0.68)" stroke="var(--seal)" stroke-opacity="0.48" stroke-width="1.1">
+              <path d="M0 -13 C4 -8, 4 -3, 0 0 C-4 -3, -4 -8, 0 -13 Z" fill="var(--seal)" fill-opacity="0.08" />
+              <path d="M12 -4 C8 2, 3 2, 0 0 C3 -5, 8 -7, 12 -4 Z" fill="var(--seal)" fill-opacity="0.08" />
+              <path d="M7 11 C2 9, 0 4, 0 0 C5 1, 8 6, 7 11 Z" fill="var(--seal)" fill-opacity="0.08" />
+              <path d="M-7 11 C-8 6, -5 1, 0 0 C0 4, -2 9, -7 11 Z" fill="var(--seal)" fill-opacity="0.08" />
+              <path d="M-12 -4 C-8 -7, -3 -5, 0 0 C-3 2, -8 2, -12 -4 Z" fill="var(--seal)" fill-opacity="0.08" />
+              <circle cx="0" cy="0" r="2.2" fill="var(--bronze)" fill-opacity="0.6" stroke="none" />
+            </g>
+            <circle cx="182" cy="76" r="1.8" fill="var(--bronze)" fill-opacity="0.52" />
+            <circle cx="296" cy="126" r="1.5" fill="var(--seal)" fill-opacity="0.42" />
+            <circle cx="348" cy="108" r="2" fill="var(--bronze)" fill-opacity="0.48" />
+            <circle cx="220" cy="154" r="1.4" fill="var(--bronze)" fill-opacity="0.44" />
+          </svg>
+
+          <div class="cover-rubric">
+            <span class="rubric-text" data-i18n="cover.rubric">卷肆 · 友AI之馆 · LIBRARY OF AI</span>
+            <span class="rubric-aside" data-i18n="cover.aside">轻量独立小窗 · 零拷贝平行副本与本地忆庭</span>
+          </div>
+
+          <h1 class="cover-title" id="cover-title">
+            <span class="cover-line" data-i18n="cover.line1">原仓库不动，零拷贝分身，</span>
+            <span class="cover-line cover-line--accent" data-i18n="cover.line2">多分支并行不乱盘。</span>
+          </h1>
+
+          <p class="hero-epigraph">
+            <svg class="hero-epigraph-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M15.2 2.8 C11.4 3.1, 7.6 5.6, 5.1 9.5 L3.2 14.8 L8.5 12.9 C12.4 10.4, 14.9 6.6, 15.2 2.8 Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" />
+              <path d="M3.2 14.8 L9.6 8.4" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" />
+            </svg>
+            <span data-i18n="cover.epigraph">这个插件是我们发布的最抽象的插件！可能描述很难理解，但是上手真的很简单！</span>
+          </p>
+        </div>
+
+        <div class="book-spread">
+          <div class="spread-verso">
+            <div class="verso-body">
+              <p class="folio-label" data-i18n="cover.folio">扉页 · 解决什么问题</p>
+              <p class="verso-lead" data-i18n="cover.lead">
+                并行改几个需求就满电脑拷项目，依赖一多白占几十 GB；交付怕带出脏文件，清理又怕手抖删掉没提交的代码，真让人提心吊胆呀。
+              </p>
+              <p class="verso-copy" data-i18n="cover.copy">
+                把仓库原位登进友AI之馆就好啦——系统级零拷贝秒开平行 Worktree、选身份一键拉起开工，导出排杂物、清理硬拦未提交，还自带忆庭把经验留成本地 Markdown。
+              </p>
+              <div class="cover-actions">
+                <a class="ink-action" href="#workbench" data-i18n="cover.ctaPrimary">试试工作区保护台 →</a>
+                <a class="rule-link" href="#showcase" data-i18n="cover.ctaSecondary">看真实窗口</a>
+              </div>
+            </div>
+
+            <dl class="verso-anchors">
+              <div>
+                <dt data-i18n="cover.a1n">壹 · 零拷贝隔离</dt>
+                <dd data-i18n="cover.a1t">原仓不动、零拷贝省几十 G，导出清理都有硬护栏。</dd>
+              </div>
+              <div>
+                <dt data-i18n="cover.a2n">贰 · 多开协同</dt>
+                <dd data-i18n="cover.a2t">副本建好直接拉起开工，按需搭命路隔离多账号。</dd>
+              </div>
+              <div>
+                <dt data-i18n="cover.a3n">叁 · 知识库·忆庭</dt>
+                <dd data-i18n="cover.a3t">自带忆庭与三层开放 Markdown，收尾后经验长留。</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Right Recto: Bespoke Disk & Order Contrast Plate -->
+          <div class="spread-recto">
+            <div class="ws-plate" id="ws-compare-plate" data-i18n-aria="cover.plateAria" aria-label="传统乱建乱拷目录与友AI之馆有序零拷贝工作区对照演示">
+              <div class="ws-plate-head">
+                <span class="plate-kicker" data-i18n="cover.plateKicker">ORDER &amp; DISK CONTRAST · 混乱目录 vs 有序工作馆</span>
+                <span class="specimen-hint" data-i18n="cover.plateMeta">切换场景，直观看清省下多少硬盘与风险</span>
+              </div>
+
+              <div class="ws-plate-tabs" role="tablist" data-i18n-aria="cover.tabsAria" aria-label="切换工作区痛点对照场景">
+                <button type="button" class="ws-plate-tab is-active" role="tab" aria-selected="true" data-plate-tab="disk" data-i18n="cover.tabDisk">多分支 · 省几十 G</button>
+                <button type="button" class="ws-plate-tab" role="tab" aria-selected="false" data-plate-tab="export" data-i18n="cover.tabExport">安全导出 · 零杂物</button>
+                <button type="button" class="ws-plate-tab" role="tab" aria-selected="false" data-plate-tab="cleanup" data-i18n="cover.tabCleanup">防误删 · 护未提交</button>
+              </div>
+
+              <div class="ws-compare-stage" id="ws-compare-stage" aria-live="polite"></div>
+
+              <div class="ws-plate-foot">
+                <span data-i18n="cover.plateFoot">原有 Git 仓库分毫不动 · 不改写任何 AI 原生聊天历史目录</span>
+                <strong id="ws-plate-pill"></strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="chapter-divider" aria-hidden="true"><span class="chapter-divider-fleuron">❧</span></div>
+
+    <!-- ==================================================================
+         ACT I · 壹：原仓不动，零拷贝秒开副本
+         ================================================================== -->
+    <section class="spread-engines" id="workbench" aria-labelledby="workbench-heading">
+      <div class="sheet">
+        <div class="act-header act-header--tight">
+          <div class="act-num-col">
+            <p class="folio-label" data-i18n="ch1.folio">第一章 · IN-PLACE WORKTREES · ZERO-COPY · GUARDRAILS</p>
+            <p class="act-numeral" aria-hidden="true" data-i18n="ch1.num">壹</p>
+          </div>
+          <div class="act-title-col">
+            <h2 class="section-display" id="workbench-heading" data-i18n-html="ch1.heading">
+              原仓不动，零拷贝秒开副本。
+            </h2>
+            <p class="act-lead" data-i18n="ch1.lead">
+              先把最头疼的目录乱、爆硬盘和误删兜住吧——原 Git 仓库一毫不动，大依赖走系统级零拷贝几乎不占额外空间，建好副本直接拉起开工，导出与清理都有硬护栏守着呢。
+            </p>
+          </div>
+        </div>
+
+        <div class="contrast-strip">
+          <div class="contrast-pain">
+            <span class="contrast-tag" data-i18n="ch1.painTag">没用友AI之馆前的两桩烦恼</span>
+            <ul class="pain-list">
+              <li>
+                <strong data-i18n="ch1.pain1Title">手拷项目 → 目录乱成一团，白占几十 G</strong>
+                <span data-i18n="ch1.pain1Desc">并行改需求多拷两份仓库，动辄白吃十几 GB 重复依赖；不拷又在同目录改串。</span>
+              </li>
+              <li>
+                <strong data-i18n="ch1.pain2Title">交付怕漏脏文件，清理怕删掉未提交改动</strong>
+                <span data-i18n="ch1.pain2Desc">打包怕带出缓存或覆盖旧成品，收尾删目录最怕手抖把没提交的代码一起清掉。</span>
+              </li>
+            </ul>
+          </div>
+          <div class="contrast-solution">
+            <span class="contrast-tag contrast-tag--accent" data-i18n="ch1.solTag">友AI之馆的解法</span>
+            <p class="solution-lead" data-i18n="ch1.solLead">
+              原仓库原位登进工作区，平行 Worktree 系统级零拷贝秒开，导出清理全护栏。
+            </p>
+            <p class="solution-body" data-i18n="ch1.solBody">
+              优先用 APFS clonefile / Linux reflink 零拷贝大依赖，建好选身份一键拉起终端或桌面端；导出自动剥杂物拒覆盖，清理检出未提交直接硬拦停。
+            </p>
+          </div>
+        </div>
+
+        <div class="sync-workbench" data-i18n-aria="ch1.wbAria" aria-label="友AI之馆 工作区操作台与目录保护状态双窗口交互演示">
+          <!-- LEFT: WORKSPACE OPERATIONS CONSOLE -->
+          <div class="mock-window mock-window--hand">
+            <div class="mock-titlebar">
+              <div class="mock-titlebar-left">
+                <span class="mock-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <strong class="mock-win-name" data-i18n="ch1.leftTitle">友AI之馆 · 工作区与平行分支操作台</strong>
+              </div>
+              <span class="mock-win-note" data-i18n="ch1.leftNote">原仓原位不动 · 零拷贝与护栏内置</span>
+            </div>
+
+            <div class="mock-scene-bar" data-slide-tabs role="tablist" data-i18n-aria="ch1.modeTabsAria" aria-label="选择工作区操作模式">
+              <button type="button" class="mock-scene-tab is-active" role="tab" aria-selected="true" data-wb-mode="worktree" data-i18n="ch1.modes.worktree">拉出平行 Worktree</button>
+              <button type="button" class="mock-scene-tab" role="tab" aria-selected="false" data-wb-mode="export" data-i18n="ch1.modes.export">安全导出成果</button>
+              <button type="button" class="mock-scene-tab" role="tab" aria-selected="false" data-wb-mode="cleanup" data-i18n="ch1.modes.cleanup">清理前安全核查</button>
+            </div>
+
+            <div class="mock-hand-body">
+              <div class="mock-list-head">
+                <span id="mock-list-title"></span>
+                <button type="button" class="mock-reset-btn" id="mock-reset-btn" data-i18n="ch1.resetBtn" hidden>恢复默认</button>
+              </div>
+              <ul class="mock-toggle-list" id="mock-toggle-list"></ul>
+            </div>
+
+            <div class="mock-launch-bar">
+              <div class="mock-target-row">
+                <span class="mock-target-label" id="mock-target-label"></span>
+                <div class="mock-target-tabs" data-slide-pill id="mock-target-tabs"></div>
+              </div>
+              <div class="mock-launch-foot">
+                <span id="mock-hand-status"></span>
+                <button type="button" class="mock-launch-btn" id="mock-launch-btn"></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- CENTER BRIDGE -->
+          <div class="sync-bridge sync-bridge--conduit" id="sync-bridge" aria-hidden="true">
+            <svg class="conduit-svg" viewBox="0 0 92 180" fill="none" aria-hidden="true">
+              <path class="conduit-track" d="M 4 32 C 36 32, 36 90, 88 90" />
+              <path class="conduit-track" d="M 4 90 L 88 90" />
+              <path class="conduit-track" d="M 4 148 C 36 148, 36 90, 88 90" />
+              <path class="conduit-ambient conduit-ambient--1" d="M 4 32 C 36 32, 36 90, 88 90" />
+              <path class="conduit-ambient conduit-ambient--2" d="M 4 90 L 88 90" />
+              <path class="conduit-ambient conduit-ambient--3" d="M 4 148 C 36 148, 36 90, 88 90" />
+              <path class="conduit-beam conduit-beam--1" d="M 4 32 C 36 32, 36 90, 88 90" />
+              <path class="conduit-beam conduit-beam--2" d="M 4 90 L 88 90" />
+              <path class="conduit-beam conduit-beam--3" d="M 4 148 C 36 148, 36 90, 88 90" />
+              <circle class="conduit-node" cx="6" cy="32" r="3" />
+              <circle class="conduit-node" cx="6" cy="90" r="3" />
+              <circle class="conduit-node" cx="6" cy="148" r="3" />
+              <circle class="conduit-node" cx="86" cy="90" r="3.5" />
+            </svg>
+            <div class="conduit-pill-wrap">
+              <span class="sync-pill">
+                <span class="sync-pill-label" id="sync-bridge-label" data-i18n="ch1.bridge">点执行核查</span>
+                <span class="sync-arrow">→</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- RIGHT: LIVE WORKSPACE & PROTECTION STATUS -->
+          <div class="mock-window mock-window--client" id="mock-client-window" data-client-style="codex">
+            <div class="mock-titlebar mock-titlebar--session">
+              <div class="mock-titlebar-left">
+                <span class="mock-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <strong class="mock-win-name" data-i18n="ch1.rightTitle">工作区目录与保护状态实况</strong>
+              </div>
+              <span class="mock-win-note" id="mock-right-mode-tag"></span>
+            </div>
+
+            <div class="mock-pending-banner" id="mock-pending-banner" hidden>
+              <span id="mock-pending-text"></span>
+              <button type="button" class="mock-pending-btn" id="mock-pending-launch" data-i18n="ch1.pendingBtn">立即执行更新 →</button>
+            </div>
+
+            <div class="mock-client-header">
+              <div>
+                <strong class="mock-client-title" id="mock-client-title"></strong>
+                <span class="mock-client-sub" id="mock-client-sub"></span>
+              </div>
+              <span class="mock-sync-indicator" id="mock-status-pill">
+                <i class="live-dot" id="mock-status-dot" aria-hidden="true"></i>
+                <span id="mock-client-total"></span>
+              </span>
+            </div>
+
+            <div class="mock-client-body" aria-live="polite">
+              <div id="mock-banner-box"></div>
+
+              <div class="mock-cap-group">
+                <div class="mock-cap-head">
+                  <span id="mock-group1-heading"></span>
+                  <span class="mock-cap-count" id="mock-group1-count"></span>
+                </div>
+                <ul class="mock-cap-list" id="mock-group1-list"></ul>
+              </div>
+
+              <div class="mock-cap-group">
+                <div class="mock-cap-head">
+                  <span id="mock-group2-heading"></span>
+                  <span class="mock-cap-count" id="mock-group2-count"></span>
+                </div>
+                <ul class="mock-kv-list" id="mock-group2-kv"></ul>
+              </div>
+            </div>
+
+            <div class="mock-statusbar mock-statusbar--client">
+              <span class="mock-sync-foot">
+                <i class="live-dot" id="mock-foot-dot" aria-hidden="true"></i>
+                <span id="mock-client-foot"></span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <p class="editorial-footnote" data-i18n-html="ch1.footnote">
+          <strong>小提示：</strong>切一换上面三种动作并调调勾选，点执行就能亲眼看到零搬动、4.8 GB 依赖零拷贝额外 ≈ 0 MB、导出自动排杂物和未提交硬拦停哦。
+        </p>
+      </div>
+    </section>
+
+    <div class="chapter-divider" aria-hidden="true"><span class="chapter-divider-fleuron">❧</span></div>
+
+    <!-- ==================================================================
+         ACT II · 贰：想同款 AI 多账号并跑？再搭命路
+         ================================================================== -->
+    <section class="spread-scene" id="multi-open" aria-labelledby="multi-open-heading">
+      <div class="sheet">
+        <div class="act-header">
+          <div class="act-num-col">
+            <p class="folio-label" data-i18n="ch2.folio">第二章 · WORKTREES × PATH OF AI</p>
+            <p class="act-numeral" aria-hidden="true" data-i18n="ch2.num">贰</p>
+          </div>
+          <div class="act-title-col">
+            <h2 class="section-display" id="multi-open-heading" data-i18n-html="ch2.heading">
+              想同款 AI 多账号并跑？再搭命路。
+            </h2>
+            <p class="act-lead" data-i18n-html="ch2.lead">
+              单装时每个 Worktree 都能直接选本机默认身份一键拉起开工啦；如果还想同一款 AI 登两个不同账号分别改不同分支，顺手搭上 <a class="app-jump" href="../path-of-ai/">命途 ↗</a> 就把目录和账号一起隔开哦。
+            </p>
+          </div>
+        </div>
+
+        <div class="companion-stage" data-i18n-aria="ch2.stageAria" aria-label="单装默认身份拉起与配合命途多开身份拉起对比演示">
+          <div class="companion-bar">
+            <span class="folio-label" data-i18n="ch2.barLabel">一键拉起方式对比 · 切换看看「仅单装」与「配合 命途」</span>
+            <div class="companion-mode-tabs" role="tablist" data-i18n-aria="ch2.tabsAria" aria-label="切换拉起方式">
+              <button type="button" class="companion-mode-btn is-active" role="tab" aria-selected="true" data-companion-mode="solo" data-i18n="ch2.tabSolo">单装：默认身份拉起</button>
+              <button type="button" class="companion-mode-btn" role="tab" aria-selected="false" data-companion-mode="path" data-i18n="ch2.tabPath">配合「命途」：多开身份拉起</button>
+            </div>
+          </div>
+
+          <div class="companion-grid" id="companion-grid" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="chapter-divider" aria-hidden="true"><span class="chapter-divider-fleuron">❧</span></div>
+
+    <!-- ==================================================================
+         ACT III · 叁：自带忆庭，把经验留成本地文档
+         ================================================================== -->
+    <section class="spread-library" id="knowledge" aria-labelledby="knowledge-heading">
+      <div class="sheet">
+        <div class="act-header">
+          <div class="act-num-col">
+            <p class="folio-label" data-i18n="ch3.folio">第三章 · HISTORIAN &amp; THREE-LAYER MARKDOWN</p>
+            <p class="act-numeral" aria-hidden="true" data-i18n="ch3.num">叁</p>
+          </div>
+          <div class="act-title-col">
+            <h2 class="section-display" id="knowledge-heading" data-i18n-html="ch3.heading">
+              自带忆庭，把经验留成本地文档。
+            </h2>
+            <p class="act-lead" data-i18n="ch3.lead">
+              项目收尾副本清掉了，踩过的坑可舍不得忘呀——友AI之馆自带工作区知识库 · 忆庭与三层纯本地 Markdown，先拟草稿给你过目再落盘，经验永远留在自己电脑里。
+            </p>
+          </div>
+        </div>
+
+        <ol class="library-acts">
+          <!-- 01: 3-layer Open Markdown -->
+          <li class="library-row">
+            <div class="library-narrative">
+              <span class="row-num">01</span>
+              <h3 data-i18n="ch3.r1Title">三层开放本地 Markdown，不锁格式</h3>
+              <p data-i18n="ch3.r1Body">分成「工作区纪要」「仓库文档」「全局知识库」三层纯 .md 文件，任何编辑器都能直接改；回收临时副本后知识完好保留。</p>
+              <div class="channel-status-list">
+                <span class="channel-tag channel-tag--ready" data-i18n="ch3.chLocal">本机三层开放知识库 · 已就绪</span>
+                <span class="channel-tag channel-tag--dev" data-i18n="ch3.chTeam">团队共享知识库 · 筹备中</span>
+              </div>
+            </div>
+
+            <div class="library-specimen">
+              <div class="specimen-bar">
+                <span data-i18n="ch3.r1Bar">切换层级，看看本地开放 Markdown 条目</span>
+                <span class="specimen-hint" id="kb-layer-hint"></span>
+              </div>
+              <div class="habit-filters" data-slide-tabs role="tablist" data-i18n-aria="ch3.kbAria" aria-label="切换三层本地知识库">
+                <button type="button" class="habit-btn is-active" role="tab" aria-selected="true" data-kb-layer="workspace" data-i18n="ch3.tabWs">工作区纪要</button>
+                <button type="button" class="habit-btn" role="tab" aria-selected="false" data-kb-layer="repo" data-i18n="ch3.tabRepo">仓库文档</button>
+                <button type="button" class="habit-btn" role="tab" aria-selected="false" data-kb-layer="global" data-i18n="ch3.tabGlobal">全局知识库</button>
+              </div>
+              <ul class="habit-ledger" id="kb-ledger" aria-live="polite"></ul>
+              <div class="mock-statusbar">
+                <span id="kb-layer-foot"></span>
+              </div>
+            </div>
+          </li>
+
+          <!-- 02: Built-in Yiting 3-Step Review Flow -->
+          <li class="library-row">
+            <div class="library-narrative">
+              <span class="row-num">02</span>
+              <h3 data-i18n="ch3.r2Title">忆庭先拟草稿，你点头再落盘</h3>
+              <p data-i18n-html="ch3.r2Body">懒得翻几十份文档写复盘？单装就能唤出内置忆庭把工作区编号文档理成结构化草稿（也可搭 <a class="app-jump" href="../path-of-ai/">命途 ↗</a> 选专属忆庭身份），审完点头才落盘哦。</p>
+            </div>
+
+            <div class="library-specimen">
+              <div class="specimen-bar">
+                <span data-i18n="ch3.r2Bar">忆庭三步审阅 · 落盘权始终在你手里</span>
+                <span class="specimen-hint" data-i18n="ch3.r2Hint">只读梳理 → 拟定草稿 → 审阅落盘</span>
+              </div>
+              <ul class="usage-ledger" id="historian-ledger"></ul>
+              <div class="mock-statusbar">
+                <span id="historian-draft-status"></span>
+                <button type="button" class="market-act-btn" id="btn-approve-draft"></button>
+              </div>
+            </div>
+          </li>
+        </ol>
+
+        <!-- Solo vs Flagship Yiting Diff -->
+        <div class="historian-diff">
+          <div class="historian-diff-head">
+            <span class="folio-label" data-i18n="ch3.diffKicker">单装里的忆庭 vs 主应用「如AI所书」里的忆庭</span>
+            <span class="specimen-hint" data-i18n="ch3.diffHint">同一套本地开放知识库，自动化程度不同</span>
+          </div>
+          <div class="historian-diff-grid">
+            <div class="historian-diff-col historian-diff-col--solo">
+              <span class="historian-diff-tag" data-i18n="ch3.diffSoloTag">单装「友AI之馆」· 工作区知识库 · 忆庭</span>
+              <h3 data-i18n="ch3.diffSoloTitle">读工作区编号文档，阶段收尾手动唤出</h3>
+              <ul id="historian-diff-solo"></ul>
+            </div>
+            <div class="historian-diff-col">
+              <span class="historian-diff-tag historian-diff-tag--flagship" data-i18n="ch3.diffMainTag">主应用「如AI所书」· 多 AI 项目组忆庭</span>
+              <h3 data-i18n="ch3.diffMainTitle">直读群聊全过程 + 文档，支持定时自动沉淀</h3>
+              <ul id="historian-diff-main"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         INTERLUDE · SUNLIT TIPPED-IN LETTER CARD
+         ================================================================== -->
+    <section class="spread-interlude" aria-label="Core thesis">
+      <div class="sheet">
+        <div class="interlude-inner">
+          <svg class="interlude-botanical-bg" viewBox="0 0 320 210" fill="none" aria-hidden="true">
+            <path d="M312 198 C258 164, 212 126, 152 38" stroke="var(--bronze)" stroke-opacity="0.46" stroke-width="1.2" stroke-linecap="round" />
+            <path d="M266 164 C244 166, 228 158, 232 142 C248 144, 259 152, 266 164 Z" stroke="var(--bronze)" stroke-opacity="0.45" stroke-width="1" fill="var(--bronze)" fill-opacity="0.16" />
+            <path d="M238 140 C246 118, 262 110, 272 122 C262 132, 250 138, 238 140 Z" stroke="var(--bronze)" stroke-opacity="0.42" stroke-width="1" fill="var(--bronze)" fill-opacity="0.14" />
+            <path d="M206 108 C184 110, 170 100, 176 84 C192 88, 201 97, 206 108 Z" stroke="var(--bronze)" stroke-opacity="0.46" stroke-width="1" fill="var(--bronze)" fill-opacity="0.14" />
+            <path d="M182 78 C192 58, 208 52, 216 64 C205 72, 194 77, 182 78 Z" stroke="var(--bronze)" stroke-opacity="0.42" stroke-width="1" fill="var(--bronze)" fill-opacity="0.14" />
+            <g transform="translate(152 38)" stroke="var(--seal)" stroke-opacity="0.56" stroke-width="1">
+              <path d="M0 -12 C4 -7, 4 -2, 0 0 C-4 -2, -4 -7, 0 -12 Z" fill="var(--seal)" fill-opacity="0.1" />
+              <path d="M11 -3 C7 2, 2 2, 0 0 C2 -4, 7 -6, 11 -3 Z" fill="var(--seal)" fill-opacity="0.1" />
+              <path d="M7 10 C2 8, 0 4, 0 0 C4 1, 8 5, 7 10 Z" fill="var(--seal)" fill-opacity="0.1" />
+              <path d="M-7 10 C-8 5, -4 1, 0 0 C0 4, -2 8, -7 10 Z" fill="var(--seal)" fill-opacity="0.1" />
+              <path d="M-11 -3 C-7 -6, -2 -4, 0 0 C-2 2, -7 2, -11 -3 Z" fill="var(--seal)" fill-opacity="0.1" />
+              <circle cx="0" cy="0" r="2" fill="var(--seal)" fill-opacity="0.55" stroke="none" />
+            </g>
+          </svg>
+          <span class="interlude-wax-seal" aria-hidden="true">馆</span>
+          <blockquote class="interlude-quote">
+            <p data-i18n="interlude.line1">「原仓库安安静静待在原地，分身轻装开工呀。」</p>
+            <p data-i18n="interlude.line2">零拷贝省下几十 G，导出干净、清理不误删、复盘长留本地开放文档。</p>
+          </blockquote>
+          <p class="interlude-note">❧ IN-PLACE GIT REPOS · OS COPY-ON-WRITE · ONE-CLICK LAUNCH · OPEN MARKDOWN ❧</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         REAL STANDALONE WINDOW EXHIBITION
+         ================================================================== -->
+    <section class="spread-showcase" id="showcase" aria-labelledby="showcase-heading">
+      <div class="sheet">
+        <div class="showcase-head">
+          <div>
+            <p class="folio-label" data-i18n="showcase.folio">真实窗口 · ACTUAL STANDALONE WINDOW</p>
+            <h2 class="section-display" id="showcase-heading" data-i18n-html="showcase.heading">
+              真实窗口长这样。
+            </h2>
+          </div>
+          <p class="showcase-lead" data-i18n="showcase.lead">
+            单装这一个小窗就行，不搬动原仓库也不改写 AI 历史路径。右边三枚书签正好对应前三章，点图可以放大细看哦。
+          </p>
+        </div>
+
+        <div class="showcase-stage">
+          <figure class="showcase-mount">
+            <div class="showcase-mat">
+              <div class="showcase-stage-frame">
+                <button type="button" class="showcase-zoom-trigger" id="showcase-zoom-trigger" data-i18n-aria="showcase.zoomAria" aria-label="点击放大查看 友AI之馆 独立窗口高清实景">
+                  <img src="../assets/showcase/library-standalone-day.webp" data-i18n-alt="showcase.imgAlt" alt="友AI之馆 日间羊皮纸独立窗口真实界面" width="1280" height="820">
+                </button>
+                <button type="button" class="hotspot-pin is-active" data-hotspot="1" style="left: 14%; top: 20%;" data-i18n-aria="showcase.pin1Aria" aria-label="位置 1">①</button>
+                <button type="button" class="hotspot-pin" data-hotspot="2" style="left: 58%; top: 38%;" data-i18n-aria="showcase.pin2Aria" aria-label="位置 2">②</button>
+                <button type="button" class="hotspot-pin" data-hotspot="3" style="left: 77%; top: 66%;" data-i18n-aria="showcase.pin3Aria" aria-label="位置 3">③</button>
+              </div>
+            </div>
+            <figcaption class="showcase-caption">
+              <span data-i18n="showcase.caption">友AI之馆独立窗口实景 · 当前选中「独立多仓研发工作区」</span>
+              <button type="button" class="rule-btn" id="showcase-zoom-btn" data-i18n="showcase.zoomBtn">放大细看</button>
+            </figcaption>
+          </figure>
+
+          <aside class="showcase-notes" data-i18n-aria="showcase.notesAria" aria-label="真实界面三条导览注脚">
+            <div class="showcase-notes-head">
+              <span data-i18n="showcase.notesLeft">书签导览</span>
+              <span data-i18n="showcase.notesRight">悬停或点印记联动</span>
+            </div>
+            <ol class="callout-list">
+              <li class="is-active" data-callout="1">
+                <span class="callout-num">①</span>
+                <div>
+                  <h3 data-i18n="showcase.c1Title">顶栏四大分区与工作区列表（第三章）</h3>
+                  <p data-i18n="showcase.c1Body">清晰切分工作区、分支副本、导出清理与知识库·忆庭，单装直接收纳多仓。</p>
+                </div>
+              </li>
+              <li data-callout="2">
+                <span class="callout-num">②</span>
+                <div>
+                  <h3 data-i18n="showcase.c2Title">自动零拷贝与安全导出过滤（第一章）</h3>
+                  <p data-i18n="showcase.c2Body">默认走系统级写时复制省盘，导出自动剥离私密目录与外部软链。</p>
+                </div>
+              </li>
+              <li data-callout="3">
+                <span class="callout-num">③</span>
+                <div>
+                  <h3 data-i18n="showcase.c3Title">原位仓库与一键拉起开工（第一、二章）</h3>
+                  <p data-i18n-html="showcase.c3Body">原仓不动、一键拉出 Worktree 并拉起默认身份；想多账号并跑随时搭 <a class="app-jump" href="../path-of-ai/">命途 ↗</a>。</p>
+                </div>
+              </li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         ONE MORE THING · Flagship Main App Spotlight
+         ================================================================== -->
+    <section class="spread-omt" aria-label="One More Thing">
+      <div class="sheet">
+        <aside class="omt-card" id="one-more-thing" data-i18n-aria="ch3.omtAria" aria-label="One more thing：Hikoo 主应用如AI所书介绍与全系快捷入口">
+          <div>
+            <div class="omt-kicker-row">
+              <span class="omt-badge" data-i18n="ch3.omtBadge">ONE MORE THING</span>
+              <span class="omt-subkicker" data-i18n="ch3.omtSubkicker">Hikoo 主应用 · 如AI所书 · AS AI HAS WRITTEN</span>
+            </div>
+            <h3 class="omt-title" data-i18n="ch3.omtTitle">多 AI 组队直连工作区？直接上「如AI所书」。</h3>
+            <p class="omt-body" data-i18n="ch3.omtBody">
+              想让多 AI 团队住进工作区、各自守一条分支讨论协作，连群聊过程都由忆庭定时自动沉淀？翻开五合一主应用「如AI所书」，还有专属秘书在 9 个外部渠道随时回报哦。
+            </p>
+          </div>
+
+          <div class="omt-side">
+            <ul class="omt-points">
+              <li data-i18n="ch3.omtP1">工作区直连多 AI 项目组，成员各占分支零踩踏</li>
+              <li data-i18n="ch3.omtP2">忆庭自动沉淀群聊 + 编号文档，不用手工整理</li>
+              <li data-i18n="ch3.omtP3">专属个人秘书 + 9 个外部渠道随时直连</li>
+            </ul>
+            <div class="omt-actions">
+              <a class="ink-action" href="../as-ai-has-written/" data-i18n="ch3.omtCta">前往 如AI所书（主应用）→</a>
+            </div>
+          </div>
+
+          <div class="omt-suite-links">
+            <span data-i18n="ch3.omtSuiteLabel">或按需单独看看其他工具：</span>
+            <a class="omt-suite-chip" href="../hand-of-ai/" data-i18n="ch3.omtLinkHand">AI之手 · 插件包按需带入 ↗</a>
+            <a class="omt-suite-chip" href="../gate-of-ai/" data-i18n="ch3.omtLinkGate">万径通 · 模型网关 ↗</a>
+            <a class="omt-suite-chip" href="../path-of-ai/" data-i18n="ch3.omtLinkPath">命途 · 身份与多开 ↗</a>
+            <a class="omt-suite-chip" href="../echoes-of-ai/" data-i18n="ch3.omtLinkEcho">AI的回响 · 外部对话秒搜 ↗</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         FINALE · 尾章：渐进式上手（三步就好）
+         ================================================================== -->
+    <section class="spread-start" id="start" aria-labelledby="start-heading">
+      <div class="sheet">
+        <div class="colophon-rule" aria-hidden="true"></div>
+
+        <div class="start-head">
+          <div>
+            <p class="folio-label" data-i18n="finale.folio">尾章 · 渐进式上手</p>
+            <h2 class="section-display" id="start-heading" data-i18n="finale.heading">渐进式上手，三步就好。</h2>
+          </div>
+          <p class="start-head-note" data-i18n-html="finale.note">
+            原仓库分毫不动——先登记进工作区、需要并行时再零拷贝分身。多账号并跑搭 <a class="app-jump" href="../path-of-ai/">命途 ↗</a>，多 AI 组队看 <a class="app-jump" href="../as-ai-has-written/">如AI所书 ↗</a>。
+          </p>
+        </div>
+
+        <ol class="steps-grid">
+          <li>
+            <span class="step-num">01</span>
+            <h3 data-i18n="finale.s1Title">装上应用，原位登记现有仓库</h3>
+            <p data-i18n="finale.s1Body">把电脑里已有的 Git 仓库原位登进工作区，原有目录一毫不动，零拷贝与安全导出规则自动开启哦。</p>
+            <figure class="step-figure">
+              
+              <div class="step-shot-slot">
+                <div class="step-shot-bar">
+                  <span class="step-shot-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="step-shot-badge" data-i18n="finale.shotBadge">操作流程 · STEP</span>
+                </div>
+                <div class="step-shot-flow" data-i18n="finale.s1Flow">新建工作区 → 原位登记 Git 仓库 → 自动启用零拷贝护栏</div>
+                <figcaption class="step-shot-desc" data-i18n="finale.s1Shot">界面指引：「工作区」页原位登记一个或多个本地 Git 仓库，底栏提示原仓库不动、自动零拷贝已就绪。</figcaption>
+              </div>
+            </figure>
+          </li>
+          <li>
+            <span class="step-num">02</span>
+            <h3 data-i18n="finale.s2Title">零拷贝拉副本，选身份一键开工</h3>
+            <p data-i18n="finale.s2Body">按需求秒开平行 Worktree，大依赖几乎不额外占盘；选本机默认身份（或命路自定义身份）一键拉起终端或桌面端。</p>
+            <figure class="step-figure">
+              
+              <div class="step-shot-slot">
+                <div class="step-shot-bar">
+                  <span class="step-shot-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="step-shot-badge" data-i18n="finale.shotBadge">操作流程 · STEP</span>
+                </div>
+                <div class="step-shot-flow" data-i18n="finale.s2Flow">新建平行 Worktree（额外 ≈ 0 MB） → 选身份一键拉起</div>
+                <figcaption class="step-shot-desc" data-i18n="finale.s2Shot">界面指引：「分支与副本」页拉出新分支副本，点击右侧一键拉起按钮选择任意已绑定的本地 Harness 开工。</figcaption>
+              </div>
+            </figure>
+          </li>
+          <li>
+            <span class="step-num">03</span>
+            <h3 data-i18n="finale.s3Title">干净导出、忆庭沉淀，核查再清理</h3>
+            <p data-i18n="finale.s3Body">收尾一键导出无杂物成品，让忆庭把复盘落盘到本地 Markdown；清理前自动核查零未提交改动，放心腾空间。</p>
+            <figure class="step-figure">
+              
+              <div class="step-shot-slot">
+                <div class="step-shot-bar">
+                  <span class="step-shot-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="step-shot-badge" data-i18n="finale.shotBadge">操作流程 · STEP</span>
+                </div>
+                <div class="step-shot-flow" data-i18n="finale.s3Flow">安全导出成品 → 忆庭沉淀 Markdown → 体检通过后回收副本</div>
+                <figcaption class="step-shot-desc" data-i18n="finale.s3Shot">界面指引：「导出与清理」和「知识库 · 忆庭」页完成排杂导出、草稿审阅落盘与安全清理体检。</figcaption>
+              </div>
+            </figure>
+          </li>
+        </ol>
+
+        <div class="colophon-cta">
+          <div class="colophon-brand">
+            <span class="seal-mark seal-mark--lg" aria-hidden="true">馆</span>
+            <div>
+              <strong class="colophon-title" data-i18n="finale.brand">友AI之馆 · Library of AI</strong>
+              <p class="colophon-tagline" data-i18n="finale.tagline">原仓库不动、零拷贝分身，多分支并行不乱盘。</p>
+            </div>
+          </div>
+
+          <div class="colophon-actions">
+            <a class="ink-action" href="../download/#sub-workspace" data-i18n="finale.ctaDownload">前往下载页获取安装包 →</a>
+            <button type="button" class="rule-link" id="btn-get-started" aria-expanded="false" aria-controls="launch-tip" data-i18n="finale.cta">
+              带走 友AI之馆
+            </button>
+            <a class="rule-link" href="../as-ai-has-written/" data-i18n="finale.mainApp">直接看主应用「如AI所书」→</a>
+            <a class="rule-link" href="../" data-i18n="finale.back">浏览Hikoo 全系</a>
+          </div>
+        </div>
+
+        <div class="launch-tip" id="launch-tip" hidden>
+          <p data-i18n-html="finale.tip">
+            <strong>渐进式接入，单装即用哦：</strong>直接原位纳管本地 Git 仓库，绝不改写任何 AI 原生聊天历史；需要不同订阅号多开并行再搭 <a class="app-jump" href="../path-of-ai/">命途 ↗</a>，想多 AI 团队协作看 <a class="app-jump" href="../as-ai-has-written/">如AI所书 ↗</a> 就好啦。
+          </p>
+          <button type="button" class="rule-btn" id="btn-close-tip" data-i18n="finale.close">收起</button>
+        </div>
+
+        </div>
+    </section>
+  </main>
+
+  <!-- Archival Full-Resolution Lightbox -->
+  <div class="lightbox" id="showcase-lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="lightbox-backdrop" data-close-lightbox></div>
+    <div class="lightbox-dialog">
+      <div class="lightbox-bar">
+        <span class="lightbox-title" id="lightbox-title" data-i18n="showcase.lbTitle">友AI之馆 · 独立小窗高清实景</span>
+        <button type="button" class="rule-btn" id="btn-close-lightbox" data-i18n="showcase.lbClose">合上 (ESC)</button>
+      </div>
+      <div class="lightbox-body">
+        <img src="../assets/showcase/library-standalone-day.webp" data-i18n-alt="showcase.imgAlt" alt="友AI之馆 日间独立窗口高清实景放大视图" width="1280" height="820">
+      </div>
+      <p class="lightbox-caption" data-i18n="showcase.lbCap">
+        ① 顶栏四大分区与工作区列表　·　② 自动零拷贝与安全导出排除规则　·　③ 原位 Git 仓库与一键建副本
+      </p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-link" href="../" aria-label="Hikoo">
+            <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <rect width="32" height="32" rx="7" fill="var(--ink-primary)"/>
+              <rect x="3.5" y="3.5" width="25" height="25" rx="4.5" stroke="var(--ink-inverse)" stroke-opacity="0.24" stroke-width="1"/>
+              <path d="M9.5 8.5V23.5M22.5 8.5V23.5M9.5 16H22.5" stroke="var(--ink-inverse)" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="22.5" cy="9.5" r="2.2" fill="var(--accent)"/>
+            </svg>
+            <span class="brand-name">Hikoo</span>
+          </a>
+          <p class="footer-tagline" data-i18n="footer_tagline">本地优先的多 Agent 协作桌面工作台。开放格式 ~/.hikoo，开源透明。</p>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title" data-i18n="footer_col_product">产品分册与下载</h3>
+          <ul class="footer-links">
+            <li><a href="../" data-i18n="footer_link_home">全系总览</a></li>
+            <li><a href="../as-ai-has-written/" data-i18n="footer_link_main_app">如AI所书（主应用）</a></li>
+            <li><a href="../download/" data-i18n="footer_link_download">六应用下载页</a></li>
+            <li><a href="https://github.com/hikoohq/hikoo/releases" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_releases">GitHub Releases</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title" data-i18n="footer_col_ecosystem">生态与平台</h3>
+          <ul class="footer-links">
+            <li><a href="../eval/" data-i18n="footer_link_eval_page">情景评测理念</a></li>
+            <li><a href="https://hikoohq.com/market" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_market">平台市场 (Market)</a></li>
+            <li><a href="https://hikoohq.com/eval" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_eval">评测大厅 (Eval)</a></li>
+            <li><a href="https://github.com/hikoohq/hikoo#repository-architecture" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_arch">八仓开源架构</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title" data-i18n="footer_col_community">社区与源码</h3>
+          <ul class="footer-links">
+            <li><a href="https://github.com/hikoohq/hikoo" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_repo">GitHub 主仓库</a></li>
+            <li><a href="https://github.com/hikoohq/hikoo/issues" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_issues">开源问题反馈</a></li>
+            <li><a href="https://github.com/hikoohq/hikoo/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_contributing">贡献指南</a></li>
+            <li><a href="https://github.com/hikoohq/hikoo/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_security">安全政策</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© Hikoo</span>
+        <span data-i18n="footer_legal_note">各组件正式许可条款以对应 GitHub 仓库根目录 LICENSE / NOTICE / LICENSING.md / PRIVACY.md 为准。</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../assets/scripts/site-chrome.js"></script>
+  <script type="module" src="../assets/scripts/motion.js"></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

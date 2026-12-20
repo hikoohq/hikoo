@@ -1,0 +1,2089 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>命途 · Path of AI — 同款 AI 拆出多个独立身份，多开不顶号</title>
+  <meta name="description" content="独立轻量工具 命途：把电脑上各类支持的本地 Harness（如 Claude Code、Codex、OpenCode 等）拆出多个独立身份，在隔离终端里多开并行互不顶号，并配专属隔离浏览器完成防串号 OAuth 网页登录与网页端访问；可按需选搭万径通 或 AI之手。">
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+  <script src="../assets/scripts/theme-init.js"></script>
+  <link rel="stylesheet" href="../assets/styles/tokens.css">
+  <link rel="stylesheet" href="../assets/styles/main.css">
+  <link rel="stylesheet" href="../assets/styles/monograph.css">
+  <style>
+
+    /* =====================================================================
+       Path of AI · Page-Specific Parchment Craft
+       Multi-Open Plate + Parallel Rooms + Pairing Switch Board + Architecture Map
+       ===================================================================== */
+    .multi-plate {
+      width: 100%;
+      min-width: 0;
+      flex: 1 1 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--rule-mid);
+      border-top: 2.5px solid transparent;
+      background:
+        linear-gradient(var(--paper-vellum), var(--paper-vellum)) padding-box,
+        var(--accent-thread) border-box;
+      box-shadow: var(--vellum-shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .motion-ready .multi-plate {
+      animation: plateUnfoldIn 740ms var(--ease-expo) 260ms both;
+    }
+
+    .multi-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      padding: 12px 16px;
+      background: linear-gradient(90deg, var(--surface-track) 0%, var(--surface-track) 100%);
+      border-bottom: 1px solid var(--gold-soft);
+    }
+
+    .multi-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .multi-btn {
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.3;
+      border: 1px solid var(--rule-mid);
+      background: var(--surface-pill);
+      color: var(--ink);
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 140ms var(--ease-expo);
+    }
+
+    .multi-btn:hover {
+      border-color: var(--seal);
+      color: var(--seal);
+    }
+
+    .multi-btn:active {
+      transform: scale(0.96);
+    }
+
+    .multi-btn--primary {
+      background: var(--ink-cta-bg);
+      border-color: rgba(153, 109, 56, 0.36);
+      color: var(--seal-on);
+    }
+
+    .multi-btn--primary:hover {
+      background: var(--ink-cta-hover);
+      border-color: transparent;
+      color: var(--seal-on);
+    }
+
+    .multi-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 106px;
+      align-items: stretch;
+    }
+
+    .multi-stage {
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .multi-cards {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .multi-card {
+      position: relative;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--paper-linen);
+      border: 1px solid var(--rule-mid);
+      border-left: 3px solid var(--jade);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      transition:
+        border-color 220ms ease,
+        background-color 220ms ease,
+        box-shadow 240ms var(--ease-expo),
+        transform 220ms var(--ease-expo);
+    }
+
+    .multi-card:hover {
+      border-color: var(--seal-border);
+    }
+
+    .multi-card.is-focused {
+      border-color: var(--jade-border);
+      border-left-color: var(--jade);
+      background: var(--surface-pill);
+      box-shadow: 0 0 0 3px var(--jade-soft);
+    }
+
+    .multi-card.is-pulsing {
+      animation: cardWake 500ms var(--ease-expo);
+    }
+
+    @keyframes cardWake {
+      0% { transform: scale(0.985); }
+      45% { transform: translateX(4px) scale(1.005); }
+      100% { transform: translateX(0) scale(1); }
+    }
+
+    .multi-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .multi-id {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .multi-idx {
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1px solid var(--seal-border);
+      color: var(--seal);
+      background: var(--seal-soft);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 10.5px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .multi-name {
+      font-family: var(--font-serif);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .multi-harness {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 1px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--rule-mid);
+      background: var(--paper-vellum);
+      color: var(--ink-2);
+      white-space: nowrap;
+    }
+
+    .multi-state {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--jade-border);
+      background: var(--jade-soft);
+      color: var(--jade);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .multi-state i {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--jade);
+      display: inline-block;
+    }
+
+    .multi-facets {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .multi-facet {
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: var(--paper-vellum);
+      border: 1px solid var(--rule-mid);
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+      transition: opacity 220ms ease, border-color 220ms ease, background-color 220ms ease, transform 220ms var(--ease-expo);
+    }
+
+    .multi-facet-k {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.03em;
+      color: var(--ink-3);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .multi-facet-v {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.38;
+    }
+
+    .multi-lens-rail {
+      border-left: 1px solid var(--rule-mid);
+      background: var(--surface-tint);
+      display: flex;
+      flex-direction: column;
+      padding: 10px 0;
+      gap: 4px;
+    }
+
+    .multi-lens-label {
+      padding: 0 6px 6px;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--bronze);
+      text-align: center;
+      border-bottom: 1px dashed var(--rule-mid);
+      margin-bottom: 4px;
+    }
+
+    .multi-lens-tab {
+      position: relative;
+      padding: 9px 6px;
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-2);
+      border-left: 2.5px solid transparent;
+      margin-left: -1px;
+      transition: color 180ms ease, background-color 180ms ease, border-left-color 200ms ease, font-weight 180ms ease;
+    }
+
+    .multi-lens-tab:hover {
+      color: var(--seal);
+      background: var(--seal-soft);
+    }
+
+    .multi-lens-tab.is-active {
+      color: var(--seal);
+      font-weight: 700;
+      background: var(--paper-vellum);
+      border-left-color: var(--seal);
+    }
+
+    .multi-facet[data-facet="standalone"] {
+      border-color: var(--jade-border);
+      background: var(--surface-pill);
+    }
+
+    .multi-facet[data-facet="standalone"] .multi-facet-k {
+      color: var(--jade);
+      font-weight: 600;
+    }
+
+    .multi-plate[data-lens="standalone"] .multi-facet[data-facet="standalone"] {
+      border-color: var(--jade);
+      background: var(--jade-soft);
+      box-shadow: 0 0 0 1px var(--jade-soft);
+      transform: translateY(-1px);
+    }
+
+    .multi-plate[data-lens="standalone"] .multi-facet[data-facet="standalone"] .multi-facet-v {
+      color: var(--jade);
+    }
+
+    .multi-plate[data-lens="standalone"] .multi-facet:not([data-facet="standalone"]) {
+      opacity: 0.34;
+      border-style: dashed;
+    }
+
+    .multi-plate[data-lens="gateway"] .multi-facet[data-facet="gateway"],
+    .multi-plate[data-lens="hand"] .multi-facet[data-facet="hand"] {
+      border-color: var(--seal);
+      background: var(--seal-soft);
+      transform: translateY(-1px);
+    }
+
+    .multi-plate[data-lens="gateway"] .multi-facet[data-facet="gateway"] .multi-facet-v,
+    .multi-plate[data-lens="hand"] .multi-facet[data-facet="hand"] .multi-facet-v {
+      color: var(--seal);
+    }
+
+    .multi-plate[data-lens="gateway"] .multi-facet[data-facet="hand"],
+    .multi-plate[data-lens="hand"] .multi-facet[data-facet="gateway"] {
+      opacity: 0.34;
+      border-style: dashed;
+    }
+
+    .multi-narration {
+      padding: 10px 16px 12px;
+      border-top: 1px solid var(--gold-soft);
+      background: var(--surface-track);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .multi-log {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--ink);
+      min-height: 36px;
+    }
+
+    .multi-foot-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 12px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--rule-mid);
+      font-size: 11px;
+      color: var(--ink-3);
+    }
+
+    .multi-summary-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--jade);
+      font-weight: 600;
+    }
+
+    /* Act I · Parallel Running Rooms Stack */
+    .parallel-stack {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .parallel-room {
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--paper-vellum);
+      border: 1px solid var(--rule-mid);
+      border-left: 3px solid var(--jade);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 220ms ease, background-color 220ms ease, transform 240ms var(--ease-expo);
+    }
+
+    .parallel-room.is-browser {
+      border-left-color: var(--bronze);
+      border-style: dashed;
+      border-left-style: solid;
+      background: var(--surface-track);
+    }
+    .parallel-room.is-native { border-left-color: var(--slate); }
+
+    .parallel-room.is-fresh {
+      background: var(--surface-pill);
+      border-color: var(--jade-border);
+      animation: blurSwapIn 360ms var(--ease-expo) both;
+    }
+
+    .parallel-room.is-browser.is-fresh {
+      background: var(--surface-pill);
+      border-color: rgba(153, 109, 56, 0.48);
+    }
+
+    .mock-launch-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 10px;
+    }
+
+    .companion-browser-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px dashed rgba(153, 109, 56, 0.5);
+      background: var(--surface-pill);
+      color: var(--ink-2);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.3;
+      white-space: nowrap;
+      transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease, transform 140ms var(--ease-out);
+    }
+
+    .companion-browser-btn:hover {
+      border-style: solid;
+      border-color: var(--bronze);
+      background: var(--surface-track);
+      color: var(--ink);
+    }
+
+    .companion-browser-btn:active {
+      transform: scale(0.97);
+    }
+
+    .parallel-room-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .parallel-room-id {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .parallel-room-title {
+      font-family: var(--font-serif);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .parallel-mode-pill {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 1px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--jade-border);
+      background: var(--jade-soft);
+      color: var(--jade);
+      white-space: nowrap;
+    }
+
+    .parallel-room.is-browser .parallel-mode-pill {
+      border-color: rgba(153, 109, 56, 0.42);
+      background: rgba(186, 142, 80, 0.12);
+      color: var(--bronze);
+    }
+
+    .parallel-close-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--rule-mid);
+      color: var(--ink-3);
+      background: var(--paper-linen);
+      transition: border-color 150ms ease, color 150ms ease;
+      flex-shrink: 0;
+    }
+
+    .parallel-close-btn:hover {
+      border-color: var(--seal);
+      color: var(--seal);
+    }
+
+    .parallel-room-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px 10px;
+      font-size: 11.5px;
+      color: var(--ink-2);
+      line-height: 1.45;
+    }
+
+    .parallel-room-meta strong { color: var(--ink); font-weight: 600; }
+
+    .parallel-room-boundary {
+      font-size: 11.5px;
+      color: var(--ink-3);
+      padding-top: 5px;
+      border-top: 1px dashed var(--rule-mid);
+      line-height: 1.5;
+    }
+
+    .parallel-empty {
+      padding: 26px 18px;
+      text-align: center;
+      border-radius: 10px;
+      border: 1px dashed var(--rule-mid);
+      color: var(--ink-3);
+      font-size: 13px;
+      background: var(--surface-tint);
+    }
+
+    .parallel-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 10px;
+      margin-bottom: 10px;
+    }
+
+    .parallel-reset-link {
+      font-size: 11.5px;
+      color: var(--bronze);
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(153, 109, 56, 0.35);
+      background: var(--surface-pill);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 150ms ease, border-color 150ms ease;
+    }
+
+    .parallel-reset-link:hover {
+      color: var(--seal);
+      border-color: var(--seal);
+    }
+
+    .standalone-note-box {
+      margin-top: 12px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: var(--surface-track);
+      border: 1px solid var(--rule-mid);
+      border-left: 3px solid var(--bronze);
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--ink-2);
+    }
+
+    .standalone-note-box strong { color: var(--ink); }
+
+    /* Act II · Optional-Pairing Switch Board */
+    .synergy-board {
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--paper-vellum);
+      border: 1px solid var(--rule-mid);
+      box-shadow: var(--vellum-shadow);
+      margin-bottom: 28px;
+    }
+
+    .combo-builder-bar {
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--gold-soft);
+      background: linear-gradient(90deg, var(--surface-track) 0%, var(--surface-track) 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .combo-builder-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 14px;
+    }
+
+    .combo-state-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--jade-border);
+      background: var(--jade-soft);
+      color: var(--jade);
+    }
+
+    .combo-switches {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      gap: 10px;
+    }
+
+    .combo-base-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 15px;
+      border-radius: 12px;
+      background: var(--ink-cta-bg);
+      color: var(--seal-on);
+      border: 1px solid rgba(153, 109, 56, 0.34);
+      flex: 1 1 210px;
+    }
+
+    .combo-base-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      display: inline-grid;
+      place-items: center;
+      background: var(--jade);
+      color: var(--seal-on);
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .combo-base-chip span {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .combo-base-chip strong {
+      font-family: var(--font-serif);
+      font-size: 14px;
+      line-height: 1.3;
+    }
+
+    .combo-base-chip small {
+      font-size: 11.5px;
+      color: var(--surface-pill);
+      line-height: 1.35;
+    }
+
+    .combo-connector {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--bronze);
+      padding: 0 2px;
+      white-space: nowrap;
+    }
+
+    .combo-toggle {
+      flex: 1 1 230px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 15px;
+      border-radius: 12px;
+      text-align: left;
+      background: var(--paper-vellum);
+      border: 1px dashed var(--rule-mid);
+      color: var(--ink-2);
+      transition: border-color 180ms ease, background-color 180ms ease, box-shadow 200ms var(--ease-expo), color 180ms ease;
+    }
+
+    .combo-toggle:hover {
+      border-color: var(--seal);
+      color: var(--ink);
+    }
+
+    .combo-toggle.is-on {
+      border-style: solid;
+      border-color: var(--seal);
+      background: var(--seal-soft);
+      color: var(--ink);
+      box-shadow: 0 0 0 2px var(--seal-soft);
+    }
+
+    .combo-toggle-box {
+      width: 19px;
+      height: 19px;
+      border-radius: 6px;
+      border: 1.5px solid var(--rule-mid);
+      background: var(--paper-linen);
+      display: inline-grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: transparent;
+      flex-shrink: 0;
+      transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+    }
+
+    .combo-toggle.is-on .combo-toggle-box {
+      background: var(--seal);
+      border-color: var(--seal);
+      color: var(--seal-on);
+    }
+
+    .combo-toggle-text {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+
+    .combo-toggle-text strong {
+      font-family: var(--font-serif);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .combo-toggle-text small {
+      font-size: 11.5px;
+      color: var(--ink-3);
+      line-height: 1.35;
+    }
+
+    .combo-toggle.is-on .combo-toggle-text small { color: var(--ink-2); }
+
+    .synergy-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+      align-items: stretch;
+    }
+
+    .synergy-col {
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .synergy-col--left { border-right: 1px solid var(--gold-soft); }
+
+    .synergy-col-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .synergy-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .synergy-list li {
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--paper-linen);
+      border: 1px solid var(--rule-mid);
+      border-left: 3px solid var(--jade);
+      font-size: 13px;
+      line-height: 1.62;
+      color: var(--ink-2);
+      transition: opacity 220ms ease, border-color 220ms ease, background-color 220ms ease;
+    }
+
+    .synergy-list li.is-always {
+      background: var(--surface-pill);
+      border-color: var(--jade-border);
+      border-left-color: var(--jade);
+    }
+
+    .synergy-list li.is-addon-on {
+      background: var(--paper-vellum);
+      border-color: var(--seal-border);
+      border-left-color: var(--seal);
+    }
+
+    .synergy-list li.is-addon-off {
+      opacity: 0.62;
+      border-style: dashed;
+      border-left-style: solid;
+      border-left-color: var(--rule-mid);
+      background: var(--surface-tint);
+    }
+
+    .synergy-cap-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 10px;
+      margin-bottom: 4px;
+    }
+
+    .synergy-cap-head strong { color: var(--ink); font-size: 13.5px; }
+
+    .synergy-cap-pill {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--jade-border);
+      background: var(--jade-soft);
+      color: var(--jade);
+      white-space: nowrap;
+    }
+
+    .synergy-list li.is-addon-on .synergy-cap-pill {
+      border-color: var(--seal-border);
+      background: var(--seal-soft);
+      color: var(--seal);
+    }
+
+    .synergy-list li.is-addon-off .synergy-cap-pill {
+      border-color: var(--rule-mid);
+      background: var(--paper-vellum);
+      color: var(--ink-3);
+    }
+
+    .synergy-list li.is-limit {
+      border-left-color: var(--seal);
+      background: var(--seal-soft);
+    }
+
+    .synergy-list li.is-limit strong { display: block; color: var(--seal); margin-bottom: 2px; }
+
+    .synergy-list li.is-insight {
+      border-left-color: var(--bronze);
+      background: rgba(153, 109, 56, 0.065);
+    }
+
+    .synergy-list li.is-insight strong { display: block; color: var(--ink); margin-bottom: 2px; }
+
+    .synergy-preview-cards {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .synergy-preview-card {
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--paper-linen);
+      border: 1px solid var(--rule-mid);
+      border-left: 3px solid var(--jade);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .synergy-preview-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .synergy-preview-top strong {
+      font-family: var(--font-serif);
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+
+    .synergy-preview-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .synergy-mini-tag {
+      font-size: 11px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--rule-mid);
+      background: var(--paper-vellum);
+      color: var(--ink-2);
+    }
+
+    .synergy-mini-tag--base {
+      border-color: var(--jade-border);
+      background: var(--jade-soft);
+      color: var(--jade);
+      font-weight: 600;
+    }
+
+    .synergy-mini-tag--addon {
+      border-color: var(--seal-border);
+      background: var(--seal-soft);
+      color: var(--seal);
+      font-weight: 600;
+    }
+
+    .synergy-mini-tag--muted {
+      border-style: dashed;
+      color: var(--ink-3);
+    }
+
+    .synergy-actions {
+      margin-top: auto;
+      padding-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .synergy-cap-jump {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--seal);
+      border-bottom: 1px solid var(--seal-border);
+      padding-bottom: 1px;
+      transition: border-color 150ms ease, color 150ms ease;
+    }
+
+    .synergy-cap-jump:hover { color: var(--ink); border-bottom-color: var(--ink); }
+
+    /* Architecture Card & Mix Ledger */
+    .mapping-card {
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--paper-vellum);
+      border: 1px solid var(--rule-mid);
+      box-shadow: var(--vellum-shadow);
+      margin-bottom: 24px;
+    }
+
+    .mapping-head {
+      padding: 13px 22px;
+      background: linear-gradient(90deg, var(--surface-track) 0%, var(--surface-track) 100%);
+      border-bottom: 1px solid var(--gold-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
+
+    .mapping-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    }
+
+    .mapping-side {
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mapping-side--before {
+      border-right: 1px solid var(--gold-soft);
+      background: var(--surface-tint);
+    }
+
+    .mapping-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--ink-3);
+      text-transform: uppercase;
+    }
+
+    .mapping-tag--accent { color: var(--seal); font-weight: 600; }
+
+    .mapping-side h3 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 17px;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    .mapping-side p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.68;
+      color: var(--ink-2);
+    }
+
+    .mapping-nodes {
+      list-style: none;
+      margin: 4px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mapping-node {
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--paper-vellum);
+      border: 1px solid var(--rule-mid);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px 10px;
+      font-size: 12.5px;
+    }
+
+    .mapping-node strong { color: var(--ink); }
+    .mapping-node span { font-size: 11.5px; color: var(--ink-3); }
+
+    .mapping-node--branch {
+      border-left: 3px solid var(--jade);
+      background: var(--surface-pill);
+    }
+
+    .mapping-node--default {
+      border-left: 3px solid var(--rule-mid);
+      background: var(--paper-linen);
+    }
+
+    .mix-ledger {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .mix-col {
+      padding: 20px 24px;
+      border-radius: 14px;
+      background: var(--paper-vellum);
+      border: 1px solid var(--rule-mid);
+      box-shadow: var(--vellum-shadow);
+    }
+
+    .mix-col--yes { border-top: 2.5px solid var(--jade); }
+    .mix-col--no { border-top: 2.5px solid var(--seal); }
+
+    .mix-col h3 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      color: var(--jade);
+    }
+
+    .mix-col--no h3 { color: var(--seal); }
+
+    .mix-col ul {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--ink-2);
+    }
+
+    .mix-col li strong { color: var(--ink); }
+
+    #identity-ledger .ledger-cat { white-space: nowrap; }
+
+    @media (max-width: 960px) {
+      .multi-body { grid-template-columns: minmax(0, 1fr); }
+
+      .multi-lens-rail {
+        order: -1;
+        border-left: 0;
+        border-bottom: 1px solid var(--gold-soft);
+        flex-direction: row;
+        padding: 0;
+        gap: 0;
+      }
+
+      .multi-lens-label { display: none; }
+
+      .multi-lens-tab {
+        flex: 1;
+        margin-left: 0;
+        border-left: 0;
+        border-bottom: 2px solid transparent;
+        padding: 8px 4px;
+      }
+
+      .multi-lens-tab.is-active { border-bottom-color: var(--seal); }
+
+      .multi-facets,
+      .synergy-panel,
+      .mapping-grid,
+      .mix-ledger {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .combo-connector { display: none; }
+
+      .synergy-col--left,
+      .mapping-side--before {
+        border-right: 0;
+        border-bottom: 1px solid var(--gold-soft);
+      }
+    }
+  
+  </style>
+</head>
+<body class="page-monograph" data-page="path-of-ai">
+  <div class="paper-grain" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content" data-i18n="nav_skip">跳至正文内容</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand-link" href="../" aria-label="Hikoo">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="var(--ink-primary)"/>
+          <rect x="3.5" y="3.5" width="25" height="25" rx="4.5" stroke="var(--ink-inverse)" stroke-opacity="0.24" stroke-width="1"/>
+          <path d="M9.5 8.5V23.5M22.5 8.5V23.5M9.5 16H22.5" stroke="var(--ink-inverse)" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="22.5" cy="9.5" r="2.2" fill="var(--accent)"/>
+        </svg>
+        <span class="brand-name">Hikoo</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <a class="nav-link" href="#multi-open" data-i18n="nav.multiOpen">壹 · 同款多开</a>
+        <a class="nav-link" href="#synergy" data-i18n="nav.synergy">贰 · 自由选搭</a>
+        <a class="nav-link" href="#reuse" data-i18n="nav.reuse">叁 · 复制与市场</a>
+        <a class="nav-link" href="#showcase" data-i18n="nav.showcase">真实小窗</a>
+        <a class="nav-link" href="#start" data-i18n="nav.start">三步上手</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="utility-links">
+          <a class="nav-link" href="https://hikoohq.com/market" target="_blank" rel="noopener noreferrer" data-i18n="nav_market">平台市场</a>
+          <a class="nav-link" href="https://hikoohq.com/eval" target="_blank" rel="noopener noreferrer" data-i18n="nav_eval">评测入口</a>
+          <a class="nav-link" href="https://github.com/hikoohq/hikoo" target="_blank" rel="noopener noreferrer" data-i18n="nav_github">GitHub</a>
+        </div>
+
+        <button class="control-btn" type="button" data-lang-toggle data-i18n-aria="lang_toggle_label" aria-label="切换为英文">
+          <span data-i18n="lang_toggle_text">EN</span>
+        </button>
+
+        <button class="control-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="切换至夜间墨色主题">
+          <svg class="theme-icon-sun" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="10" cy="10" r="3.5" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M10 2.5V4.2M10 15.8V17.5M2.5 10H4.2M15.8 10H17.5M4.7 4.7L5.9 5.9M14.1 14.1L15.3 15.3M15.3 4.7L14.1 5.9M5.9 14.1L4.7 15.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <svg class="theme-icon-moon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M15.8 12.6A6.5 6.5 0 0 1 7.4 4.2A6.5 6.5 0 1 0 15.8 12.6Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span data-theme-label>日</span>
+        </button>
+
+        <button class="control-btn menu-toggle-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav-drawer" data-i18n-aria="nav_menu_open" aria-label="打开导航菜单">
+          <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3.5 6H16.5M3.5 10H16.5M3.5 14H16.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="series-bar" id="hikoo-series-bar" data-site-root="../" data-current="path-of-ai"></div>
+
+    <div id="mobile-nav-drawer" class="mobile-drawer" hidden>
+      <div class="mobile-drawer-section">
+        <p class="mobile-drawer-heading" data-i18n="nav_drawer_pages">全站导览</p>
+        <div class="mobile-drawer-list" data-mobile-series></div>
+      </div>
+      <div class="mobile-drawer-section">
+        <p class="mobile-drawer-heading" data-i18n="nav_drawer_external">生态与源码</p>
+        <div class="mobile-drawer-list">
+          <a class="mobile-drawer-link" href="https://hikoohq.com/market" target="_blank" rel="noopener noreferrer" data-i18n="nav_market">平台市场</a>
+          <a class="mobile-drawer-link" href="https://hikoohq.com/eval" target="_blank" rel="noopener noreferrer" data-i18n="nav_eval">评测入口</a>
+          <a class="mobile-drawer-link" href="https://github.com/hikoohq/hikoo" target="_blank" rel="noopener noreferrer" data-i18n="nav_github">GitHub</a>
+          <a class="mobile-drawer-link" href="https://github.com/hikoohq/hikoo/issues" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_issues">开源问题反馈</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+<main id="main-content">
+    <!-- ==================================================================
+         COVER SPREAD · SUNLIT LETTER FRONTISPIECE + LIVE MULTI-OPEN PLATE
+         ================================================================== -->
+    <section class="spread-cover" aria-labelledby="cover-title">
+      <div class="sheet">
+        <div class="cover-headline-band">
+          <svg class="hero-botanical-crest" viewBox="0 0 380 200" fill="none" aria-hidden="true">
+            <defs>
+              <radialGradient id="sun-halo-path" cx="72%" cy="44%" r="48%">
+                <stop offset="0%" stop-color="var(--bronze)" stop-opacity="0.32" />
+                <stop offset="55%" stop-color="var(--bronze)" stop-opacity="0.11" />
+                <stop offset="100%" stop-color="var(--bronze)" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="ink-stem-path" x1="130" y1="168" x2="352" y2="28" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="var(--bronze)" stop-opacity="0.2" />
+                <stop offset="48%" stop-color="var(--bronze)" stop-opacity="0.65" />
+                <stop offset="100%" stop-color="var(--seal)" stop-opacity="0.58" />
+              </linearGradient>
+            </defs>
+            <circle cx="272" cy="86" r="88" fill="url(#sun-halo-path)" />
+            <path d="M126 164 C186 142, 236 112, 344 38" stroke="url(#ink-stem-path)" stroke-width="1.25" stroke-linecap="round" />
+            <path d="M158 174 C224 156, 286 128, 358 76" stroke="var(--bronze)" stroke-opacity="0.28" stroke-width="0.9" stroke-dasharray="3 5" stroke-linecap="round" />
+            <path d="M204 130 C190 112, 198 94, 218 96 C217 112, 212 122, 204 130 Z" stroke="var(--bronze)" stroke-opacity="0.56" stroke-width="1.05" fill="var(--bronze)" fill-opacity="0.16" />
+            <path d="M234 112 C252 108, 266 118, 260 132 C246 130, 238 122, 234 112 Z" stroke="var(--bronze)" stroke-opacity="0.52" stroke-width="1.05" fill="var(--bronze)" fill-opacity="0.14" />
+            <path d="M262 94 C250 74, 260 56, 280 62 C278 78, 271 87, 262 94 Z" stroke="var(--bronze)" stroke-opacity="0.56" stroke-width="1.05" fill="var(--bronze)" fill-opacity="0.15" />
+            <path d="M294 74 C312 72, 326 82, 318 96 C305 92, 298 84, 294 74 Z" stroke="var(--bronze)" stroke-opacity="0.5" stroke-width="1.05" fill="var(--bronze)" fill-opacity="0.14" />
+            <g transform="translate(324 52)" stroke="var(--seal)" stroke-opacity="0.62" stroke-width="1">
+              <path d="M0 -14 C5 -9, 5 -3, 0 0 C-5 -3, -5 -9, 0 -14 Z" fill="var(--seal)" fill-opacity="0.09" />
+              <path d="M13 -4 C9 2, 3 2, 0 0 C3 -5, 9 -7, 13 -4 Z" fill="var(--seal)" fill-opacity="0.09" />
+              <path d="M8 12 C2 10, 0 5, 0 0 C5 1, 9 6, 8 12 Z" fill="var(--seal)" fill-opacity="0.09" />
+              <path d="M-8 12 C-9 6, -5 1, 0 0 C0 5, -2 10, -8 12 Z" fill="var(--seal)" fill-opacity="0.09" />
+              <path d="M-13 -4 C-9 -7, -3 -5, 0 0 C-3 2, -9 2, -13 -4 Z" fill="var(--seal)" fill-opacity="0.09" />
+              <circle cx="0" cy="0" r="2.2" fill="var(--seal)" fill-opacity="0.58" stroke="none" />
+            </g>
+            <g transform="translate(242 74) scale(0.68)" stroke="var(--seal)" stroke-opacity="0.48" stroke-width="1.1">
+              <path d="M0 -13 C4 -8, 4 -3, 0 0 C-4 -3, -4 -8, 0 -13 Z" fill="var(--seal)" fill-opacity="0.08" />
+              <path d="M12 -4 C8 2, 3 2, 0 0 C3 -5, 8 -7, 12 -4 Z" fill="var(--seal)" fill-opacity="0.08" />
+              <path d="M7 11 C2 9, 0 4, 0 0 C5 1, 8 6, 7 11 Z" fill="var(--seal)" fill-opacity="0.08" />
+              <path d="M-7 11 C-8 6, -5 1, 0 0 C0 4, -2 9, -7 11 Z" fill="var(--seal)" fill-opacity="0.08" />
+              <path d="M-12 -4 C-8 -7, -3 -5, 0 0 C-3 2, -8 2, -12 -4 Z" fill="var(--seal)" fill-opacity="0.08" />
+              <circle cx="0" cy="0" r="2.2" fill="var(--bronze)" fill-opacity="0.6" stroke="none" />
+            </g>
+            <circle cx="182" cy="76" r="1.8" fill="var(--bronze)" fill-opacity="0.52" />
+            <circle cx="296" cy="126" r="1.5" fill="var(--seal)" fill-opacity="0.42" />
+            <circle cx="348" cy="108" r="2" fill="var(--bronze)" fill-opacity="0.48" />
+            <circle cx="220" cy="154" r="1.4" fill="var(--bronze)" fill-opacity="0.44" />
+          </svg>
+
+          <div class="cover-rubric">
+            <span class="rubric-text" data-i18n="cover.rubric">卷叁 · 命途 · PATH OF AI</span>
+            <span class="rubric-aside" data-i18n="cover.aside">轻量独立小窗 · 同款 AI 多开隔离，单装也能选搭</span>
+          </div>
+
+          <h1 class="cover-title" id="cover-title">
+            <span class="cover-line" data-i18n="cover.line1">同款 AI 拆出多个身份，</span>
+            <span class="cover-line cover-line--accent" data-i18n="cover.line2">同时多开互不顶号。</span>
+          </h1>
+
+          <p class="hero-epigraph">
+            <svg class="hero-epigraph-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M15.2 2.8 C11.4 3.1, 7.6 5.6, 5.1 9.5 L3.2 14.8 L8.5 12.9 C12.4 10.4, 14.9 6.6, 15.2 2.8 Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" />
+              <path d="M3.2 14.8 L9.6 8.4" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" />
+            </svg>
+            <span data-i18n="cover.epigraph">「 写代码的和剪视频的，就该各守一张安静的书桌呀 」</span>
+          </p>
+        </div>
+
+        <div class="book-spread">
+          <div class="spread-verso">
+            <div class="verso-body">
+              <p class="folio-label" data-i18n="cover.folio">扉页 · 解决什么问题</p>
+              <p class="verso-lead" data-i18n="cover.lead">
+                原版只留一个默认位：不同订阅号来回顶掉、Cookie 互相覆盖，写代码和剪视频的配置全搅在一块，真让人心烦呀。
+              </p>
+              <p class="verso-copy" data-i18n-html="cover.copy">
+                单装 命途 就够啦——把各类本地 Harness 拆出多个独立身份，各在隔离终端里并行干活，再配专属隔离浏览器完成防串号登录与网页端访问；需要时再按需选搭 <a class="app-jump" href="../gate-of-ai/">万径通 ↗</a> 或 <a class="app-jump" href="../hand-of-ai/">AI之手 ↗</a> 哦。
+              </p>
+              <div class="cover-actions">
+                <a class="ink-action" href="#multi-open" data-i18n="cover.ctaPrimary">试试多开隔离 →</a>
+                <a class="rule-link" href="#showcase" data-i18n="cover.ctaSecondary">看真实窗口</a>
+              </div>
+            </div>
+
+            <dl class="verso-anchors">
+              <div>
+                <dt data-i18n="cover.a1n">壹 · 同款多开</dt>
+                <dd data-i18n="cover.a1t">单装即用：同款 AI 拆出独立目录在隔离终端多开，并配隔离浏览器防 OAuth 串号。</dd>
+              </div>
+              <div>
+                <dt data-i18n="cover.a2n">贰 · 自由选搭</dt>
+                <dd data-i18n-html="cover.a2t">按需单搭 <a class="app-jump" href="../gate-of-ai/">万径通 ↗</a> 或 <a class="app-jump" href="../hand-of-ai/">AI之手 ↗</a>，边界清清楚楚。</dd>
+              </div>
+              <div>
+                <dt data-i18n="cover.a3n">叁 · 复制与市场</dt>
+                <dd data-i18n="cover.a3t">干净复制不拷登录态，还能去市场淘模板或分享。</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Right Recto: Live Multi-Open Plate + Right Capability Lens Rail -->
+          <div class="spread-recto">
+            <div class="multi-plate" id="multi-plate" data-lens="all" data-i18n-aria="cover.plateAria" aria-label="同一款 AI 多开及搭配万径通、AI之手透视演示">
+              <div class="multi-head">
+                <span class="plate-kicker" data-i18n="cover.plateKicker">LIVE MULTI-OPEN · 同款 AI 多开实况</span>
+                <div class="multi-controls">
+                  <button type="button" class="multi-btn multi-btn--primary" id="multi-wave-btn" data-i18n="cover.waveBtn">同时多开 3 窗 →</button>
+                  <button type="button" class="multi-btn" id="multi-next-btn" data-i18n="cover.nextBtn">轮换查看</button>
+                </div>
+              </div>
+
+              <div class="multi-body">
+                <div class="multi-stage">
+                  <ul class="multi-cards" id="multi-cards" aria-live="polite"></ul>
+                </div>
+
+                <!-- Right Vertical Lens Rail -->
+                <div class="multi-lens-rail" role="tablist" data-i18n-aria="cover.lensAria" aria-label="切换单装与选搭组合预览">
+                  <span class="multi-lens-label" data-i18n="cover.lensTitle">组合视角</span>
+                  <button type="button" class="multi-lens-tab is-active" role="tab" aria-selected="true" data-lens-btn="all" data-i18n="cover.lensAll">全景全搭</button>
+                  <button type="button" class="multi-lens-tab" role="tab" aria-selected="false" data-lens-btn="standalone" data-i18n="cover.lensStandalone">仅单装</button>
+                  <button type="button" class="multi-lens-tab" role="tab" aria-selected="false" data-lens-btn="gateway" data-i18n="cover.lensGateway">单装+万径通</button>
+                  <button type="button" class="multi-lens-tab" role="tab" aria-selected="false" data-lens-btn="hand" data-i18n="cover.lensHand">单装+AI之手</button>
+                </div>
+              </div>
+
+              <div class="multi-narration">
+                <p class="multi-log" id="multi-log" aria-live="polite"></p>
+                <div class="multi-foot-bar">
+                  <span data-i18n="cover.plateHint">绿框「单装可用」始终有效 · 点右侧切换单装或选搭视角</span>
+                  <span class="multi-summary-pill" id="multi-summary-pill"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="chapter-divider" aria-hidden="true"><span class="chapter-divider-fleuron">❧</span></div>
+
+    <!-- ==================================================================
+         ACT I · 壹：同款 AI，拆成多窗并行
+         ================================================================== -->
+    <section class="spread-engines" id="multi-open" aria-labelledby="multi-open-heading">
+      <div class="sheet">
+        <div class="act-header act-header--tight">
+          <div class="act-num-col">
+            <p class="folio-label" data-i18n="ch1.folio">第一章 · STANDALONE MULTI-INSTANCE</p>
+            <p class="act-numeral" aria-hidden="true" data-i18n="ch1.num">壹</p>
+          </div>
+          <div class="act-title-col">
+            <h2 class="section-display" id="multi-open-heading" data-i18n-html="ch1.heading">
+              同款 AI，拆成多窗并行。
+            </h2>
+            <p class="act-lead" data-i18n="ch1.lead">
+              单装这一小窗就够纯粹啦——电脑上的一套本地 Harness（以 Claude Code、Codex、OpenCode 等为例）可以按用途拆出多个独立身份：主干活入口是各自的隔离终端，各读独立登录目录互不顶号；每个身份还配一扇专属隔离浏览器，专门用来防串号 OAuth 网页授权，或顺手打开该账号的网页端对话与控制台，绝不碰日常 Chrome。
+            </p>
+          </div>
+        </div>
+
+        <div class="sync-workbench" data-i18n-aria="ch1.wbAria" aria-label="命途 单装多开隔离终端与配套隔离浏览器演示">
+          <!-- LAUNCH CONSOLE -->
+          <div class="mock-window mock-window--hand">
+            <div class="mock-titlebar">
+              <div class="mock-titlebar-left">
+                <span class="mock-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <strong class="mock-win-name" data-i18n="ch1.leftTitle">命途 · 按用途启动隔离终端</strong>
+              </div>
+              <span class="mock-win-note" data-i18n="ch1.leftNote">单装即用 · 默认走订阅账号登录</span>
+            </div>
+
+            <div class="mock-scene-bar" data-slide-tabs role="tablist" data-i18n-aria="ch1.idTabsAria" aria-label="选择要多开的用途身份">
+              <button type="button" class="mock-scene-tab is-active" role="tab" aria-selected="true" data-mock-id="coding" data-i18n="presets.coding.short">写代码用</button>
+              <button type="button" class="mock-scene-tab" role="tab" aria-selected="false" data-mock-id="video" data-i18n="presets.video.short">剪视频用</button>
+              <button type="button" class="mock-scene-tab" role="tab" aria-selected="false" data-mock-id="docs" data-i18n="presets.docs.short">查资料写文档</button>
+            </div>
+
+            <div class="mock-hand-body">
+              <div class="mock-list-head">
+                <span data-i18n="ch1.profileHead">该身份保存的个人配置</span>
+                <span class="mock-kind mock-kind--skill" id="mock-id-badge"></span>
+              </div>
+
+              <ul class="mock-kv-list" id="mock-draft-summary"></ul>
+
+              <div class="standalone-note-box" id="mock-login-note"></div>
+            </div>
+
+            <div class="mock-launch-bar">
+              <div class="mock-target-row">
+                <span class="mock-target-label" data-i18n="ch1.harnessLabel">底层 AI</span>
+                <div class="mock-target-tabs" data-slide-pill role="tablist" data-i18n-aria="ch1.harnessAria" aria-label="选择目标 Harness">
+                  <button type="button" class="mock-target-btn is-active" role="tab" aria-selected="true" data-draft-harness="claude">Claude Code</button>
+                  <button type="button" class="mock-target-btn" role="tab" aria-selected="false" data-draft-harness="codex">Codex</button>
+                  <button type="button" class="mock-target-btn" role="tab" aria-selected="false" data-draft-harness="opencode">OpenCode</button>
+                </div>
+              </div>
+
+              <div class="mock-target-row">
+                <span class="mock-target-label" data-i18n="ch1.loginLabel">单装登录</span>
+                <div class="mock-target-tabs" data-slide-pill role="tablist" data-i18n-aria="ch1.loginAria" aria-label="选择单装登录模式">
+                  <button type="button" class="mock-target-btn is-active" role="tab" aria-selected="true" data-draft-login="isolated" data-i18n="ch1.loginIsolated">独立订阅号（隔离）</button>
+                  <button type="button" class="mock-target-btn" role="tab" aria-selected="false" data-draft-login="native" data-i18n="ch1.loginNative">沿用原生默认</button>
+                </div>
+              </div>
+
+              <div class="mock-launch-foot">
+                <span id="mock-hand-status"></span>
+              </div>
+
+              <div class="mock-launch-foot mock-launch-actions">
+                <button type="button" class="mock-launch-btn" id="mock-launch-terminal" data-i18n="ch1.btnTerminal">新开隔离终端 →</button>
+                <button type="button" class="companion-browser-btn" id="mock-launch-browser" data-i18n="ch1.btnBrowser">配套隔离浏览器（登录/网页端）</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- CENTER BRIDGE -->
+          <div class="sync-bridge sync-bridge--conduit" id="sync-bridge" aria-hidden="true">
+            <svg class="conduit-svg" viewBox="0 0 92 180" fill="none" aria-hidden="true">
+              <path class="conduit-track" d="M 4 32 C 36 32, 36 90, 88 90" />
+              <path class="conduit-track" d="M 4 90 L 88 90" />
+              <path class="conduit-track" d="M 4 148 C 36 148, 36 90, 88 90" />
+              <path class="conduit-ambient conduit-ambient--1" d="M 4 32 C 36 32, 36 90, 88 90" />
+              <path class="conduit-ambient conduit-ambient--2" d="M 4 90 L 88 90" />
+              <path class="conduit-ambient conduit-ambient--3" d="M 4 148 C 36 148, 36 90, 88 90" />
+              <path class="conduit-beam conduit-beam--1" d="M 4 32 C 36 32, 36 90, 88 90" />
+              <path class="conduit-beam conduit-beam--2" d="M 4 90 L 88 90" />
+              <path class="conduit-beam conduit-beam--3" d="M 4 148 C 36 148, 36 90, 88 90" />
+              <circle class="conduit-node" cx="6" cy="32" r="3" />
+              <circle class="conduit-node" cx="6" cy="90" r="3" />
+              <circle class="conduit-node" cx="6" cy="148" r="3" />
+              <circle class="conduit-node" cx="86" cy="90" r="3.5" />
+            </svg>
+            <div class="conduit-pill-wrap">
+              <span class="sync-pill">
+                <span class="sync-pill-label" id="sync-bridge-label" data-i18n="ch1.bridge">独立多开</span>
+                <span class="sync-arrow">→</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- PARALLEL RUNNING DESKTOP -->
+          <div class="mock-window mock-window--client" id="mock-client-window" data-client-style="claude">
+            <div class="mock-titlebar mock-titlebar--session">
+              <div class="mock-titlebar-left">
+                <span class="mock-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <strong class="mock-win-name" data-i18n="ch1.rightTitle">本机并行运行中的独立窗口</strong>
+              </div>
+              <span class="mock-win-note" id="mock-running-count"></span>
+            </div>
+
+            <div class="mock-client-header">
+              <div>
+                <strong class="mock-client-title" id="mock-client-title"></strong>
+                <span class="mock-client-sub" id="mock-client-sub"></span>
+              </div>
+              <span class="mock-sync-indicator">
+                <i class="live-dot" id="mock-live-dot" aria-hidden="true"></i>
+                <span id="mock-client-pill"></span>
+              </span>
+            </div>
+
+            <div class="mock-client-body" aria-live="polite">
+              <div class="parallel-toolbar">
+                <span class="folio-label" data-i18n="ch1.roomsHeading">隔离终端实例与配套浏览器（目录与 Cookie 互不覆盖）</span>
+                <button type="button" class="parallel-reset-link" id="btn-reset-rooms" data-i18n="ch1.resetRooms">恢复默认 2 终端</button>
+              </div>
+              <ul class="parallel-stack" id="parallel-rooms-list"></ul>
+            </div>
+
+            <div class="mock-statusbar mock-statusbar--client">
+              <span class="mock-sync-foot">
+                <i class="live-dot" aria-hidden="true"></i>
+                <span id="mock-client-foot"></span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <p class="editorial-footnote" data-i18n-html="ch1.footnote">
+          <strong>小提示：</strong>单装走各家订阅账号登录，同时自动保留各本地 Harness 的只读默认身份兜底；若某家服务商禁止同一账号双登，给不同身份登不同订阅号就能顺畅并行啦。
+        </p>
+      </div>
+    </section>
+
+    <div class="chapter-divider" aria-hidden="true"><span class="chapter-divider-fleuron">❧</span></div>
+
+    <!-- ==================================================================
+         ACT II · 贰：单装好用，选搭更顺手
+         ================================================================== -->
+    <section class="spread-scene" id="synergy" aria-labelledby="synergy-heading">
+      <div class="sheet">
+        <div class="act-header">
+          <div class="act-num-col">
+            <p class="folio-label" data-i18n="ch2.folio">第二章 · PAIRING &amp; BOUNDARIES</p>
+            <p class="act-numeral" aria-hidden="true" data-i18n="ch2.num">贰</p>
+          </div>
+          <div class="act-title-col">
+            <h2 class="section-display" id="synergy-heading" data-i18n-html="ch2.heading">
+              单装好用，选搭更顺手。
+            </h2>
+            <p class="act-lead" data-i18n="ch2.lead">
+              多开隔离永远打底常驻；下面两个兄弟工具随你心意挑——不勾也能用，只勾「万径通」或只勾「AI之手」，或者全搭上，试试看每种组合有多顺手吧。
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Optional-Pairing Switch Board -->
+        <div class="synergy-board" data-i18n-aria="ch2.boardAria" aria-label="命途 单装与选搭万径通或AI之手 4 种自由组合实时演练">
+          <div class="combo-builder-bar">
+            <div class="combo-builder-top">
+              <span class="folio-label" data-i18n="ch2.builderKicker">自由选搭演练 · 随手勾选试试（可都不选 / 只选其一 / 全选）</span>
+              <span class="combo-state-badge" id="combo-state-badge"></span>
+            </div>
+            <div class="combo-switches">
+              <div class="combo-base-chip">
+                <span class="combo-base-check" aria-hidden="true">✓</span>
+                <span>
+                  <strong data-i18n="ch2.baseTitle">命途（本插件 · 单装即可用）</strong>
+                  <small data-i18n="ch2.baseSub">始终生效：隔离终端多开 · 配套浏览器防串号 · 个人配置</small>
+                </span>
+              </div>
+
+              <span class="combo-connector" aria-hidden="true">+</span>
+
+              <button type="button" class="combo-toggle" id="toggle-with-gate" role="switch" aria-checked="false" data-addon="gate">
+                <span class="combo-toggle-box" aria-hidden="true">✓</span>
+                <span class="combo-toggle-text">
+                  <strong data-i18n="ch2.optGateTitle">选搭「万径通」（可选）</strong>
+                  <small data-i18n="ch2.optGateSub">按身份绑多供应商模型组</small>
+                </span>
+              </button>
+
+              <span class="combo-connector" data-i18n="ch2.orAnd" aria-hidden="true">或 / 且</span>
+
+              <button type="button" class="combo-toggle" id="toggle-with-hand" role="switch" aria-checked="false" data-addon="hand">
+                <span class="combo-toggle-box" aria-hidden="true">✓</span>
+                <span class="combo-toggle-text">
+                  <strong data-i18n="ch2.optHandTitle">选搭「AI之手」（可选）</strong>
+                  <small data-i18n="ch2.optHandSub">按多开身份单配 Skill/MCP</small>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div class="synergy-panel" aria-live="polite" id="synergy-panel"></div>
+        </div>
+
+        <!-- Architecture Mental Model -->
+        <div class="mapping-card">
+          <div class="mapping-head">
+            <span class="folio-label" data-i18n="ch2.mapKicker">核心关系 · 没装 命途 vs 装上 命途</span>
+            <span class="specimen-hint" data-i18n="ch2.mapHint">为什么平时选的 Harness 本质就是「默认身份」</span>
+          </div>
+          <div class="mapping-grid">
+            <div class="mapping-side mapping-side--before">
+              <span class="mapping-tag" data-i18n="ch2.mapBeforeTag">未装「命途」时</span>
+              <h3 data-i18n="ch2.mapBeforeTitle">1 个 Harness = 1 个默认身份</h3>
+              <p data-i18n-html="ch2.mapBeforeDesc">
+                单装 <a class="app-jump" href="../hand-of-ai/">AI之手 ↗</a> 或 <a class="app-jump" href="../gate-of-ai/">万径通 ↗</a> 时，每款本机 Harness 只有 1 个原生默认位，走它原本的默认配置目录。
+              </p>
+              <ul class="mapping-nodes">
+                <li class="mapping-node mapping-node--default">
+                  <strong>Claude Code</strong>
+                  <span data-i18n="ch2.mapBeforeN1">默认身份 · 原生配置目录</span>
+                </li>
+                <li class="mapping-node mapping-node--default">
+                  <strong>Codex</strong>
+                  <span data-i18n="ch2.mapBeforeN2">默认身份 · 原生配置目录</span>
+                </li>
+                <li class="mapping-node mapping-node--default">
+                  <strong>OpenCode · …</strong>
+                  <span data-i18n="ch2.mapBeforeN3">默认身份 · 原生配置目录</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mapping-side">
+              <span class="mapping-tag mapping-tag--accent" data-i18n="ch2.mapAfterTag">装上「命途」后</span>
+              <h3 data-i18n="ch2.mapAfterTitle">1 个 Harness → 拆出多个独立身份</h3>
+              <p data-i18n-html="ch2.mapAfterDesc">
+                同一款 AI 立刻变成多个互不干扰的独立身份：单装时各自登不同订阅号；再搭 <a class="app-jump" href="../gate-of-ai/">万径通 ↗</a> 或 <a class="app-jump" href="../hand-of-ai/">AI之手 ↗</a>，就能按身份分接模型组或专属插件包。
+              </p>
+              <ul class="mapping-nodes">
+                <li class="mapping-node mapping-node--branch">
+                  <strong data-i18n="ch2.mapAfterN1Title">写代码用（独立目录 #1）</strong>
+                  <span data-i18n="ch2.mapAfterN1Sub">独立工作订阅 · 选搭可切不断流模型组或研发包</span>
+                </li>
+                <li class="mapping-node mapping-node--branch">
+                  <strong data-i18n="ch2.mapAfterN2Title">剪视频用（独立目录 #2）</strong>
+                  <span data-i18n="ch2.mapAfterN2Sub">独立 CLI 登录目录 + 配套隔离浏览器 #2（授权/网页端）· 选搭可挂剪辑包</span>
+                </li>
+                <li class="mapping-node mapping-node--default">
+                  <strong data-i18n="ch2.mapAfterN3Title">默认身份（只读兜底）</strong>
+                  <span data-i18n="ch2.mapAfterN3Sub">原样保留原生配置，随时应急不丢习惯</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mix vs Exclusive Rules Ledger -->
+        <div class="mix-ledger">
+          <div class="mix-col mix-col--yes">
+            <h3 data-i18n="ch2.mixYesTitle">哪些可以自由混用</h3>
+            <ul id="mix-yes-list"></ul>
+          </div>
+          <div class="mix-col mix-col--no">
+            <h3 data-i18n="ch2.mixNoTitle">哪些不能混用 / 明确边界</h3>
+            <ul id="mix-no-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="chapter-divider" aria-hidden="true"><span class="chapter-divider-fleuron">❧</span></div>
+
+    <!-- ==================================================================
+         ACT III · 叁：干净复制，也能市场淘模板
+         ================================================================== -->
+    <section class="spread-library" id="reuse" aria-labelledby="reuse-heading">
+      <div class="sheet">
+        <div class="act-header">
+          <div class="act-num-col">
+            <p class="folio-label" data-i18n="ch3.folio">第三章 · CLONE &amp; MARKETPLACE</p>
+            <p class="act-numeral" aria-hidden="true" data-i18n="ch3.num">叁</p>
+          </div>
+          <div class="act-title-col">
+            <h2 class="section-display" id="reuse-heading" data-i18n-html="ch3.heading">
+              干净复制，也能市场淘模板。
+            </h2>
+            <p class="act-lead" data-i18n="ch3.lead">
+              顺手的身份想再分一个副号？点复制只带提示词和配置，绝不乱拷登录态；懒得自己攒就去公开市场抱现成模板回来改哦。
+            </p>
+          </div>
+        </div>
+
+        <ol class="library-acts">
+          <!-- 01: Clean clone -->
+          <li class="library-row">
+            <div class="library-narrative">
+              <span class="row-num">01</span>
+              <h3 data-i18n="ch3.r1Title">一键干净复制，按习惯小签秒找</h3>
+              <p data-i18n="ch3.r1Body">复制只带走名称、模型、推理强度与提示词，原身份的订阅登录态与 Cookie 绝不外带；贴上私人小签，多开再多也能一眼找到。</p>
+            </div>
+
+            <div class="library-specimen">
+              <div class="specimen-bar">
+                <span data-i18n="ch3.r1Bar">按用途或私人小签筛选，顺手试试一键干净复制</span>
+                <span class="specimen-hint" id="tag-count"></span>
+              </div>
+              <div class="habit-filters" data-slide-tabs role="tablist" data-i18n-aria="ch3.filterAria" aria-label="按用途分类或私人标签筛选身份示例">
+                <button type="button" class="habit-btn is-active" role="tab" aria-selected="true" data-role-filter="all" data-i18n="ch3.fAll">全部</button>
+                <button type="button" class="habit-btn" role="tab" aria-selected="false" data-role-filter="dev" data-i18n="ch3.fDev">研发</button>
+                <button type="button" class="habit-btn" role="tab" aria-selected="false" data-role-filter="create" data-i18n="ch3.fCreate">创作</button>
+                <button type="button" class="habit-btn" role="tab" aria-selected="false" data-role-filter="daily" data-i18n="ch3.fDaily">常用主力</button>
+              </div>
+              <ul class="habit-ledger" id="identity-ledger"></ul>
+              <div class="mock-statusbar">
+                <span id="clone-status-note"></span>
+                <button type="button" class="rule-btn" id="btn-mock-clone"></button>
+              </div>
+            </div>
+          </li>
+
+          <!-- 02: Public Marketplace -->
+          <li class="library-row" id="market">
+            <div class="library-narrative">
+              <span class="row-num">02</span>
+              <h3 data-i18n="ch3.r2Title">公开市场，能淘模板也能干净分享</h3>
+              <p data-i18n-html="ch3.r2Body">
+                去市场一键<strong>抱回</strong>单个身份模板或整套组合，拉回本地就能像 Fork 一样自由微调；分享时订阅会话、Cookie 与私人小签都会乖乖留在自己电脑里呢。
+              </p>
+              <div class="channel-status-list">
+                <span class="channel-tag channel-tag--ready" data-i18n="ch3.chPublic">公开市场 · 单身份与组合皆已就绪</span>
+                <span class="channel-tag channel-tag--dev" data-i18n="ch3.chTeam">团队统一分发 · 筹备中</span>
+              </div>
+            </div>
+
+            <div class="library-specimen">
+              <div class="specimen-bar">
+                <span data-i18n="ch3.r2Bar">市场小窗体验 · 单身份模板与多身份组合</span>
+                <span class="specimen-hint" data-i18n="ch3.r2Hint">切换「淘回」与「分享」试试</span>
+              </div>
+
+              <div class="market-mode-tabs" data-slide-tabs role="tablist" data-i18n-aria="ch3.mktAria" aria-label="切换市场下载与上传演示">
+                <button type="button" class="habit-btn is-active" role="tab" aria-selected="true" data-market-mode="download" data-i18n="ch3.mktTabDl">从公开市场淘回</button>
+                <button type="button" class="habit-btn" role="tab" aria-selected="false" data-market-mode="upload" data-i18n="ch3.mktTabUp">分享到公开市场</button>
+              </div>
+
+              <div class="market-panel" id="market-panel-download" role="tabpanel">
+                <div class="dl-folder-row">
+                  <span data-i18n="ch3.dlTargetLabel">抱回来后收进哪一格：</span>
+                  <div class="dl-folder-pills" role="group" data-i18n-aria="ch3.dlTargetAria" aria-label="选择下载归入的本地分类">
+                    <button type="button" class="dl-folder-btn is-active" data-dl-folder="dev" data-i18n="ch3.dlF1">编程研发</button>
+                    <button type="button" class="dl-folder-btn" data-dl-folder="create" data-i18n="ch3.dlF2">视频与创作</button>
+                  </div>
+                </div>
+                <ul class="market-ledger" id="market-download-list"></ul>
+                <div class="fork-merge-bar">
+                  <span data-i18n="ch3.forkHint">拉回本地就是自由副本（Fork）· 上游更新温和合并，绝不冲掉你的微调与账号</span>
+                  <button type="button" class="market-act-btn" id="btn-fork-merge" data-i18n="ch3.forkBtn">演示合并上游更新</button>
+                </div>
+                <div class="fork-merge-result" id="fork-merge-result" hidden></div>
+              </div>
+
+              <div class="market-panel" id="market-panel-upload" role="tabpanel" hidden>
+                <div class="upload-selector" role="radiogroup" data-i18n-aria="ch3.upSelAria" aria-label="选择要上传发布的身份对象">
+                  <button type="button" class="upload-choice is-active" data-upload-kind="bundle" aria-pressed="true">
+                    <strong data-i18n="ch3.upBundleTitle">分享多身份组合</strong>
+                    <span data-i18n="ch3.upBundleSub">打包送出分工明确的整套身份</span>
+                  </button>
+                  <button type="button" class="upload-choice" data-upload-kind="single" aria-pressed="false">
+                    <strong data-i18n="ch3.upSingleTitle">分享单个身份模板</strong>
+                    <span data-i18n="ch3.upSingleSub">单独发布一套配顺手的用途设定</span>
+                  </button>
+                </div>
+
+                <dl class="upload-preview">
+                  <div>
+                    <dt data-i18n="ch3.upK1">发布内容</dt>
+                    <dd id="upload-what"></dd>
+                  </div>
+                  <div>
+                    <dt data-i18n="ch3.upK2">发包时选分类</dt>
+                    <dd data-i18n="ch3.upV2">上传那一刻再挑市场货架，只带出用途名称、提示词与模型建议</dd>
+                  </div>
+                  <div>
+                    <dt data-i18n="ch3.upK3">乖乖留在本地</dt>
+                    <dd data-i18n="ch3.upV3">订阅登录态、浏览器 Cookie 与你的私人小签绝不外带</dd>
+                  </div>
+                </dl>
+
+                <div class="upload-channels">
+                  <div class="upload-channel">
+                    <div>
+                      <strong data-i18n="ch3.upChPubTitle">公开市场</strong>
+                      <span data-i18n="ch3.upChPubSub">按领域检索，一键抱走微调</span>
+                    </div>
+                    <button type="button" class="market-act-btn" id="btn-mock-publish"></button>
+                  </div>
+                  <div class="upload-channel">
+                    <div>
+                      <strong data-i18n="ch3.upChTeamTitle">团队内统一分发</strong>
+                      <span data-i18n="ch3.upChTeamSub">限定团队同步标准身份模板</span>
+                    </div>
+                    <span class="dev-badge" data-i18n="ch3.devBadge">筹备中</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         INTERLUDE · SUNLIT TIPPED-IN LETTER CARD
+         ================================================================== -->
+    <section class="spread-interlude" aria-label="Core thesis">
+      <div class="sheet">
+        <div class="interlude-inner">
+          <svg class="interlude-botanical-bg" viewBox="0 0 320 210" fill="none" aria-hidden="true">
+            <path d="M312 198 C258 164, 212 126, 152 38" stroke="var(--bronze)" stroke-opacity="0.46" stroke-width="1.2" stroke-linecap="round" />
+            <path d="M266 164 C244 166, 228 158, 232 142 C248 144, 259 152, 266 164 Z" stroke="var(--bronze)" stroke-opacity="0.45" stroke-width="1" fill="var(--bronze)" fill-opacity="0.16" />
+            <path d="M238 140 C246 118, 262 110, 272 122 C262 132, 250 138, 238 140 Z" stroke="var(--bronze)" stroke-opacity="0.42" stroke-width="1" fill="var(--bronze)" fill-opacity="0.14" />
+            <path d="M206 108 C184 110, 170 100, 176 84 C192 88, 201 97, 206 108 Z" stroke="var(--bronze)" stroke-opacity="0.46" stroke-width="1" fill="var(--bronze)" fill-opacity="0.14" />
+            <path d="M182 78 C192 58, 208 52, 216 64 C205 72, 194 77, 182 78 Z" stroke="var(--bronze)" stroke-opacity="0.42" stroke-width="1" fill="var(--bronze)" fill-opacity="0.14" />
+            <g transform="translate(152 38)" stroke="var(--seal)" stroke-opacity="0.56" stroke-width="1">
+              <path d="M0 -12 C4 -7, 4 -2, 0 0 C-4 -2, -4 -7, 0 -12 Z" fill="var(--seal)" fill-opacity="0.1" />
+              <path d="M11 -3 C7 2, 2 2, 0 0 C2 -4, 7 -6, 11 -3 Z" fill="var(--seal)" fill-opacity="0.1" />
+              <path d="M7 10 C2 8, 0 4, 0 0 C4 1, 8 5, 7 10 Z" fill="var(--seal)" fill-opacity="0.1" />
+              <path d="M-7 10 C-8 5, -4 1, 0 0 C0 4, -2 8, -7 10 Z" fill="var(--seal)" fill-opacity="0.1" />
+              <path d="M-11 -3 C-7 -6, -2 -4, 0 0 C-2 2, -7 2, -11 -3 Z" fill="var(--seal)" fill-opacity="0.1" />
+              <circle cx="0" cy="0" r="2" fill="var(--seal)" fill-opacity="0.55" stroke="none" />
+            </g>
+          </svg>
+          <span class="interlude-wax-seal" aria-hidden="true">路</span>
+          <blockquote class="interlude-quote">
+            <p data-i18n="interlude.line1">「同款 AI 也能分身有术呀。」</p>
+            <p data-i18n="interlude.line2">单装守好独立多开，按需再搭万径通 或 AI之手——各走各的路，谁都不串号。</p>
+          </blockquote>
+          <p class="interlude-note">❧ MULTI-INSTANCE SOLO · OPTIONAL GATE OF AI OR HAND OF AI · MIX FREELY ❧</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         REAL STANDALONE WINDOW EXHIBITION
+         ================================================================== -->
+    <section class="spread-showcase" id="showcase" aria-labelledby="showcase-heading">
+      <div class="sheet">
+        <div class="showcase-head">
+          <div>
+            <p class="folio-label" data-i18n="showcase.folio">真实窗口 · ACTUAL STANDALONE WINDOW</p>
+            <h2 class="section-display" id="showcase-heading" data-i18n-html="showcase.heading">
+              真实窗口长这样。
+            </h2>
+          </div>
+          <p class="showcase-lead" data-i18n="showcase.lead">
+            单装这一个小窗就行，自带「Harness 管理」。右边三枚书签正好对应前三章，点图可以放大细看哦。
+          </p>
+        </div>
+
+        <div class="showcase-stage">
+          <figure class="showcase-mount">
+            <div class="showcase-mat">
+              <div class="showcase-stage-frame">
+                <button type="button" class="showcase-zoom-trigger" id="showcase-zoom-trigger" data-i18n-aria="showcase.zoomAria" aria-label="点击放大查看 命途 独立窗口高清实景">
+                  <img src="../assets/showcase/path-standalone-day.webp" data-i18n-alt="showcase.imgAlt" alt="命途 日间羊皮纸独立窗口真实界面" width="1280" height="820">
+                </button>
+                <button type="button" class="hotspot-pin is-active" data-hotspot="1" style="left: 24%; top: 53%;" data-i18n-aria="showcase.pin1Aria" aria-label="位置 1">①</button>
+                <button type="button" class="hotspot-pin" data-hotspot="2" style="left: 69%; top: 40%;" data-i18n-aria="showcase.pin2Aria" aria-label="位置 2">②</button>
+                <button type="button" class="hotspot-pin" data-hotspot="3" style="left: 78.5%; top: 4.5%;" data-i18n-aria="showcase.pin3Aria" aria-label="位置 3">③</button>
+              </div>
+            </div>
+            <figcaption class="showcase-caption">
+              <span data-i18n="showcase.caption">命途独立窗口实景 · 左侧默认与自定义身份，右侧详情配置</span>
+              <button type="button" class="rule-btn" id="showcase-zoom-btn" data-i18n="showcase.zoomBtn">放大细看</button>
+            </figcaption>
+          </figure>
+
+          <aside class="showcase-notes" data-i18n-aria="showcase.notesAria" aria-label="真实界面三条导览注脚">
+            <div class="showcase-notes-head">
+              <span data-i18n="showcase.notesLeft">书签导览</span>
+              <span data-i18n="showcase.notesRight">悬停或点印记联动</span>
+            </div>
+            <ol class="callout-list">
+              <li class="is-active" data-callout="1">
+                <span class="callout-num">①</span>
+                <div>
+                  <h3 data-i18n="showcase.c1Title">左侧 · 默认兜底与自定义多开（第一章）</h3>
+                  <p data-i18n="showcase.c1Body">保留各类本地 Harness 的只读默认身份，下方并排陈列你的自定义多开身份。</p>
+                </div>
+              </li>
+              <li data-callout="2">
+                <span class="callout-num">②</span>
+                <div>
+                  <h3 data-i18n="showcase.c2Title">右侧 · 个人配置与选搭入口（第二章）</h3>
+                  <p data-i18n-html="showcase.c2Body">一站设好名称、模型与登录方式；选搭 <a class="app-jump" href="../gate-of-ai/">万径通 ↗</a> 或 <a class="app-jump" href="../hand-of-ai/">AI之手 ↗</a> 后可顺手绑模型组或挂载工具包。</p>
+                </div>
+              </li>
+              <li data-callout="3">
+                <span class="callout-num">③</span>
+                <div>
+                  <h3 data-i18n="showcase.c3Title">顶栏「市场」与「Harness 管理」（第三章）</h3>
+                  <p data-i18n="showcase.c3Body">扫描识别本机各类 AI 即可独立多开；切到「市场」能一键淘模板或分享。</p>
+                </div>
+              </li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         ONE MORE THING · Flagship Main App Spotlight
+         ================================================================== -->
+    <section class="spread-omt" aria-label="One More Thing">
+      <div class="sheet">
+        <aside class="omt-card" id="one-more-thing" data-i18n-aria="ch2.omtAria" aria-label="One more thing：Hikoo 主应用如AI所书介绍与全系快捷入口">
+          <div>
+            <div class="omt-kicker-row">
+              <span class="omt-badge" data-i18n="ch2.omtBadge">ONE MORE THING</span>
+              <span class="omt-subkicker" data-i18n="ch2.omtSubkicker">Hikoo 主应用 · 如AI所书 · AS AI HAS WRITTEN</span>
+            </div>
+            <h3 class="omt-title" data-i18n="ch2.omtTitle">多开身份进群协作？直接上「如AI所书」。</h3>
+            <p class="omt-body" data-i18n="ch2.omtBody">
+              不想一个个挑插件拼装的话，翻开旗舰主应用「如AI所书」吧——五项能力合进同一本书，你建好的多开身份可以直接坐进项目组群聊接力分工，还有贴身秘书在手机端向你汇报哦。
+            </p>
+          </div>
+
+          <div class="omt-side">
+            <ul class="omt-points">
+              <li data-i18n="ch2.omtP1">五项能力原生合体，零拼装成本</li>
+              <li data-i18n="ch2.omtP2">多开身份进群聊自动分工接力、共享文档</li>
+              <li data-i18n="ch2.omtP3">专属个人秘书 + 9 个外部渠道随时直连</li>
+            </ul>
+            <div class="omt-actions">
+              <a class="ink-action" href="../as-ai-has-written/" data-i18n="ch2.omtCta">前往 如AI所书（主应用）→</a>
+            </div>
+          </div>
+
+          <div class="omt-suite-links">
+            <span data-i18n="ch2.omtSuiteLabel">或按需单独看看其他工具：</span>
+            <a class="omt-suite-chip" href="../hand-of-ai/" data-i18n="ch2.omtLinkHand">AI之手 · 插件包按需带入 ↗</a>
+            <a class="omt-suite-chip" href="../gate-of-ai/" data-i18n="ch2.omtLinkGate">万径通 · 模型网关 ↗</a>
+            <a class="omt-suite-chip" href="../library-of-ai/" data-i18n="ch2.omtLinkLib">友AI之馆 · 工作区零拷贝 ↗</a>
+            <a class="omt-suite-chip" href="../echoes-of-ai/" data-i18n="ch2.omtLinkEcho">AI的回响 · 外部对话秒搜 ↗</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         FINALE · 尾章：渐进式上手（三步就好）
+         ================================================================== -->
+    <section class="spread-start" id="start" aria-labelledby="start-heading">
+      <div class="sheet">
+        <div class="colophon-rule" aria-hidden="true"></div>
+
+        <div class="start-head">
+          <div>
+            <p class="folio-label" data-i18n="finale.folio">尾章 · 渐进式上手</p>
+            <h2 class="section-display" id="start-heading" data-i18n="finale.heading">渐进式上手，三步就好。</h2>
+          </div>
+          <p class="start-head-note" data-i18n-html="finale.note">
+            先保留原版默认身份兜底，再慢慢按用途拆分——按需选搭 <a class="app-jump" href="../gate-of-ai/">万径通 ↗</a> 或 <a class="app-jump" href="../hand-of-ai/">AI之手 ↗</a>，想一步到位看 <a class="app-jump" href="../as-ai-has-written/">如AI所书 ↗</a>。
+          </p>
+        </div>
+
+        <ol class="steps-grid">
+          <li>
+            <span class="step-num">01</span>
+            <h3 data-i18n="finale.s1Title">装上应用，绑定本机 Harness</h3>
+            <p data-i18n="finale.s1Body">在「Harness 管理」里扫描你正在用的任意本地 Harness，自动带出原版只读「默认身份」，完全不打乱现有配置哦。</p>
+            <figure class="step-figure">
+              
+              <div class="step-shot-slot">
+                <div class="step-shot-bar">
+                  <span class="step-shot-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="step-shot-badge" data-i18n="finale.shotBadge">操作流程 · STEP</span>
+                </div>
+                <div class="step-shot-flow" data-i18n="finale.s1Flow">扫描现有 Harness → 自动生成只读「默认身份」兜底</div>
+                <figcaption class="step-shot-desc" data-i18n="finale.s1Shot">界面指引：右上角「Harness 管理」识别本机现有客户端，左侧顶部自动保留原生只读「默认身份」。</figcaption>
+              </div>
+            </figure>
+          </li>
+          <li>
+            <span class="step-num">02</span>
+            <h3 data-i18n="finale.s2Title">按用途新建独立身份</h3>
+            <p data-i18n-html="finale.s2Body">新建「写代码用」「剪视频用」等身份，各自配独立订阅号与提示词；选搭 <a class="app-jump" href="../gate-of-ai/">万径通 ↗</a> 或 <a class="app-jump" href="../hand-of-ai/">AI之手 ↗</a> 还能顺手选模型组或工具包。</p>
+            <figure class="step-figure">
+              
+              <div class="step-shot-slot">
+                <div class="step-shot-bar">
+                  <span class="step-shot-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="step-shot-badge" data-i18n="finale.shotBadge">操作流程 · STEP</span>
+                </div>
+                <div class="step-shot-flow" data-i18n="finale.s2Flow">新建用途身份 → 设独立订阅/提示词（可选挂网关或插件包）</div>
+                <figcaption class="step-shot-desc" data-i18n="finale.s2Shot">界面指引：在右侧详情页设置名称、底层 Harness、独立订阅目录与推理强度，并可按需挂载网关与工具。</figcaption>
+              </div>
+            </figure>
+          </li>
+          <li>
+            <span class="step-num">03</span>
+            <h3 data-i18n="finale.s3Title">点选身份，拉起隔离终端并行开工</h3>
+            <p data-i18n="finale.s3Body">选中任意身份一键拉起隔离终端，同款 AI 多窗并排干活互不顶号；需要 OAuth 网页授权或访问该账号网页端时，随时点开配套隔离浏览器，完全不碰日常 Chrome。</p>
+            <figure class="step-figure">
+              
+              <div class="step-shot-slot">
+                <div class="step-shot-bar">
+                  <span class="step-shot-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="step-shot-badge" data-i18n="finale.shotBadge">操作流程 · STEP</span>
+                </div>
+                <div class="step-shot-flow" data-i18n="finale.s3Flow">选任意身份 → 拉起隔离终端多开（按需打开配套浏览器授权/网页端）</div>
+                <figcaption class="step-shot-desc" data-i18n="finale.s3Shot">界面指引：多个自定义身份的隔离终端并排运行，需要登录授权或看网页端额度时可独立拉起专属浏览器 Profile。</figcaption>
+              </div>
+            </figure>
+          </li>
+        </ol>
+
+        <div class="colophon-cta">
+          <div class="colophon-brand">
+            <span class="seal-mark seal-mark--lg" aria-hidden="true">路</span>
+            <div>
+              <strong class="colophon-title" data-i18n="finale.brand">命途 · Path of AI</strong>
+              <p class="colophon-tagline" data-i18n="finale.tagline">同款 AI 拆出多个独立身份，同时多开互不顶号。</p>
+            </div>
+          </div>
+
+          <div class="colophon-actions">
+            <a class="ink-action" href="../download/#sub-identity" data-i18n="finale.ctaDownload">前往下载页获取安装包 →</a>
+            <button type="button" class="rule-link" id="btn-get-started" aria-expanded="false" aria-controls="launch-tip" data-i18n="finale.cta">
+              带走 命途
+            </button>
+            <a class="rule-link" href="../as-ai-has-written/" data-i18n="finale.mainApp">直接看主应用「如AI所书」→</a>
+            <a class="rule-link" href="../" data-i18n="finale.back">浏览Hikoo 全系</a>
+          </div>
+        </div>
+
+        <div class="launch-tip" id="launch-tip" hidden>
+          <p data-i18n-html="finale.tip">
+            <strong>渐进式接入，单装即用哦：</strong>自带「Harness 管理」，扫描现有本地 AI 即可保留默认身份并拆分多开；后续按需搭 <a class="app-jump" href="../gate-of-ai/">万径通 ↗</a>、<a class="app-jump" href="../hand-of-ai/">AI之手 ↗</a> 或直接翻开 <a class="app-jump" href="../as-ai-has-written/">如AI所书 ↗</a> 就好啦。
+          </p>
+          <button type="button" class="rule-btn" id="btn-close-tip" data-i18n="finale.close">收起</button>
+        </div>
+
+        </div>
+    </section>
+  </main>
+
+  <!-- Archival Full-Resolution Lightbox -->
+  <div class="lightbox" id="showcase-lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="lightbox-backdrop" data-close-lightbox></div>
+    <div class="lightbox-dialog">
+      <div class="lightbox-bar">
+        <span class="lightbox-title" id="lightbox-title" data-i18n="showcase.lbTitle">命途 · 独立小窗高清实景</span>
+        <button type="button" class="rule-btn" id="btn-close-lightbox" data-i18n="showcase.lbClose">合上 (ESC)</button>
+      </div>
+      <div class="lightbox-body">
+        <img src="../assets/showcase/path-standalone-day.webp" data-i18n-alt="showcase.imgAlt" alt="命途 日间独立窗口高清实景放大视图" width="1280" height="820">
+      </div>
+      <p class="lightbox-caption" data-i18n="showcase.lbCap">
+        ① 左侧：默认只读身份与自定义多开　·　② 右侧：个人配置与选搭入口　·　③ 顶栏「市场」与「Harness 管理」
+      </p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-link" href="../" aria-label="Hikoo">
+            <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <rect width="32" height="32" rx="7" fill="var(--ink-primary)"/>
+              <rect x="3.5" y="3.5" width="25" height="25" rx="4.5" stroke="var(--ink-inverse)" stroke-opacity="0.24" stroke-width="1"/>
+              <path d="M9.5 8.5V23.5M22.5 8.5V23.5M9.5 16H22.5" stroke="var(--ink-inverse)" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="22.5" cy="9.5" r="2.2" fill="var(--accent)"/>
+            </svg>
+            <span class="brand-name">Hikoo</span>
+          </a>
+          <p class="footer-tagline" data-i18n="footer_tagline">本地优先的多 Agent 协作桌面工作台。开放格式 ~/.hikoo，开源透明。</p>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title" data-i18n="footer_col_product">产品分册与下载</h3>
+          <ul class="footer-links">
+            <li><a href="../" data-i18n="footer_link_home">全系总览</a></li>
+            <li><a href="../as-ai-has-written/" data-i18n="footer_link_main_app">如AI所书（主应用）</a></li>
+            <li><a href="../download/" data-i18n="footer_link_download">六应用下载页</a></li>
+            <li><a href="https://github.com/hikoohq/hikoo/releases" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_releases">GitHub Releases</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title" data-i18n="footer_col_ecosystem">生态与平台</h3>
+          <ul class="footer-links">
+            <li><a href="../eval/" data-i18n="footer_link_eval_page">情景评测理念</a></li>
+            <li><a href="https://hikoohq.com/market" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_market">平台市场 (Market)</a></li>
+            <li><a href="https://hikoohq.com/eval" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_eval">评测大厅 (Eval)</a></li>
+            <li><a href="https://github.com/hikoohq/hikoo#repository-architecture" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_arch">八仓开源架构</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title" data-i18n="footer_col_community">社区与源码</h3>
+          <ul class="footer-links">
+            <li><a href="https://github.com/hikoohq/hikoo" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_repo">GitHub 主仓库</a></li>
+            <li><a href="https://github.com/hikoohq/hikoo/issues" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_issues">开源问题反馈</a></li>
+            <li><a href="https://github.com/hikoohq/hikoo/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_contributing">贡献指南</a></li>
+            <li><a href="https://github.com/hikoohq/hikoo/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_security">安全政策</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© Hikoo</span>
+        <span data-i18n="footer_legal_note">各组件正式许可条款以对应 GitHub 仓库根目录 LICENSE / NOTICE / LICENSING.md / PRIVACY.md 为准。</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../assets/scripts/site-chrome.js"></script>
+  <script type="module" src="../assets/scripts/motion.js"></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

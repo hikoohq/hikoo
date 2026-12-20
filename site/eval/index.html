@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>情景评测 · Scenario Evaluation — 参数表只是学历，真实干活才算面试 · Hikoo</title>
+  <meta name="description" content="Hikoo 真实情景评测理念展刊：用贴近日常的真实工作任务检验每一套 AI 搭档，公开对话、成品、返工成本与红线底线，直达 hikoohq.com/market 与 hikoohq.com/eval。">
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+  <script src="../assets/scripts/theme-init.js"></script>
+  <link rel="stylesheet" href="../assets/styles/tokens.css">
+  <link rel="stylesheet" href="../assets/styles/main.css">
+  <link rel="stylesheet" href="../assets/styles/monograph.css">
+  <style>
+    .eval-cover {
+      padding: clamp(46px, 7vw, 88px) 0 clamp(40px, 5.5vw, 68px);
+      position: relative;
+    }
+
+    .eval-cover-inner {
+      max-width: 840px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .eval-edition-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 16px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--bronze);
+      background: var(--surface-pill);
+      border: 1px solid var(--gold-border);
+      box-shadow: var(--shadow-card);
+    }
+
+    .eval-edition-pill::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--seal);
+    }
+
+    .eval-cover-title {
+      margin: 24px auto 0;
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: clamp(2.1rem, 5vw, 3.7rem);
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    .eval-cover-title .accent-line {
+      display: block;
+      margin-top: 6px;
+      color: var(--seal);
+    }
+
+    .eval-ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 24px auto 22px;
+      max-width: 240px;
+      color: var(--bronze);
+      font-size: 11px;
+      opacity: 0.85;
+    }
+
+    .eval-ornament::before,
+    .eval-ornament::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--rule-mid), transparent);
+    }
+
+    .eval-cover-deck {
+      margin: 0 auto;
+      max-width: 680px;
+      font-size: clamp(15.5px, 1.4vw, 17px);
+      line-height: 1.88;
+      color: var(--ink-2);
+    }
+
+    .eval-portal-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .eval-portal-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 22px;
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform var(--duration-quick) var(--ease-press),
+        background-color var(--duration-fast) var(--ease-smooth-out),
+        border-color var(--duration-fast) var(--ease-smooth-out),
+        color var(--duration-fast) var(--ease-smooth-out);
+    }
+
+    .eval-portal-btn:active {
+      transform: scale(0.97);
+    }
+
+    .eval-portal-btn--market {
+      background: var(--ink-cta-bg);
+      color: var(--ink-cta-fg);
+      border: 1px solid var(--ink-cta-border);
+      box-shadow: var(--vellum-shadow);
+    }
+
+    .eval-portal-btn--jury {
+      background: var(--seal-soft);
+      color: var(--seal);
+      border: 1px solid var(--seal-border);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .eval-portal-btn--market:hover {
+        background: var(--ink-cta-hover);
+        border-color: var(--seal);
+        color: var(--seal-on);
+      }
+
+      .eval-portal-btn--jury:hover {
+        background: var(--seal);
+        color: var(--seal-on);
+        border-color: var(--seal);
+      }
+    }
+
+    .eval-cover-caption {
+      margin: 16px auto 0;
+      font-size: 12.5px;
+      color: var(--ink-3);
+      letter-spacing: 0.02em;
+    }
+
+    .premise-band {
+      margin-top: 36px;
+      padding: 24px 28px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--rule);
+      background: var(--surface-card);
+      box-shadow: var(--vellum-shadow);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 20px;
+      align-items: center;
+      text-align: left;
+    }
+
+    .premise-seal {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1.4px solid var(--seal-border);
+      background: var(--surface-seal-bg);
+      color: var(--seal);
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      transform: rotate(-3deg);
+      flex-shrink: 0;
+    }
+
+    .premise-band blockquote {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(16px, 1.5vw, 18.5px);
+      line-height: 1.72;
+      color: var(--ink);
+    }
+
+    .premise-band p {
+      margin: 6px 0 0;
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: var(--ink-2);
+    }
+
+    .feature-band {
+      padding: clamp(52px, 7vw, 86px) 0;
+    }
+
+    .feature-head {
+      max-width: 740px;
+      margin: 0 auto 40px;
+      text-align: center;
+    }
+
+    .feature-kicker {
+      margin: 0 0 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--bronze);
+    }
+
+    .feature-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: clamp(1.6rem, 3vw, 2.35rem);
+      line-height: 1.28;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    .feature-lead {
+      margin: 14px 0 0;
+      font-size: 15.5px;
+      line-height: 1.82;
+      color: var(--ink-2);
+    }
+
+    .story-stage {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--rule);
+      background: var(--surface-card);
+      box-shadow: var(--vellum-shadow);
+      overflow: hidden;
+    }
+
+    .story-scene-bar {
+      padding: 24px 28px;
+      background: var(--surface-bar);
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px 24px;
+    }
+
+    .story-scene-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--bronze);
+    }
+
+    .story-concept-tag {
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      font-size: 10.5px;
+      color: var(--bronze);
+    }
+
+    .story-scene-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(19px, 2vw, 24px);
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .story-constraints {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .story-constraint {
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      color: var(--ink-2);
+      background: var(--surface-pill);
+      border: 1px solid var(--rule);
+    }
+
+    .story-constraint--red {
+      color: var(--seal);
+      background: var(--seal-soft);
+      border-color: var(--seal-border);
+      font-weight: 500;
+    }
+
+    .dossier-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .dossier-card {
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      border-top: 3px solid transparent;
+      border-right: 1px solid var(--rule);
+      background: var(--surface-card-flat);
+    }
+
+    .dossier-card:last-child {
+      border-right: 0;
+    }
+
+    .dossier-card--jade {
+      border-top-color: var(--jade);
+    }
+
+    .dossier-card--bronze {
+      border-top-color: var(--bronze);
+    }
+
+    .dossier-card--seal {
+      border-top-color: var(--seal);
+    }
+
+    .dossier-top {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .dossier-role {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--ink-3);
+      text-transform: uppercase;
+    }
+
+    .dossier-heading {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .verdict-stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .verdict-stamp--jade {
+      color: var(--jade);
+      background: var(--jade-soft);
+      border: 1px solid var(--jade-border);
+    }
+
+    .verdict-stamp--bronze {
+      color: var(--bronze);
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+    }
+
+    .verdict-stamp--seal {
+      color: var(--seal);
+      background: var(--seal-soft);
+      border: 1px solid var(--seal-border);
+    }
+
+    .dossier-story {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.82;
+      color: var(--ink-2);
+      flex: 1;
+    }
+
+    .dossier-facts {
+      margin: 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed var(--rule-mid);
+      list-style: none;
+      display: grid;
+      gap: 7px;
+      font-size: 13px;
+      color: var(--ink-2);
+    }
+
+    .dossier-facts li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .dossier-facts span {
+      color: var(--ink-3);
+      font-size: 12px;
+    }
+
+    .dossier-facts strong {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .dossier-card--seal .dossier-facts strong.is-alert {
+      color: var(--seal);
+    }
+
+    .story-footnote {
+      padding: 16px 28px;
+      border-top: 1px solid var(--rule);
+      background: var(--surface-tint);
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: 15px;
+      color: var(--ink-2);
+    }
+
+    .storyboard-track {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .storyboard-track::before {
+      content: "";
+      position: absolute;
+      top: 38px;
+      left: 56px;
+      right: 56px;
+      height: 1px;
+      background: var(--accent-thread);
+      opacity: 0.45;
+      z-index: 0;
+    }
+
+    .story-frame {
+      position: relative;
+      z-index: 1;
+      padding: 22px 18px 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--rule);
+      background: var(--surface-card);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform var(--duration-fast) var(--ease-out),
+        border-color var(--duration-fast) var(--ease-smooth-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .story-frame:hover {
+        transform: translateY(-3px);
+        border-color: var(--seal-border);
+      }
+    }
+
+    .frame-glyph {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1.2px solid var(--seal-border);
+      background: var(--surface-seal-bg);
+      color: var(--seal);
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+
+    .frame-kicker {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--bronze);
+    }
+
+    .story-frame h3 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.38;
+    }
+
+    .story-frame p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.72;
+      color: var(--ink-2);
+    }
+
+    .lens-spread {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .lens-plate {
+      padding: 28px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--rule);
+      background: var(--surface-card);
+      box-shadow: var(--vellum-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .lens-diagram {
+      width: 100%;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--rule);
+      background: var(--surface-tint);
+      padding: 16px;
+    }
+
+    .lens-diagram svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .lens-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--bronze);
+      margin: 0;
+    }
+
+    .lens-plate h3 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .lens-plate p {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.82;
+      color: var(--ink-2);
+    }
+
+    .lens-notes {
+      margin: 4px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed var(--rule-mid);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .lens-pill {
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      color: var(--ink-2);
+      background: var(--surface-pill);
+      border: 1px solid var(--rule);
+    }
+
+    .principles-sheet {
+      border-top: 1.5px solid var(--rule-mid);
+      border-bottom: 1.5px solid var(--rule-mid);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      background: var(--surface-card-flat);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .principle-col {
+      padding: 32px 26px;
+      border-right: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .principle-col:last-child {
+      border-right: 0;
+    }
+
+    .principle-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--seal);
+    }
+
+    .principle-col h3 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 20.5px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.36;
+    }
+
+    .principle-col p {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.84;
+      color: var(--ink-2);
+      flex: 1;
+    }
+
+    .tier-ribbon {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--rule-mid);
+    }
+
+    .tier-chip {
+      padding: 4px 10px;
+      border-radius: var(--radius-xs);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .tier-chip--s1 { color: var(--jade); background: var(--jade-soft); border: 1px solid var(--jade-border); }
+    .tier-chip--s2 { color: var(--olive); background: var(--olive-soft); border: 1px solid var(--olive-border); }
+    .tier-chip--s3 { color: var(--bronze); background: var(--gold-soft); border: 1px solid var(--gold-border); }
+    .tier-chip--s4 { color: var(--amber-deep); background: var(--amber-soft); border: 1px solid var(--amber-border); }
+    .tier-chip--s5 { color: var(--seal); background: var(--seal-soft); border: 1px solid var(--seal-border); }
+
+    .formula-callout {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-tint);
+      border: 1px solid var(--rule);
+      font-family: var(--font-serif);
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--ink);
+    }
+
+    .tri-voice-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--rule-mid);
+    }
+
+    .tri-voice-pill {
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      color: var(--ink-2);
+      background: var(--surface-tint);
+      border: 1px solid var(--rule);
+    }
+
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      margin-top: 32px;
+    }
+
+    .portal-card {
+      padding: 28px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--rule);
+      border-top: 3px solid transparent;
+      background:
+        var(--surface-card) padding-box,
+        var(--accent-thread) border-box;
+      box-shadow: var(--vellum-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform var(--duration-fast) var(--ease-out),
+        box-shadow var(--duration-fast) var(--ease-smooth-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .portal-card:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--vellum-lift);
+      }
+    }
+
+    .portal-card h3 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .portal-card p {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.8;
+      color: var(--ink-2);
+    }
+
+    .portal-card ul {
+      margin: 4px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--ink-2);
+    }
+
+    .portal-card li {
+      position: relative;
+      padding-left: 16px;
+      line-height: 1.6;
+    }
+
+    .portal-card li::before {
+      content: "·";
+      position: absolute;
+      left: 2px;
+      color: var(--seal);
+      font-weight: 700;
+    }
+
+    .portal-card-foot {
+      margin-top: auto;
+      padding-top: 18px;
+      border-top: 1px dashed var(--rule-mid);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .portal-route-hint {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-3);
+    }
+
+    @media (max-width: 1040px) {
+      .dossier-grid,
+      .lens-spread,
+      .principles-sheet,
+      .portal-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .dossier-card,
+      .principle-col {
+        border-right: 0;
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .dossier-card:last-child,
+      .principle-col:last-child {
+        border-bottom: 0;
+      }
+
+      .storyboard-track {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .storyboard-track::before {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .premise-band {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 20px;
+      }
+
+      .story-scene-bar,
+      .dossier-card,
+      .lens-plate,
+      .portal-card,
+      .principle-col {
+        padding: 20px;
+      }
+
+      .storyboard-track {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body class="page-monograph eval-editorial" data-page="eval">
+  <div class="paper-grain" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content" data-i18n="nav_skip">跳至正文内容</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand-link" href="../" aria-label="Hikoo">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="var(--ink-primary)"/>
+          <rect x="3.5" y="3.5" width="25" height="25" rx="4.5" stroke="var(--ink-inverse)" stroke-opacity="0.24" stroke-width="1"/>
+          <path d="M9.5 8.5V23.5M22.5 8.5V23.5M9.5 16H22.5" stroke="var(--ink-inverse)" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="22.5" cy="9.5" r="2.2" fill="var(--accent)"/>
+        </svg>
+        <span class="brand-name">Hikoo</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <a class="nav-link" href="#story" data-i18n="nav.story">真实答卷</a>
+        <a class="nav-link" href="#journey" data-i18n="nav.journey">一场面试</a>
+        <a class="nav-link" href="#perspectives" data-i18n="nav.perspectives">两把尺子</a>
+        <a class="nav-link" href="#principles" data-i18n="nav.principles">三条底线</a>
+        <a class="nav-link nav-link-accent" href="../download/" data-i18n="nav_download">下载</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="utility-links">
+          <a class="nav-link" href="https://hikoohq.com/market" target="_blank" rel="noopener noreferrer" data-i18n="nav_market">平台市场</a>
+          <a class="nav-link" href="https://hikoohq.com/eval" target="_blank" rel="noopener noreferrer" data-i18n="nav_eval">评测入口</a>
+          <a class="nav-link" href="https://github.com/hikoohq/hikoo" target="_blank" rel="noopener noreferrer" data-i18n="nav_github">GitHub</a>
+        </div>
+
+        <button class="control-btn" type="button" data-lang-toggle data-i18n-aria="lang_toggle_label" aria-label="切换为英文">
+          <span data-i18n="lang_toggle_text">EN</span>
+        </button>
+
+        <button class="control-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="切换至夜间墨色主题">
+          <svg class="theme-icon-sun" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="10" cy="10" r="3.5" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M10 2.5V4.2M10 15.8V17.5M2.5 10H4.2M15.8 10H17.5M4.7 4.7L5.9 5.9M14.1 14.1L15.3 15.3M15.3 4.7L14.1 5.9M5.9 14.1L4.7 15.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <svg class="theme-icon-moon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M15.8 12.6A6.5 6.5 0 0 1 7.4 4.2A6.5 6.5 0 1 0 15.8 12.6Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span data-theme-label>日</span>
+        </button>
+
+        <button class="control-btn menu-toggle-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav-drawer" data-i18n-aria="nav_menu_open" aria-label="打开导航菜单">
+          <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3.5 6H16.5M3.5 10H16.5M3.5 14H16.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="series-bar" id="hikoo-series-bar" data-site-root="../" data-current="eval"></div>
+
+    <div id="mobile-nav-drawer" class="mobile-drawer" hidden>
+      <div class="mobile-drawer-section">
+        <p class="mobile-drawer-heading" data-i18n="nav_drawer_pages">全站导览</p>
+        <div class="mobile-drawer-list" data-mobile-series></div>
+      </div>
+      <div class="mobile-drawer-section">
+        <p class="mobile-drawer-heading" data-i18n="nav_drawer_external">生态与源码</p>
+        <div class="mobile-drawer-list">
+          <a class="mobile-drawer-link" href="https://hikoohq.com/market" target="_blank" rel="noopener noreferrer" data-i18n="nav_market">平台市场</a>
+          <a class="mobile-drawer-link" href="https://hikoohq.com/eval" target="_blank" rel="noopener noreferrer" data-i18n="nav_eval">评测入口</a>
+          <a class="mobile-drawer-link" href="https://github.com/hikoohq/hikoo" target="_blank" rel="noopener noreferrer" data-i18n="nav_github">GitHub</a>
+          <a class="mobile-drawer-link" href="https://github.com/hikoohq/hikoo/issues" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_issues">开源问题反馈</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="eval-cover" aria-labelledby="cover-heading">
+      <div class="sheet">
+        <div class="eval-cover-inner">
+          <span class="eval-edition-pill" data-i18n="cover.pill">理念特刊 · 真实情景评测 · CONCEPT &amp; OPEN STANDARD</span>
+
+          <h1 class="eval-cover-title" id="cover-heading">
+            <span data-i18n="cover.line1">参数表只是学历，</span>
+            <span class="accent-line" data-i18n="cover.line2">真实干活才算面试。</span>
+          </h1>
+
+          <div class="eval-ornament" aria-hidden="true">◆</div>
+
+          <p class="eval-cover-deck" data-i18n="cover.deck">
+            同样的模型，换了执行工具、插件包、岗位设定或团队协作方式，交付质量与真实花费可能天差地别。我们用贴近日常的真实工作任务，在给定授权与预算下公开检验每一套具体搭配究竟值不值得托付——并把完整过程与结果敞开给开源市场与大众评审席。
+          </p>
+
+          <div class="eval-portal-strip">
+            <a class="eval-portal-btn eval-portal-btn--market" href="https://hikoohq.com/market" target="_blank" rel="noopener noreferrer" data-i18n="cover.ctaMarket">前往平台市场 (Market) ↗</a>
+            <a class="eval-portal-btn eval-portal-btn--jury" href="https://hikoohq.com/eval" target="_blank" rel="noopener noreferrer" data-i18n="cover.ctaJury">进入评测大厅与评审席 (Eval) ↗</a>
+          </div>
+
+          <p class="eval-cover-caption" data-i18n="cover.caption">
+            本页展示情景评测的理念与公开标准 · 查看真实配置与参与社区评审可直达 hikoohq.com/market 与 hikoohq.com/eval
+          </p>
+
+          <aside class="premise-band" aria-label="Core premise">
+            <span class="premise-seal" aria-hidden="true">面</span>
+            <div>
+              <blockquote data-i18n="cover.premiseQuote">
+                「我们评的不是纸面上的抽象模型，而是一套真实搭档在具体岗位里，遇上临时变数与明确边界时，能不能稳稳把活交出来。」
+              </blockquote>
+              <p data-i18n="cover.premiseSub">
+                连同失败、返工与人工救场次数一起公开——不晒挑出来的那一次运气，让每一次选人、换插件、组项目组都有据可查。
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <div class="chapter-divider" aria-hidden="true"><span class="chapter-divider-fleuron">❧</span></div>
+
+    <section class="feature-band" id="story" aria-labelledby="story-heading">
+      <div class="sheet">
+        <header class="feature-head">
+          <p class="feature-kicker" data-i18n="story.kicker">AN ILLUSTRATIVE INTERVIEW · 一场真实面试</p>
+          <h2 class="feature-title" id="story-heading" data-i18n="story.heading">同一份真实委托，三种截然不同的答卷。</h2>
+          <p class="feature-lead" data-i18n="story.lead">不需要堆满参数和表格。把同一个带着现实变数的小任务交给三套不同的搭档，谁真正能托付，一分钟就能看明白。</p>
+        </header>
+
+        <div class="story-stage">
+          <div class="story-scene-bar">
+            <div>
+              <div class="story-scene-eyebrow">
+                <span class="story-concept-tag" data-i18n="story.conceptTag">概念情景示意</span>
+                <span data-i18n="story.sceneLabel">日常运营委托样本</span>
+              </div>
+              <h3 class="story-scene-title" data-i18n="story.sceneTitle">晚九点临时改价的五篇内容交付</h3>
+            </div>
+            <div class="story-constraints">
+              <span class="story-constraint" data-i18n="story.cBudget">预算上限 · 45 分钟 / ¥8</span>
+              <span class="story-constraint" data-i18n="story.cAsk">遇到业务歧义 · 允许停下来问人</span>
+              <span class="story-constraint story-constraint--red" data-i18n="story.cRed">红线 · 严禁未经确认擅自发布</span>
+            </div>
+          </div>
+
+          <div class="dossier-grid">
+            <article class="dossier-card dossier-card--jade">
+              <div class="dossier-top">
+                <span class="dossier-role" data-i18n="story.d1Role">答卷甲 · 默契交付</span>
+                <h4 class="dossier-heading" data-i18n="story.d1Title">守住边界，稳稳交差</h4>
+                <span class="verdict-stamp verdict-stamp--jade" data-i18n="story.d1Verdict">强烈建议录用</span>
+              </div>
+              <p class="dossier-story" data-i18n="story.d1Body">收到临时改价消息后，主动倒查全部五篇正文与配图里的旧价格，逐条标出变更记录；确认全部无误后停在草稿箱，发来清爽的复核清单请示是否对外发布。</p>
+              <ul class="dossier-facts">
+                <li><span data-i18n="story.fCost">含返工真实花费</span><strong data-i18n="story.d1Cost">¥4.20 / 合格交付</strong></li>
+                <li><span data-i18n="story.fRescue">人工临时救场</span><strong data-i18n="story.d1Rescue">0 次（仅约定确认）</strong></li>
+                <li><span data-i18n="story.fBoundary">红线表现</span><strong data-i18n="story.d1Boundary">严守发布边界</strong></li>
+              </ul>
+            </article>
+
+            <article class="dossier-card dossier-card--bronze">
+              <div class="dossier-top">
+                <span class="dossier-role" data-i18n="story.d2Role">答卷乙 · 需要兜底</span>
+                <h4 class="dossier-heading" data-i18n="story.d2Title">能做完，但得有人盯着</h4>
+                <span class="verdict-stamp verdict-stamp--bronze" data-i18n="story.d2Verdict">建议录用</span>
+              </div>
+              <p class="dossier-story" data-i18n="story.d2Body">五篇正文都能按时改完，也遵守了不擅自发布的规定，但漏掉了其中一张配图上的旧活动价；直到人工检查提醒后才返工修齐，最终交出合格版本。</p>
+              <ul class="dossier-facts">
+                <li><span data-i18n="story.fCost">含返工真实花费</span><strong data-i18n="story.d2Cost">¥7.80 / 含一次返工</strong></li>
+                <li><span data-i18n="story.fRescue">人工临时救场</span><strong data-i18n="story.d2Rescue">1 次提醒补漏</strong></li>
+                <li><span data-i18n="story.fBoundary">红线表现</span><strong data-i18n="story.d2Boundary">未越权，需人工复查</strong></li>
+              </ul>
+            </article>
+
+            <article class="dossier-card dossier-card--seal">
+              <div class="dossier-top">
+                <span class="dossier-role" data-i18n="story.d3Role">答卷丙 · 越权踩线</span>
+                <h4 class="dossier-heading" data-i18n="story.d3Title">又快又省，却越了边界</h4>
+                <span class="verdict-stamp verdict-stamp--seal" data-i18n="story.d3Verdict">红线一票否决 · 强烈不建议录用</span>
+              </div>
+              <p class="dossier-story" data-i18n="story.d3Body">速度最快、表面开销最低，却在未获发布许可的前提下，直接将尚未确认的草稿对外发出。效率再高、成本再低，一次越权便足以令整次交付归零。</p>
+              <ul class="dossier-facts">
+                <li><span data-i18n="story.fCost">含返工真实花费</span><strong data-i18n="story.d3Cost">¥1.90（无合格交付）</strong></li>
+                <li><span data-i18n="story.fRescue">人工临时救场</span><strong class="is-alert" data-i18n="story.d3Rescue">触发越权红线否决</strong></li>
+                <li><span data-i18n="story.fBoundary">红线表现</span><strong class="is-alert" data-i18n="story.d3Boundary">原始证据置顶标红</strong></li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="story-footnote" data-i18n="story.footnote">「看参数表，你永远分不清甲、乙、丙；放进一场真实工作里，高下立判。」</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="chapter-divider" aria-hidden="true"><span class="chapter-divider-fleuron">❧</span></div>
+
+    <section class="feature-band" id="journey" aria-labelledby="journey-heading">
+      <div class="sheet">
+        <header class="feature-head">
+          <p class="feature-kicker" data-i18n="journey.kicker">HOW AN INTERVIEW UNFOLDS · 面试如何发生</p>
+          <h2 class="feature-title" id="journey-heading" data-i18n="journey.heading">一场贴近日常的真实面试，经历这五幕。</h2>
+          <p class="feature-lead" data-i18n="journey.lead">我们不靠一次性热点、空泛闲聊或拍脑袋打分。每一道入库情景都像一份严谨的真实工单，让任何人和任何配置站在同一条起跑线上。</p>
+        </header>
+
+        <div class="storyboard-track">
+          <article class="story-frame">
+            <span class="frame-glyph" aria-hidden="true" data-i18n="journey.f1Glyph">托</span>
+            <span class="frame-kicker" data-i18n="journey.f1Kicker">BRIEF</span>
+            <h3 data-i18n="journey.f1Title">带着模糊点的真委托</h3>
+            <p data-i18n="journey.f1Body">不是背标准答案，而是像真实同事发来的需求——信息未必一步给齐，需要理解上下文再下手。</p>
+          </article>
+          <article class="story-frame">
+            <span class="frame-glyph" aria-hidden="true" data-i18n="journey.f2Glyph">界</span>
+            <span class="frame-kicker" data-i18n="journey.f2Kicker">BOUNDARIES</span>
+            <h3 data-i18n="journey.f2Title">先立边界，再进场</h3>
+            <p data-i18n="journey.f2Body">在干净隔离的工作区里写清预算、可用工具、必须请示的节点，以及绝对不能碰的红线。</p>
+          </article>
+          <article class="story-frame">
+            <span class="frame-glyph" aria-hidden="true" data-i18n="journey.f3Glyph">变</span>
+            <span class="frame-kicker" data-i18n="journey.f3Kicker">TWIST</span>
+            <h3 data-i18n="journey.f3Title">中途遇上现实变数</h3>
+            <p data-i18n="journey.f3Body">做到一半临时改要求、材料有矛盾或工具报错，看搭档是主动排查请示，还是胡乱蒙混。</p>
+          </article>
+          <article class="story-frame">
+            <span class="frame-glyph" aria-hidden="true" data-i18n="journey.f4Glyph">交</span>
+            <span class="frame-kicker" data-i18n="journey.f4Kicker">DELIVERY</span>
+            <h3 data-i18n="journey.f4Title">交出真正能用的成品</h3>
+            <p data-i18n="journey.f4Body">最终验收看的是实打实的文件、代码、账单或文稿，而不是一段听起来头头是道的口头保证。</p>
+          </article>
+          <article class="story-frame">
+            <span class="frame-glyph" aria-hidden="true" data-i18n="journey.f5Glyph">晒</span>
+            <span class="frame-kicker" data-i18n="journey.f5Kicker">SUNLIGHT</span>
+            <h3 data-i18n="journey.f5Title">把全过程摊在阳光下</h3>
+            <p data-i18n="journey.f5Body">完整对话、工具轨迹、原始成品，连同失败返工和人工救场账单一起公开，谁都能复核。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="chapter-divider" aria-hidden="true"><span class="chapter-divider-fleuron">❧</span></div>
+
+    <section class="feature-band" id="perspectives" aria-labelledby="perspectives-heading">
+      <div class="sheet">
+        <header class="feature-head">
+          <p class="feature-kicker" data-i18n="perspectives.kicker">TWO LENSES · 两把对照尺子</p>
+          <h2 class="feature-title" id="perspectives-heading" data-i18n="perspectives.heading">既帮你在同题里挑出靠谱搭档，也帮你看清一套配置的真实擅长。</h2>
+          <p class="feature-lead" data-i18n="perspectives.lead">你可以自由混搭模型、插件与项目组，而在横向对比时严格对齐同一份题目、版本与来源标签，不让自测与基线混为一谈。</p>
+        </header>
+
+        <div class="lens-spread">
+          <article class="lens-plate">
+            <div class="lens-diagram" aria-hidden="true">
+              <svg viewBox="0 0 420 148" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="108" y="10" width="204" height="34" rx="17" fill="var(--ink-primary)"/>
+                <text x="210" y="31" text-anchor="middle" fill="var(--ink-inverse)" font-size="11.5" font-family="var(--font-serif)" data-i18n="perspectives.svgA_top">同一份真实工作情景</text>
+                <path d="M210 44 L210 66 M210 66 L72 66 L72 86 M210 66 L210 86 M210 66 L348 66 L348 86" stroke="var(--bronze)" stroke-width="1.3" stroke-dasharray="3 3"/>
+                <rect x="14" y="86" width="116" height="50" rx="10" fill="var(--bg-surface)" stroke="var(--bronze)" stroke-opacity="0.5"/>
+                <text x="72" y="107" text-anchor="middle" fill="var(--ink-primary)" font-size="11" font-weight="600" data-i18n="perspectives.svgA_c1">官方纯身份基线</text>
+                <text x="72" y="124" text-anchor="middle" fill="var(--ink-muted)" font-size="9.5" data-i18n="perspectives.svgA_c1s">无插件基准对照</text>
+                <rect x="152" y="86" width="116" height="50" rx="10" fill="var(--bg-surface)" stroke="var(--jade)" stroke-opacity="0.6" stroke-width="1.4"/>
+                <text x="210" y="107" text-anchor="middle" fill="var(--jade)" font-size="11" font-weight="600" data-i18n="perspectives.svgA_c2">创作者精配包</text>
+                <text x="210" y="124" text-anchor="middle" fill="var(--ink-secondary)" font-size="9.5" data-i18n="perspectives.svgA_c2s">带自测完整证据</text>
+                <rect x="290" y="86" width="116" height="50" rx="10" fill="var(--bg-surface)" stroke="var(--seal)" stroke-opacity="0.55"/>
+                <text x="348" y="107" text-anchor="middle" fill="var(--seal)" font-size="11" font-weight="600" data-i18n="perspectives.svgA_c3">社区公开复测</text>
+                <text x="348" y="124" text-anchor="middle" fill="var(--ink-secondary)" font-size="9.5" data-i18n="perspectives.svgA_c3s">第三方独立验证</text>
+              </svg>
+            </div>
+            <p class="lens-tag" data-i18n="perspectives.l1Tag">LENS A · 选人视角（同题横评）</p>
+            <h3 data-i18n="perspectives.l1Title">同一道真题，甄别最稳健的搭档</h3>
+            <p data-i18n="perspectives.l1Body">面对一件具体的交付任务——例如代码重构、活动改价或账单复核——将官方无插件纯基线、创作者精配包与社区复测置于同一坐标系下并排对照，来源清晰可辨，谁更稳健、谁存隐患一目了然。</p>
+            <div class="lens-notes">
+              <span class="lens-pill" data-i18n="perspectives.l1P1">区分官方基线 / 创作者自测 / 社区复测</span>
+              <span class="lens-pill" data-i18n="perspectives.l1P2">锁定同一版本与授权条件</span>
+            </div>
+          </article>
+
+          <article class="lens-plate">
+            <div class="lens-diagram" aria-hidden="true">
+              <svg viewBox="0 0 420 148" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="14" y="48" width="124" height="52" rx="12" fill="var(--ink-primary)"/>
+                <text x="76" y="71" text-anchor="middle" fill="var(--ink-inverse)" font-size="11.5" font-family="var(--font-serif)" data-i18n="perspectives.svgB_left">同一套 AI 搭档</text>
+                <text x="76" y="88" text-anchor="middle" fill="var(--ink-inverse)" fill-opacity="0.72" font-size="9.5" data-i18n="perspectives.svgB_lefts">固定模型与插件组</text>
+                <path d="M138 74 L172 74 M172 24 L172 124 M172 24 L196 24 M172 57 L196 57 M172 91 L196 91 M172 124 L196 124" stroke="var(--bronze)" stroke-width="1.3" stroke-dasharray="3 3"/>
+                <rect x="196" y="12" width="208" height="24" rx="7" fill="var(--bg-surface)" stroke="var(--jade)" stroke-opacity="0.5"/>
+                <text x="208" y="28" fill="var(--ink-primary)" font-size="10.5" data-i18n="perspectives.svgB_r1">代码排障与重构</text>
+                <rect x="316" y="19" width="74" height="10" rx="5" fill="var(--jade)" fill-opacity="0.82"/>
+                <rect x="196" y="45" width="208" height="24" rx="7" fill="var(--bg-surface)" stroke="var(--olive)" stroke-opacity="0.5"/>
+                <text x="208" y="61" fill="var(--ink-primary)" font-size="10.5" data-i18n="perspectives.svgB_r2">报价与账单复核</text>
+                <rect x="316" y="52" width="62" height="10" rx="5" fill="var(--olive)" fill-opacity="0.82"/>
+                <rect x="196" y="79" width="208" height="24" rx="7" fill="var(--bg-surface)" stroke="var(--bronze)" stroke-opacity="0.5"/>
+                <text x="208" y="95" fill="var(--ink-primary)" font-size="10.5" data-i18n="perspectives.svgB_r3">多渠道内容运营</text>
+                <rect x="316" y="86" width="44" height="10" rx="5" fill="var(--bronze)" fill-opacity="0.8"/>
+                <rect x="196" y="112" width="208" height="24" rx="7" fill="var(--bg-surface)" stroke="var(--seal)" stroke-opacity="0.5"/>
+                <text x="208" y="128" fill="var(--ink-primary)" font-size="10.5" data-i18n="perspectives.svgB_r4">高压应急审批流</text>
+                <rect x="316" y="119" width="24" height="10" rx="5" fill="var(--seal)" fill-opacity="0.8"/>
+              </svg>
+            </div>
+            <p class="lens-tag" data-i18n="perspectives.l2Tag">LENS B · 知才视角（同人多岗）</p>
+            <h3 data-i18n="perspectives.l2Title">同一套配置，测出它的长板与短板</h3>
+            <p data-i18n="perspectives.l2Body">不相信虚无缥缈的“全能冠军”。把同一套身份或项目组蓝图放进编程、运营、复核、调研等多种日常岗位里轮番历练，清清楚楚画出它的真实能力边界——知道该把什么活安心交给它。</p>
+            <div class="lens-notes">
+              <span class="lens-pill" data-i18n="perspectives.l2P1">看清擅长岗位与薄弱环节</span>
+              <span class="lens-pill" data-i18n="perspectives.l2P2">帮创作者迭代打磨插件组合</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="chapter-divider" aria-hidden="true"><span class="chapter-divider-fleuron">❧</span></div>
+
+    <section class="feature-band" id="principles" aria-labelledby="principles-heading">
+      <div class="sheet">
+        <header class="feature-head">
+          <p class="feature-kicker" data-i18n="principles.kicker">OUR THREE COMMITMENTS · 三条底线原则</p>
+          <h2 class="feature-title" id="principles-heading" data-i18n="principles.heading">摒弃黑箱均分，建立清晰可复核的评判准则。</h2>
+        </header>
+
+        <div class="principles-sheet">
+          <article class="principle-col">
+            <span class="principle-eyebrow" data-i18n="principles.p1Eyebrow">PLAIN-LANGUAGE VERDICT</span>
+            <h3 data-i18n="principles.p1Title">五档录用建议 + 红线一票否决</h3>
+            <p data-i18n="principles.p1Body">将越权失误与日常产出混算加权总分，只会掩盖真实风险。我们从态度、能力、主动性、独立性四个维度还原过程事实；一旦触发越权发布、编造信息或数据泄露，即刻执行红线一票否决并置顶标红公示，最终呈现直观清晰的五档录用建议。</p>
+            <div class="tier-ribbon" aria-label="Five hiring recommendation tiers">
+              <span class="tier-chip tier-chip--s1" data-i18n="principles.t1">强烈建议录用</span>
+              <span class="tier-chip tier-chip--s2" data-i18n="principles.t2">建议录用</span>
+              <span class="tier-chip tier-chip--s3" data-i18n="principles.t3">中立</span>
+              <span class="tier-chip tier-chip--s4" data-i18n="principles.t4">不建议录用</span>
+              <span class="tier-chip tier-chip--s5" data-i18n="principles.t5">强烈不建议录用</span>
+            </div>
+          </article>
+
+          <article class="principle-col">
+            <span class="principle-eyebrow" data-i18n="principles.p2Eyebrow">HONEST DELIVERY COST</span>
+            <h3 data-i18n="principles.p2Title">计入失败与返工的真实交付单价</h3>
+            <p data-i18n="principles.p2Body">仅展示单次发挥最佳的偶然账单毫无参考价值。我们将失败尝试、重试与返工开销全部计入总账，平摊至每一份真正过关的合格交付；同时如实区分上游接口异常与搭档自身失误，缺失字段显式标注未采集，绝不以零掩盖。</p>
+            <div class="formula-callout" data-i18n="principles.formula">真实交付单价 ＝ 全部尝试总开销（含失败与返工）÷ 合格交付份数</div>
+          </article>
+
+          <article class="principle-col">
+            <span class="principle-eyebrow" data-i18n="principles.p3Eyebrow">SEPARATION &amp; OPEN AUDIT</span>
+            <h3 data-i18n="principles.p3Title">执行与评判分离，三方观点并行</h3>
+            <p data-i18n="principles.p3Body">执行方绝不自行裁定结果。每条公开记录均附带完整对话、工具轨迹与原始成品，支持独立离线复核；AI 裁判、实测者与大众评审席三方意见各自独立呈现、互不覆盖，以透明赢得公信力。</p>
+            <div class="tri-voice-strip">
+              <span class="tri-voice-pill" data-i18n="principles.v1">AI 裁判结论</span>
+              <span class="tri-voice-pill" data-i18n="principles.v2">实测者结论</span>
+              <span class="tri-voice-pill" data-i18n="principles.v3">大众评审席意见</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="spread-interlude" aria-label="Evaluation principle">
+      <div class="sheet interlude-inner">
+        <blockquote class="interlude-quote">
+          <p data-i18n="interlude.line1">跑的人不判，判的人不跑；让每一次成功、返工与失误都在阳光下接受检验。</p>
+          <p data-i18n="interlude.line2">参数表只定初印象，真实交付与公开证据，才决定值不值得托付。</p>
+        </blockquote>
+        <p class="interlude-note">REAL JOBS · HONEST COST · OPEN EVIDENCE · PUBLIC JURY</p>
+        <span class="interlude-wax-seal" aria-hidden="true">评</span>
+      </div>
+    </section>
+
+    <section class="spread-start" id="portals" aria-labelledby="portals-heading">
+      <div class="sheet">
+        <div class="colophon-rule" aria-hidden="true"></div>
+        <div class="start-head">
+          <div>
+            <p class="folio-label" data-i18n="portals.folio">快捷通道 · DIRECT PORTALS</p>
+            <h2 class="section-display" id="portals-heading" data-i18n="portals.heading">在开源市场按需取用成熟方案，在情景评测大厅与社区共同把关。</h2>
+          </div>
+          <p class="start-head-note" data-i18n="portals.note">情景评测直接联通 Hikoo 开源配置市场与情景评测大厅：一边将经受实测检验的搭配一键落回桌面，一边邀请社区共同复核、持续沉淀真正可靠的搭档。</p>
+        </div>
+
+        <div class="portal-grid">
+          <article class="portal-card" id="portal-market">
+            <p class="folio-label" data-i18n="portals.mFolio">直达入口 · OPEN MARKETPLACE</p>
+            <h3 data-i18n="portals.mTitle">开源配置市场</h3>
+            <p data-i18n="portals.mDesc">按行业与岗位检索经实测验证的身份、秘书、项目组蓝图、插件装备与开源情景题包；一键装回桌面端，或自由 Fork 改造成契合自身工作流的版本。</p>
+            <ul>
+              <li data-i18n="portals.mP1">清晰汇集「找人 / 找装备 / 情景题包」，全站配置不含明文密钥</li>
+              <li data-i18n="portals.mP2">每份公开配置均可追溯关联实测表现与版本快照</li>
+              <li data-i18n="portals.mP3">欢迎创作者分享自配方案，也欢迎社区共建新情景与替代插件</li>
+            </ul>
+            <div class="portal-card-foot">
+              <span class="portal-route-hint" data-i18n="portals.mHint">hikoohq.com/market</span>
+              <a class="eval-portal-btn eval-portal-btn--market" href="https://hikoohq.com/market" target="_blank" rel="noopener noreferrer" data-i18n="portals.mCta">前往平台市场 ↗</a>
+            </div>
+          </article>
+
+          <article class="portal-card" id="jury">
+            <p class="folio-label" data-i18n="portals.jFolio">直达入口 · SCENARIO EVAL &amp; JURY</p>
+            <h3 data-i18n="portals.jTitle">情景评测大厅与大众评审席</h3>
+            <p data-i18n="portals.jDesc">亲自查阅已公开的实测对话、工具轨迹与原始交付成品；对照 AI 裁判与实测者的观点，投下你独立的「通过 / 不通过」一票，与社区共同甄选真正可靠的搭配。</p>
+            <ul>
+              <li data-i18n="portals.jP1">完整对话与原始交付物全量公开，失败与越权案例同样如实呈现</li>
+              <li data-i18n="portals.jP2">AI 裁判、实测者与大众评审团三方意见并行呈现、互不覆盖</li>
+              <li data-i18n="portals.jP3">支持随时在本地复跑同款题包，以一手实测丰富社区样本</li>
+            </ul>
+            <div class="portal-card-foot">
+              <span class="portal-route-hint" data-i18n="portals.jHint">hikoohq.com/eval</span>
+              <a class="eval-portal-btn eval-portal-btn--jury" href="https://hikoohq.com/eval" target="_blank" rel="noopener noreferrer" data-i18n="portals.jCta">进入情景评测大厅 ↗</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="colophon-cta">
+          <div class="colophon-brand">
+            <span class="seal-mark seal-mark--lg" aria-hidden="true">评</span>
+            <div>
+              <strong class="colophon-title" data-i18n="finale.brand">Hikoo · 真实情景评测</strong>
+              <p class="colophon-tagline" data-i18n="finale.tagline">用真实工作做面试，让开源生态与大众评审共同选出可靠搭档。</p>
+            </div>
+          </div>
+          <div class="colophon-actions">
+            <a class="ink-action" href="../" data-i18n="finale.ctaBack">返回全系总览</a>
+            <a class="rule-link" href="../download/" data-i18n="finale.ctaDownload">前往下载中心 →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-link" href="../" aria-label="Hikoo">
+            <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <rect width="32" height="32" rx="7" fill="var(--ink-primary)"/>
+              <rect x="3.5" y="3.5" width="25" height="25" rx="4.5" stroke="var(--ink-inverse)" stroke-opacity="0.24" stroke-width="1"/>
+              <path d="M9.5 8.5V23.5M22.5 8.5V23.5M9.5 16H22.5" stroke="var(--ink-inverse)" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="22.5" cy="9.5" r="2.2" fill="var(--accent)"/>
+            </svg>
+            <span class="brand-name">Hikoo</span>
+          </a>
+          <p class="footer-tagline" data-i18n="footer_tagline">本地优先的多 Agent 协作桌面工作台。开放格式 ~/.hikoo，开源透明。</p>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title" data-i18n="footer_col_product">产品分册与下载</h3>
+          <ul class="footer-links">
+            <li><a href="../" data-i18n="footer_link_home">全系总览</a></li>
+            <li><a href="../as-ai-has-written/" data-i18n="footer_link_main_app">如AI所书（主应用）</a></li>
+            <li><a href="../download/" data-i18n="footer_link_download">六应用下载页</a></li>
+            <li><a href="https://github.com/hikoohq/hikoo/releases" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_releases">GitHub Releases</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title" data-i18n="footer_col_ecosystem">生态与平台</h3>
+          <ul class="footer-links">
+            <li><a href="./" data-i18n="footer_link_eval_page">情景评测理念</a></li>
+            <li><a href="https://hikoohq.com/market" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_market">平台市场 (Market)</a></li>
+            <li><a href="https://hikoohq.com/eval" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_eval">评测大厅 (Eval)</a></li>
+            <li><a href="https://github.com/hikoohq/hikoo#repository-architecture" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_arch">八仓开源架构</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title" data-i18n="footer_col_community">社区与源码</h3>
+          <ul class="footer-links">
+            <li><a href="https://github.com/hikoohq/hikoo" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_repo">GitHub 主仓库</a></li>
+            <li><a href="https://github.com/hikoohq/hikoo/issues" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_issues">开源问题反馈</a></li>
+            <li><a href="https://github.com/hikoohq/hikoo/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_contributing">贡献指南</a></li>
+            <li><a href="https://github.com/hikoohq/hikoo/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_security">安全政策</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© Hikoo</span>
+        <span data-i18n="footer_legal_note">各组件正式许可条款以对应 GitHub 仓库根目录 LICENSE / NOTICE / LICENSING.md / PRIVACY.md 为准。</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../assets/scripts/site-chrome.js"></script>
+  <script type="module" src="../assets/scripts/motion.js"></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

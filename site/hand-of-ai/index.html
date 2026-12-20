@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI之手 · Hand of AI — 装一次各家通用，按场景带包启动</title>
+  <meta name="description" content="独立轻量工具 AI之手：装上并绑定一个现有 Harness 自动导入已有插件并保留默认身份；按场景折成干净插件包，通过链接供各类支持的本机 AI 客户端共用，并支持公开市场淘选与分享。">
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+  <script src="../assets/scripts/theme-init.js"></script>
+  <link rel="stylesheet" href="../assets/styles/tokens.css">
+  <link rel="stylesheet" href="../assets/styles/main.css">
+  <link rel="stylesheet" href="../assets/styles/monograph.css">
+</head>
+<body class="page-monograph" data-page="hand-of-ai">
+  <div class="paper-grain" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content" data-i18n="nav_skip">跳至正文内容</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand-link" href="../" aria-label="Hikoo">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="var(--ink-primary)"/>
+          <rect x="3.5" y="3.5" width="25" height="25" rx="4.5" stroke="var(--ink-inverse)" stroke-opacity="0.24" stroke-width="1"/>
+          <path d="M9.5 8.5V23.5M22.5 8.5V23.5M9.5 16H22.5" stroke="var(--ink-inverse)" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="22.5" cy="9.5" r="2.2" fill="var(--accent)"/>
+        </svg>
+        <span class="brand-name">Hikoo</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <a class="nav-link" href="#scene" data-i18n="nav.scene">壹 · 编包治乱</a>
+        <a class="nav-link" href="#engines" data-i18n="nav.engines">贰 · 链接共用</a>
+        <a class="nav-link" href="#market" data-i18n="nav.market">叁 · 公开市场</a>
+        <a class="nav-link" href="#showcase" data-i18n="nav.showcase">真实小窗</a>
+        <a class="nav-link" href="#start" data-i18n="nav.start">三步上手</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="utility-links">
+          <a class="nav-link" href="https://hikoohq.com/market" target="_blank" rel="noopener noreferrer" data-i18n="nav_market">平台市场</a>
+          <a class="nav-link" href="https://hikoohq.com/eval" target="_blank" rel="noopener noreferrer" data-i18n="nav_eval">评测入口</a>
+          <a class="nav-link" href="https://github.com/hikoohq/hikoo" target="_blank" rel="noopener noreferrer" data-i18n="nav_github">GitHub</a>
+        </div>
+
+        <button class="control-btn" type="button" data-lang-toggle data-i18n-aria="lang_toggle_label" aria-label="切换为英文">
+          <span data-i18n="lang_toggle_text">EN</span>
+        </button>
+
+        <button class="control-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="切换至夜间墨色主题">
+          <svg class="theme-icon-sun" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="10" cy="10" r="3.5" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M10 2.5V4.2M10 15.8V17.5M2.5 10H4.2M15.8 10H17.5M4.7 4.7L5.9 5.9M14.1 14.1L15.3 15.3M15.3 4.7L14.1 5.9M5.9 14.1L4.7 15.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <svg class="theme-icon-moon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M15.8 12.6A6.5 6.5 0 0 1 7.4 4.2A6.5 6.5 0 1 0 15.8 12.6Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span data-theme-label>日</span>
+        </button>
+
+        <button class="control-btn menu-toggle-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav-drawer" data-i18n-aria="nav_menu_open" aria-label="打开导航菜单">
+          <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3.5 6H16.5M3.5 10H16.5M3.5 14H16.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="series-bar" id="hikoo-series-bar" data-site-root="../" data-current="hand-of-ai"></div>
+
+    <div id="mobile-nav-drawer" class="mobile-drawer" hidden>
+      <div class="mobile-drawer-section">
+        <p class="mobile-drawer-heading" data-i18n="nav_drawer_pages">全站导览</p>
+        <div class="mobile-drawer-list" data-mobile-series></div>
+      </div>
+      <div class="mobile-drawer-section">
+        <p class="mobile-drawer-heading" data-i18n="nav_drawer_external">生态与源码</p>
+        <div class="mobile-drawer-list">
+          <a class="mobile-drawer-link" href="https://hikoohq.com/market" target="_blank" rel="noopener noreferrer" data-i18n="nav_market">平台市场</a>
+          <a class="mobile-drawer-link" href="https://hikoohq.com/eval" target="_blank" rel="noopener noreferrer" data-i18n="nav_eval">评测入口</a>
+          <a class="mobile-drawer-link" href="https://github.com/hikoohq/hikoo" target="_blank" rel="noopener noreferrer" data-i18n="nav_github">GitHub</a>
+          <a class="mobile-drawer-link" href="https://github.com/hikoohq/hikoo/issues" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_issues">开源问题反馈</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+<main id="main-content">
+    <!-- ==================================================================
+         COVER SPREAD · FRONTISPIECE
+         ================================================================== -->
+    <section class="spread-cover" aria-labelledby="cover-title">
+      <div class="sheet">
+        <div class="cover-headline-band">
+          <svg class="hero-botanical-crest" viewBox="0 0 380 200" fill="none" aria-hidden="true">
+            <defs>
+              <radialGradient id="sun-halo" cx="72%" cy="44%" r="48%">
+                <stop offset="0%" stop-color="var(--bronze)" stop-opacity="0.32" />
+                <stop offset="55%" stop-color="var(--bronze)" stop-opacity="0.11" />
+                <stop offset="100%" stop-color="var(--bronze)" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="ink-stem" x1="130" y1="168" x2="352" y2="28" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="var(--bronze)" stop-opacity="0.2" />
+                <stop offset="48%" stop-color="var(--bronze)" stop-opacity="0.65" />
+                <stop offset="100%" stop-color="var(--seal)" stop-opacity="0.58" />
+              </linearGradient>
+            </defs>
+            <circle cx="272" cy="86" r="88" fill="url(#sun-halo)" />
+            <!-- Sweeping calligraphic arc & gentle sunlit ring -->
+            <path d="M126 164 C186 142, 236 112, 344 38" stroke="url(#ink-stem)" stroke-width="1.25" stroke-linecap="round" />
+            <path d="M158 174 C224 156, 286 128, 358 76" stroke="var(--bronze)" stroke-opacity="0.28" stroke-width="0.9" stroke-dasharray="3 5" stroke-linecap="round" />
+            <!-- Pressed botanical leaves along the stem -->
+            <path d="M204 130 C190 112, 198 94, 218 96 C217 112, 212 122, 204 130 Z" stroke="var(--bronze)" stroke-opacity="0.56" stroke-width="1.05" fill="var(--bronze)" fill-opacity="0.16" />
+            <path d="M234 112 C252 108, 266 118, 260 132 C246 130, 238 122, 234 112 Z" stroke="var(--bronze)" stroke-opacity="0.52" stroke-width="1.05" fill="var(--bronze)" fill-opacity="0.14" />
+            <path d="M262 94 C250 74, 260 56, 280 62 C278 78, 271 87, 262 94 Z" stroke="var(--bronze)" stroke-opacity="0.56" stroke-width="1.05" fill="var(--bronze)" fill-opacity="0.15" />
+            <path d="M294 74 C312 72, 326 82, 318 96 C305 92, 298 84, 294 74 Z" stroke="var(--bronze)" stroke-opacity="0.5" stroke-width="1.05" fill="var(--bronze)" fill-opacity="0.14" />
+            <!-- Delicate pressed blossoms -->
+            <g transform="translate(324 52)" stroke="var(--seal)" stroke-opacity="0.62" stroke-width="1">
+              <path d="M0 -14 C5 -9, 5 -3, 0 0 C-5 -3, -5 -9, 0 -14 Z" fill="var(--seal)" fill-opacity="0.09" />
+              <path d="M13 -4 C9 2, 3 2, 0 0 C3 -5, 9 -7, 13 -4 Z" fill="var(--seal)" fill-opacity="0.09" />
+              <path d="M8 12 C2 10, 0 5, 0 0 C5 1, 9 6, 8 12 Z" fill="var(--seal)" fill-opacity="0.09" />
+              <path d="M-8 12 C-9 6, -5 1, 0 0 C0 5, -2 10, -8 12 Z" fill="var(--seal)" fill-opacity="0.09" />
+              <path d="M-13 -4 C-9 -7, -3 -5, 0 0 C-3 2, -9 2, -13 -4 Z" fill="var(--seal)" fill-opacity="0.09" />
+              <circle cx="0" cy="0" r="2.2" fill="var(--seal)" fill-opacity="0.58" stroke="none" />
+            </g>
+            <g transform="translate(242 74) scale(0.68)" stroke="var(--seal)" stroke-opacity="0.48" stroke-width="1.1">
+              <path d="M0 -13 C4 -8, 4 -3, 0 0 C-4 -3, -4 -8, 0 -13 Z" fill="var(--seal)" fill-opacity="0.08" />
+              <path d="M12 -4 C8 2, 3 2, 0 0 C3 -5, 8 -7, 12 -4 Z" fill="var(--seal)" fill-opacity="0.08" />
+              <path d="M7 11 C2 9, 0 4, 0 0 C5 1, 8 6, 7 11 Z" fill="var(--seal)" fill-opacity="0.08" />
+              <path d="M-7 11 C-8 6, -5 1, 0 0 C0 4, -2 9, -7 11 Z" fill="var(--seal)" fill-opacity="0.08" />
+              <path d="M-12 -4 C-8 -7, -3 -5, 0 0 C-3 2, -8 2, -12 -4 Z" fill="var(--seal)" fill-opacity="0.08" />
+              <circle cx="0" cy="0" r="2.2" fill="var(--bronze)" fill-opacity="0.6" stroke="none" />
+            </g>
+            <!-- Soft drifting ink-gold flecks -->
+            <circle cx="182" cy="76" r="1.8" fill="var(--bronze)" fill-opacity="0.52" />
+            <circle cx="296" cy="126" r="1.5" fill="var(--seal)" fill-opacity="0.42" />
+            <circle cx="348" cy="108" r="2" fill="var(--bronze)" fill-opacity="0.48" />
+            <circle cx="220" cy="154" r="1.4" fill="var(--bronze)" fill-opacity="0.44" />
+          </svg>
+
+          <div class="cover-rubric">
+            <span class="rubric-text" data-i18n="cover.rubric">卷壹 · AI之手 · HAND OF AI</span>
+            <span class="rubric-aside" data-i18n="cover.aside">轻量独立小窗 · 配合本机现有 AI 使用</span>
+          </div>
+
+          <h1 class="cover-title" id="cover-title">
+            <span class="cover-line" data-i18n="cover.line1">插件装一次，各家 AI 通用。</span>
+            <span class="cover-line cover-line--accent" data-i18n="cover.line2">开什么对话，只带那一包。</span>
+          </h1>
+
+          <p class="hero-epigraph">
+            <svg class="hero-epigraph-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M15.2 2.8 C11.4 3.1, 7.6 5.6, 5.1 9.5 L3.2 14.8 L8.5 12.9 C12.4 10.4, 14.9 6.6, 15.2 2.8 Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" />
+              <path d="M3.2 14.8 L9.6 8.4" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" />
+            </svg>
+            <span data-i18n="cover.epigraph">「 别让满桌杂物拖慢这一页呀，轻装赴约吧 」</span>
+          </p>
+        </div>
+
+        <div class="book-spread">
+          <div class="spread-verso">
+            <div class="verso-body">
+              <p class="folio-label" data-i18n="cover.folio">扉页 · 解决什么问题</p>
+              <p class="verso-lead" data-i18n="cover.lead">
+                原版插件越攒越杂、不少 Skill 还没开关；换家 AI 又得重装一遍，真让人头疼呀。
+              </p>
+              <p class="verso-copy" data-i18n="cover.copy">
+                装一个 AI之手就好啦——全收进一处编成包，链接给 Claude Code、Codex、OpenCode 等各类本地 AI 共用，点启动只带这一包。
+              </p>
+              <div class="cover-actions">
+                <a class="ink-action" href="#engines" data-i18n="cover.ctaPrimary">试试编包启动 →</a>
+                <a class="rule-link" href="#showcase" data-i18n="cover.ctaSecondary">看真实窗口</a>
+              </div>
+            </div>
+
+            <dl class="verso-anchors">
+              <div>
+                <dt data-i18n="cover.a1n">壹 · 编包治乱</dt>
+                <dd data-i18n="cover.a1t">按场景折包、贴私人小签，省 Token 不串味。</dd>
+              </div>
+              <div>
+                <dt data-i18n="cover.a2n">贰 · 链接共用</dt>
+                <dd data-i18n="cover.a2t">装一次，各类本地 AI 通过链接共用，不改全局配置。</dd>
+              </div>
+              <div>
+                <dt data-i18n="cover.a3n">叁 · 公开市场</dt>
+                <dd data-i18n="cover.a3t">单品整包一键淘，自由 Fork，分享不泄隐私。</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Right Recto: Before & After Contrast Plate -->
+          <div class="spread-recto">
+            <div class="cover-plate" data-i18n-aria="cover.plateAria" aria-label="原版杂乱插件与 AI之手 按会话带入插件包对照图版">
+              <div class="plate-head">
+                <span class="plate-kicker" data-i18n="cover.plateKicker">痛点对照 · BEFORE &amp; AFTER</span>
+                <span class="plate-meta" data-i18n="cover.plateMeta">切一套插件包，看会话有多清爽</span>
+              </div>
+
+              <div class="plate-before">
+                <div class="plate-subhead">
+                  <span class="plate-label" data-i18n="cover.beforeLabel">从前的原版 Harness · 插件越堆越杂，不少 Skill 还没开关</span>
+                  <span class="plate-note" data-i18n="cover.beforeNote">跨领域多读烧成本 · 同领域风格还打架</span>
+                </div>
+                <p class="scattered-cloud" id="cover-scattered" aria-hidden="true"></p>
+              </div>
+
+              <div class="plate-divider" aria-hidden="true">
+                <span class="plate-seal" data-i18n="cover.turnSeal">❧</span>
+                <span class="plate-divider-line"></span>
+                <span class="plate-divider-text" data-i18n="cover.turnText">这一轮出发，只带这 4 项就好</span>
+              </div>
+
+              <div class="plate-after">
+                <div class="cover-scene-tabs" data-slide-tabs role="tablist" data-i18n-aria="cover.tabsAria" aria-label="首屏场景插件包快速切换">
+                  <button type="button" class="scene-tab is-active" role="tab" aria-selected="true" data-cover-scene="report" data-i18n="scenes.report.tabShort">深度研报包</button>
+                  <button type="button" class="scene-tab" role="tab" aria-selected="false" data-cover-scene="review" data-i18n="scenes.review.tabShort">代码审校包</button>
+                  <button type="button" class="scene-tab" role="tab" aria-selected="false" data-cover-scene="weekly" data-i18n="scenes.weekly.tabShort">周报纪要包</button>
+                </div>
+                <div class="plate-auto-bar" aria-hidden="true"><span class="plate-auto-fill" id="cover-auto-fill"></span></div>
+
+                <ul class="cover-kit-list" id="cover-kit-list" aria-live="polite"></ul>
+
+                <div class="plate-foot">
+                  <span id="cover-kit-summary"></span>
+                  <span class="plate-engines">Claude Code · Codex · OpenCode · …</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="chapter-divider" aria-hidden="true"><span class="chapter-divider-fleuron">❧</span></div>
+
+    <!-- ==================================================================
+         ACT I · 第一章：温柔收好全部插件，每场对话只带合手那一包
+         ================================================================== -->
+    <section class="spread-scene" id="scene" aria-labelledby="scene-heading">
+      <div class="sheet">
+        <div class="act-header">
+          <div class="act-num-col">
+            <p class="folio-label" data-i18n="act1.folio">第一章 · SESSION-SCOPED PACKS</p>
+            <p class="act-numeral" aria-hidden="true" data-i18n="act1.num">壹</p>
+          </div>
+          <div class="act-title-col">
+            <h2 class="section-display" id="scene-heading" data-i18n-html="act1.heading">
+              统一收纳，按场景折包。
+            </h2>
+            <p class="act-lead" data-i18n="act1.lead">
+              原版里好多 Skill 根本没开关，不想被读只能自己翻目录往外挪——不管它的话，两桩小麻烦马上找上门哦：
+            </p>
+          </div>
+        </div>
+
+        <div class="contrast-ledger">
+          <div class="contrast-col">
+            <p class="contrast-tag" data-i18n="act1.painTag">原版一锅烩的两桩损耗</p>
+            <ul class="pain-points">
+              <li>
+                <strong data-i18n="act1.pain1Title">跨领域堆一起 → 白烧成本</strong>
+                <span data-i18n="act1.pain1Desc">写代码还塞着研报和周报，AI 每轮都在平白多读无关内容呢。</span>
+              </li>
+              <li>
+                <strong data-i18n="act1.pain2Title">同领域风格撞车 → 输出串味</strong>
+                <span data-i18n="act1.pain2Desc">不同项目的规范混在一处，写着写着就搅成一团啦。</span>
+              </li>
+            </ul>
+          </div>
+          <div class="contrast-col contrast-col--ours">
+            <p class="contrast-tag contrast-tag--seal" data-i18n="act1.solTag">AI之手的解法</p>
+            <p class="solution-lead" data-i18n="act1.solLead">
+              把所有 Skill 和 MCP 收进一处，按场景和风格折成干净的插件包。
+            </p>
+            <p class="solution-body" data-i18n="act1.solBody">
+              开聊时只挑合手那一包点启动，其余乖乖在库里歇着——不白读，也绝不串味。
+            </p>
+          </div>
+        </div>
+
+        <!-- Kinetic Context-Budget & Style-Collision Live Visualizer -->
+        <div class="kinetic-stage" id="kinetic-stage" data-i18n-aria="act1.kineticAria" aria-label="原版混装与插件包切换上下文占用动态对比">
+          <div class="kinetic-stage-head">
+            <span class="folio-label" data-i18n="act1.kineticKicker">实时对比 · 上下文与风格冲突</span>
+            <div class="kinetic-stage-controls" role="group" data-i18n-aria="act1.kineticCtrlAria" aria-label="切换动态对比模式">
+              <button type="button" class="kinetic-mode-btn is-active" data-kinetic-mode="messy" data-i18n="act1.kBtnMessy">原版一锅烩（好挤呀）</button>
+              <button type="button" class="kinetic-mode-btn kinetic-mode-btn--seal" data-kinetic-mode="packed" data-i18n="act1.kBtnPacked">AI之手 · 只带这一包</button>
+            </div>
+          </div>
+          <div class="kinetic-stage-body">
+            <div class="kinetic-canvas">
+              <div class="kinetic-chips-grid" id="kinetic-chips"></div>
+              <p class="kinetic-caption" id="kinetic-caption"></p>
+            </div>
+            <div class="kinetic-meters">
+              <div class="k-meter-row">
+                <div class="k-meter-head">
+                  <span data-i18n="act1.kMeterLabel">每轮会话前置上下文占用</span>
+                  <strong class="k-meter-val" id="k-meter-val">78%</strong>
+                </div>
+                <div class="k-track"><span class="k-fill" id="k-meter-fill" style="width: 78%"></span></div>
+              </div>
+              <div class="k-status-pill" id="k-status-pill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lookbook" data-i18n-aria="act1.lbAria" aria-label="不同场景与不同风格插件包对照画册">
+          <div class="lookbook-tabs" data-slide-tabs role="tablist" data-i18n-aria="act1.lbTabsAria" aria-label="选择工作插件包">
+            <button type="button" class="lookbook-tab is-active" role="tab" aria-selected="true" data-lookbook="report">
+              <span class="tab-roman">Ⅰ</span>
+              <span class="tab-label">
+                <strong data-i18n="scenes.report.lbTabTitle">深度研报插件包</strong>
+                <span data-i18n="scenes.report.lbTabSub">写作调研 · 屏蔽研发与日程工具</span>
+              </span>
+            </button>
+            <button type="button" class="lookbook-tab" role="tab" aria-selected="false" data-lookbook="review">
+              <span class="tab-roman">Ⅱ</span>
+              <span class="tab-label">
+                <strong data-i18n="scenes.review.lbTabTitle">严谨后端审校包</strong>
+                <span data-i18n="scenes.review.lbTabSub">研发风格 A · 只守核心库规范</span>
+              </span>
+            </button>
+            <button type="button" class="lookbook-tab" role="tab" aria-selected="false" data-lookbook="weekly">
+              <span class="tab-roman">Ⅲ</span>
+              <span class="tab-label">
+                <strong data-i18n="scenes.weekly.lbTabTitle">会议与周报插件包</strong>
+                <span data-i18n="scenes.weekly.lbTabSub">日常办公 · 轻量高效出纪要</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="lookbook-spread" role="tabpanel" aria-live="polite">
+            <div class="lookbook-verso">
+              <p class="folio-label" id="lb-folio"></p>
+              <h3 class="lookbook-title" id="lb-title"></h3>
+              <p class="lookbook-desc" id="lb-desc"></p>
+
+              <div class="focus-meter">
+                <div class="focus-meter-head">
+                  <span data-i18n="act1.meterLabel">这一轮出发只带入</span>
+                  <strong id="lb-ratio"></strong>
+                </div>
+                <div class="focus-bar" aria-hidden="true">
+                  <span class="focus-bar-active" id="lb-bar" style="width: 16%"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="lookbook-recto">
+              <ol class="kit-ledger" id="lb-items"></ol>
+            </div>
+          </div>
+        </div>
+
+        <!-- Private Tags & Domain Shelves (Part of Chapter I: Gather & Organize) -->
+        <div class="chapter-subcard">
+          <div class="chapter-subcard-copy">
+            <p class="folio-label" data-i18n="act1.tagFolio">收纳细节 · PUBLIC SHELVES &amp; PRIVATE TAGS</p>
+            <h3 data-i18n="act3.r1Title">公共分类，私人小签</h3>
+            <p data-i18n="act3.r1Body">按领域排好一眼能寻到，再贴上只有你懂的习惯小签——怎么折腾都不会弄花公共分类哦。</p>
+          </div>
+
+          <div class="library-specimen">
+            <div class="specimen-bar">
+              <span data-i18n="act3.r1Bar">点一枚你的习惯小签，看看宝库如何瞬间收束呀</span>
+              <span class="specimen-hint" id="tag-count"></span>
+            </div>
+            <div class="habit-filters" data-slide-tabs role="tablist" data-i18n-aria="act3.habitAria" aria-label="按习惯标签筛选示例">
+              <button type="button" class="habit-btn is-active" role="tab" aria-selected="true" data-habit="all" data-i18n="act3.hAll">全部</button>
+              <button type="button" class="habit-btn" role="tab" aria-selected="false" data-habit="main" data-i18n="act3.hMain">主力</button>
+              <button type="button" class="habit-btn" role="tab" aria-selected="false" data-habit="writing" data-i18n="act3.hWriting">写稿必备</button>
+              <button type="button" class="habit-btn" role="tab" aria-selected="false" data-habit="daily" data-i18n="act3.hDaily">日常整理</button>
+            </div>
+            <ul class="habit-ledger" id="habit-ledger"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="chapter-divider" aria-hidden="true"><span class="chapter-divider-fleuron">❧</span></div>
+
+    <!-- ==================================================================
+         ACT II · 第二章：通过链接跨 Harness 共用 + 点启动带入本次会话
+         ================================================================== -->
+    <section class="spread-engines" id="engines" aria-labelledby="engines-heading">
+      <div class="sheet">
+        <div class="act-header act-header--tight">
+          <div class="act-num-col">
+            <p class="folio-label" data-i18n="act2.folio">第二章 · SHARED VIA LINKS · LAUNCH WITH PACK</p>
+            <p class="act-numeral" aria-hidden="true" data-i18n="act2.num">贰</p>
+          </div>
+          <div class="act-title-col">
+            <h2 class="section-display" id="engines-heading" data-i18n-html="act2.heading">
+              装一次，链接跨 AI 共用。
+            </h2>
+            <p class="act-lead" data-i18n="act2.lead">
+              换款客户端又要重新注册一遍？才舍不得让你重复折腾呢——用链接把本机插件直通各类支持的 AI 客户端（以 Claude Code、Codex、OpenCode 等为例），点启动才带入，绝不乱动全局配置。
+            </p>
+          </div>
+        </div>
+
+        <div class="sync-workbench" data-i18n-aria="act2.wbAria" aria-label="AI之手 配置插件包并启动目标 Harness 交互演示">
+          <!-- LEFT WINDOW: Configure Plugin Pack & Launch -->
+          <div class="mock-window mock-window--hand">
+            <div class="mock-titlebar">
+              <div class="mock-titlebar-left">
+                <span class="mock-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <strong class="mock-win-name" data-i18n="act2.leftTitle">AI之手 · 挑选插件包</strong>
+              </div>
+              <span class="mock-win-note" data-i18n="act2.leftNote">安放一处 · 链接相通</span>
+            </div>
+
+            <div class="mock-scene-bar" data-slide-tabs role="tablist" data-i18n-aria="act2.packTabsAria" aria-label="选择要配置的插件包">
+              <button type="button" class="mock-scene-tab is-active" role="tab" aria-selected="true" data-mock-scene="report" data-i18n="scenes.report.packName">深度研报插件包</button>
+              <button type="button" class="mock-scene-tab" role="tab" aria-selected="false" data-mock-scene="review" data-i18n="scenes.review.packName">代码审校插件包</button>
+              <button type="button" class="mock-scene-tab" role="tab" aria-selected="false" data-mock-scene="weekly" data-i18n="scenes.weekly.packName">周报与纪要插件包</button>
+            </div>
+
+            <div class="mock-hand-body">
+              <div class="mock-list-head">
+                <span data-i18n="act2.listHead">勾选这一包里要启用的 Skill 与 MCP</span>
+                <button type="button" class="mock-reset-btn" id="mock-reset-btn" hidden data-i18n="act2.resetBtn">恢复全选</button>
+              </div>
+
+              <ul class="mock-toggle-list" id="mock-toggle-list"></ul>
+            </div>
+
+            <div class="mock-launch-bar">
+              <div class="mock-target-row">
+                <span class="mock-target-label" data-i18n="act2.targetLabel">出发前往</span>
+                <div class="mock-target-tabs" data-slide-pill role="tablist" data-i18n-aria="act2.targetAria" aria-label="选择启动哪家本机 Harness">
+                  <button type="button" class="mock-target-btn is-active" role="tab" aria-selected="true" data-launch-target="claude">Claude Code</button>
+                  <button type="button" class="mock-target-btn" role="tab" aria-selected="false" data-launch-target="codex">Codex</button>
+                  <button type="button" class="mock-target-btn" role="tab" aria-selected="false" data-launch-target="opencode">OpenCode</button>
+                </div>
+              </div>
+              <div class="mock-launch-foot">
+                <span id="mock-hand-status"></span>
+                <button type="button" class="mock-launch-btn" id="mock-launch-btn"></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- CENTER BRIDGE: Living SVG Link Conduit -->
+          <div class="sync-bridge sync-bridge--conduit" id="sync-bridge" aria-hidden="true">
+            <svg class="conduit-svg" viewBox="0 0 92 180" fill="none" aria-hidden="true">
+              <path class="conduit-track" d="M 4 32 C 36 32, 36 90, 88 90" />
+              <path class="conduit-track" d="M 4 90 L 88 90" />
+              <path class="conduit-track" d="M 4 148 C 36 148, 36 90, 88 90" />
+              <path class="conduit-ambient conduit-ambient--1" d="M 4 32 C 36 32, 36 90, 88 90" />
+              <path class="conduit-ambient conduit-ambient--2" d="M 4 90 L 88 90" />
+              <path class="conduit-ambient conduit-ambient--3" d="M 4 148 C 36 148, 36 90, 88 90" />
+              <path class="conduit-beam conduit-beam--1" d="M 4 32 C 36 32, 36 90, 88 90" />
+              <path class="conduit-beam conduit-beam--2" d="M 4 90 L 88 90" />
+              <path class="conduit-beam conduit-beam--3" d="M 4 148 C 36 148, 36 90, 88 90" />
+              <circle class="conduit-node" cx="6" cy="32" r="3" />
+              <circle class="conduit-node" cx="6" cy="90" r="3" />
+              <circle class="conduit-node" cx="6" cy="148" r="3" />
+              <circle class="conduit-node" cx="86" cy="90" r="3.5" />
+            </svg>
+            <div class="conduit-pill-wrap">
+              <span class="sync-pill">
+                <span class="sync-pill-label" id="sync-bridge-label" data-i18n="act2.bridge">轻点带入</span>
+                <span class="sync-arrow">→</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- RIGHT WINDOW: Launched Harness Session -->
+          <div class="mock-window mock-window--client" id="mock-client-window" data-client-style="claude">
+            <div class="mock-titlebar mock-titlebar--session">
+              <div class="mock-titlebar-left">
+                <span class="mock-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <strong class="mock-win-name" id="mock-session-winname"></strong>
+              </div>
+              <span class="mock-win-note" id="mock-session-pack"></span>
+            </div>
+
+            <div class="mock-pending-banner" id="mock-pending-banner" hidden>
+              <span id="mock-pending-text"></span>
+              <button type="button" class="mock-pending-action" id="mock-pending-launch" data-i18n="act2.pendingBtn">带上刚调好的配置出发 →</button>
+            </div>
+
+            <div class="mock-client-header">
+              <div>
+                <strong class="mock-client-title" id="mock-client-title"></strong>
+                <span class="mock-client-sub" id="mock-client-sub"></span>
+              </div>
+              <span class="mock-sync-indicator">
+                <i class="live-dot" aria-hidden="true"></i>
+                <span id="mock-client-total"></span>
+              </span>
+            </div>
+
+            <div class="mock-client-body" role="tabpanel" aria-live="polite">
+              <div class="mock-group">
+                <div class="mock-group-head">
+                  <span id="mock-skills-heading"></span>
+                  <span class="mock-group-count" id="mock-skills-count"></span>
+                </div>
+                <ul class="mock-client-list" id="mock-client-skills"></ul>
+              </div>
+
+              <div class="mock-group">
+                <div class="mock-group-head">
+                  <span id="mock-mcp-heading"></span>
+                  <span class="mock-group-count" id="mock-mcp-count"></span>
+                </div>
+                <ul class="mock-client-list" id="mock-client-mcp"></ul>
+              </div>
+            </div>
+
+            <div class="mock-statusbar mock-statusbar--client">
+              <span class="mock-sync-foot">
+                <i class="live-dot" aria-hidden="true"></i>
+                <span id="mock-client-foot"></span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <p class="editorial-footnote" data-i18n-html="act2.footnote">
+          <strong>小提示：</strong>单装直接沿用本机默认位置（同款 AI 每次跑 1 窗，不同款可并肩跑）。想同款 AI 多开隔离？随时搭 <a class="app-jump" href="../path-of-ai/">命途 ↗</a> 或直接翻开 <a class="app-jump" href="../as-ai-has-written/">如AI所书 ↗</a> 吧。
+        </p>
+      </div>
+    </section>
+
+    <div class="chapter-divider" aria-hidden="true"><span class="chapter-divider-fleuron">❧</span></div>
+
+    <!-- ==================================================================
+         ACT III · 第三章：公开市场淘选、自由 Fork 与干净分享
+         ================================================================== -->
+    <section class="spread-library" id="market" aria-labelledby="market-heading">
+      <div class="sheet">
+        <div class="act-header">
+          <div class="act-num-col">
+            <p class="folio-label" data-i18n="act3.folio">第三章 · PUBLIC MARKETPLACE</p>
+            <p class="act-numeral" aria-hidden="true" data-i18n="act3.num">叁</p>
+          </div>
+          <div class="act-title-col">
+            <h2 class="section-display" id="market-heading" data-i18n-html="act3.heading">
+              公开市场，能淘也能分享。
+            </h2>
+            <p class="act-lead" data-i18n="act3.lead">
+              懒得从零攒就去市场偷个懒抱现成的，拉回来随便改；磨顺手了再干干净净分享给同样需要的人哦。
+            </p>
+          </div>
+        </div>
+
+        <div class="market-split">
+          <div>
+            <ul class="market-pillars">
+              <li>
+                <strong data-i18n="act3.p1Title">① 单品与整包，一键下载</strong>
+                <span data-i18n="act3.p1Body">单个 Skill / MCP 或整套插件包都能直接抱回家，顺手归进你的本地分类。</span>
+              </li>
+              <li>
+                <strong data-i18n="act3.p2Title">② 自由 Fork，安全合并更新</strong>
+                <span data-i18n="act3.p2Body">拉回来就是自由副本；上游发新版时温和对比合并，绝不冲掉你的小微调。</span>
+              </li>
+              <li>
+                <strong data-i18n="act3.p3Title">③ 干净分享，不带私人标签</strong>
+                <span data-i18n="act3.p3Body">上传时再选市场货架，你的本地目录和私人小签都会乖乖留在自己电脑里呢。</span>
+              </li>
+            </ul>
+
+            <div class="channel-status-list">
+              <span class="channel-tag channel-tag--ready" data-i18n="act3.chPublic">公开市场上传与下载 · 已就绪</span>
+              <span class="channel-tag channel-tag--dev" data-i18n="act3.chTeam">团队内私享与分发 · 筹备中</span>
+            </div>
+          </div>
+
+          <div class="library-specimen">
+            <div class="specimen-bar">
+              <span data-i18n="act3.r3Bar">市场小窗体验 · 单插件与整套插件包皆可</span>
+              <span class="specimen-hint" data-i18n="act3.r3Hint">切换「淘回」与「分享」试一试</span>
+            </div>
+
+            <div class="market-mode-tabs" data-slide-tabs role="tablist" data-i18n-aria="act3.mktAria" aria-label="切换市场下载与上传演示">
+              <button type="button" class="habit-btn is-active" role="tab" aria-selected="true" data-market-mode="download" data-i18n="act3.mktTabDl">从公开市场淘回</button>
+              <button type="button" class="habit-btn" role="tab" aria-selected="false" data-market-mode="upload" data-i18n="act3.mktTabUp">分享到公开市场</button>
+            </div>
+
+            <div class="market-panel" id="market-panel-download" role="tabpanel">
+              <div class="dl-folder-row">
+                <span data-i18n="act3.dlTargetLabel">抱回来后收进我的哪一格：</span>
+                <div class="dl-folder-pills" role="group" data-i18n-aria="act3.dlTargetAria" aria-label="选择下载归入的本地分类">
+                  <button type="button" class="dl-folder-btn is-active" data-dl-folder="dev" data-i18n="act3.dlF1">研发主力库</button>
+                  <button type="button" class="dl-folder-btn" data-dl-folder="writing" data-i18n="act3.dlF2">深度写作库</button>
+                </div>
+              </div>
+              <ul class="market-ledger" id="market-download-list"></ul>
+              <div class="fork-merge-bar">
+                <span data-i18n="act3.forkHint">拉回本地就是属于你的自由副本（Fork）· 上游发新版时可从容对比合并，绝不冲掉你的本地微调</span>
+                <button type="button" class="market-act-btn" id="btn-fork-merge" data-i18n="act3.forkBtn">演示合并上游更新</button>
+              </div>
+              <div class="fork-merge-result" id="fork-merge-result" hidden></div>
+            </div>
+
+            <div class="market-panel" id="market-panel-upload" role="tabpanel" hidden>
+              <div class="upload-selector" role="radiogroup" data-i18n-aria="act3.upSelAria" aria-label="选择要上传发布的对象">
+                <button type="button" class="upload-choice is-active" data-upload-kind="pack" aria-pressed="true">
+                  <strong data-i18n="act3.upPackTitle">分享整套插件包</strong>
+                  <span data-i18n="act3.upPackSub">把配齐的 Skill + MCP 打包送出去</span>
+                </button>
+                <button type="button" class="upload-choice" data-upload-kind="single" aria-pressed="false">
+                  <strong data-i18n="act3.upSingleTitle">分享单个插件</strong>
+                  <span data-i18n="act3.upSingleSub">单独发布一项顺手的 Skill 或 MCP</span>
+                </button>
+              </div>
+
+              <dl class="upload-preview">
+                <div>
+                  <dt data-i18n="act3.upK1">发布内容</dt>
+                  <dd id="upload-what"></dd>
+                </div>
+                <div>
+                  <dt data-i18n="act3.upK2">发包时选市场分类</dt>
+                  <dd data-i18n="act3.upV2">只在上传分享这一刻挑一个货架分类，平时本地仍按你自己最舒服的方式收着</dd>
+                </div>
+                <div>
+                  <dt data-i18n="act3.upK3">乖乖留在你本机</dt>
+                  <dd data-i18n="act3.upV3">你的本地分类与「主力 / 写稿必备」私人小签都会好好留在本地，绝不外带</dd>
+                </div>
+              </dl>
+
+              <div class="upload-channels">
+                <div class="upload-channel">
+                  <div>
+                    <strong data-i18n="act3.upChPubTitle">公开市场</strong>
+                    <span data-i18n="act3.upChPubSub">按分类检索，一键抱走</span>
+                  </div>
+                  <button type="button" class="market-act-btn" id="btn-mock-publish"></button>
+                </div>
+                <div class="upload-channel">
+                  <div>
+                    <strong data-i18n="act3.upChTeamTitle">团队内私享</strong>
+                    <span data-i18n="act3.upChTeamSub">限定伙伴内部共享与统一版本分发</span>
+                  </div>
+                  <span class="dev-badge" data-i18n="act3.devBadge">筹备中</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         INTERLUDE · SUNLIT TIPPED-IN LETTER CARD (SUMS UP I · II · III)
+         ================================================================== -->
+    <section class="spread-interlude" aria-label="Core thesis">
+      <div class="sheet">
+        <div class="interlude-inner">
+          <svg class="interlude-botanical-bg" viewBox="0 0 320 210" fill="none" aria-hidden="true">
+            <path d="M312 198 C258 164, 212 126, 152 38" stroke="var(--bronze)" stroke-opacity="0.46" stroke-width="1.2" stroke-linecap="round" />
+            <path d="M266 164 C244 166, 228 158, 232 142 C248 144, 259 152, 266 164 Z" stroke="var(--bronze)" stroke-opacity="0.45" stroke-width="1" fill="var(--bronze)" fill-opacity="0.16" />
+            <path d="M238 140 C246 118, 262 110, 272 122 C262 132, 250 138, 238 140 Z" stroke="var(--bronze)" stroke-opacity="0.42" stroke-width="1" fill="var(--bronze)" fill-opacity="0.14" />
+            <path d="M206 108 C184 110, 170 100, 176 84 C192 88, 201 97, 206 108 Z" stroke="var(--bronze)" stroke-opacity="0.46" stroke-width="1" fill="var(--bronze)" fill-opacity="0.14" />
+            <path d="M182 78 C192 58, 208 52, 216 64 C205 72, 194 77, 182 78 Z" stroke="var(--bronze)" stroke-opacity="0.42" stroke-width="1" fill="var(--bronze)" fill-opacity="0.14" />
+            <g transform="translate(152 38)" stroke="var(--seal)" stroke-opacity="0.56" stroke-width="1">
+              <path d="M0 -12 C4 -7, 4 -2, 0 0 C-4 -2, -4 -7, 0 -12 Z" fill="var(--seal)" fill-opacity="0.1" />
+              <path d="M11 -3 C7 2, 2 2, 0 0 C2 -4, 7 -6, 11 -3 Z" fill="var(--seal)" fill-opacity="0.1" />
+              <path d="M7 10 C2 8, 0 4, 0 0 C4 1, 8 5, 7 10 Z" fill="var(--seal)" fill-opacity="0.1" />
+              <path d="M-7 10 C-8 5, -4 1, 0 0 C0 4, -2 8, -7 10 Z" fill="var(--seal)" fill-opacity="0.1" />
+              <path d="M-11 -3 C-7 -6, -2 -4, 0 0 C-2 2, -7 2, -11 -3 Z" fill="var(--seal)" fill-opacity="0.1" />
+              <circle cx="0" cy="0" r="2" fill="var(--seal)" fill-opacity="0.55" stroke="none" />
+            </g>
+          </svg>
+          <span class="interlude-wax-seal" aria-hidden="true">手</span>
+          <blockquote class="interlude-quote">
+            <p data-i18n="interlude.line1">「每场对话，都该轻装赴约呀。」</p>
+            <p data-i18n="interlude.line2">折好包、牵好链、去市场淘点巧思——只带这一轮合手的出发吧。</p>
+          </blockquote>
+          <p class="interlude-note">❧ ONE SHARED LIBRARY · CLAUDE CODE · CODEX · OPENCODE &amp; MORE ❧</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         REAL STANDALONE WINDOW EXHIBITION (MAPS DIRECTLY TO CHAPTERS I · II · III)
+         ================================================================== -->
+    <section class="spread-showcase" id="showcase" aria-labelledby="showcase-heading">
+      <div class="sheet">
+        <div class="showcase-head">
+          <div>
+            <p class="folio-label" data-i18n="showcase.folio">真实窗口 · ACTUAL STANDALONE WINDOW</p>
+            <h2 class="section-display" id="showcase-heading" data-i18n-html="showcase.heading">
+              真实窗口长这样。
+            </h2>
+          </div>
+          <p class="showcase-lead" data-i18n="showcase.lead">
+            单装这一个小窗就行，不绑别的软件。右边三枚书签正好对应前三章，点图可以放大细看哦。
+          </p>
+        </div>
+
+        <div class="showcase-stage">
+          <figure class="showcase-mount">
+            <div class="showcase-mat">
+              <div class="showcase-stage-frame">
+                <button type="button" class="showcase-zoom-trigger" id="showcase-zoom-trigger" data-i18n-aria="showcase.zoomAria" aria-label="点击放大查看 AI之手 独立窗口高清实景">
+                  <img src="../assets/showcase/hand-standalone-day.webp" data-i18n-alt="showcase.imgAlt" alt="AI之手 日间羊皮纸独立窗口真实界面" width="1280" height="820">
+                </button>
+                <button type="button" class="hotspot-pin is-active" data-hotspot="1" style="left: 22.5%; top: 54%;" aria-label="位置 1">①</button>
+                <button type="button" class="hotspot-pin" data-hotspot="2" style="left: 55%; top: 73%;" aria-label="位置 2">②</button>
+                <button type="button" class="hotspot-pin" data-hotspot="3" style="left: 79.5%; top: 7.5%;" aria-label="位置 3">③</button>
+              </div>
+            </div>
+            <figcaption class="showcase-caption">
+              <span data-i18n="showcase.caption">AI之手独立窗口实景 · 当前选中「深度研报套装」</span>
+              <button type="button" class="rule-btn" id="showcase-zoom-btn" data-i18n="showcase.zoomBtn">放大细看这一页</button>
+            </figcaption>
+          </figure>
+
+          <aside class="showcase-notes" data-i18n-aria="showcase.notesAria" aria-label="真实界面三条导览注脚">
+            <div class="showcase-notes-head">
+              <span data-i18n="showcase.notesLeft">书签导览</span>
+              <span data-i18n="showcase.notesRight">悬停或点印记联动</span>
+            </div>
+            <ol class="callout-list">
+              <li class="is-active" data-callout="1">
+                <span class="callout-num">①</span>
+                <div>
+                  <h3 data-i18n="showcase.c1Title">左侧 · 按场景折好的插件包（第一章）</h3>
+                  <p data-i18n="showcase.c1Body">代码审校、周报纪要、深度研报等插件包整整齐齐排在手边，每次开聊按任务轻轻点一包就好。</p>
+                </div>
+              </li>
+              <li data-callout="2">
+                <span class="callout-num">②</span>
+                <div>
+                  <h3 data-i18n="showcase.c2Title">右侧 · 启用项与你的私人小签（第一章）</h3>
+                  <p data-i18n="showcase.c2Body">包里带上了哪几项 Skill 与 MCP 清清楚楚，日常只需要顺着自己的小习惯去整理就好。</p>
+                </div>
+              </li>
+              <li data-callout="3">
+                <span class="callout-num">③</span>
+                <div>
+                  <h3 data-i18n="showcase.c3Title">顶栏「市场」与「Harness 管理」（第二、三章）</h3>
+                  <p data-i18n="showcase.c3Body">在「Harness 管理」绑定各类本机 AI 牵好链接；去「市场」一键淘回或分享。</p>
+                </div>
+              </li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         ONE MORE THING · Flagship Main App (As AI Has Written) Spotlight
+         ================================================================== -->
+    <section class="spread-omt" aria-label="One More Thing">
+      <div class="sheet">
+        <aside class="omt-card" id="one-more-thing" data-i18n-aria="act3.omtAria" aria-label="One more thing：Hikoo 主应用如AI所书介绍与全系快捷入口">
+          <div>
+            <div class="omt-kicker-row">
+              <span class="omt-badge" data-i18n="act3.omtBadge">ONE MORE THING</span>
+              <span class="omt-subkicker" data-i18n="act3.omtSubkicker">Hikoo 主应用 · 如AI所书 · AS AI HAS WRITTEN</span>
+            </div>
+            <h3 class="omt-title" data-i18n="act3.omtTitle">多 AI 组队共用？直接上「如AI所书」。</h3>
+            <p class="omt-body" data-i18n="act3.omtBody">
+              一个人切包还不够过瘾的话，翻开旗舰主应用「如AI所书」吧——五项能力合进同一本书，插件包全组共享、按角色配齐，还有贴身秘书在 9 个外部渠道随时向你汇报哦。
+            </p>
+          </div>
+
+          <div class="omt-side">
+            <ul class="omt-points">
+              <li data-i18n="act3.omtP1">五项能力原生合体，一套插件库全组共享</li>
+              <li data-i18n="act3.omtP2">按项目组与不同 AI 角色分别配齐工具箱</li>
+              <li data-i18n="act3.omtP3">专属个人秘书 + 9 个外部渠道随时直连</li>
+            </ul>
+            <div class="omt-actions">
+              <a class="ink-action" href="../as-ai-has-written/" data-i18n="act3.omtCta">前往 如AI所书（主应用）→</a>
+            </div>
+          </div>
+
+          <div class="omt-suite-links">
+            <span data-i18n="act3.omtSuiteLabel">或按需单独看看其他工具：</span>
+            <a class="omt-suite-chip" href="../path-of-ai/" data-i18n="act3.omtLinkPath">命途 · 身份与多开 ↗</a>
+            <a class="omt-suite-chip" href="../gate-of-ai/" data-i18n="act3.omtLinkGate">万径通 · 模型网关 ↗</a>
+            <a class="omt-suite-chip" href="../library-of-ai/" data-i18n="act3.omtLinkLib">友AI之馆 · 工作区零拷贝 ↗</a>
+            <a class="omt-suite-chip" href="../echoes-of-ai/" data-i18n="act3.omtLinkEcho">AI的回响 · 外部对话秒搜 ↗</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         FINALE · 尾章：三步上手
+         ================================================================== -->
+    <section class="spread-start" id="start" aria-labelledby="start-heading">
+      <div class="sheet">
+        <div class="colophon-rule" aria-hidden="true"></div>
+
+        <div class="start-head">
+          <div>
+            <p class="folio-label" data-i18n="finale.folio">尾章 · 渐进式上手</p>
+            <h2 class="section-display" id="start-heading" data-i18n="finale.heading">渐进式上手，三步就好。</h2>
+          </div>
+          <p class="start-head-note" data-i18n-html="finale.note">
+            完全不打乱你原来的习惯——先接管现状、再慢慢编包。想同款多开搭 <a class="app-jump" href="../path-of-ai/">命途 ↗</a>，想多 AI 组队看 <a class="app-jump" href="../as-ai-has-written/">如AI所书 ↗</a>。
+          </p>
+        </div>
+
+        <ol class="steps-grid">
+          <li>
+            <span class="step-num">01</span>
+            <h3 data-i18n="finale.s1Title">装上应用，绑定一个 Harness</h3>
+            <p data-i18n="finale.s1Body">绑定你正在用的任意一个本地 Harness，它会自动导入里面现有的全部插件，并把当前配置保留成一个「默认身份」哦。</p>
+            <figure class="step-figure">
+              
+              <div class="step-shot-slot">
+                <div class="step-shot-bar">
+                  <span class="step-shot-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="step-shot-badge" data-i18n="finale.shotBadge">操作流程 · STEP</span>
+                </div>
+                <div class="step-shot-flow" data-i18n="finale.s1Flow">绑定现有 Harness → 自动扫描导入插件 → 生成「默认身份」</div>
+                <figcaption class="step-shot-desc" data-i18n="finale.s1Shot">界面指引：右上角「Harness 管理」点击绑定一个现有客户端，列表自动导入其原有 Skill 与 MCP，并在左侧生成保留原配置的「默认身份」。</figcaption>
+              </div>
+            </figure>
+          </li>
+          <li>
+            <span class="step-num">02</span>
+            <h3 data-i18n="finale.s2Title">保留默认身份，按需慢慢折包</h3>
+            <p data-i18n="finale.s2Body">原有配置随时照常开工，不用推倒重配；以后按场景慢慢挑出启用项折成插件包，或去市场抱现成的就行。</p>
+            <figure class="step-figure">
+              
+              <div class="step-shot-slot">
+                <div class="step-shot-bar">
+                  <span class="step-shot-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="step-shot-badge" data-i18n="finale.shotBadge">操作流程 · STEP</span>
+                </div>
+                <div class="step-shot-flow" data-i18n="finale.s2Flow">默认身份（原配置常驻） + 新建「代码审校 / 深度研报」包</div>
+                <figcaption class="step-shot-desc" data-i18n="finale.s2Shot">界面指引：左侧「默认身份」与新建场景插件包并列，右侧按需勾选本包启用的 Skill 与 MCP，或从「市场」一键抱回整包。</figcaption>
+              </div>
+            </figure>
+          </li>
+          <li>
+            <span class="step-num">03</span>
+            <h3 data-i18n="finale.s3Title">切插件包或换 AI，点启动就走</h3>
+            <p data-i18n="finale.s3Body">想继续用默认身份，或切到刚编好的清爽插件包、换另一家已绑定的 Harness，轻轻一点通过链接带进会话。</p>
+            <figure class="step-figure">
+              
+              <div class="step-shot-slot">
+                <div class="step-shot-bar">
+                  <span class="step-shot-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="step-shot-badge" data-i18n="finale.shotBadge">操作流程 · STEP</span>
+                </div>
+                <div class="step-shot-flow" data-i18n="finale.s3Flow">选默认身份 / 场景包 → 选任意已绑定 Harness → 一键启动</div>
+                <figcaption class="step-shot-desc" data-i18n="finale.s3Shot">界面指引：选中「默认身份」或任意场景插件包，在启动栏挑选任意已绑定的本机 Harness，点击启动通过链接带入本次会话。</figcaption>
+              </div>
+            </figure>
+          </li>
+        </ol>
+
+        <div class="colophon-cta">
+          <div class="colophon-brand">
+            <span class="seal-mark seal-mark--lg" aria-hidden="true">手</span>
+            <div>
+              <strong class="colophon-title" data-i18n="finale.brand">AI之手 · Hand of AI</strong>
+              <p class="colophon-tagline" data-i18n="finale.tagline">插件装一次，各家 AI 通用；开什么对话，只带那一包。</p>
+            </div>
+          </div>
+
+          <div class="colophon-actions">
+            <a class="ink-action" href="../download/#sub-skill-mcp" data-i18n="finale.ctaDownload">前往下载页获取安装包 →</a>
+            <button type="button" class="rule-link" id="btn-get-started" aria-expanded="false" aria-controls="launch-tip" data-i18n="finale.cta">
+              带走 AI之手
+            </button>
+            <a class="rule-link" href="../as-ai-has-written/" data-i18n="finale.mainApp">直接看主应用「如AI所书」→</a>
+            <a class="rule-link" href="../" data-i18n="finale.back">浏览Hikoo 全系</a>
+          </div>
+        </div>
+
+        <div class="launch-tip" id="launch-tip" hidden>
+          <p data-i18n-html="finale.tip">
+            <strong>渐进式接入，单装即用哦：</strong>无需绑其他软件，装好并绑定一个正在用的本地 Harness（如 Claude Code、Codex、OpenCode 等）就会自动导入已有插件并保留默认身份；以后想同款 AI 多开隔离，再搭 <a class="app-jump" href="../path-of-ai/">命途 ↗</a> 或 <a class="app-jump" href="../as-ai-has-written/">如AI所书 ↗</a> 就好啦。
+          </p>
+          <button type="button" class="rule-btn" id="btn-close-tip" data-i18n="finale.close">收起</button>
+        </div>
+
+        </div>
+    </section>
+  </main>
+
+  <!-- Archival Full-Resolution Lightbox -->
+  <div class="lightbox" id="showcase-lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="lightbox-backdrop" data-close-lightbox></div>
+    <div class="lightbox-dialog">
+      <div class="lightbox-bar">
+        <span class="lightbox-title" id="lightbox-title" data-i18n="showcase.lbTitle">AI之手 · 独立小窗高清掠影</span>
+        <button type="button" class="rule-btn" id="btn-close-lightbox" data-i18n="showcase.lbClose">合上 (ESC)</button>
+      </div>
+      <div class="lightbox-body">
+        <img src="../assets/showcase/hand-standalone-day.webp" data-i18n-alt="showcase.imgAlt" alt="AI之手 日间独立窗口高清实景放大视图" width="1280" height="820">
+      </div>
+      <p class="lightbox-caption" data-i18n="showcase.lbCap">
+        ① 左侧：按场景折好的插件包　·　② 右侧：本包启用项与你的私人小签　·　③ 顶栏「市场」与右上角「Harness 管理」
+      </p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-link" href="../" aria-label="Hikoo">
+            <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <rect width="32" height="32" rx="7" fill="var(--ink-primary)"/>
+              <rect x="3.5" y="3.5" width="25" height="25" rx="4.5" stroke="var(--ink-inverse)" stroke-opacity="0.24" stroke-width="1"/>
+              <path d="M9.5 8.5V23.5M22.5 8.5V23.5M9.5 16H22.5" stroke="var(--ink-inverse)" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="22.5" cy="9.5" r="2.2" fill="var(--accent)"/>
+            </svg>
+            <span class="brand-name">Hikoo</span>
+          </a>
+          <p class="footer-tagline" data-i18n="footer_tagline">本地优先的多 Agent 协作桌面工作台。开放格式 ~/.hikoo，开源透明。</p>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title" data-i18n="footer_col_product">产品分册与下载</h3>
+          <ul class="footer-links">
+            <li><a href="../" data-i18n="footer_link_home">全系总览</a></li>
+            <li><a href="../as-ai-has-written/" data-i18n="footer_link_main_app">如AI所书（主应用）</a></li>
+            <li><a href="../download/" data-i18n="footer_link_download">六应用下载页</a></li>
+            <li><a href="https://github.com/hikoohq/hikoo/releases" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_releases">GitHub Releases</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title" data-i18n="footer_col_ecosystem">生态与平台</h3>
+          <ul class="footer-links">
+            <li><a href="../eval/" data-i18n="footer_link_eval_page">情景评测理念</a></li>
+            <li><a href="https://hikoohq.com/market" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_market">平台市场 (Market)</a></li>
+            <li><a href="https://hikoohq.com/eval" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_eval">评测大厅 (Eval)</a></li>
+            <li><a href="https://github.com/hikoohq/hikoo#repository-architecture" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_arch">八仓开源架构</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title" data-i18n="footer_col_community">社区与源码</h3>
+          <ul class="footer-links">
+            <li><a href="https://github.com/hikoohq/hikoo" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_repo">GitHub 主仓库</a></li>
+            <li><a href="https://github.com/hikoohq/hikoo/issues" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_issues">开源问题反馈</a></li>
+            <li><a href="https://github.com/hikoohq/hikoo/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_contributing">贡献指南</a></li>
+            <li><a href="https://github.com/hikoohq/hikoo/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_security">安全政策</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© Hikoo</span>
+        <span data-i18n="footer_legal_note">各组件正式许可条款以对应 GitHub 仓库根目录 LICENSE / NOTICE / LICENSING.md / PRIVACY.md 为准。</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../assets/scripts/site-chrome.js"></script>
+  <script type="module" src="../assets/scripts/motion.js"></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

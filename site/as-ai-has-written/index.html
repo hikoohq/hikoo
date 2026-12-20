@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>如AI所书 · As AI Has Written — 让多个 AI 坐到同一张桌前，自己接力、等你拍板</title>
+  <meta name="description" content="Hikoo 旗舰主应用如AI所书（As AI Has Written）：合体五大独立能力，首席秘书统筹、多身份项目组接力、执行权限与额度自动替补、内置知识库「忆庭」，支持微信、飞书、Telegram、Discord、Slack、钉钉、企业微信、WhatsApp 与 LINE 共 9 个外部渠道随时指挥。">
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+  <script src="../assets/scripts/theme-init.js"></script>
+  <link rel="stylesheet" href="../assets/styles/tokens.css">
+  <link rel="stylesheet" href="../assets/styles/main.css">
+  <link rel="stylesheet" href="../assets/styles/monograph.css">
+  <style>
+
+    /* Scoped sunlit parchment primitives for As AI Has Written interactive studio */
+    .mock-scene-bar--two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .mock-mode-panel[hidden] {
+      display: none;
+    }
+
+    .mock-mode-panel {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .cmd-list {
+      list-style: none;
+      margin: 10px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 9px;
+    }
+
+    .cmd-card {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--rule-mid);
+      border-left: 3px solid var(--rule-mid);
+      background: var(--surface-card);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease, transform 160ms var(--ease-out);
+    }
+
+    .cmd-card:hover {
+      background: var(--paper-vellum);
+      border-color: rgba(153, 109, 56, 0.44);
+      border-left-color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    .cmd-card.is-active {
+      background: linear-gradient(155deg, var(--paper-vellum) 0%, var(--paper-linen) 100%);
+      border-color: var(--seal-border);
+      border-left-color: var(--seal);
+      box-shadow: 0 8px 18px -14px var(--seal-border);
+    }
+
+    .cmd-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 10px;
+    }
+
+    .cmd-card-title {
+      font-family: var(--font-serif);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .cmd-card-desc {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--ink-2);
+    }
+
+    .cmd-preview {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--surface-tint);
+      border: 1px dashed rgba(153, 109, 56, 0.4);
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--ink-2);
+    }
+
+    .cmd-preview strong {
+      display: block;
+      margin-bottom: 2px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--bronze);
+    }
+
+    .channel-pills {
+      display: flex;
+      flex-wrap: nowrap;
+      width: 100%;
+      max-width: 100%;
+      margin-top: 10px;
+    }
+
+    .channel-pill {
+      flex: 1 1 auto;
+      white-space: nowrap;
+      font-size: 12px;
+      text-align: center;
+      transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease, transform 120ms var(--ease-out);
+    }
+
+    .channel-pill:active {
+      transform: scale(0.97);
+    }
+
+    .cover-scene-tabs[data-slide-tabs],
+    #synth-tabs[data-slide-tabs],
+    #sec-bind-tabs[data-slide-tabs],
+    .market-mode-tabs[data-slide-tabs] {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .cover-scene-tabs[data-slide-tabs]::-webkit-scrollbar,
+    #synth-tabs[data-slide-tabs]::-webkit-scrollbar,
+    #sec-bind-tabs[data-slide-tabs]::-webkit-scrollbar,
+    .market-mode-tabs[data-slide-tabs]::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cover-scene-tabs[data-slide-tabs] > [role="tab"],
+    #synth-tabs[data-slide-tabs] > [role="tab"],
+    #sec-bind-tabs[data-slide-tabs] > [role="tab"],
+    .market-mode-tabs[data-slide-tabs] > [role="tab"] {
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .cmd-card.is-sending,
+    .proposal-card.is-sending {
+      animation: sendSweep 480ms var(--ease-expo);
+    }
+
+    #progress-bar-fill {
+      transition: width 540ms var(--ease-expo);
+    }
+
+    .mock-window--client.is-just-launched .mock-chat-stream li:last-child {
+      animation: sessionRowDrop 460ms var(--ease-expo) both;
+    }
+
+    .incoming-bubble {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 11px;
+      background: var(--surface-pill);
+      border: 1px solid var(--rule-mid);
+      border-left: 3px solid var(--bronze);
+    }
+
+    .incoming-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px 12px;
+      margin-bottom: 4px;
+      font-size: 11.5px;
+      color: var(--bronze);
+    }
+
+    .incoming-meta strong {
+      font-family: var(--font-serif);
+      font-size: 12.5px;
+      color: var(--ink);
+    }
+
+    .incoming-text {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.58;
+      color: var(--ink-2);
+    }
+
+    .proposal-card {
+      margin-top: 10px;
+      padding: 13px 15px;
+      border-radius: 12px;
+      background: linear-gradient(155deg, var(--paper-vellum) 0%, var(--paper-linen) 100%);
+      border: 1px solid var(--seal-border);
+    }
+
+    .proposal-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px 10px;
+      margin-bottom: 8px;
+    }
+
+    .proposal-head strong {
+      font-family: var(--font-serif);
+      font-size: 13.5px;
+      color: var(--seal);
+    }
+
+    .proposal-head span {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-3);
+    }
+
+    .proposal-editor {
+      width: 100%;
+      min-height: 70px;
+      resize: vertical;
+      padding: 9px 11px;
+      border-radius: 9px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      line-height: 1.58;
+      color: var(--ink);
+      background: var(--surface-pill);
+      border: 1px solid var(--rule-mid);
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .proposal-editor:focus {
+      outline: none;
+      border-color: var(--seal);
+      background: var(--seal-on);
+      box-shadow: 0 0 0 3px var(--seal-soft);
+    }
+
+    .approval-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mock-secondary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--rule-mid);
+      background: var(--surface-pill);
+      color: var(--ink-2);
+      font-size: 12.5px;
+      line-height: 1.3;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease, border-color var(--dur-fast) ease, transform 120ms var(--ease-out);
+    }
+
+    .mock-secondary-btn:hover {
+      background: var(--seal-soft);
+      border-color: var(--seal);
+      color: var(--seal);
+    }
+
+    .mock-secondary-btn:active {
+      transform: scale(0.97);
+    }
+
+    .progress-strip {
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: var(--surface-track);
+      border: 1px solid var(--rule-mid);
+    }
+
+    .progress-strip-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px 12px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      color: var(--ink-2);
+    }
+
+    .progress-strip-head strong {
+      font-family: var(--font-serif);
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .seat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 9px;
+    }
+
+    .seat-pill {
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--rule-mid);
+      background: var(--surface-pill);
+      color: var(--ink-2);
+    }
+
+    .seat-pill.is-done {
+      border-color: var(--jade-border);
+      background: var(--jade-soft);
+      color: var(--jade);
+    }
+
+    .seat-pill.is-active {
+      border-color: var(--seal-border);
+      background: var(--seal-soft);
+      color: var(--seal);
+    }
+
+    .synth-ledger {
+      list-style: none;
+      margin: 0;
+      padding: 0 22px;
+    }
+
+    .synth-ledger li {
+      display: grid;
+      grid-template-columns: 128px minmax(0, 1fr) auto;
+      gap: 14px;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--gold-soft);
+      transition: opacity var(--dur-fast) ease;
+    }
+
+    .synth-ledger li:last-child {
+      border-bottom: 0;
+    }
+
+    .synth-ledger li.is-dimmed {
+      opacity: 0.34;
+    }
+
+    .synth-vol {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .synth-vol strong {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .synth-vol span {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--bronze);
+    }
+
+    .synth-desc {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--ink-2);
+    }
+
+    .binding-ledger {
+      list-style: none;
+      margin: 0;
+      padding: 0 22px;
+    }
+
+    .binding-ledger li {
+      display: grid;
+      grid-template-columns: 118px minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--gold-soft);
+    }
+
+    .binding-ledger li:last-child {
+      border-bottom: 0;
+    }
+
+    .binding-platform {
+      font-family: var(--font-serif);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .binding-account {
+      font-size: 13px;
+      color: var(--ink-2);
+    }
+
+    @media (max-width: 820px) {
+      .synth-ledger li,
+      .binding-ledger li {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 6px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .synth-ledger,
+      .binding-ledger {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .channel-pill {
+        padding: 5px 4px;
+        font-size: 11px;
+      }
+    }
+  
+  </style>
+</head>
+<body class="page-monograph" data-page="as-ai-has-written">
+  <div class="paper-grain" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content" data-i18n="nav_skip">跳至正文内容</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand-link" href="../" aria-label="Hikoo">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="var(--ink-primary)"/>
+          <rect x="3.5" y="3.5" width="25" height="25" rx="4.5" stroke="var(--ink-inverse)" stroke-opacity="0.24" stroke-width="1"/>
+          <path d="M9.5 8.5V23.5M22.5 8.5V23.5M9.5 16H22.5" stroke="var(--ink-inverse)" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="22.5" cy="9.5" r="2.2" fill="var(--accent)"/>
+        </svg>
+        <span class="brand-name">Hikoo</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <a class="nav-link" href="#collaboration" data-i18n="nav.collab">同桌协作</a>
+        <a class="nav-link" href="#workbench" data-i18n="nav.workbench">群聊与审批</a>
+        <a class="nav-link" href="#ecosystem" data-i18n="nav.ecosystem">五合一与市场</a>
+        <a class="nav-link" href="#showcase" data-i18n="nav.showcase">真实主窗</a>
+        <a class="nav-link" href="#start" data-i18n="nav.start">三步上手</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="utility-links">
+          <a class="nav-link" href="https://hikoohq.com/market" target="_blank" rel="noopener noreferrer" data-i18n="nav_market">平台市场</a>
+          <a class="nav-link" href="https://hikoohq.com/eval" target="_blank" rel="noopener noreferrer" data-i18n="nav_eval">评测入口</a>
+          <a class="nav-link" href="https://github.com/hikoohq/hikoo" target="_blank" rel="noopener noreferrer" data-i18n="nav_github">GitHub</a>
+        </div>
+
+        <button class="control-btn" type="button" data-lang-toggle data-i18n-aria="lang_toggle_label" aria-label="切换为英文">
+          <span data-i18n="lang_toggle_text">EN</span>
+        </button>
+
+        <button class="control-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="切换至夜间墨色主题">
+          <svg class="theme-icon-sun" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="10" cy="10" r="3.5" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M10 2.5V4.2M10 15.8V17.5M2.5 10H4.2M15.8 10H17.5M4.7 4.7L5.9 5.9M14.1 14.1L15.3 15.3M15.3 4.7L14.1 5.9M5.9 14.1L4.7 15.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <svg class="theme-icon-moon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M15.8 12.6A6.5 6.5 0 0 1 7.4 4.2A6.5 6.5 0 1 0 15.8 12.6Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span data-theme-label>日</span>
+        </button>
+
+        <button class="control-btn menu-toggle-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav-drawer" data-i18n-aria="nav_menu_open" aria-label="打开导航菜单">
+          <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3.5 6H16.5M3.5 10H16.5M3.5 14H16.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="series-bar" id="hikoo-series-bar" data-site-root="../" data-current="as-ai-has-written"></div>
+
+    <div id="mobile-nav-drawer" class="mobile-drawer" hidden>
+      <div class="mobile-drawer-section">
+        <p class="mobile-drawer-heading" data-i18n="nav_drawer_pages">全站导览</p>
+        <div class="mobile-drawer-list" data-mobile-series></div>
+      </div>
+      <div class="mobile-drawer-section">
+        <p class="mobile-drawer-heading" data-i18n="nav_drawer_external">生态与源码</p>
+        <div class="mobile-drawer-list">
+          <a class="mobile-drawer-link" href="https://hikoohq.com/market" target="_blank" rel="noopener noreferrer" data-i18n="nav_market">平台市场</a>
+          <a class="mobile-drawer-link" href="https://hikoohq.com/eval" target="_blank" rel="noopener noreferrer" data-i18n="nav_eval">评测入口</a>
+          <a class="mobile-drawer-link" href="https://github.com/hikoohq/hikoo" target="_blank" rel="noopener noreferrer" data-i18n="nav_github">GitHub</a>
+          <a class="mobile-drawer-link" href="https://github.com/hikoohq/hikoo/issues" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_issues">开源问题反馈</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+<main id="main-content">
+    <!-- ==================================================================
+         COVER SPREAD · FLAGSHIP MAIN APP POSITIONING
+         ================================================================== -->
+    <section class="spread-cover" aria-labelledby="cover-title">
+      <div class="sheet">
+        <div class="cover-headline-band">
+          <!-- Pressed-botanical fine-line epistolary sprig -->
+          <svg class="hero-botanical-crest" viewBox="0 0 380 180" fill="none" aria-hidden="true">
+            <defs>
+              <radialGradient id="sun-halo" cx="72%" cy="38%" r="58%">
+                <stop offset="0%" stop-color="var(--bronze)" stop-opacity="0.32" />
+                <stop offset="55%" stop-color="var(--bronze)" stop-opacity="0.1" />
+                <stop offset="100%" stop-color="var(--bg-surface)" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="ink-stem" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="var(--bronze)" stop-opacity="0.14" />
+                <stop offset="48%" stop-color="var(--bronze)" stop-opacity="0.65" />
+                <stop offset="100%" stop-color="var(--seal)" stop-opacity="0.58" />
+              </linearGradient>
+            </defs>
+            <circle cx="272" cy="86" r="88" fill="url(#sun-halo)" />
+            <path d="M126 164 C186 142, 236 112, 344 38" stroke="url(#ink-stem)" stroke-width="1.25" stroke-linecap="round" />
+            <path d="M158 174 C224 156, 286 128, 358 76" stroke="var(--bronze)" stroke-opacity="0.28" stroke-width="0.9" stroke-dasharray="3 5" stroke-linecap="round" />
+            <path d="M204 130 C190 112, 198 94, 218 96 C217 112, 212 122, 204 130 Z" stroke="var(--bronze)" stroke-opacity="0.56" stroke-width="1.05" fill="var(--bronze)" fill-opacity="0.16" />
+            <path d="M234 112 C252 108, 266 118, 260 132 C246 130, 238 122, 234 112 Z" stroke="var(--bronze)" stroke-opacity="0.52" stroke-width="1.05" fill="var(--bronze)" fill-opacity="0.14" />
+            <path d="M262 94 C250 74, 260 56, 280 62 C278 78, 271 87, 262 94 Z" stroke="var(--bronze)" stroke-opacity="0.56" stroke-width="1.05" fill="var(--bronze)" fill-opacity="0.15" />
+            <path d="M294 74 C312 72, 326 82, 318 96 C305 92, 298 84, 294 74 Z" stroke="var(--bronze)" stroke-opacity="0.5" stroke-width="1.05" fill="var(--bronze)" fill-opacity="0.14" />
+            <g transform="translate(324 52)" stroke="var(--seal)" stroke-opacity="0.62" stroke-width="1">
+              <path d="M0 -14 C5 -9, 5 -3, 0 0 C-5 -3, -5 -9, 0 -14 Z" fill="var(--seal)" fill-opacity="0.09" />
+              <path d="M13 -4 C9 2, 3 2, 0 0 C3 -5, 9 -7, 13 -4 Z" fill="var(--seal)" fill-opacity="0.09" />
+              <path d="M8 12 C2 10, 0 5, 0 0 C5 1, 9 6, 8 12 Z" fill="var(--seal)" fill-opacity="0.09" />
+              <path d="M-8 12 C-9 6, -5 1, 0 0 C0 5, -2 10, -8 12 Z" fill="var(--seal)" fill-opacity="0.09" />
+              <path d="M-13 -4 C-9 -7, -3 -5, 0 0 C-3 2, -9 2, -13 -4 Z" fill="var(--seal)" fill-opacity="0.09" />
+              <circle cx="0" cy="0" r="2.2" fill="var(--seal)" fill-opacity="0.58" stroke="none" />
+            </g>
+            <g transform="translate(242 74) scale(0.68)" stroke="var(--seal)" stroke-opacity="0.48" stroke-width="1.1">
+              <path d="M0 -13 C4 -8, 4 -3, 0 0 C-4 -3, -4 -8, 0 -13 Z" fill="var(--seal)" fill-opacity="0.08" />
+              <path d="M12 -4 C8 2, 3 2, 0 0 C3 -5, 8 -7, 12 -4 Z" fill="var(--seal)" fill-opacity="0.08" />
+              <path d="M7 11 C2 9, 0 4, 0 0 C5 1, 8 6, 7 11 Z" fill="var(--seal)" fill-opacity="0.08" />
+              <path d="M-7 11 C-8 6, -5 1, 0 0 C0 4, -2 9, -7 11 Z" fill="var(--seal)" fill-opacity="0.08" />
+              <path d="M-12 -4 C-8 -7, -3 -5, 0 0 C-3 2, -8 2, -12 -4 Z" fill="var(--seal)" fill-opacity="0.08" />
+              <circle cx="0" cy="0" r="2.2" fill="var(--bronze)" fill-opacity="0.6" stroke="none" />
+            </g>
+            <circle cx="182" cy="76" r="1.8" fill="var(--bronze)" fill-opacity="0.52" />
+            <circle cx="296" cy="126" r="1.5" fill="var(--seal)" fill-opacity="0.42" />
+            <circle cx="348" cy="108" r="2" fill="var(--bronze)" fill-opacity="0.48" />
+            <circle cx="220" cy="154" r="1.4" fill="var(--bronze)" fill-opacity="0.44" />
+          </svg>
+
+          <div class="cover-rubric">
+            <span class="rubric-text" data-i18n="cover.rubric">卷陆 · 如AI所书 · AS AI HAS WRITTEN（完整主应用）</span>
+            <span class="rubric-aside" data-i18n="cover.aside">旗舰桌面主应用 · 五大独立能力一站合体</span>
+          </div>
+
+          <h1 class="cover-title" id="cover-title">
+            <span class="cover-line" data-i18n="cover.line1">让多个 AI 坐到同一张桌前，</span>
+            <span class="cover-line cover-line--accent" data-i18n="cover.line2">自己接力，关键处等你拍板。</span>
+          </h1>
+
+          <p class="hero-epigraph">
+            <svg class="hero-epigraph-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M15.2 2.8 C11.4 3.1, 7.6 5.6, 5.1 9.5 L3.2 14.8 L8.5 12.9 C12.4 10.4, 14.9 6.6, 15.2 2.8 Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" />
+              <path d="M3.2 14.8 L9.6 8.4" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" />
+            </svg>
+            <span data-i18n="cover.epigraph">不必再在好几个窗口间来回搬运——把同桌协作与盯办收口交给这里，你只需在关键处轻轻点头。</span>
+          </p>
+        </div>
+
+        <div class="book-spread">
+          <div class="spread-verso">
+            <div class="verso-body">
+              <p class="folio-label" data-i18n="cover.folio">卷首 · 为什么需要完整主应用</p>
+              <p class="verso-lead" data-i18n="cover.lead">
+                架构 AI 写完方案要手动贴给后端，后端改完再贴给审校；去开个会、离桌十分钟，长任务就没人接茬直接停摆。
+              </p>
+              <p class="verso-copy" data-i18n="cover.copy">
+                把五件独立工具收进一间安静的桌面工作室吧：专长不同的 AI 坐进项目组直接群聊接力、写编号文档；专属秘书替你盯办收口，关键动作先递提案卡请你点头，出门用微信、Telegram、飞书、WhatsApp 或 LINE 也能随时指挥。
+              </p>
+              <div class="cover-actions">
+                <a class="ink-action" href="#workbench" data-i18n="cover.ctaPrimary">试玩群聊与秘书审批</a>
+                <a class="rule-link" href="#showcase" data-i18n="cover.ctaSecondary">看真实主应用窗口</a>
+              </div>
+            </div>
+
+            <dl class="verso-anchors">
+              <div>
+                <dt data-i18n="cover.a1n">壹 · 同桌协作</dt>
+                <dd data-i18n="cover.a1t">多 AI 项目组群聊接力、共享进展栏与编号文档，随时插话纠偏，不当人肉传话筒</dd>
+              </div>
+              <div>
+                <dt data-i18n="cover.a2n">贰 · 秘书审批</dt>
+                <dd data-i18n="cover.a2t">有记忆的个人秘书替你盯办长任务，关键发群先出可改字提案卡，经你点头才执行</dd>
+              </div>
+              <div>
+                <dt data-i18n="cover.a3n">叁 · 五合一与渠道</dt>
+                <dd data-i18n="cover.a3t">五件独立能力原厂合体，外接微信 / Telegram / 飞书 / WhatsApp / LINE，离桌不断联</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Right Recto: Editorial Contrast Print Plate -->
+          <div class="spread-recto">
+            <div class="cover-plate" data-i18n-aria="cover.plateAria" aria-label="多窗口人肉传话与如AI所书同桌协作对照图版">
+              <div class="plate-head">
+                <span class="plate-kicker" data-i18n="cover.plateKicker">EDITION PLATE · 协作对照</span>
+                <span class="plate-meta" data-i18n="cover.plateMeta">切一组现成编排，看团队怎么替你干活</span>
+              </div>
+
+              <div class="plate-before">
+                <div class="plate-subhead">
+                  <span class="plate-label" data-i18n="cover.beforeLabel">独自操盘多个 AI 窗口 · 复制粘贴忙不停，一离桌就停摆</span>
+                  <span class="plate-note" data-i18n="cover.beforeNote">人肉传话易漏上下文 · 没人替你盯着收口</span>
+                </div>
+                <p class="scattered-cloud" id="cover-scattered" aria-hidden="true"></p>
+              </div>
+
+              <div class="plate-divider" aria-hidden="true">
+                <span class="plate-seal" data-i18n="cover.turnSeal">合</span>
+                <span class="plate-divider-line"></span>
+                <span class="plate-divider-text" data-i18n="cover.turnText">在「如AI所书」里，同桌协作 + 秘书把关一步到位</span>
+              </div>
+
+              <div class="plate-after">
+                <div class="cover-scene-tabs" data-slide-tabs role="tablist" data-i18n-aria="cover.tabsAria" aria-label="首屏协作编排快速切换">
+                  <button type="button" class="scene-tab is-active" role="tab" aria-selected="true" data-cover-scene="software" data-i18n="setups.software.tabShort">软件交付组（4 席）</button>
+                  <button type="button" class="scene-tab" role="tab" aria-selected="false" data-cover-scene="research" data-i18n="setups.research.tabShort">研究编辑组（3 席）</button>
+                  <button type="button" class="scene-tab" role="tab" aria-selected="false" data-cover-scene="solo" data-i18n="setups.solo.tabShort">一人助理工作室</button>
+                </div>
+                <div class="plate-auto-bar" aria-hidden="true"><span class="plate-auto-fill" id="cover-auto-fill"></span></div>
+
+                <ul class="cover-kit-list" id="cover-kit-list" aria-live="polite"></ul>
+
+                <div class="plate-foot">
+                  <span id="cover-kit-summary"></span>
+                  <span class="plate-engines" data-i18n="cover.channelsShort">微信 · Telegram · 飞书 · WhatsApp · LINE</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="chapter-divider" aria-hidden="true"><span class="chapter-divider-fleuron">❧</span></div>
+
+    <!-- ==================================================================
+         ACT I · 差异点一：三大真实痛点 + 三套开箱即用的协作编排
+         ================================================================== -->
+    <section class="spread-scene" id="collaboration" aria-labelledby="collab-heading">
+      <div class="sheet">
+        <div class="act-header">
+          <div class="act-num-col">
+            <p class="folio-label" data-i18n="act1.folio">核心价值一 · STOP HUMAN RELAY</p>
+            <p class="act-numeral" aria-hidden="true" data-i18n="act1.num">壹</p>
+          </div>
+          <div class="act-title-col">
+            <h2 class="section-display" id="collab-heading" data-i18n-html="act1.heading">
+              别再当 AI 之间的人肉传话筒，<br>也别一离桌就让长任务停摆。
+            </h2>
+            <p class="act-lead" data-i18n="act1.lead">
+              同时要写方案、写代码、做审校或做长文研究时，靠自己盯着好几个 AI 窗口来回倒腾，真正磨人的往往不是想问题，而是下面这三件小事：
+            </p>
+          </div>
+        </div>
+
+        <div class="contrast-ledger">
+          <div class="contrast-col">
+            <p class="contrast-tag" data-i18n="act1.painTag">多窗口单兵作战，最消耗精力的三件事</p>
+            <ul class="pain-points">
+              <li>
+                <strong data-i18n="act1.pain1Title">自己沦为多个 AI 窗口之间的人肉传话筒</strong>
+                <span data-i18n="act1.pain1Desc">架构师写完方案，你手动贴给后端，后端改完再贴给审校——来回搬运半天，还总怕漏掉半句前情。</span>
+              </li>
+              <li>
+                <strong data-i18n="act1.pain2Title">一离桌就停摆，长任务没人盯着收口</strong>
+                <span data-i18n="act1.pain2Desc">刚去开个会或上车通勤，AI 问了件小事没人接茬，整段宝贵时间就只能白白空转。</span>
+              </li>
+              <li>
+                <strong data-i18n="act1.pain3Title">怕 AI 越权乱发消息，又不想每件小事都盯屏幕</strong>
+                <span data-i18n="act1.pain3Desc">想要个细心助手帮你盯进度、理汇报，但凡涉及关键拍板，还是想握在自己手里才踏实。</span>
+              </li>
+            </ul>
+          </div>
+          <div class="contrast-col contrast-col--ours">
+            <p class="contrast-tag contrast-tag--seal" data-i18n="act1.solTag">如AI所书的解法</p>
+            <p class="solution-lead" data-i18n="act1.solLead">
+              让不同专长的 AI 坐进同一个「项目组」直接群聊接力、更新共享进展栏，把定稿写进编号文档；你不必逐字搬运，随时进群插话纠偏就好。
+            </p>
+            <p class="solution-body" data-i18n="act1.solBody">
+              再为你配一位记得前情的「专属秘书」：日常杂事和手机消息只进你俩的 1 对 1 私聊；它替你盯长任务、草拟汇报与群指令，但凡要发往项目组或改计划，先递出可改字的提案卡，你点头才放行。
+            </p>
+          </div>
+        </div>
+
+        <div class="lookbook" data-i18n-aria="act1.lbAria" aria-label="三种常见多 AI 协作与秘书工作室编排画册">
+          <div class="lookbook-tabs" data-slide-tabs role="tablist" data-i18n-aria="act1.lbTabsAria" aria-label="选择协作编排">
+            <button type="button" class="lookbook-tab is-active" role="tab" aria-selected="true" data-lookbook="software">
+              <span class="tab-roman">Ⅰ</span>
+              <span class="tab-label">
+                <strong data-i18n="setups.software.lbTabTitle">软件交付组（4 席协作）</strong>
+                <span data-i18n="setups.software.lbTabSub">架构、开发、审校同桌接力，共享进展与编号文档</span>
+              </span>
+            </button>
+            <button type="button" class="lookbook-tab" role="tab" aria-selected="false" data-lookbook="research">
+              <span class="tab-roman">Ⅱ</span>
+              <span class="tab-label">
+                <strong data-i18n="setups.research.lbTabTitle">研究与编辑组（3 席成稿）</strong>
+                <span data-i18n="setups.research.lbTabSub">调研、核验、主编分工出深度报告</span>
+              </span>
+            </button>
+            <button type="button" class="lookbook-tab" role="tab" aria-selected="false" data-lookbook="solo">
+              <span class="tab-roman">Ⅲ</span>
+              <span class="tab-label">
+                <strong data-i18n="setups.solo.lbTabTitle">一人助理工作室（专属秘书 + 手机渠道）</strong>
+                <span data-i18n="setups.solo.lbTabSub">日常盯办、记忆沉淀与远程收口</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="lookbook-spread" role="tabpanel" aria-live="polite">
+            <div class="lookbook-verso">
+              <p class="folio-label" id="lb-folio"></p>
+              <h3 class="lookbook-title" id="lb-title"></h3>
+              <p class="lookbook-desc" id="lb-desc"></p>
+
+              <div class="focus-meter">
+                <div class="focus-meter-head">
+                  <span data-i18n="act1.meterLabel">协作接力节奏</span>
+                  <strong id="lb-ratio"></strong>
+                </div>
+                <div class="focus-bar" aria-hidden="true">
+                  <span class="focus-bar-active" id="lb-bar" style="width: 88%"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="lookbook-recto">
+              <ol class="kit-ledger" id="lb-items"></ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="chapter-divider" aria-hidden="true"><span class="chapter-divider-fleuron">❧</span></div>
+
+    <!-- ==================================================================
+         ACT II · 差异点二：双窗互动实演（群聊接力纠偏 + 秘书审批与9 个外部渠道）
+         ================================================================== -->
+    <section class="spread-engines" id="workbench" aria-labelledby="workbench-heading">
+      <div class="sheet">
+        <div class="act-header act-header--tight">
+          <div class="act-num-col">
+            <p class="folio-label" data-i18n="act2.folio">核心体验二 · GROUP DESK &amp; APPROVAL GATE</p>
+            <p class="act-numeral" aria-hidden="true" data-i18n="act2.num">贰</p>
+          </div>
+          <div class="act-title-col">
+            <h2 class="section-display" id="workbench-heading" data-i18n-html="act2.heading">
+              亲手试一试：群聊里随时纠偏，<br>出门用手机也能替秘书把关。
+            </h2>
+            <p class="act-lead" data-i18n="act2.lead">
+              左侧切「群聊接力与纠偏」或「秘书审批 + 9 个外部渠道」：点发送指令，或者在提案卡里改两字再点批准，立刻看右侧群聊、进展栏与编号文档怎么联动起来。
+            </p>
+          </div>
+        </div>
+
+        <div class="sync-workbench" data-i18n-aria="act2.wbAria" aria-label="如AI所书多 AI 项目组群聊与秘书审批双窗交互演示">
+          <!-- LEFT WINDOW: Group Steering + Secretary Approval Console -->
+          <div class="mock-window mock-window--hand">
+            <div class="mock-titlebar">
+              <div class="mock-titlebar-left">
+                <span class="mock-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <strong class="mock-win-name" data-i18n="act2.leftTitle">如AI所书 · 多 AI 项目组协作桌 + 秘书审批</strong>
+              </div>
+              <span class="mock-win-note" data-i18n="act2.leftNote">可交互演示</span>
+            </div>
+
+            <div class="mock-scene-bar mock-scene-bar--two" data-slide-tabs role="tablist" data-i18n-aria="act2.modeTabsAria" aria-label="切换群聊接力或秘书审批模式">
+              <button type="button" class="mock-scene-tab is-active" role="tab" aria-selected="true" data-wb-mode="group" data-i18n="act2.modeGroup">群聊接力与纠偏</button>
+              <button type="button" class="mock-scene-tab" role="tab" aria-selected="false" data-wb-mode="secretary" data-i18n="act2.modeSecretary">秘书审批 + 9 个外部渠道</button>
+            </div>
+
+            <!-- MODE 1: Group Handoff & Steering -->
+            <div class="mock-mode-panel" id="panel-mode-group" role="tabpanel">
+              <div class="mock-hand-body">
+                <div class="mock-list-head">
+                  <span data-i18n="act2.groupListHead">点选一条真实群指令，发给项目组看实时接力</span>
+                  <button type="button" class="mock-reset-btn" id="btn-reset-demo" hidden data-i18n="act2.resetBtn">重置演练</button>
+                </div>
+
+                <ul class="cmd-list" id="cmd-list"></ul>
+
+                <div class="cmd-preview">
+                  <strong data-i18n="act2.previewLabel">即将发送的指令预览</strong>
+                  <span id="cmd-preview-text"></span>
+                </div>
+              </div>
+
+              <div class="mock-launch-bar">
+                <div class="mock-launch-foot">
+                  <span id="group-status-note"></span>
+                  <button type="button" class="mock-launch-btn" id="btn-send-group" data-i18n="act2.sendGroupBtn">发送到项目组 →</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- MODE 2: Secretary Approval + 5 Mobile Channels -->
+            <div class="mock-mode-panel" id="panel-mode-secretary" role="tabpanel" hidden>
+              <div class="mock-hand-body">
+                <div class="mock-list-head">
+                  <span data-i18n="act2.secListHead">切换手机来信渠道（严格 1 对 1 进秘书私聊）</span>
+                  <button type="button" class="mock-reset-btn" id="btn-reset-demo-sec" hidden data-i18n="act2.resetBtn">重置演练</button>
+                </div>
+
+                <div class="channel-pills" data-slide-pill role="tablist" id="channel-pills" data-i18n-aria="act2.channelTabsAria" aria-label="选择 9 个外部消息渠道"></div>
+
+                <div class="incoming-bubble">
+                  <div class="incoming-meta">
+                    <strong id="incoming-channel-title"></strong>
+                    <span data-i18n="act2.dmOnlyBadge">仅 1 对 1 路由至秘书私聊</span>
+                  </div>
+                  <p class="incoming-text" id="incoming-channel-msg"></p>
+                </div>
+
+                <div class="proposal-card">
+                  <div class="proposal-head">
+                    <strong data-i18n="act2.proposalTitle">发群消息提案 · 批准前可直接改字</strong>
+                    <span id="proposal-target-meta"></span>
+                  </div>
+                  <textarea class="proposal-editor" id="proposal-editor" rows="3" data-i18n-aria="act2.proposalAria" aria-label="编辑秘书拟发送给项目组的消息内容"></textarea>
+                </div>
+              </div>
+
+              <div class="mock-launch-bar">
+                <div class="mock-launch-foot">
+                  <span id="secretary-status-note"></span>
+                  <div class="approval-btn-row">
+                    <button type="button" class="mock-secondary-btn" id="btn-reject-proposal" data-i18n="act2.rejectBtn">退回修改</button>
+                    <button type="button" class="mock-launch-btn is-pending" id="btn-approve-proposal" data-i18n="act2.approveBtn">批准执行 →</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CENTER BRIDGE: Living SVG Link Conduit + Flowing Ambient Beads + Dispatch Pulse -->
+          <div class="sync-bridge sync-bridge--conduit" id="sync-bridge" aria-hidden="true">
+            <svg class="conduit-svg" viewBox="0 0 92 180" fill="none" aria-hidden="true">
+              <path class="conduit-track" d="M 4 32 C 36 32, 36 90, 88 90" />
+              <path class="conduit-track" d="M 4 90 L 88 90" />
+              <path class="conduit-track" d="M 4 148 C 36 148, 36 90, 88 90" />
+              <path class="conduit-ambient conduit-ambient--1" d="M 4 32 C 36 32, 36 90, 88 90" />
+              <path class="conduit-ambient conduit-ambient--2" d="M 4 90 L 88 90" />
+              <path class="conduit-ambient conduit-ambient--3" d="M 4 148 C 36 148, 36 90, 88 90" />
+              <path class="conduit-beam conduit-beam--1" d="M 4 32 C 36 32, 36 90, 88 90" />
+              <path class="conduit-beam conduit-beam--2" d="M 4 90 L 88 90" />
+              <path class="conduit-beam conduit-beam--3" d="M 4 148 C 36 148, 36 90, 88 90" />
+              <circle class="conduit-node" cx="6" cy="32" r="3" />
+              <circle class="conduit-node" cx="6" cy="90" r="3" />
+              <circle class="conduit-node" cx="6" cy="148" r="3" />
+              <circle class="conduit-node" cx="86" cy="90" r="3.5" />
+            </svg>
+            <div class="conduit-pill-wrap">
+              <span class="sync-pill">
+                <span class="sync-pill-label" id="sync-bridge-label" data-i18n="act2.bridgeGroup">群聊接力</span>
+                <span class="sync-arrow">→</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- RIGHT WINDOW: Live Group Chat, Shared Progress & Numbered Docs -->
+          <div class="mock-window mock-window--client" id="mock-group-window" data-client-style="claude">
+            <div class="mock-titlebar mock-titlebar--session">
+              <div class="mock-titlebar-left">
+                <span class="mock-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <strong class="mock-win-name" data-i18n="act2.rightTitle">项目组群聊、共享进展与编号文档实况</strong>
+              </div>
+              <span class="mock-win-note" id="right-group-badge"></span>
+            </div>
+
+            <div class="mock-client-header">
+              <div>
+                <strong class="mock-client-title" id="right-header-title"></strong>
+                <span class="mock-client-sub" id="right-header-sub"></span>
+              </div>
+              <span class="mock-sync-indicator">
+                <i class="live-dot" id="right-live-dot" aria-hidden="true"></i>
+                <span id="right-progress-badge"></span>
+              </span>
+            </div>
+
+            <div class="mock-client-body" aria-live="polite">
+              <div class="progress-strip">
+                <div class="progress-strip-head">
+                  <strong id="progress-stage-label"></strong>
+                  <span id="progress-percent-text"></span>
+                </div>
+                <div class="focus-bar" aria-hidden="true">
+                  <span class="focus-bar-active" id="progress-bar-fill" style="width: 65%"></span>
+                </div>
+                <div class="seat-pills" id="seat-pills"></div>
+              </div>
+
+              <div class="mock-group">
+                <div class="mock-group-head">
+                  <span data-i18n="act2.chatHeading">项目组实时对话与审批记录</span>
+                  <span class="mock-group-count" id="chat-turn-count"></span>
+                </div>
+                <ul class="mock-chat-stream" id="mock-chat-stream"></ul>
+              </div>
+
+              <div class="mock-group">
+                <div class="mock-group-head">
+                  <span data-i18n="act2.docsHeading">共享编号文档 · 成员共写可溯源</span>
+                  <span class="mock-group-count" id="docs-count"></span>
+                </div>
+                <ul class="mock-client-list" id="mock-docs-list"></ul>
+              </div>
+            </div>
+
+            <div class="mock-statusbar mock-statusbar--client">
+              <span class="mock-sync-foot">
+                <i class="live-dot" aria-hidden="true"></i>
+                <span data-i18n="act2.rightFoot">外部手机渠道严格 1 对 1 进秘书私聊，绝不向多 AI 项目组灌入杂乱消息</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <p class="editorial-footnote" data-i18n-html="act2.footnote">
+          <strong>完整主应用与单装组件自由衔接：</strong>「如AI所书」已将五件独立工具完整融进同一桌面窗口；如果你此刻只想先解单个小痛点，也可以先单装任意一卷（如 <a class="rule-link" href="../hand-of-ai/">AI之手</a> 或 <a class="rule-link" href="../gate-of-ai/">万径通</a>），日后再启用主应用，所有配置与资料都会无缝承接。
+        </p>
+      </div>
+    </section>
+
+    <div class="chapter-divider" aria-hidden="true"><span class="chapter-divider-fleuron">❧</span></div>
+
+    <!-- ==================================================================
+         ACT III · 差异点三：五合一能力整合 + 五大渠道绑定 + 公开模板市场
+         ================================================================== -->
+    <section class="spread-library" id="ecosystem" aria-labelledby="eco-heading">
+      <div class="sheet">
+        <div class="act-header">
+          <div class="act-num-col">
+            <p class="folio-label" data-i18n="act3.folio">核心架构三 · FIVE-IN-ONE &amp; TEMPLATE MARKET</p>
+            <p class="act-numeral" aria-hidden="true" data-i18n="act3.num">叁</p>
+          </div>
+          <div class="act-title-col">
+            <h2 class="section-display" id="eco-heading" data-i18n-html="act3.heading">
+              五件本事原厂合体，<br>9 个外部渠道直连，蓝图一键流通。
+            </h2>
+            <p class="act-lead" data-i18n="act3.lead">
+              「如AI所书」不只是多开一个聊天框——插件包、模型容灾、身份隔离、工作区与历史回响全在幕后打通，还配上9 个外部渠道与可复用的组模板、秘书模板市场。
+            </p>
+          </div>
+        </div>
+
+        <ol class="library-acts">
+          <!-- 01: Five-in-One Synthesis -->
+          <li class="library-row">
+            <div class="library-narrative">
+              <span class="row-num">01</span>
+              <h3 data-i18n="act3.r1Title">五件独立能力原厂合体，一整套全打通</h3>
+              <p data-i18n="act3.r1Body">你在Hikoo 全系里看到的五件轻量工具，全都是「如AI所书」的内建筋骨：点开右侧书签就能细调，也能点进每一卷了解独立用法或按需单装。</p>
+            </div>
+
+            <div class="library-specimen">
+              <div class="specimen-bar">
+                <span data-i18n="act3.r1Bar">点选任一能力卷，看它在主应用里负责什么</span>
+                <span class="specimen-hint" id="synth-hint"></span>
+              </div>
+              <div class="habit-filters" data-slide-tabs role="tablist" id="synth-tabs" data-i18n-aria="act3.synthAria" aria-label="按五件独立能力筛选查看"></div>
+              <ul class="synth-ledger" id="synth-ledger"></ul>
+            </div>
+          </li>
+
+          <!-- 02: 9 External Channels with Strict N:1 Secretary Binding -->
+          <li class="library-row">
+            <div class="library-narrative">
+              <span class="row-num">02</span>
+              <h3 data-i18n="act3.r2Title">微信 · 飞书 · Telegram · Discord · Slack · 钉钉 · 企微 · WhatsApp · LINE 共 9 渠道直连秘书</h3>
+              <p data-i18n="act3.r2Body">采用清晰的多对一专属绑定：同一个外部聊天账号最多只绑一位秘书，绝不串台或重复抢答；一位秘书也能同时照看你 9 个外部平台上的多个账号，所有消息只进你们 1 对 1 的秘书私聊。</p>
+            </div>
+
+            <div class="library-specimen">
+              <div class="specimen-bar">
+                <span data-i18n="act3.r2Bar">9 个外部渠道 · 多账号对一秘书绑定示例</span>
+                <span class="specimen-hint" data-i18n="act3.r2Hint">单账号独占一秘书 · 零串台</span>
+              </div>
+              <div class="habit-filters" data-slide-tabs role="tablist" id="sec-bind-tabs" data-i18n-aria="act3.secBindAria" aria-label="切换查看两位秘书名下的手机账号绑定"></div>
+              <ul class="binding-ledger" id="binding-ledger"></ul>
+            </div>
+          </li>
+
+          <!-- 03: Group Templates & Secretary Templates Market -->
+          <li class="library-row">
+            <div class="library-narrative">
+              <span class="row-num">03</span>
+              <h3 data-i18n="act3.r3Title">项目组模板与秘书模板：一键提取、公开市场上传下载</h3>
+              <p data-i18n-html="act3.r3Body">
+                懒得从头给每个席位写分工？直接去公开市场<strong>下载</strong>现成的<strong>整套项目组模板</strong>（如 4 席软件交付组、3 席研究编辑组）或<strong>单个秘书人格模板</strong>。磨合顺手的班子也能一键提取<strong>上传</strong>分享——本机目录与聊天记录会自动剥离，只留干净蓝图。
+              </p>
+              <div class="channel-status-list">
+                <span class="channel-tag channel-tag--ready" data-i18n="act3.chPublic">公开市场模板上传与下载 · 支持整组与单秘书</span>
+                <span class="channel-tag channel-tag--dev" data-i18n="act3.chTeam">多人团队云端协作与私有分发 · 开发中</span>
+              </div>
+            </div>
+
+            <div class="library-specimen">
+              <div class="specimen-bar">
+                <span data-i18n="act3.r3Bar">模板市场演示 · 支持整套项目组与单个秘书蓝图</span>
+                <span class="specimen-hint" data-i18n="act3.r3Hint">切换「下载」与「提取上传」体验</span>
+              </div>
+
+              <div class="market-mode-tabs" data-slide-tabs role="tablist" data-i18n-aria="act3.mktAria" aria-label="切换模板市场下载与上传演示">
+                <button type="button" class="habit-btn is-active" role="tab" aria-selected="true" data-market-mode="download" data-i18n="act3.mktTabDl">从公开市场下载蓝图</button>
+                <button type="button" class="habit-btn" role="tab" aria-selected="false" data-market-mode="upload" data-i18n="act3.mktTabUp">一键提取并上传分享</button>
+              </div>
+
+              <div class="market-panel" id="market-panel-download" role="tabpanel">
+                <ul class="market-ledger" id="market-download-list"></ul>
+              </div>
+
+              <div class="market-panel" id="market-panel-upload" role="tabpanel" hidden>
+                <div class="upload-selector" role="radiogroup" data-i18n-aria="act3.upSelAria" aria-label="选择要提取上传的模板类型">
+                  <button type="button" class="upload-choice is-active" data-upload-kind="group" aria-pressed="true">
+                    <strong data-i18n="act3.upGroupTitle">提取整套项目组模板</strong>
+                    <span data-i18n="act3.upGroupSub">把席位分工、协作规矩与配套工具一键打包</span>
+                  </button>
+                  <button type="button" class="upload-choice" data-upload-kind="secretary" aria-pressed="false">
+                    <strong data-i18n="act3.upSecTitle">提取单个秘书人格模板</strong>
+                    <span data-i18n="act3.upSecSub">单独分享一位顺手秘书的性格与汇报习惯</span>
+                  </button>
+                </div>
+
+                <dl class="upload-preview">
+                  <div>
+                    <dt data-i18n="act3.upK1">提取对象</dt>
+                    <dd id="upload-what"></dd>
+                  </div>
+                  <div>
+                    <dt data-i18n="act3.upK2">公开随包带出</dt>
+                    <dd data-i18n="act3.upV2">席位分工、性格设定、协作节奏与公开简介，他人下载即刻可开组</dd>
+                  </div>
+                  <div>
+                    <dt data-i18n="act3.upK3">自动剥离留在本地</dt>
+                    <dd data-i18n="act3.upV3">你的本机项目位置、历史聊天记录、私人记忆与手机账号绑定自动清干净，绝不外带</dd>
+                  </div>
+                </dl>
+
+                <div class="upload-channels">
+                  <div class="upload-channel">
+                    <div>
+                      <strong data-i18n="act3.upChPubTitle">公开市场模板库</strong>
+                      <span data-i18n="act3.upChPubSub">单秘书模板与整套项目组蓝图自由流通</span>
+                    </div>
+                    <button type="button" class="market-act-btn" id="btn-mock-publish"></button>
+                  </div>
+                  <div class="upload-channel">
+                    <div>
+                      <strong data-i18n="act3.upChTeamTitle">多人团队云端协作与私有分发</strong>
+                      <span data-i18n="act3.upChTeamSub">多人云端同步协作与组织内部私有蓝图下发</span>
+                    </div>
+                    <span class="dev-badge" data-i18n="act3.devBadge">开发中</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         INTERLUDE · SUNLIT LETTER CARD WITH PRESSED BOTANICAL & WAX SEAL
+         ================================================================== -->
+    <section class="spread-interlude" aria-label="Core thesis">
+      <div class="sheet interlude-inner">
+        <svg class="interlude-botanical-bg" viewBox="0 0 320 150" fill="none" aria-hidden="true">
+          <path d="M312 138 C 266 112, 224 88, 174 72 C 132 58, 92 54, 48 60" stroke="var(--bronze)" stroke-width="1.1" stroke-linecap="round"/>
+          <path d="M242 98 C 254 78, 276 74, 286 86 C 272 100, 256 106, 242 98 Z" stroke="var(--seal)" stroke-width="0.95" fill="rgba(176,70,59,0.055)"/>
+          <path d="M196 80 C 186 58, 166 54, 154 66 C 168 80, 184 86, 196 80 Z" stroke="var(--jade)" stroke-width="0.95" fill="rgba(51,106,81,0.05)"/>
+          <path d="M144 66 C 154 84, 146 102, 130 106 C 122 90, 128 74, 144 66 Z" stroke="var(--bronze)" stroke-width="0.95" fill="rgba(153,109,56,0.055)"/>
+          <path d="M98 58 C 88 40, 68 38, 58 50 C 72 62, 86 64, 98 58 Z" stroke="var(--seal)" stroke-width="0.95" fill="rgba(176,70,59,0.045)"/>
+        </svg>
+        <blockquote class="interlude-quote">
+          <p data-i18n="interlude.line1">不必在好几个 AI 窗口间来回传话，也不必一离开电脑就提心吊胆。</p>
+          <p data-i18n="interlude.line2">让项目组同桌接力，让秘书替你盯办把关，关键处由你轻轻拍板。</p>
+        </blockquote>
+        <p class="interlude-note">FIVE-IN-ONE DESKTOP STUDIO · MULTI-AI GROUPS · PERSONAL SECRETARY · 9 EXTERNAL CHANNELS</p>
+        <span class="interlude-wax-seal" aria-hidden="true">书</span>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         REAL MAIN APP WINDOW EXHIBITION
+         ================================================================== -->
+    <section class="spread-showcase" id="showcase" aria-labelledby="showcase-heading">
+      <div class="sheet">
+        <div class="showcase-head">
+          <div>
+            <p class="folio-label" data-i18n="showcase.folio">真实主应用窗口 · ACTUAL FLAGSHIP WINDOW</p>
+            <h2 class="section-display" id="showcase-heading" data-i18n-html="showcase.heading">
+              一间安静的桌面工作室，<br>团队、秘书与五件本事全在手边。
+            </h2>
+          </div>
+          <p class="showcase-lead" data-i18n="showcase.lead">
+            左侧切秘书与项目组，中间看多 AI 同桌群聊与共享进展，右侧随时查成员状态、编号文档与竖排书签页——点开图幅就能放大细看真实画面。
+          </p>
+        </div>
+
+        <div class="showcase-stage">
+          <figure class="showcase-mount">
+            <div class="showcase-mat">
+              <div class="showcase-stage-frame">
+                <button type="button" class="showcase-zoom-trigger" id="showcase-zoom-trigger" data-i18n-aria="showcase.zoomAria" aria-label="点击放大查看如AI所书主应用窗口高清实景">
+                  <img src="../assets/showcase/hikoo-main-day.webp" data-i18n-alt="showcase.imgAlt" alt="如AI所书主应用书卷风格窗口真实界面，展示主工作画幅与右侧竖排功能书签" width="1380" height="860">
+                </button>
+                <button type="button" class="hotspot-pin is-active" data-hotspot="1" style="left: 18%; top: 52%;" data-i18n-aria="showcase.pin1Aria" aria-label="位置 1">①</button>
+                <button type="button" class="hotspot-pin" data-hotspot="2" style="left: 55%; top: 21%;" data-i18n-aria="showcase.pin2Aria" aria-label="位置 2">②</button>
+                <button type="button" class="hotspot-pin" data-hotspot="3" style="left: 85.5%; top: 64%;" data-i18n-aria="showcase.pin3Aria" aria-label="位置 3">③</button>
+              </div>
+            </div>
+            <figcaption class="showcase-caption">
+              <span data-i18n="showcase.caption">如AI所书主应用实景 · 对话与协作主书页与右侧全系书签</span>
+              <button type="button" class="rule-btn" id="showcase-zoom-btn" data-i18n="showcase.zoomBtn">点击放大细看</button>
+            </figcaption>
+          </figure>
+
+          <aside class="showcase-notes" data-i18n-aria="showcase.notesAria" aria-label="真实主窗口三条导览注脚">
+            <div class="showcase-notes-head">
+              <span data-i18n="showcase.notesLeft">主窗口导览</span>
+              <span data-i18n="showcase.notesRight">悬停或点选圆点联动</span>
+            </div>
+            <ol class="callout-list">
+              <li class="is-active" data-callout="1">
+                <span class="callout-num">①</span>
+                <div>
+                  <h3 data-i18n="showcase.c1Title">左侧 · 秘书私聊与项目组列表</h3>
+                  <p data-i18n="showcase.c1Body">专属秘书 1 对 1 对话框与各个多 AI 项目组并排收在左栏，日常杂事交代秘书、专项交付切进项目组，一眼分清。</p>
+                </div>
+              </li>
+              <li data-callout="2">
+                <span class="callout-num">②</span>
+                <div>
+                  <h3 data-i18n="showcase.c2Title">中间 · 多 AI 群聊实况与共享进展栏</h3>
+                  <p data-i18n="showcase.c2Body">中央主画幅呈现成员间的同桌群聊、@ 接力与共享进展栏，关键提案卡直接弹出等你审批，你随时能插话纠偏。</p>
+                </div>
+              </li>
+              <li data-callout="3">
+                <span class="callout-num">③</span>
+                <div>
+                  <h3 data-i18n="showcase.c3Title">右侧 · 成员 / 文档栏与竖排书签页</h3>
+                  <p data-i18n="showcase.c3Body">画幅右翼展开「成员 / 文档」栏查看实时状态与编号定稿；外缘竖排书签直通如AI所书、秘书、项目组、友AI之馆、组模板、AI的回响、万径通、命途与AI之手。</p>
+                </div>
+              </li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         FINALE · 尾章：渐进式三步上手（预留 16:10 配图位）
+         ================================================================== -->
+    <section class="spread-start" id="start" aria-labelledby="start-heading">
+      <div class="sheet">
+        <div class="colophon-rule" aria-hidden="true"></div>
+
+        <div class="start-head">
+          <div>
+            <p class="folio-label" data-i18n="finale.folio">尾章 · 三步渐进上手</p>
+            <h2 class="section-display" id="start-heading" data-i18n="finale.heading">三步，把你的 AI 团队请上桌。</h2>
+          </div>
+          <p class="start-head-note" data-i18n="finale.note">
+            不用推翻原来的用法：先装上主应用并绑定常用 AI 客户端，已有插件与配置自动承接进来，再挑套模板与合拍秘书，几分钟就能平稳开工。
+          </p>
+        </div>
+
+        <ol class="steps-grid">
+          <li>
+            <span class="step-num">01</span>
+            <h3 data-i18n="finale.s1Title">装上主应用，自动承接本机配置</h3>
+            <p data-i18n="finale.s1Body">打开「如AI所书」并绑定你常用的本地 AI 客户端（如 Claude Code、Codex、OpenCode 等），原有插件与配置直接导入并生成默认身份，零迁移重配。</p>
+            <figure class="step-figure">
+              
+              <div class="step-shot-slot" role="img" data-i18n-aria="finale.s1ShotAria" aria-label="操作示意：首次启动绑定本机 Harness 并承接插件与默认身份">
+                <div class="step-shot-bar">
+                  <span class="step-shot-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="step-shot-badge" data-i18n="finale.shotBadge">步骤 · 01</span>
+                </div>
+                <div class="step-shot-flow" data-i18n="finale.s1ShotFlow">安装主应用 → 绑定常用 Harness → 原有插件与默认身份自动就位</div>
+                <p class="step-shot-desc" data-i18n="finale.s1ShotDesc">示意界面：首次启动向导中勾选本机已安装的 AI 客户端，原有插件与模型配置自动承接，不改动原目录。</p>
+              </div>
+            </figure>
+          </li>
+          <li>
+            <span class="step-num">02</span>
+            <h3 data-i18n="finale.s2Title">挑套模板开组，再领位专属秘书</h3>
+            <p data-i18n="finale.s2Body">从内置或公开市场选套「软件交付组」「研究与编辑组」蓝图指派目录入座；再挑一位合拍秘书，把微信、Telegram、飞书、WhatsApp 或 LINE 1 对 1 绑给它。</p>
+            <figure class="step-figure">
+              
+              <div class="step-shot-slot" role="img" data-i18n-aria="finale.s2ShotAria" aria-label="操作示意：挑选项目组模板与绑定9 个外部渠道">
+                <div class="step-shot-bar">
+                  <span class="step-shot-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="step-shot-badge" data-i18n="finale.shotBadge2">步骤 · 02</span>
+                </div>
+                <div class="step-shot-flow" data-i18n="finale.s2ShotFlow">选组模板开桌 → 领专属秘书 → 1 对 1 绑定手机渠道</div>
+                <p class="step-shot-desc" data-i18n="finale.s2ShotDesc">示意界面：项目组模板列表与秘书渠道绑定面板，支持微信 / Telegram / 飞书 / WhatsApp / LINE 零串台直连。</p>
+              </div>
+            </figure>
+          </li>
+          <li>
+            <span class="step-num">03</span>
+            <h3 data-i18n="finale.s3Title">派活、纠偏，关键处由你拍板</h3>
+            <p data-i18n="finale.s3Body">长任务交给团队群聊接力与秘书盯办，方向有偏差随时进群 @ 纠偏；遇到关键发群或变更提案，改两字点批准，稳稳收下编号定稿。</p>
+            <figure class="step-figure">
+              
+              <div class="step-shot-slot" role="img" data-i18n-aria="finale.s3ShotAria" aria-label="操作示意：项目组实时接力与秘书可改字审批提案卡">
+                <div class="step-shot-bar">
+                  <span class="step-shot-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="step-shot-badge" data-i18n="finale.shotBadge3">步骤 · 03</span>
+                </div>
+                <div class="step-shot-flow" data-i18n="finale.s3ShotFlow">群聊接力推进 → 秘书弹出提案卡 → 你改字点头后放行收口</div>
+                <p class="step-shot-desc" data-i18n="finale.s3ShotDesc">示意界面：项目组共享进展栏实时推进，秘书在关键节点弹出可编辑审批提案卡，放行后自动归档编号文档。</p>
+              </div>
+            </figure>
+          </li>
+        </ol>
+
+        <div class="colophon-cta">
+          <div class="colophon-brand">
+            <span class="seal-mark seal-mark--lg" aria-hidden="true">书</span>
+            <div>
+              <strong class="colophon-title" data-i18n="finale.brand">如AI所书 · As AI Has Written</strong>
+              <p class="colophon-tagline" data-i18n="finale.tagline">告别多窗口人肉传话，让多 AI 同桌协作、秘书把关审批、9 个外部渠道随时指挥。</p>
+            </div>
+          </div>
+
+          <div class="colophon-actions">
+            <a class="ink-action" href="../download/#desktop-main" data-i18n="finale.ctaDownload">前往下载页获取安装包 →</a>
+            <button type="button" class="rule-link" id="btn-get-started" aria-expanded="false" aria-controls="launch-tip" data-i18n="finale.cta">
+              获取如AI所书主应用
+            </button>
+            <a class="rule-link" href="../" data-i18n="finale.back">浏览Hikoo 全系组件</a>
+          </div>
+        </div>
+
+        <div class="launch-tip" id="launch-tip" hidden>
+          <p data-i18n-html="finale.tip">
+            <strong>一站式完整桌面工作台：</strong>安装「如AI所书」即可直接拥有 <a class="rule-link" href="../hand-of-ai/">AI之手</a>、<a class="rule-link" href="../gate-of-ai/">万径通</a>、<a class="rule-link" href="../path-of-ai/">命途</a>、<a class="rule-link" href="../library-of-ai/">友AI之馆</a> 与 <a class="rule-link" href="../echoes-of-ai/">AI的回响</a> 全部五项能力；若你此刻只需要其中某一件，也可先点上方链接单装独立窗口，日后随时无缝并入主应用。
+          </p>
+          <button type="button" class="rule-btn" id="btn-close-tip" data-i18n="finale.close">收起</button>
+        </div>
+
+        </div>
+    </section>
+  </main>
+
+  <!-- Archival Full-Resolution Lightbox -->
+  <div class="lightbox" id="showcase-lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="lightbox-backdrop" data-close-lightbox></div>
+    <div class="lightbox-dialog">
+      <div class="lightbox-bar">
+        <span class="lightbox-title" id="lightbox-title" data-i18n="showcase.lbTitle">如AI所书 · 主应用窗口真实实景</span>
+        <button type="button" class="rule-btn" id="btn-close-lightbox" data-i18n="showcase.lbClose">关闭 (ESC)</button>
+      </div>
+      <div class="lightbox-body">
+        <img src="../assets/showcase/hikoo-main-day.webp" data-i18n-alt="showcase.imgAlt" alt="如AI所书主应用书卷风格窗口高清实景放大视图" width="1280" height="820">
+      </div>
+      <p class="lightbox-caption" data-i18n="showcase.lbCap">
+        ① 左侧：秘书私聊与项目组列表　·　② 中间：多 AI 群聊实况与共享进展栏　·　③ 右侧：成员 / 文档栏与竖排全系书签页
+      </p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-link" href="../" aria-label="Hikoo">
+            <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <rect width="32" height="32" rx="7" fill="var(--ink-primary)"/>
+              <rect x="3.5" y="3.5" width="25" height="25" rx="4.5" stroke="var(--ink-inverse)" stroke-opacity="0.24" stroke-width="1"/>
+              <path d="M9.5 8.5V23.5M22.5 8.5V23.5M9.5 16H22.5" stroke="var(--ink-inverse)" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="22.5" cy="9.5" r="2.2" fill="var(--accent)"/>
+            </svg>
+            <span class="brand-name">Hikoo</span>
+          </a>
+          <p class="footer-tagline" data-i18n="footer_tagline">本地优先的多 Agent 协作桌面工作台。开放格式 ~/.hikoo，开源透明。</p>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title" data-i18n="footer_col_product">产品分册与下载</h3>
+          <ul class="footer-links">
+            <li><a href="../" data-i18n="footer_link_home">全系总览</a></li>
+            <li><a href="../as-ai-has-written/" data-i18n="footer_link_main_app">如AI所书（主应用）</a></li>
+            <li><a href="../download/" data-i18n="footer_link_download">六应用下载页</a></li>
+            <li><a href="https://github.com/hikoohq/hikoo/releases" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_releases">GitHub Releases</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title" data-i18n="footer_col_ecosystem">生态与平台</h3>
+          <ul class="footer-links">
+            <li><a href="../eval/" data-i18n="footer_link_eval_page">情景评测理念</a></li>
+            <li><a href="https://hikoohq.com/market" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_market">平台市场 (Market)</a></li>
+            <li><a href="https://hikoohq.com/eval" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_eval">评测大厅 (Eval)</a></li>
+            <li><a href="https://github.com/hikoohq/hikoo#repository-architecture" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_arch">八仓开源架构</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title" data-i18n="footer_col_community">社区与源码</h3>
+          <ul class="footer-links">
+            <li><a href="https://github.com/hikoohq/hikoo" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_repo">GitHub 主仓库</a></li>
+            <li><a href="https://github.com/hikoohq/hikoo/issues" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_issues">开源问题反馈</a></li>
+            <li><a href="https://github.com/hikoohq/hikoo/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_contributing">贡献指南</a></li>
+            <li><a href="https://github.com/hikoohq/hikoo/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_security">安全政策</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© Hikoo</span>
+        <span data-i18n="footer_legal_note">各组件正式许可条款以对应 GitHub 仓库根目录 LICENSE / NOTICE / LICENSING.md / PRIVACY.md 为准。</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../assets/scripts/site-chrome.js"></script>
+  <script type="module" src="../assets/scripts/motion.js"></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
