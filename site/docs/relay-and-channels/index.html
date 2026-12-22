@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>多身份接力工作台、权限切换与 9 大外部渠道 — Hikoo 说明书</title>
+  <meta name="description" content="使用跨引擎接力无损交接上下文，按席位切换三档执行权限边界，并通过 9 个外部消息渠道随时远程指挥私人秘书。">
+  <link rel="canonical" href="https://asai.ink/docs/relay-and-channels/">
+  <link rel="alternate" type="application/rss+xml" title="Hikoo Official Posts" href="../../posts/feed.xml">
+  <link rel="icon" type="image/png" sizes="64x64" href="../../assets/favicon.png">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <script src="../../assets/scripts/theme-init.js"></script>
+  <link rel="stylesheet" href="../../assets/styles/tokens.css">
+  <link rel="stylesheet" href="../../assets/styles/main.css">
+  <link rel="stylesheet" href="../../assets/styles/docs-posts.css">
+</head>
+<body data-page="doc" data-title-zh="多身份接力工作台、权限切换与 9 大外部渠道 — Hikoo 说明书" data-title-en="Multi-Identity Relay, Permission Tiers &amp; 9 External Channels — Hikoo User Guide" data-desc-zh="使用跨引擎接力无损交接上下文，按席位切换三档执行权限边界，并通过 9 个外部消息渠道随时远程指挥私人秘书。" data-desc-en="Hand off task context across engines without copy-paste, switch per-seat execution permission tiers, and command your Chief Secretary across 9 external messaging channels.">
+  <a class="skip-link" href="#main-content" data-i18n="nav_skip">跳至正文内容</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand-link" href="../../" aria-label="Hikoo">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="var(--ink-primary)"/>
+          <rect x="3.5" y="3.5" width="25" height="25" rx="4.5" stroke="var(--ink-inverse)" stroke-opacity="0.24" stroke-width="1"/>
+          <path d="M9.5 8.5V23.5M22.5 8.5V23.5M9.5 16H22.5" stroke="var(--ink-inverse)" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="22.5" cy="9.5" r="2.2" fill="var(--accent)"/>
+        </svg>
+        <span class="brand-name">Hikoo</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <a class="nav-link" href="../../" data-i18n="nav_product">产品</a>
+        <a class="nav-link is-current" aria-current="page" href="../../docs/" data-i18n="nav_docs">文档</a>
+        <a class="nav-link" href="../../download/" data-i18n="nav_download">下载</a>
+        <a class="nav-link" href="https://hikoohq.com/market" data-i18n="nav_market">市场</a>
+        <a class="nav-link" href="https://hikoohq.com/eval" data-i18n="nav_eval">评测</a>
+        <a class="nav-link" href="https://hikoohq.com/" data-i18n="nav_company">公司</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="utility-links">
+          <a class="nav-link" href="https://github.com/hikoohq/hikoo" target="_blank" rel="noopener noreferrer" data-i18n="nav_github">GitHub</a>
+        </div>
+
+        <button class="control-btn" type="button" data-lang-toggle data-i18n-aria="lang_toggle_label" aria-label="切换为英文">
+          <span data-i18n="lang_toggle_text">EN</span>
+        </button>
+
+        <button class="control-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="切换至夜间墨色主题">
+          <svg class="theme-icon-sun" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="10" cy="10" r="3.5" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M10 2.5V4.2M10 15.8V17.5M2.5 10H4.2M15.8 10H17.5M4.7 4.7L5.9 5.9M14.1 14.1L15.3 15.3M15.3 4.7L14.1 5.9M5.9 14.1L4.7 15.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <svg class="theme-icon-moon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M15.8 12.6A6.5 6.5 0 0 1 7.4 4.2A6.5 6.5 0 1 0 15.8 12.6Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span data-theme-label>日</span>
+        </button>
+
+        <button class="control-btn menu-toggle-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav-drawer" data-i18n-aria="nav_menu_open" aria-label="打开导航菜单">
+          <svg class="icon menu-icon-open" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3.5 6H16.5M3.5 10H16.5M3.5 14H16.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <svg class="icon menu-icon-close" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="series-bar docs-subbar">
+      <div class="container series-inner docs-subbar-inner">
+        <span class="series-kicker" data-i18n="docs_hub_kicker">HIKOO 文档中心</span>
+        <nav class="series-links" data-i18n-aria="docs_hub_nav_aria" aria-label="文档中心导航">
+          <a href="../../docs/" class="is-current" aria-current="page" data-i18n="docs_tab_guide">说明书</a>
+          <a href="../../posts/" data-i18n="docs_tab_posts">官方推送</a>
+        </nav>
+        <div class="docs-subbar-actions">
+        <button class="docs-drawer-btn" type="button" data-docs-drawer-toggle aria-expanded="false" aria-controls="docs-chapter-drawer">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 5.5H16.5M3.5 10H13M3.5 14.5H16.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span data-i18n="docs_chapters_btn">章节目录</span>
+        </button>
+      </div>
+      </div>
+    </div>
+
+    <div id="mobile-nav-drawer" class="mobile-drawer" hidden>
+      <div class="mobile-drawer-section" data-mobile-global>
+        <p class="mobile-drawer-heading" data-i18n="nav_drawer_global">全站导航</p>
+        <div class="mobile-drawer-list">
+          <a class="mobile-drawer-link" href="../../" data-i18n="nav_product">产品</a>
+          <a class="mobile-drawer-link is-current" aria-current="page" href="../../docs/" data-i18n="nav_docs">文档</a>
+          <a class="mobile-drawer-link" href="../../download/" data-i18n="nav_download">下载</a>
+          <a class="mobile-drawer-link" href="https://hikoohq.com/market" data-i18n="nav_market">市场</a>
+          <a class="mobile-drawer-link" href="https://hikoohq.com/eval" data-i18n="nav_eval">评测</a>
+          <a class="mobile-drawer-link" href="https://hikoohq.com/" data-i18n="nav_company">公司</a>
+        </div>
+      </div>
+      <div class="mobile-drawer-section">
+        <p class="mobile-drawer-heading" data-i18n="docs_hub_kicker">HIKOO 文档中心</p>
+        <div class="mobile-drawer-list">
+          <a class="mobile-drawer-link is-current" aria-current="page" href="../../docs/" data-i18n="docs_tab_guide">说明书</a>
+          <a class="mobile-drawer-link" href="../../posts/" data-i18n="docs_tab_posts">官方推送</a>
+        </div>
+      </div>
+      <div class="mobile-drawer-section">
+        <p class="mobile-drawer-heading" data-i18n="nav_drawer_external">社区与源码</p>
+        <div class="mobile-drawer-list">
+          <a class="mobile-drawer-link" href="https://github.com/hikoohq/hikoo" target="_blank" rel="noopener noreferrer" data-i18n="nav_github">GitHub</a>
+          <a class="mobile-drawer-link" href="https://github.com/hikoohq/hikoo/issues" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_issues">开源问题反馈</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div id="docs-drawer-backdrop" class="docs-drawer-backdrop" hidden></div>
+  <aside id="docs-chapter-drawer" class="docs-chapter-drawer" tabindex="-1" hidden data-i18n-aria="docs_sidebar_aria" aria-label="说明书章节目录">
+    <div class="docs-drawer-head">
+      <p class="docs-drawer-heading" data-i18n="docs_drawer_title">说明书目录</p>
+      <button class="docs-drawer-close" type="button" data-docs-drawer-close data-i18n-aria="docs_drawer_close" aria-label="关闭目录">
+        <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="docs-drawer-body">
+      <div class="docs-nav-group">
+        <p class="docs-nav-group-title" data-zh="快速上手" data-en="Getting Started">快速上手</p>
+        <ul class="docs-nav-list">
+          <li><a class="docs-nav-link" href="../../docs/" data-zh="快速开始：安装与首次启动" data-en="Quickstart: Install &amp; First Launch">快速开始：安装与首次启动</a></li>
+          <li><a class="docs-nav-link" href="../../docs/engines-and-secretary/" data-zh="连接本机 AI 引擎与首位私人秘书" data-en="Connect Local AI Engines &amp; Your First Secretary">连接本机 AI 引擎与首位私人秘书</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-group">
+        <p class="docs-nav-group-title" data-zh="核心协作" data-en="Core Collaboration">核心协作</p>
+        <ul class="docs-nav-list">
+          <li><a class="docs-nav-link" href="../../docs/secretary-and-groups/" data-zh="私人秘书统筹审批与多 AI 项目组群聊" data-en="Secretary Approval &amp; Multi-AI Project Groups">私人秘书统筹审批与多 AI 项目组群聊</a></li>
+          <li><a class="docs-nav-link is-current" aria-current="page" href="../../docs/relay-and-channels/" data-zh="多身份接力工作台、权限切换与 9 大外部渠道" data-en="Multi-Identity Relay, Permission Tiers &amp; 9 External Channels">多身份接力工作台、权限切换与 9 大外部渠道</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-group">
+        <p class="docs-nav-group-title" data-zh="进阶与安全" data-en="Advanced &amp; Security">进阶与安全</p>
+        <ul class="docs-nav-list">
+          <li><a class="docs-nav-link" href="../../docs/modular-tools/" data-zh="网关、Skill/MCP、零拷贝工作区与忆庭" data-en="Gateway, Skill/MCP, Zero-Copy Workspaces &amp; Yiting">网关、Skill/MCP、零拷贝工作区与忆庭</a></li>
+          <li><a class="docs-nav-link" href="../../docs/open-directory-and-security/" data-zh="开放目录 ~/.hikoo 与隐私安全边界" data-en="Open Directory ~/.hikoo &amp; Security Boundaries">开放目录 ~/.hikoo 与隐私安全边界</a></li>
+        </ul>
+      </div>
+    </div>
+  </aside>
+
+  <main id="main-content" class="docs-shell">
+    <div class="docs-container">
+      <div class="docs-grid">
+        <aside class="docs-sidebar" data-i18n-aria="docs_sidebar_aria" aria-label="说明书章节目录">
+          <div class="docs-nav-group">
+        <p class="docs-nav-group-title" data-zh="快速上手" data-en="Getting Started">快速上手</p>
+        <ul class="docs-nav-list">
+          <li><a class="docs-nav-link" href="../../docs/" data-zh="快速开始：安装与首次启动" data-en="Quickstart: Install &amp; First Launch">快速开始：安装与首次启动</a></li>
+          <li><a class="docs-nav-link" href="../../docs/engines-and-secretary/" data-zh="连接本机 AI 引擎与首位私人秘书" data-en="Connect Local AI Engines &amp; Your First Secretary">连接本机 AI 引擎与首位私人秘书</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-group">
+        <p class="docs-nav-group-title" data-zh="核心协作" data-en="Core Collaboration">核心协作</p>
+        <ul class="docs-nav-list">
+          <li><a class="docs-nav-link" href="../../docs/secretary-and-groups/" data-zh="私人秘书统筹审批与多 AI 项目组群聊" data-en="Secretary Approval &amp; Multi-AI Project Groups">私人秘书统筹审批与多 AI 项目组群聊</a></li>
+          <li><a class="docs-nav-link is-current" aria-current="page" href="../../docs/relay-and-channels/" data-zh="多身份接力工作台、权限切换与 9 大外部渠道" data-en="Multi-Identity Relay, Permission Tiers &amp; 9 External Channels">多身份接力工作台、权限切换与 9 大外部渠道</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-group">
+        <p class="docs-nav-group-title" data-zh="进阶与安全" data-en="Advanced &amp; Security">进阶与安全</p>
+        <ul class="docs-nav-list">
+          <li><a class="docs-nav-link" href="../../docs/modular-tools/" data-zh="网关、Skill/MCP、零拷贝工作区与忆庭" data-en="Gateway, Skill/MCP, Zero-Copy Workspaces &amp; Yiting">网关、Skill/MCP、零拷贝工作区与忆庭</a></li>
+          <li><a class="docs-nav-link" href="../../docs/open-directory-and-security/" data-zh="开放目录 ~/.hikoo 与隐私安全边界" data-en="Open Directory ~/.hikoo &amp; Security Boundaries">开放目录 ~/.hikoo 与隐私安全边界</a></li>
+        </ul>
+      </div>
+        </aside>
+
+        <div class="doc-main-col">
+          <article class="doc-article-sheet">
+            <header class="doc-header">
+              <div class="doc-breadcrumb">
+                <a href="../../docs/" data-i18n="docs_breadcrumb_guide">说明书</a>
+                <span class="doc-breadcrumb-sep" aria-hidden="true">/</span>
+                <span data-zh="核心协作" data-en="Core Collaboration">核心协作</span>
+              </div>
+              <h1 class="doc-title" data-zh="多身份接力工作台、权限切换与 9 大外部渠道" data-en="Multi-Identity Relay, Permission Tiers &amp; 9 External Channels">多身份接力工作台、权限切换与 9 大外部渠道</h1>
+              <p class="doc-summary" data-zh="使用跨引擎接力无损交接上下文，按席位切换三档执行权限边界，并通过 9 个外部消息渠道随时远程指挥私人秘书。" data-en="Hand off task context across engines without copy-paste, switch per-seat execution permission tiers, and command your Chief Secretary across 9 external messaging channels.">使用跨引擎接力无损交接上下文，按席位切换三档执行权限边界，并通过 9 个外部消息渠道随时远程指挥私人秘书。</p>
+            </header>
+
+            <div id="doc-prose" class="doc-prose">
+<p>真实项目很少从头到尾只用同一个模型或同一种权限级别。Hikoo 将<strong>跨引擎接力</strong>、<strong>执行权限分层</strong>与<strong>9 大外部消息渠道</strong>收拢进同一工作台，让你既能灵活换棒，又能随时掌控风险与节奏。</p>
+<h2 id="cross-engine-relay">多身份跨引擎接力工作台<a class="doc-heading-anchor" href="#cross-engine-relay" aria-label="定位到章节：多身份跨引擎接力工作台">#</a></h2>
+<p>当你在某款引擎上完成架构梳理、代码排查或长文初稿，希望换用另一款更擅长实现或审校的引擎继续推进时，不必手动翻屏复制几十轮对话：</p>
+<ol><li><strong>发起跨身份接力（Handoff）</strong>：在工作台或 <a href="../../echoes-of-ai/">AI的回响（Echoes of AI）</a> 中选中当前或历史会话，点击「跨身份交接」。</li><li><strong>自选轮次与工具摘要</strong>：截取最近 <code>1–50</code> 轮关键上下文，按需勾选是否附带前序工具调用与验证摘要，滤除早期试错噪音。</li><li><strong>发前人工可编辑</strong>：系统先生成结构化交接单供你预览——你可以直接删改约束条件，或补写一句精确的下一步指令。</li><li><strong>干净开启目标引擎新会话</strong>：确认后直接拉起目标身份（如从 Claude Code 交接给 Codex，或交接给 Gemini CLI / OpenCode），源历史记录保持 100% 只读不动。</li></ol>
+<div class="doc-callout doc-callout--note" role="note"><p class="doc-callout-title">NOTE · 说明</p><div class="doc-callout-body"><p>如果你只是想在<strong>同一款引擎</strong>中接着上次聊，直接点击「延续会话」即可回到原生记录续跑；跨引擎切换则统一通过可编辑交接单启动新会话，确保绝不损坏任何第三方客户端的原始会话文件。</p></div></div>
+<h2 id="permission-tiers">执行权限分层与动态切换<a class="doc-heading-anchor" href="#permission-tiers" aria-label="定位到章节：执行权限分层与动态切换">#</a></h2>
+<p>并非每个 AI 席位都需要相同的系统写入与联网权限。在项目组与工作台内，你可以按席位职责清晰划分三档执行边界，并在任务推进过程中按需切换：</p>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>权限档位</th><th>允许边界</th><th>典型适用角色</th></tr></thead><tbody><tr><td><strong>只读调研（Read-Only）</strong></td><td>读取工作区代码、检索文档与历史会话；禁止写文件与破坏性命令</td><td>调研员、架构初审、只读黑盒审计</td></tr><tr><td><strong>工作区沙箱（Workspace Scoped）</strong></td><td>仅允许在绑定工作区或独立 Git Worktree 副本内读写文件、执行构建与单测</td><td>后端/前端实现、自动化测试席位</td></tr><tr><td><strong>受控完整执行（Elevated / Approval-Gated）</strong></td><td>涉及跨目录操作、部署或外部动作时触发人工审批确认</td><td>发布把关、收口合流与高风险排障</td></tr></tbody></table></div>
+<div class="doc-callout doc-callout--tip" role="note"><p class="doc-callout-title">TIP · 提示</p><div class="doc-callout-body"><p>将「写代码席位」限制在 <a href="../../docs/modular-tools/#library-of-ai">友AI之馆（Library of AI）</a> 生成的独立 Git Worktree 内，再配合只读审查席位独立核验，可以在不打断主分支的前提下实现最稳健的并发交付。</p></div></div>
+<h2 id="external-channels">连接 9 个外部消息渠道远程指挥<a class="doc-heading-anchor" href="#external-channels" aria-label="定位到章节：连接 9 个外部消息渠道远程指挥">#</a></h2>
+<p>出门开会、通勤或离开桌面时，你可以将日常使用的聊天工具接入 Hikoo，通过手机直接向私人首席秘书下达指令、查阅项目组汇报并批复关键提案。</p>
+<p>Hikoo（通过 <a href="https://github.com/hikoohq/market-of-ai" target="_blank" rel="noopener noreferrer">market-of-ai</a> 渠道插件）原生支持以下 <strong>9 个外部消息渠道</strong>：</p>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>区域与生态</th><th>已支持渠道</th><th>接入说明</th></tr></thead><tbody><tr><td><strong>国内与亚太办公</strong></td><td><strong>微信（WeChat）</strong>、<strong>飞书（Lark）</strong>、<strong>钉钉（DingTalk）</strong>、<strong>企业微信（WeCom）</strong></td><td>支持个人或团队办公号 1 对 1 路由至绑定秘书</td></tr><tr><td><strong>国际协作与社群</strong></td><td><strong>Telegram</strong>、<strong>Discord</strong>、<strong>Slack</strong></td><td>通过官方 Bot Token 或应用凭据安全接入</td></tr><tr><td><strong>移动即时通讯</strong></td><td><strong>LINE</strong>、<strong>WhatsApp</strong></td><td>覆盖亚太与全球日常移动联络（注：WhatsApp 为非官方接入，对应插件采用 <code>GPL-3.0-only</code> 许可）</td></tr></tbody></table></div>
+<h3 id="channel-binding">严格 N 对 1 专属绑定防串台<a class="doc-heading-anchor" href="#channel-binding" aria-label="定位到章节：严格 N 对 1 专属绑定防串台">#</a></h3>
+<p>为了保证手机端远程指挥清晰可控、绝不向多 AI 群聊灌入杂音，Hikoo 坚持三条绑定原则：</p>
+<ol><li><strong>单外部账号最多绑一位秘书</strong>：同一个聊天账号绝不同时触发两位秘书抢答。</li><li><strong>一位秘书可照看多个渠道账号</strong>：你可以把微信、飞书与 Telegram 同时绑给同一位首席秘书，随时随地延续同一份记忆与待办。</li><li><strong>仅进 1 对 1 秘书私聊</strong>：所有外部来信只进入秘书私聊；若需转达给多 AI 项目组，由秘书拟出可编辑提案卡，经你回复确认后才转发执行。</li></ol>
+<p>下一章将深入五款可独立运行的专精工具：<a href="../../docs/modular-tools/">网关、Skill/MCP、零拷贝工作区与忆庭</a>。</p>
+            </div>
+          </article>
+
+          <nav class="doc-pager" aria-label="Chapter pagination">
+            <a class="doc-pager-card" href="../../docs/secretary-and-groups/"><span class="doc-pager-dir">← <span data-i18n="docs_prev_label">上一篇</span></span><span class="doc-pager-title" data-zh="私人秘书统筹审批与多 AI 项目组群聊" data-en="Secretary Approval &amp; Multi-AI Project Groups">私人秘书统筹审批与多 AI 项目组群聊</span></a>
+            <a class="doc-pager-card doc-pager-card--next" href="../../docs/modular-tools/"><span class="doc-pager-dir"><span data-i18n="docs_next_label">下一篇</span> →</span><span class="doc-pager-title" data-zh="网关、Skill/MCP、零拷贝工作区与忆庭" data-en="Gateway, Skill/MCP, Zero-Copy Workspaces &amp; Yiting">网关、Skill/MCP、零拷贝工作区与忆庭</span></a>
+          </nav>
+        </div>
+
+        <aside class="doc-toc-aside" data-i18n-aria="docs_toc_aria" aria-label="本页大纲目录">
+          <p class="doc-toc-heading" data-i18n="docs_toc_heading">本页目录</p>
+          <nav id="doc-toc-nav" data-i18n-aria="docs_toc_aria" aria-label="本页大纲目录">
+            <ul class="doc-toc-list"><li><a class="doc-toc-link" href="#cross-engine-relay">多身份跨引擎接力工作台</a></li><li><a class="doc-toc-link" href="#permission-tiers">执行权限分层与动态切换</a></li><li><a class="doc-toc-link" href="#external-channels">连接 9 个外部消息渠道远程指挥</a></li><li><a class="doc-toc-link doc-toc-link--h3" href="#channel-binding">严格 N 对 1 专属绑定防串台</a></li></ul>
+          </nav>
+        </aside>
+      </div>
+    </div>
+
+    <template id="tpl-en-prose"><p>Real projects rarely rely on one model or one permission level from start to finish. Hikoo brings <strong>cross-engine handoffs</strong>, <strong>tiered execution permissions</strong>, and <strong>9 external messaging channels</strong> into one desktop studio so you can switch gears cleanly without sacrificing safety.</p>
+<h2 id="cross-engine-relay">Multi-Identity Cross-Engine Relay<a class="doc-heading-anchor" href="#cross-engine-relay" aria-label="Link to section: Multi-Identity Cross-Engine Relay">#</a></h2>
+<p>When one engine finishes an architecture spec or root-cause analysis and you want another engine to implement or audit the next step, skip scrolling through dozens of screens to copy-paste context:</p>
+<ol><li><strong>Start a Handoff</strong>: Select an active or archived thread in the workbench or <a href="../../echoes-of-ai/">Echoes of AI</a> and choose Cross-Identity Handoff.</li><li><strong>Select Turns &amp; Tool Summaries</strong>: Pick the most relevant <code>1–50</code> recent turns and optionally include condensed tool and test summaries to drop early trial-and-error noise.</li><li><strong>Preview &amp; Edit Before Launch</strong>: Review the generated handoff brief directly—tighten constraints or append a focused instruction for the receiving seat.</li><li><strong>Launch Clean on Target Engine</strong>: Start a fresh session on the target identity (for example, Claude Code to Codex, or Gemini CLI to OpenCode) while leaving the source history 100% read-only.</li></ol>
+<div class="doc-callout doc-callout--note" role="note"><p class="doc-callout-title">NOTE</p><div class="doc-callout-body"><p>Staying on the <strong>same engine</strong>? Use Continue Session to resume natively. Cross-engine transitions always start fresh via an editable brief so third-party native history files are never mutated.</p></div></div>
+<h2 id="permission-tiers">Tiered Execution Permissions<a class="doc-heading-anchor" href="#permission-tiers" aria-label="Link to section: Tiered Execution Permissions">#</a></h2>
+<p>Different seats deserve different guardrails. Configure execution boundaries per seat and adjust them as work progresses:</p>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>Permission Tier</th><th>Allowed Scope</th><th>Typical Seats</th></tr></thead><tbody><tr><td><strong>Read-Only</strong></td><td>Inspect workspace files, docs, and archived chats; no writes or destructive commands</td><td>Researchers, architecture reviewers, black-box auditors</td></tr><tr><td><strong>Workspace Scoped</strong></td><td>Read/write files and run builds or tests strictly inside the assigned workspace or isolated Git worktree</td><td>Implementation leads, automated test engineers</td></tr><tr><td><strong>Approval-Gated Elevated</strong></td><td>Prompts for explicit human confirmation before sensitive external or cross-directory operations</td><td>Release sign-off, integration, and high-risk diagnostics</td></tr></tbody></table></div>
+<div class="doc-callout doc-callout--tip" role="note"><p class="doc-callout-title">TIP</p><div class="doc-callout-body"><p>Pairing workspace-scoped coding seats with isolated worktrees in <a href="../../docs/modular-tools/#library-of-ai">Library of AI</a> and a separate read-only reviewer seat gives you parallel delivery without risking your main branch.</p></div></div>
+<h2 id="external-channels">Remote Command Across 9 External Channels<a class="doc-heading-anchor" href="#external-channels" aria-label="Link to section: Remote Command Across 9 External Channels">#</a></h2>
+<p>Away from your desk? Connect your everyday chat apps to Hikoo so you can check project status, send directives, and approve secretary proposals right from your phone.</p>
+<p>Through <a href="https://github.com/hikoohq/market-of-ai" target="_blank" rel="noopener noreferrer">market-of-ai</a> channel plugins, Hikoo supports <strong>9 external messaging channels</strong>:</p>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>Ecosystem</th><th>Supported Channels</th><th>Notes</th></tr></thead><tbody><tr><td><strong>Asia-Pacific &amp; Enterprise</strong></td><td><strong>WeChat</strong>, <strong>Lark</strong>, <strong>DingTalk</strong>, <strong>WeCom</strong></td><td>Routes direct messages 1-to-1 to your assigned secretary</td></tr><tr><td><strong>Developer &amp; Team Chat</strong></td><td><strong>Telegram</strong>, <strong>Discord</strong>, <strong>Slack</strong></td><td>Connects cleanly via official bot or app credentials</td></tr><tr><td><strong>Mobile Messaging</strong></td><td><strong>LINE</strong>, <strong>WhatsApp</strong></td><td>Daily mobile reach across regions (WhatsApp is an unofficial integration licensed under <code>GPL-3.0-only</code>)</td></tr></tbody></table></div>
+<h3 id="channel-binding">Strict N-to-1 Binding Rules<a class="doc-heading-anchor" href="#channel-binding" aria-label="Link to section: Strict N-to-1 Binding Rules">#</a></h3>
+<p>To keep remote control predictable and keep noise out of engineering group chats, Hikoo enforces three channel rules:</p>
+<ol><li><strong>One External Account → At Most One Secretary</strong>: A chat account never triggers duplicate replies from multiple secretaries.</li><li><strong>One Secretary Across Multiple Channels</strong>: Link WeChat, Lark, and Telegram to the same Chief Secretary to keep one continuous memory and task list.</li><li><strong>1-to-1 Secretary DM Only</strong>: External messages land strictly in your private Secretary DM; forwarding directives to a multi-AI project group always passes through your approval.</li></ol>
+<p>Next, dive into the five modular tools in <a href="../../docs/modular-tools/">Gateway, Skill/MCP, Zero-Copy Workspaces &amp; Yiting</a>.</p></template>
+    <template id="tpl-en-toc"><ul class="doc-toc-list"><li><a class="doc-toc-link" href="#cross-engine-relay">Multi-Identity Cross-Engine Relay</a></li><li><a class="doc-toc-link" href="#permission-tiers">Tiered Execution Permissions</a></li><li><a class="doc-toc-link" href="#external-channels">Remote Command Across 9 External Channels</a></li><li><a class="doc-toc-link doc-toc-link--h3" href="#channel-binding">Strict N-to-1 Binding Rules</a></li></ul></template>
+  </main>
+  <script src="../../assets/scripts/content-lang-init.js"></script>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-link" href="../../" aria-label="Hikoo">
+            <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="var(--ink-primary)"/>
+          <rect x="3.5" y="3.5" width="25" height="25" rx="4.5" stroke="var(--ink-inverse)" stroke-opacity="0.24" stroke-width="1"/>
+          <path d="M9.5 8.5V23.5M22.5 8.5V23.5M9.5 16H22.5" stroke="var(--ink-inverse)" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="22.5" cy="9.5" r="2.2" fill="var(--accent)"/>
+        </svg>
+            <span class="brand-name">Hikoo</span>
+          </a>
+          <p class="footer-tagline" data-i18n="footer_tagline">本地优先的多 Agent 协作桌面工作台。开放格式 ~/.hikoo，开源透明。</p>
+          <a class="footer-studio-link" href="https://hikoohq.com/" data-i18n="footer_studio_link">希可工作室（hikoohq.com）</a>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title" data-i18n="footer_col_product">产品分册与下载</h3>
+          <ul class="footer-links">
+            <li><a href="../../" data-i18n="footer_link_home">全系总览</a></li>
+            <li><a href="../../as-ai-has-written/" data-i18n="footer_link_main_app">如AI所书（主应用）</a></li>
+            <li><a href="../../docs/" data-i18n="footer_link_docs">说明书（使用手册）</a></li>
+            <li><a href="../../download/" data-i18n="footer_link_download">六应用下载页</a></li>
+            <li><a href="https://github.com/hikoohq/hikoo/releases" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_releases">GitHub Releases</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title" data-i18n="footer_col_ecosystem">平台、推送与公司</h3>
+          <ul class="footer-links">
+            <li><a href="../../posts/" data-i18n="footer_link_posts">官方推送</a></li>
+            <li><a href="https://hikoohq.com/market" data-i18n="footer_link_market">平台市场</a></li>
+            <li><a href="https://hikoohq.com/eval" data-i18n="footer_link_eval">评测大厅</a></li>
+            <li><a href="../../eval/" data-i18n="footer_link_eval_page">情景评测理念</a></li>
+            <li><a href="https://hikoohq.com/" data-i18n="footer_link_company">关于希可工作室</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title" data-i18n="footer_col_community">社区与联系</h3>
+          <ul class="footer-links">
+            <li><a href="https://github.com/hikoohq/hikoo" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_repo">GitHub 主仓库</a></li>
+            <li><a href="https://github.com/hikoohq/market-of-ai" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_market_repo">开源市场仓 (market-of-ai)</a></li>
+            <li><a href="https://github.com/hikoohq/hikoo/issues" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_issues">开源问题反馈</a></li>
+            <li><a href="mailto:hikoohq@gmail.com" data-i18n="footer_link_contact">hikoohq@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footer_copyright">© 2026 希可工作室 · Hikoo Studio</span>
+        <span data-i18n="footer_legal_note">各组件正式许可条款以对应 GitHub 仓库根目录 LICENSE / NOTICE / LICENSING.md / PRIVACY.md 为准。</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../../assets/scripts/site-chrome.js"></script>
+  <script type="module" src="../../assets/scripts/docs-posts.js"></script>
+</body>
+</html>

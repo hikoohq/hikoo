@@ -2,13 +2,17 @@
  * Hikoo Static Site — Shared Chrome & Single State Controller
  * Sole owner of:
  *  - Theme (`hikoo-site-theme`) & Language (`hikoo-site-lang`) state + events (`hikoo:theme`, `hikoo:lang`)
+ *  - Cross-site seamless URL synchronization (`asai.ink` <-> `hikoohq.com`) with `?theme=&lang=`
  *  - Unified 9-item Series Tab Bar (`#hikoo-series-bar`) + mobile drawer directory
- *  - Scroll-spy for `.primary-nav` section anchors
+ *  - Scroll-spy for `[data-page-sections]` in-page chapter anchors
  *  - Shared showcase lightbox (`#showcase-lightbox`) & launch-tip toggle (`#btn-get-started`)
  *  - Accessible clipboard copy + toast feedback
  */
 
 import { applyI18nToDom, getCurrentLang, t } from './i18n.js';
+
+export const DEFAULT_PLATFORM_ORIGIN = 'https://hikoohq.com';
+const PLATFORM_ORIGIN_SESSION_KEY = 'hikoo-platform-origin';
 
 export const SERIES_ITEMS = Object.freeze([
   Object.freeze({ id: 'index', href: '', zh: '全系总览', en: 'Overview' }),
@@ -23,6 +27,86 @@ export const SERIES_ITEMS = Object.freeze([
 ]);
 
 let toastTimer = null;
+
+export function sanitizeSiteOrigin(raw, defaultOrigin = DEFAULT_PLATFORM_ORIGIN) {
+  if (!raw || typeof raw !== 'string') return defaultOrigin;
+  try {
+    const u = new URL(raw.trim());
+    if (u.username || u.password || u.search || u.hash) return defaultOrigin;
+    if (u.pathname && u.pathname !== '/') return defaultOrigin;
+    if (u.protocol === 'https:' && (u.hostname === 'asai.ink' || u.hostname === 'hikoohq.com')) {
+      return u.origin;
+    }
+    if (u.protocol === 'http:' && (u.hostname === '127.0.0.1' || u.hostname === 'localhost') && u.port) {
+      return u.origin;
+    }
+  } catch (_) {}
+  return defaultOrigin;
+}
+
+export function getPlatformOrigin() {
+  if (typeof window === 'undefined') return DEFAULT_PLATFORM_ORIGIN;
+  try {
+    const fromSession = window.sessionStorage.getItem(PLATFORM_ORIGIN_SESSION_KEY);
+    if (fromSession) {
+      const clean = sanitizeSiteOrigin(fromSession, '');
+      if (clean) return clean;
+    }
+  } catch (_) {}
+  if (typeof window.__HIKOO_PLATFORM_ORIGIN__ === 'string') {
+    const clean = sanitizeSiteOrigin(window.__HIKOO_PLATFORM_ORIGIN__, '');
+    if (clean) return clean;
+  }
+  return DEFAULT_PLATFORM_ORIGIN;
+}
+
+export function buildPlatformUrl(pathOrHref, theme = getCurrentTheme(), lang = getCurrentLang()) {
+  const origin = getPlatformOrigin();
+  let targetPath = '/';
+  if (typeof pathOrHref === 'string' && pathOrHref.trim()) {
+    const raw = pathOrHref.trim();
+    if (/^https?:\/\//i.test(raw)) {
+      try {
+        const parsed = new URL(raw);
+        targetPath = `${parsed.pathname}${parsed.search}${parsed.hash}`;
+      } catch (_) {
+        targetPath = '/';
+      }
+    } else {
+      targetPath = raw.startsWith('/') ? raw : `/${raw}`;
+    }
+  }
+  const url = new URL(targetPath, origin);
+  url.searchParams.set('theme', theme === 'dark' ? 'dark' : 'light');
+  url.searchParams.set('lang', lang === 'en' ? 'en' : 'zh');
+  return url.toString();
+}
+
+export function syncCrossSiteLinks(theme = getCurrentTheme(), lang = getCurrentLang()) {
+  if (typeof document === 'undefined') return;
+  const origin = getPlatformOrigin();
+  document.querySelectorAll('a[href]').forEach((a) => {
+    let platformPath = a.dataset.platformPath;
+    if (!platformPath) {
+      const rawHref = a.getAttribute('href') || '';
+      if (rawHref.startsWith(DEFAULT_PLATFORM_ORIGIN) || (origin !== DEFAULT_PLATFORM_ORIGIN && rawHref.startsWith(origin))) {
+        try {
+          const parsed = new URL(rawHref);
+          parsed.searchParams.delete('theme');
+          parsed.searchParams.delete('lang');
+          const qs = parsed.searchParams.toString();
+          platformPath = `${parsed.pathname || '/'}${qs ? `?${qs}` : ''}${parsed.hash || ''}`;
+          a.dataset.platformPath = platformPath;
+        } catch (_) {
+          return;
+        }
+      }
+    }
+    if (platformPath) {
+      a.href = buildPlatformUrl(platformPath, theme, lang);
+    }
+  });
+}
 
 export function showToast(message) {
   if (typeof document === 'undefined') return;
@@ -96,6 +180,7 @@ export function setTheme(theme) {
   document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
     updateThemeButton(btn, next, lang);
   });
+  syncCrossSiteLinks(next, lang);
   window.dispatchEvent(new CustomEvent('hikoo:theme', { detail: { theme: next } }));
 }
 
@@ -112,6 +197,7 @@ export function setLang(lang) {
   document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
     updateThemeButton(btn, theme, next);
   });
+  syncCrossSiteLinks(theme, next);
   window.dispatchEvent(new CustomEvent('hikoo:lang', { detail: { lang: next } }));
 }
 
@@ -168,7 +254,7 @@ export function renderSeriesBar(lang = getCurrentLang(), centerCurrent = true) {
 function renderMobileDrawerSections(lang = getCurrentLang()) {
   const drawer = document.getElementById('mobile-nav-drawer');
   if (!drawer) return;
-  const anchorLinks = Array.from(document.querySelectorAll('.primary-nav a[href^="#"]'));
+  const anchorLinks = Array.from(document.querySelectorAll('[data-page-sections] a[href^="#"]'));
   const existing = drawer.querySelector('[data-mobile-sections-wrap]');
   if (!anchorLinks.length) {
     if (existing) existing.remove();
@@ -190,7 +276,12 @@ function renderMobileDrawerSections(lang = getCurrentLang()) {
     list.setAttribute('data-mobile-sections', '');
 
     wrap.append(heading, list);
-    drawer.prepend(wrap);
+    const globalSection = drawer.querySelector('[data-mobile-global]');
+    if (globalSection) {
+      globalSection.after(wrap);
+    } else {
+      drawer.prepend(wrap);
+    }
   }
 
   const headingEl = wrap.querySelector('.mobile-drawer-heading');
@@ -272,7 +363,7 @@ function initMobileMenu() {
 }
 
 function initScrollSpy() {
-  const navLinks = Array.from(document.querySelectorAll('.primary-nav a[href^="#"]'));
+  const navLinks = Array.from(document.querySelectorAll('[data-page-sections] a[href^="#"]'));
   if (!navLinks.length) return;
 
   const sections = navLinks
@@ -361,6 +452,7 @@ export function initSiteChrome() {
   renderSeriesBar(lang, true);
   renderMobileDrawerSections(lang);
   renderMobileDrawerSeries(lang);
+  syncCrossSiteLinks(theme, lang);
 
   document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
     updateThemeButton(btn, theme, lang);

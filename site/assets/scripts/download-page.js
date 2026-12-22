@@ -17,7 +17,7 @@ import {
   matchArtifactsForSlot,
   truncateHashMiddle,
 } from './release-core.js';
-import { copyToClipboard, showToast } from './site-chrome.js';
+import { buildPlatformUrl, copyToClipboard, showToast } from './site-chrome.js';
 
 const APP_COPY_KEYS = {
   'desktop-main': { title: 'dl_app_main_title', desc: 'dl_app_main_desc' },
@@ -513,10 +513,9 @@ function renderAppMatrix(lang) {
 
   const marketLink = document.createElement('a');
   marketLink.className = 'btn btn-ghost btn-sm';
-  marketLink.href = 'https://hikoohq.com/market';
-  marketLink.target = '_blank';
-  marketLink.rel = 'noopener noreferrer';
-  marketLink.append(document.createTextNode(t('dl_companion_cta_market', null, lang)), createIcon('external'));
+  marketLink.href = buildPlatformUrl('/market');
+  marketLink.dataset.platformPath = '/market';
+  marketLink.textContent = t('dl_companion_cta_market', null, lang);
 
   compActions.append(guideLink, marketLink);
   companion.append(compTop, compCmd, compActions);

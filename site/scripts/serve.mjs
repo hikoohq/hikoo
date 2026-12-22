@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
  * Zero-dependency local static HTTP server for Hikoo site preview & verification.
- * Usage: node site/scripts/serve.mjs --port <PORT> [--host 127.0.0.1] [--root <dir>]
+ * Usage:
+ *   node site/scripts/serve.mjs --port <PORT> [--host 127.0.0.1] [--root <dir>] [--platform-origin <url>]
  */
 
 import fs from 'node:fs';
@@ -24,10 +25,34 @@ const MIME_TYPES = {
   '.jpg': 'image/jpeg',
   '.ico': 'image/x-icon',
   '.txt': 'text/plain; charset=utf-8',
+  '.xml': 'application/rss+xml; charset=utf-8',
 };
 
+function sanitizeOrigin(raw) {
+  if (!raw || typeof raw !== 'string') return '';
+  try {
+    const u = new URL(raw.trim());
+    if (u.username || u.password || u.search || u.hash) return '';
+    if (u.pathname && u.pathname !== '/') return '';
+    if (u.protocol === 'https:' && (u.hostname === 'asai.ink' || u.hostname === 'hikoohq.com')) {
+      return u.origin;
+    }
+    if (u.protocol === 'http:' && (u.hostname === '127.0.0.1' || u.hostname === 'localhost') && u.port) {
+      return u.origin;
+    }
+  } catch {
+    return '';
+  }
+  return '';
+}
+
 function parseArgs(argv) {
-  const opts = { host: '127.0.0.1', port: 4173, root: DEFAULT_ROOT };
+  const opts = {
+    host: '127.0.0.1',
+    port: 4173,
+    root: DEFAULT_ROOT,
+    platformOrigin: sanitizeOrigin(process.env.HIKOO_PLATFORM_ORIGIN || ''),
+  };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === '--port' && argv[i + 1]) {
@@ -36,12 +61,29 @@ function parseArgs(argv) {
       opts.host = argv[++i];
     } else if (arg === '--root' && argv[i + 1]) {
       opts.root = path.resolve(process.cwd(), argv[++i]);
+    } else if (arg === '--platform-origin' && argv[i + 1]) {
+      opts.platformOrigin = sanitizeOrigin(argv[++i]);
     }
   }
   return opts;
 }
 
-const { host, port, root } = parseArgs(process.argv.slice(2));
+const { host, port, root, platformOrigin } = parseArgs(process.argv.slice(2));
+
+function sendHtml(res, statusCode, filePath) {
+  if (!platformOrigin) {
+    res.writeHead(statusCode, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+    fs.createReadStream(filePath).pipe(res);
+    return;
+  }
+  const html = fs.readFileSync(filePath, 'utf8');
+  const inject = `<script>window.__HIKOO_PLATFORM_ORIGIN__=${JSON.stringify(platformOrigin)};</script>`;
+  const injected = html.includes('</head>')
+    ? html.replace('<head>', `<head>\n  ${inject}`)
+    : `${inject}\n${html}`;
+  res.writeHead(statusCode, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+  res.end(injected);
+}
 
 const server = http.createServer((req, res) => {
   const reqUrl = new URL(req.url || '/', `http://${host}:${port}`);
@@ -55,7 +97,7 @@ const server = http.createServer((req, res) => {
   }
 
   // Block hidden internal folders from static serving
-  if (/^\/(scripts|tests)(\/|$)/.test(pathname)) {
+  if (/^\/(scripts|tests|content)(\/|$)/.test(pathname)) {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('Not Found');
     return;
@@ -82,8 +124,7 @@ const server = http.createServer((req, res) => {
   if (!fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) {
     const notFoundPage = path.join(root, '404.html');
     if (fs.existsSync(notFoundPage)) {
-      res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
-      fs.createReadStream(notFoundPage).pipe(res);
+      sendHtml(res, 404, notFoundPage);
     } else {
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
       res.end('Not Found');
@@ -92,6 +133,11 @@ const server = http.createServer((req, res) => {
   }
 
   const ext = path.extname(filePath).toLowerCase();
+  if (ext === '.html') {
+    sendHtml(res, 200, filePath);
+    return;
+  }
+
   const contentType = MIME_TYPES[ext] || 'application/octet-stream';
   res.writeHead(200, {
     'Content-Type': contentType,
@@ -101,7 +147,8 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(port, host, () => {
-  console.log(`[hikoo-site] Serving ${root} at http://${host}:${port}/`);
+  const suffix = platformOrigin ? ` (platformOrigin -> ${platformOrigin})` : '';
+  console.log(`[hikoo-site] Serving ${root} at http://${host}:${port}/${suffix}`);
 });
 
 for (const signal of ['SIGINT', 'SIGTERM']) {

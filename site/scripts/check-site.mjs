@@ -42,6 +42,8 @@ export const PUBLIC_ENTRIES = [
   'hand-of-ai',
   'eval',
   'download',
+  'docs',
+  'posts',
   'assets',
 ];
 
@@ -201,7 +203,7 @@ export function runSiteChecks(siteRoot = SITE_ROOT) {
   // 2. Public static size budget & forbidden terms scan (contents + relative file paths)
   const publicFiles = collectPublicFiles(siteRoot);
   let totalBytes = 0;
-  const textExts = new Set(['.html', '.css', '.js', '.mjs', '.json', '.svg', '.txt']);
+  const textExts = new Set(['.html', '.css', '.js', '.mjs', '.json', '.svg', '.txt', '.xml']);
 
   for (const file of publicFiles) {
     const stat = fs.statSync(file);
@@ -317,8 +319,38 @@ export function runSiteChecks(siteRoot = SITE_ROOT) {
     }
   }
 
-  // 6. All 9 pages + 404: PAGE_COPY parity, HTML i18n bindings, relative links, inline hex & transition:all
-  for (const { relPath, pageCopy } of HTML_PAGE_CONFIGS) {
+  // 6. All static & generated HTML pages: PAGE_COPY parity, HTML i18n bindings, relative links, inline hex & transition:all
+  const generatedHtmlConfigs = [];
+  for (const generatedDir of ['docs', 'posts']) {
+    const dirAbs = path.join(siteRoot, generatedDir);
+    if (!fs.existsSync(dirAbs)) {
+      errors.push(`Missing generated content directory: ${generatedDir}/`);
+      continue;
+    }
+    const htmls = walkFiles(dirAbs)
+      .filter((f) => f.endsWith('.html'))
+      .map((f) => path.relative(siteRoot, f).split(path.sep).join('/'))
+      .sort();
+    if (!htmls.length) {
+      errors.push(`No generated HTML pages found in ${generatedDir}/`);
+    }
+    for (const relPath of htmls) {
+      generatedHtmlConfigs.push({ relPath, pageCopy: null });
+    }
+  }
+
+  // Validate RSS feed presence & basic RSS 2.0 XML structure
+  const rssPath = path.join(siteRoot, 'posts', 'feed.xml');
+  if (!fs.existsSync(rssPath)) {
+    errors.push('Missing RSS feed: posts/feed.xml');
+  } else {
+    const rssXml = fs.readFileSync(rssPath, 'utf8');
+    if (!rssXml.startsWith('<?xml') || !rssXml.includes('<rss version="2.0"') || !rssXml.includes('<channel>') || !rssXml.includes('<item>') || !rssXml.includes('</rss>')) {
+      errors.push('Invalid RSS 2.0 structure in posts/feed.xml');
+    }
+  }
+
+  for (const { relPath, pageCopy } of [...HTML_PAGE_CONFIGS, ...generatedHtmlConfigs]) {
     const pageFile = path.join(siteRoot, relPath);
     if (!fs.existsSync(pageFile)) {
       errors.push(`Missing expected HTML page: ${relPath}`);

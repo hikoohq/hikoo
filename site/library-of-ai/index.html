@@ -614,17 +614,16 @@
       </a>
 
       <nav class="primary-nav" aria-label="Primary">
-        <a class="nav-link" href="#workbench" data-i18n="nav.workbench">壹 · 零拷贝隔离</a>
-        <a class="nav-link" href="#multi-open" data-i18n="nav.multiOpen">贰 · 多开协同</a>
-        <a class="nav-link" href="#knowledge" data-i18n="nav.knowledge">叁 · 知识库·忆庭</a>
-        <a class="nav-link" href="#showcase" data-i18n="nav.showcase">真实小窗</a>
-        <a class="nav-link" href="#start" data-i18n="nav.start">三步上手</a>
+        <a class="nav-link is-current" aria-current="page" href="../" data-i18n="nav_product">产品</a>
+        <a class="nav-link" href="../docs/" data-i18n="nav_docs">文档</a>
+        <a class="nav-link" href="../download/" data-i18n="nav_download">下载</a>
+        <a class="nav-link" href="https://hikoohq.com/market" data-i18n="nav_market">市场</a>
+        <a class="nav-link" href="https://hikoohq.com/eval" data-i18n="nav_eval">评测</a>
+        <a class="nav-link" href="https://hikoohq.com/" data-i18n="nav_company">公司</a>
       </nav>
 
       <div class="header-controls">
         <div class="utility-links">
-          <a class="nav-link" href="https://hikoohq.com/market" target="_blank" rel="noopener noreferrer" data-i18n="nav_market">平台市场</a>
-          <a class="nav-link" href="https://hikoohq.com/eval" target="_blank" rel="noopener noreferrer" data-i18n="nav_eval">评测入口</a>
           <a class="nav-link" href="https://github.com/hikoohq/hikoo" target="_blank" rel="noopener noreferrer" data-i18n="nav_github">GitHub</a>
         </div>
 
@@ -644,8 +643,11 @@
         </button>
 
         <button class="control-btn menu-toggle-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav-drawer" data-i18n-aria="nav_menu_open" aria-label="打开导航菜单">
-          <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <svg class="icon menu-icon-open" viewBox="0 0 20 20" fill="none" aria-hidden="true">
             <path d="M3.5 6H16.5M3.5 10H16.5M3.5 14H16.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <svg class="icon menu-icon-close" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
           </svg>
         </button>
       </div>
@@ -654,15 +656,24 @@
     <div class="series-bar" id="hikoo-series-bar" data-site-root="../" data-current="library-of-ai"></div>
 
     <div id="mobile-nav-drawer" class="mobile-drawer" hidden>
+      <div class="mobile-drawer-section" data-mobile-global>
+        <p class="mobile-drawer-heading" data-i18n="nav_drawer_global">全站导航</p>
+        <div class="mobile-drawer-list">
+          <a class="mobile-drawer-link is-current" aria-current="page" href="../" data-i18n="nav_product">产品</a>
+          <a class="mobile-drawer-link" href="../docs/" data-i18n="nav_docs">文档</a>
+          <a class="mobile-drawer-link" href="../download/" data-i18n="nav_download">下载</a>
+          <a class="mobile-drawer-link" href="https://hikoohq.com/market" data-i18n="nav_market">市场</a>
+          <a class="mobile-drawer-link" href="https://hikoohq.com/eval" data-i18n="nav_eval">评测</a>
+          <a class="mobile-drawer-link" href="https://hikoohq.com/" data-i18n="nav_company">公司</a>
+        </div>
+      </div>
       <div class="mobile-drawer-section">
-        <p class="mobile-drawer-heading" data-i18n="nav_drawer_pages">全站导览</p>
+        <p class="mobile-drawer-heading" data-i18n="nav_drawer_pages">HIKOO 全系分册</p>
         <div class="mobile-drawer-list" data-mobile-series></div>
       </div>
       <div class="mobile-drawer-section">
-        <p class="mobile-drawer-heading" data-i18n="nav_drawer_external">生态与源码</p>
+        <p class="mobile-drawer-heading" data-i18n="nav_drawer_external">社区与源码</p>
         <div class="mobile-drawer-list">
-          <a class="mobile-drawer-link" href="https://hikoohq.com/market" target="_blank" rel="noopener noreferrer" data-i18n="nav_market">平台市场</a>
-          <a class="mobile-drawer-link" href="https://hikoohq.com/eval" target="_blank" rel="noopener noreferrer" data-i18n="nav_eval">评测入口</a>
           <a class="mobile-drawer-link" href="https://github.com/hikoohq/hikoo" target="_blank" rel="noopener noreferrer" data-i18n="nav_github">GitHub</a>
           <a class="mobile-drawer-link" href="https://github.com/hikoohq/hikoo/issues" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_issues">开源问题反馈</a>
         </div>
@@ -671,6 +682,18 @@
   </header>
 
 <main id="main-content">
+    <nav class="chapter-strip" data-page-sections data-i18n-aria="chapter_nav_aria" aria-label="本页章节导览">
+      <div class="container chapter-strip-inner">
+        <span class="chapter-strip-kicker" data-i18n="chapter_kicker">本页章节</span>
+        <div class="chapter-strip-links">
+        <a class="chapter-strip-link" href="#workbench" data-i18n="nav.workbench">壹 · 零拷贝隔离</a>
+        <a class="chapter-strip-link" href="#multi-open" data-i18n="nav.multiOpen">贰 · 多开协同</a>
+        <a class="chapter-strip-link" href="#knowledge" data-i18n="nav.knowledge">叁 · 知识库·忆庭</a>
+        <a class="chapter-strip-link" href="#showcase" data-i18n="nav.showcase">真实小窗</a>
+        <a class="chapter-strip-link" href="#start" data-i18n="nav.start">三步上手</a>
+        </div>
+      </div>
+    </nav>
     <!-- ==================================================================
          COVER SPREAD · SUNLIT LETTER FRONTISPIECE + DISK/ORDER CONTRAST PLATE
          ================================================================== -->
@@ -1357,14 +1380,15 @@
         <div>
           <a class="brand-link" href="../" aria-label="Hikoo">
             <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-              <rect width="32" height="32" rx="7" fill="var(--ink-primary)"/>
-              <rect x="3.5" y="3.5" width="25" height="25" rx="4.5" stroke="var(--ink-inverse)" stroke-opacity="0.24" stroke-width="1"/>
-              <path d="M9.5 8.5V23.5M22.5 8.5V23.5M9.5 16H22.5" stroke="var(--ink-inverse)" stroke-width="2.2" stroke-linecap="round"/>
-              <circle cx="22.5" cy="9.5" r="2.2" fill="var(--accent)"/>
-            </svg>
+          <rect width="32" height="32" rx="7" fill="var(--ink-primary)"/>
+          <rect x="3.5" y="3.5" width="25" height="25" rx="4.5" stroke="var(--ink-inverse)" stroke-opacity="0.24" stroke-width="1"/>
+          <path d="M9.5 8.5V23.5M22.5 8.5V23.5M9.5 16H22.5" stroke="var(--ink-inverse)" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="22.5" cy="9.5" r="2.2" fill="var(--accent)"/>
+        </svg>
             <span class="brand-name">Hikoo</span>
           </a>
           <p class="footer-tagline" data-i18n="footer_tagline">本地优先的多 Agent 协作桌面工作台。开放格式 ~/.hikoo，开源透明。</p>
+          <a class="footer-studio-link" href="https://hikoohq.com/" data-i18n="footer_studio_link">希可工作室（hikoohq.com）</a>
         </div>
 
         <div>
@@ -1372,34 +1396,36 @@
           <ul class="footer-links">
             <li><a href="../" data-i18n="footer_link_home">全系总览</a></li>
             <li><a href="../as-ai-has-written/" data-i18n="footer_link_main_app">如AI所书（主应用）</a></li>
+            <li><a href="../docs/" data-i18n="footer_link_docs">说明书（使用手册）</a></li>
             <li><a href="../download/" data-i18n="footer_link_download">六应用下载页</a></li>
             <li><a href="https://github.com/hikoohq/hikoo/releases" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_releases">GitHub Releases</a></li>
           </ul>
         </div>
 
         <div>
-          <h3 class="footer-col-title" data-i18n="footer_col_ecosystem">生态与平台</h3>
+          <h3 class="footer-col-title" data-i18n="footer_col_ecosystem">平台、推送与公司</h3>
           <ul class="footer-links">
+            <li><a href="../posts/" data-i18n="footer_link_posts">官方推送</a></li>
+            <li><a href="https://hikoohq.com/market" data-i18n="footer_link_market">平台市场</a></li>
+            <li><a href="https://hikoohq.com/eval" data-i18n="footer_link_eval">评测大厅</a></li>
             <li><a href="../eval/" data-i18n="footer_link_eval_page">情景评测理念</a></li>
-            <li><a href="https://hikoohq.com/market" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_market">平台市场 (Market)</a></li>
-            <li><a href="https://hikoohq.com/eval" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_eval">评测大厅 (Eval)</a></li>
-            <li><a href="https://github.com/hikoohq/hikoo#repository-architecture" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_arch">八仓开源架构</a></li>
+            <li><a href="https://hikoohq.com/" data-i18n="footer_link_company">关于希可工作室</a></li>
           </ul>
         </div>
 
         <div>
-          <h3 class="footer-col-title" data-i18n="footer_col_community">社区与源码</h3>
+          <h3 class="footer-col-title" data-i18n="footer_col_community">社区与联系</h3>
           <ul class="footer-links">
             <li><a href="https://github.com/hikoohq/hikoo" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_repo">GitHub 主仓库</a></li>
+            <li><a href="https://github.com/hikoohq/market-of-ai" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_market_repo">开源市场仓 (market-of-ai)</a></li>
             <li><a href="https://github.com/hikoohq/hikoo/issues" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_issues">开源问题反馈</a></li>
-            <li><a href="https://github.com/hikoohq/hikoo/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_contributing">贡献指南</a></li>
-            <li><a href="https://github.com/hikoohq/hikoo/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_security">安全政策</a></li>
+            <li><a href="mailto:hikoohq@gmail.com" data-i18n="footer_link_contact">hikoohq@gmail.com</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>© Hikoo</span>
+        <span data-i18n="footer_copyright">© 2026 希可工作室 · Hikoo Studio</span>
         <span data-i18n="footer_legal_note">各组件正式许可条款以对应 GitHub 仓库根目录 LICENSE / NOTICE / LICENSING.md / PRIVACY.md 为准。</span>
       </div>
     </div>

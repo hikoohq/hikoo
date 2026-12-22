@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PUBLIC_ENTRIES, SITE_ROOT, runSiteChecks } from './check-site.mjs';
+import { renderContent } from './render-content.mjs';
 
 function parseOutArg(argv) {
   const idx = argv.indexOf('--out');
@@ -33,6 +34,7 @@ function copyEntry(src, dest) {
 }
 
 export function buildSite(outDir) {
+  renderContent({ siteRoot: SITE_ROOT });
   const check = runSiteChecks(SITE_ROOT);
   if (!check.ok) {
     const detail = check.errors.map((e) => `  - ${e}`).join('\n');

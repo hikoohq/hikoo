@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>网关、Skill/MCP、零拷贝工作区与忆庭 — Hikoo 说明书</title>
+  <meta name="description" content="深入了解万径通 48 预设与 SOCKS5h 代理、AI之手工具包与身份页就地抽屉、友AI之馆 APFS CoW 零拷贝工作区，以及 AI的回响增量索引与忆庭沉淀。">
+  <link rel="canonical" href="https://asai.ink/docs/modular-tools/">
+  <link rel="alternate" type="application/rss+xml" title="Hikoo Official Posts" href="../../posts/feed.xml">
+  <link rel="icon" type="image/png" sizes="64x64" href="../../assets/favicon.png">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <script src="../../assets/scripts/theme-init.js"></script>
+  <link rel="stylesheet" href="../../assets/styles/tokens.css">
+  <link rel="stylesheet" href="../../assets/styles/main.css">
+  <link rel="stylesheet" href="../../assets/styles/docs-posts.css">
+</head>
+<body data-page="doc" data-title-zh="网关、Skill/MCP、零拷贝工作区与忆庭 — Hikoo 说明书" data-title-en="Gateway, Skill/MCP, Zero-Copy Workspaces &amp; Yiting — Hikoo User Guide" data-desc-zh="深入了解万径通 48 预设与 SOCKS5h 代理、AI之手工具包与身份页就地抽屉、友AI之馆 APFS CoW 零拷贝工作区，以及 AI的回响增量索引与忆庭沉淀。" data-desc-en="Deep dive into Gate of AI (48 presets &amp; SOCKS5h), Hand of AI tool packs &amp; inline Identity drawer, Library of AI APFS CoW worktrees, and Echoes of AI incremental indexing &amp; Yiting.">
+  <a class="skip-link" href="#main-content" data-i18n="nav_skip">跳至正文内容</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand-link" href="../../" aria-label="Hikoo">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="var(--ink-primary)"/>
+          <rect x="3.5" y="3.5" width="25" height="25" rx="4.5" stroke="var(--ink-inverse)" stroke-opacity="0.24" stroke-width="1"/>
+          <path d="M9.5 8.5V23.5M22.5 8.5V23.5M9.5 16H22.5" stroke="var(--ink-inverse)" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="22.5" cy="9.5" r="2.2" fill="var(--accent)"/>
+        </svg>
+        <span class="brand-name">Hikoo</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <a class="nav-link" href="../../" data-i18n="nav_product">产品</a>
+        <a class="nav-link is-current" aria-current="page" href="../../docs/" data-i18n="nav_docs">文档</a>
+        <a class="nav-link" href="../../download/" data-i18n="nav_download">下载</a>
+        <a class="nav-link" href="https://hikoohq.com/market" data-i18n="nav_market">市场</a>
+        <a class="nav-link" href="https://hikoohq.com/eval" data-i18n="nav_eval">评测</a>
+        <a class="nav-link" href="https://hikoohq.com/" data-i18n="nav_company">公司</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="utility-links">
+          <a class="nav-link" href="https://github.com/hikoohq/hikoo" target="_blank" rel="noopener noreferrer" data-i18n="nav_github">GitHub</a>
+        </div>
+
+        <button class="control-btn" type="button" data-lang-toggle data-i18n-aria="lang_toggle_label" aria-label="切换为英文">
+          <span data-i18n="lang_toggle_text">EN</span>
+        </button>
+
+        <button class="control-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="切换至夜间墨色主题">
+          <svg class="theme-icon-sun" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="10" cy="10" r="3.5" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M10 2.5V4.2M10 15.8V17.5M2.5 10H4.2M15.8 10H17.5M4.7 4.7L5.9 5.9M14.1 14.1L15.3 15.3M15.3 4.7L14.1 5.9M5.9 14.1L4.7 15.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <svg class="theme-icon-moon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M15.8 12.6A6.5 6.5 0 0 1 7.4 4.2A6.5 6.5 0 1 0 15.8 12.6Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span data-theme-label>日</span>
+        </button>
+
+        <button class="control-btn menu-toggle-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav-drawer" data-i18n-aria="nav_menu_open" aria-label="打开导航菜单">
+          <svg class="icon menu-icon-open" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3.5 6H16.5M3.5 10H16.5M3.5 14H16.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <svg class="icon menu-icon-close" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="series-bar docs-subbar">
+      <div class="container series-inner docs-subbar-inner">
+        <span class="series-kicker" data-i18n="docs_hub_kicker">HIKOO 文档中心</span>
+        <nav class="series-links" data-i18n-aria="docs_hub_nav_aria" aria-label="文档中心导航">
+          <a href="../../docs/" class="is-current" aria-current="page" data-i18n="docs_tab_guide">说明书</a>
+          <a href="../../posts/" data-i18n="docs_tab_posts">官方推送</a>
+        </nav>
+        <div class="docs-subbar-actions">
+        <button class="docs-drawer-btn" type="button" data-docs-drawer-toggle aria-expanded="false" aria-controls="docs-chapter-drawer">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 5.5H16.5M3.5 10H13M3.5 14.5H16.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span data-i18n="docs_chapters_btn">章节目录</span>
+        </button>
+      </div>
+      </div>
+    </div>
+
+    <div id="mobile-nav-drawer" class="mobile-drawer" hidden>
+      <div class="mobile-drawer-section" data-mobile-global>
+        <p class="mobile-drawer-heading" data-i18n="nav_drawer_global">全站导航</p>
+        <div class="mobile-drawer-list">
+          <a class="mobile-drawer-link" href="../../" data-i18n="nav_product">产品</a>
+          <a class="mobile-drawer-link is-current" aria-current="page" href="../../docs/" data-i18n="nav_docs">文档</a>
+          <a class="mobile-drawer-link" href="../../download/" data-i18n="nav_download">下载</a>
+          <a class="mobile-drawer-link" href="https://hikoohq.com/market" data-i18n="nav_market">市场</a>
+          <a class="mobile-drawer-link" href="https://hikoohq.com/eval" data-i18n="nav_eval">评测</a>
+          <a class="mobile-drawer-link" href="https://hikoohq.com/" data-i18n="nav_company">公司</a>
+        </div>
+      </div>
+      <div class="mobile-drawer-section">
+        <p class="mobile-drawer-heading" data-i18n="docs_hub_kicker">HIKOO 文档中心</p>
+        <div class="mobile-drawer-list">
+          <a class="mobile-drawer-link is-current" aria-current="page" href="../../docs/" data-i18n="docs_tab_guide">说明书</a>
+          <a class="mobile-drawer-link" href="../../posts/" data-i18n="docs_tab_posts">官方推送</a>
+        </div>
+      </div>
+      <div class="mobile-drawer-section">
+        <p class="mobile-drawer-heading" data-i18n="nav_drawer_external">社区与源码</p>
+        <div class="mobile-drawer-list">
+          <a class="mobile-drawer-link" href="https://github.com/hikoohq/hikoo" target="_blank" rel="noopener noreferrer" data-i18n="nav_github">GitHub</a>
+          <a class="mobile-drawer-link" href="https://github.com/hikoohq/hikoo/issues" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_issues">开源问题反馈</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div id="docs-drawer-backdrop" class="docs-drawer-backdrop" hidden></div>
+  <aside id="docs-chapter-drawer" class="docs-chapter-drawer" tabindex="-1" hidden data-i18n-aria="docs_sidebar_aria" aria-label="说明书章节目录">
+    <div class="docs-drawer-head">
+      <p class="docs-drawer-heading" data-i18n="docs_drawer_title">说明书目录</p>
+      <button class="docs-drawer-close" type="button" data-docs-drawer-close data-i18n-aria="docs_drawer_close" aria-label="关闭目录">
+        <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="docs-drawer-body">
+      <div class="docs-nav-group">
+        <p class="docs-nav-group-title" data-zh="快速上手" data-en="Getting Started">快速上手</p>
+        <ul class="docs-nav-list">
+          <li><a class="docs-nav-link" href="../../docs/" data-zh="快速开始：安装与首次启动" data-en="Quickstart: Install &amp; First Launch">快速开始：安装与首次启动</a></li>
+          <li><a class="docs-nav-link" href="../../docs/engines-and-secretary/" data-zh="连接本机 AI 引擎与首位私人秘书" data-en="Connect Local AI Engines &amp; Your First Secretary">连接本机 AI 引擎与首位私人秘书</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-group">
+        <p class="docs-nav-group-title" data-zh="核心协作" data-en="Core Collaboration">核心协作</p>
+        <ul class="docs-nav-list">
+          <li><a class="docs-nav-link" href="../../docs/secretary-and-groups/" data-zh="私人秘书统筹审批与多 AI 项目组群聊" data-en="Secretary Approval &amp; Multi-AI Project Groups">私人秘书统筹审批与多 AI 项目组群聊</a></li>
+          <li><a class="docs-nav-link" href="../../docs/relay-and-channels/" data-zh="多身份接力工作台、权限切换与 9 大外部渠道" data-en="Multi-Identity Relay, Permission Tiers &amp; 9 External Channels">多身份接力工作台、权限切换与 9 大外部渠道</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-group">
+        <p class="docs-nav-group-title" data-zh="进阶与安全" data-en="Advanced &amp; Security">进阶与安全</p>
+        <ul class="docs-nav-list">
+          <li><a class="docs-nav-link is-current" aria-current="page" href="../../docs/modular-tools/" data-zh="网关、Skill/MCP、零拷贝工作区与忆庭" data-en="Gateway, Skill/MCP, Zero-Copy Workspaces &amp; Yiting">网关、Skill/MCP、零拷贝工作区与忆庭</a></li>
+          <li><a class="docs-nav-link" href="../../docs/open-directory-and-security/" data-zh="开放目录 ~/.hikoo 与隐私安全边界" data-en="Open Directory ~/.hikoo &amp; Security Boundaries">开放目录 ~/.hikoo 与隐私安全边界</a></li>
+        </ul>
+      </div>
+    </div>
+  </aside>
+
+  <main id="main-content" class="docs-shell">
+    <div class="docs-container">
+      <div class="docs-grid">
+        <aside class="docs-sidebar" data-i18n-aria="docs_sidebar_aria" aria-label="说明书章节目录">
+          <div class="docs-nav-group">
+        <p class="docs-nav-group-title" data-zh="快速上手" data-en="Getting Started">快速上手</p>
+        <ul class="docs-nav-list">
+          <li><a class="docs-nav-link" href="../../docs/" data-zh="快速开始：安装与首次启动" data-en="Quickstart: Install &amp; First Launch">快速开始：安装与首次启动</a></li>
+          <li><a class="docs-nav-link" href="../../docs/engines-and-secretary/" data-zh="连接本机 AI 引擎与首位私人秘书" data-en="Connect Local AI Engines &amp; Your First Secretary">连接本机 AI 引擎与首位私人秘书</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-group">
+        <p class="docs-nav-group-title" data-zh="核心协作" data-en="Core Collaboration">核心协作</p>
+        <ul class="docs-nav-list">
+          <li><a class="docs-nav-link" href="../../docs/secretary-and-groups/" data-zh="私人秘书统筹审批与多 AI 项目组群聊" data-en="Secretary Approval &amp; Multi-AI Project Groups">私人秘书统筹审批与多 AI 项目组群聊</a></li>
+          <li><a class="docs-nav-link" href="../../docs/relay-and-channels/" data-zh="多身份接力工作台、权限切换与 9 大外部渠道" data-en="Multi-Identity Relay, Permission Tiers &amp; 9 External Channels">多身份接力工作台、权限切换与 9 大外部渠道</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-group">
+        <p class="docs-nav-group-title" data-zh="进阶与安全" data-en="Advanced &amp; Security">进阶与安全</p>
+        <ul class="docs-nav-list">
+          <li><a class="docs-nav-link is-current" aria-current="page" href="../../docs/modular-tools/" data-zh="网关、Skill/MCP、零拷贝工作区与忆庭" data-en="Gateway, Skill/MCP, Zero-Copy Workspaces &amp; Yiting">网关、Skill/MCP、零拷贝工作区与忆庭</a></li>
+          <li><a class="docs-nav-link" href="../../docs/open-directory-and-security/" data-zh="开放目录 ~/.hikoo 与隐私安全边界" data-en="Open Directory ~/.hikoo &amp; Security Boundaries">开放目录 ~/.hikoo 与隐私安全边界</a></li>
+        </ul>
+      </div>
+        </aside>
+
+        <div class="doc-main-col">
+          <article class="doc-article-sheet">
+            <header class="doc-header">
+              <div class="doc-breadcrumb">
+                <a href="../../docs/" data-i18n="docs_breadcrumb_guide">说明书</a>
+                <span class="doc-breadcrumb-sep" aria-hidden="true">/</span>
+                <span data-zh="进阶与安全" data-en="Advanced &amp; Security">进阶与安全</span>
+              </div>
+              <h1 class="doc-title" data-zh="网关、Skill/MCP、零拷贝工作区与忆庭" data-en="Gateway, Skill/MCP, Zero-Copy Workspaces &amp; Yiting">网关、Skill/MCP、零拷贝工作区与忆庭</h1>
+              <p class="doc-summary" data-zh="深入了解万径通 48 预设与 SOCKS5h 代理、AI之手工具包与身份页就地抽屉、友AI之馆 APFS CoW 零拷贝工作区，以及 AI的回响增量索引与忆庭沉淀。" data-en="Deep dive into Gate of AI (48 presets &amp; SOCKS5h), Hand of AI tool packs &amp; inline Identity drawer, Library of AI APFS CoW worktrees, and Echoes of AI incremental indexing &amp; Yiting.">深入了解万径通 48 预设与 SOCKS5h 代理、AI之手工具包与身份页就地抽屉、友AI之馆 APFS CoW 零拷贝工作区，以及 AI的回响增量索引与忆庭沉淀。</p>
+            </header>
+
+            <div id="doc-prose" class="doc-prose">
+<p>Hikoo 将桌面工作台拆解为边界清晰的五大专业能力模块。它们既原生内置在旗舰主应用 <strong>如AI所书（As AI Has Written）</strong> 中协同运转，也全部可以作为独立轻量桌面应用单装单用。</p>
+<h2 id="gate-of-ai">万径通（Gate of AI）：48 供应商预设与 SOCKS5h 代理<a class="doc-heading-anchor" href="#gate-of-ai" aria-label="定位到章节：万径通（Gate of AI）：48 供应商预设与 SOCKS5h 代理">#</a></h2>
+<p><a href="../../gate-of-ai/">万径通（Gate of AI）</a> 是一座只运行在你本机的多供应商模型网关，解决长任务中撞上 <code>429</code> 限流、上游超时、多协议不兼容与网络出口混乱四大难题：</p>
+<ul><li><strong>48 个官方供应商预设</strong>：覆盖 Anthropic、OpenAI、Google Gemini、DeepSeek、OpenRouter、本机 Ollama 等主流云端与本地推理接口，开箱即填凭据。</li><li><strong>模型组分层路由与跨协议容灾</strong>：将多家模型按顺位或健康轮询编入同一个模型组；第一顺位遭遇 <code>429</code> 或 <code>5xx</code> 时，网关后台自动完成 Anthropic ↔ OpenAI 兼容协议转换并切换至下一顺位，开发过程零中断。</li><li><strong>按供应商分路出口（HTTP / <code>SOCKS5h</code>）</strong>：海外接口可绑定固定代理节点并启用 <code>SOCKS5h</code> 远程 DNS 解析防污染与泄露，国内接口与 <code>127.0.0.1</code> 本机 Ollama 保持直连零绕路。</li><li><strong>多维用量报表与本机 Vault</strong>：按今日 / 近 7 天 / 30 天维度拆解供应商、模型与模型组消耗、缓存命中与自动救场次数；所有 API 密钥与代理凭据只留在 <a href="../../docs/open-directory-and-security/#vault-boundary">本机凭据库 Vault</a>，绝不上传云端。</li></ul>
+<div class="doc-callout doc-callout--tip" role="note"><p class="doc-callout-title">TIP · 提示</p><div class="doc-callout-body"><p>在模型组页面点击「探测全部路线」，可一次验证多条跨协议线路的连通性与首字延迟，确认整条容灾链健康后再投入长任务。</p></div></div>
+<h2 id="hand-of-ai">AI之手（Hand of AI）：Skill/MCP 编包与身份页就地配置<a class="doc-heading-anchor" href="#hand-of-ai" aria-label="定位到章节：AI之手（Hand of AI）：Skill/MCP 编包与身份页就地配置">#</a></h2>
+<p><a href="../../hand-of-ai/">AI之手（Hand of AI）</a> 负责统一收纳本机全部 Skill、MCP 服务器与场景工具组合，避免无关插件堆积污染上下文或引起风格冲突：</p>
+<ul><li><strong>一次安装，跨 38 类客户端链接共用</strong>：所有插件集中存放在 <code>~/.hikoo</code> 工具库内，通过链接方式按需注入当前启动的本地 AI 客户端，换引擎无需重复注册。</li><li><strong>按场景折包启动</strong>：把「核心后端审校」「深度研报」「会议周报」各自折成轻量插件包，每场会话只带入当前需要的几项 Skill 与 MCP，其余留在库中不占用前置上下文。</li><li><strong>身份页就地工具配置抽屉（Inline Drawer）</strong>：在配置任意 AI 身份或项目组席位时，无需跳出当前页面，直接从身份详情页侧滑拉出<strong>就地工具配置抽屉</strong>即可实时增减该席位的 Skill 与 MCP。</li><li><strong>公开市场淘选与自由 Fork</strong>：支持在 <a href="https://hikoohq.com/market">Hikoo 开源市场</a> 一键拉取单品或整包作为本地可编辑副本；向上游分享时自动剥离本地目录与私人小签。</li></ul>
+<h2 id="library-of-ai">友AI之馆（Library of AI）：Git Worktree 与 APFS CoW 零拷贝<a class="doc-heading-anchor" href="#library-of-ai" aria-label="定位到章节：友AI之馆（Library of AI）：Git Worktree 与 APFS CoW 零拷贝">#</a></h2>
+<p><a href="../../library-of-ai/">友AI之馆（Library of AI）</a> 让多分支并行开发不再靠满硬盘复制整座代码仓库：</p>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>核心机制</th><th>工程实现</th><th>实际收益</th></tr></thead><tbody><tr><td><strong>原位仓库登记</strong></td><td>原有本地 Git 仓库保持原位不动，不搬迁路径，也不改写任何 AI 原生聊天目录</td><td>零侵入既有开发与编辑器工作流</td></tr><tr><td><strong>系统级零拷贝隔离</strong></td><td>基于 <code>git worktree</code> 并优先调用 macOS <strong>APFS <code>clonefile</code></strong> / Linux <strong><code>reflink</code></strong> 写时复制大体积依赖</td><td>多条并行分支共享数 GB 依赖，额外占盘接近 0 MB、秒级就绪</td></tr><tr><td><strong>多仓批量管理</strong></td><td>单个工作区可同时纳管多个关联仓库（如主服务 + 前端仓），按任务成组拉出副本</td><td>跨仓联调一次建齐隔离环境</td></tr><tr><td><strong>导出与清理硬护栏</strong></td><td>导出自动排除私密登录目录、缓存与外链并拒覆盖旧目标；清理前检出未提交改动或运行中会话直接硬拦停</td><td>杜绝手抖误删未提交代码与交付带出杂物</td></tr></tbody></table></div>
+<div class="doc-code-block"><div class="doc-code-head"><span class="doc-code-lang">bash</span><button class="doc-copy-btn" type="button" data-copy-code>复制</button></div><pre><code># 查看友AI之馆工作区结构（原有 Git 仓库保持原位，不改动原目录）
+ls -la ~/.hikoo/workspaces/</code></pre></div>
+<h2 id="echoes-of-ai">AI的回响（Echoes of AI）：后台增量索引与知识库「忆庭」<a class="doc-heading-anchor" href="#echoes-of-ai" aria-label="定位到章节：AI的回响（Echoes of AI）：后台增量索引与知识库「忆庭」">#</a></h2>
+<p><a href="../../echoes-of-ai/">AI的回响（Echoes of AI）</a> 将散落在不同 AI 客户端里的排查思路与定案结论收进一座 <strong>100% 单向只读</strong> 的本地档案馆：</p>
+<ul><li><strong>后台自动增量索引</strong>：自动发现并增量索引本机已授权的 Claude Code、Codex、OpenCode、Antigravity 等原生对话记录，<strong>绝不修改或移动任何原历史文件</strong>；支持按来源随时启停扫描。</li><li><strong>跨引擎毫秒级全文检索</strong>：记不清上次是在哪个客户端敲定的口径？输入关键词、私人标签或备注即可跨引擎瞬间定位原句，并一键发起原会话续聊或跨引擎预览交接。</li><li><strong>内置知识库「忆庭」与三层开放 Markdown</strong>：支持一次勾选 <code>1–20</code> 条跨引擎排查记录（或在主应用项目组中直读群聊与编号文档），由<strong>忆庭</strong>提炼为结构化草稿，经你审阅点头后落盘为纯本地 <code>.md</code> 文件（涵盖<strong>工作区纪要</strong>、<strong>仓库文档</strong>与<strong>全局知识库</strong>三层）。即使临时 Worktree 副本被清理回收，沉淀下来的避坑经验与架构结论仍永久保留在你本机硬盘中。</li></ul>
+<div class="doc-callout doc-callout--note" role="note"><p class="doc-callout-title">NOTE · 说明</p><div class="doc-callout-body"><p>以上五款独立工具共享 <code>~/.hikoo</code> 开放规范；想了解完整目录边界、Vault 安全设计与八仓协议分层，请继续阅读 <a href="../../docs/open-directory-and-security/">开放目录 <code>~/.hikoo</code> 与隐私安全边界</a>。</p></div></div>
+            </div>
+          </article>
+
+          <nav class="doc-pager" aria-label="Chapter pagination">
+            <a class="doc-pager-card" href="../../docs/relay-and-channels/"><span class="doc-pager-dir">← <span data-i18n="docs_prev_label">上一篇</span></span><span class="doc-pager-title" data-zh="多身份接力工作台、权限切换与 9 大外部渠道" data-en="Multi-Identity Relay, Permission Tiers &amp; 9 External Channels">多身份接力工作台、权限切换与 9 大外部渠道</span></a>
+            <a class="doc-pager-card doc-pager-card--next" href="../../docs/open-directory-and-security/"><span class="doc-pager-dir"><span data-i18n="docs_next_label">下一篇</span> →</span><span class="doc-pager-title" data-zh="开放目录 ~/.hikoo 与隐私安全边界" data-en="Open Directory ~/.hikoo &amp; Security Boundaries">开放目录 ~/.hikoo 与隐私安全边界</span></a>
+          </nav>
+        </div>
+
+        <aside class="doc-toc-aside" data-i18n-aria="docs_toc_aria" aria-label="本页大纲目录">
+          <p class="doc-toc-heading" data-i18n="docs_toc_heading">本页目录</p>
+          <nav id="doc-toc-nav" data-i18n-aria="docs_toc_aria" aria-label="本页大纲目录">
+            <ul class="doc-toc-list"><li><a class="doc-toc-link" href="#gate-of-ai">万径通（Gate of AI）：48 供应商预设与 SOCKS5h 代理</a></li><li><a class="doc-toc-link" href="#hand-of-ai">AI之手（Hand of AI）：Skill/MCP 编包与身份页就地配置</a></li><li><a class="doc-toc-link" href="#library-of-ai">友AI之馆（Library of AI）：Git Worktree 与 APFS CoW 零拷贝</a></li><li><a class="doc-toc-link" href="#echoes-of-ai">AI的回响（Echoes of AI）：后台增量索引与知识库「忆庭」</a></li></ul>
+          </nav>
+        </aside>
+      </div>
+    </div>
+
+    <template id="tpl-en-prose"><p>Hikoo decomposes its desktop workbench into five clearly bounded specialist modules. All five are natively integrated inside the flagship <strong>As AI Has Written</strong> workbench—and every one of them can also run as a lightweight standalone desktop app.</p>
+<h2 id="gate-of-ai">Gate of AI: 48 Provider Presets &amp; SOCKS5h Proxy<a class="doc-heading-anchor" href="#gate-of-ai" aria-label="Link to section: Gate of AI: 48 Provider Presets &amp; SOCKS5h Proxy">#</a></h2>
+<p><a href="../../gate-of-ai/">Gate of AI</a> is a local-only multi-provider model gateway built to eliminate <code>429</code> rate-limit stalls, upstream timeouts, protocol mismatches, and messy proxy setups:</p>
+<ul><li><strong>48 Official Provider Presets</strong>: Preconfigured endpoints for Anthropic, OpenAI, Google Gemini, DeepSeek, OpenRouter, local Ollama, and dozens more.</li><li><strong>Layered Failover &amp; Cross-Protocol Bridging</strong>: Group providers into ordered relay or healthy round-robin pools; when Route 1 hits <code>429</code> or <code>5xx</code>, Gate of AI translates between Anthropic and OpenAI-compatible protocols behind the scenes with zero disruption.</li><li><strong>Per-Provider Exit Routing (HTTP / <code>SOCKS5h</code>)</strong>: Pin overseas APIs to dedicated proxy nodes using <code>SOCKS5h</code> remote DNS resolution to prevent DNS leaks, while keeping domestic vendors and <code>127.0.0.1</code> local Ollama direct.</li><li><strong>Multi-Axis Spend Reports &amp; Local Vault</strong>: Break down Today / 7-Day / 30-Day traffic by provider, model, or group alongside cache savings and failover rescues. API keys and proxy credentials remain strictly inside your <a href="../../docs/open-directory-and-security/#vault-boundary">local Vault</a>.</li></ul>
+<div class="doc-callout doc-callout--tip" role="note"><p class="doc-callout-title">TIP</p><div class="doc-callout-body"><p>Use <strong>Probe All Routes</strong> inside any model group to check latency and connectivity across every cross-protocol hop before starting a long run.</p></div></div>
+<h2 id="hand-of-ai">Hand of AI: Skill/MCP Packs &amp; Inline Identity Drawer<a class="doc-heading-anchor" href="#hand-of-ai" aria-label="Link to section: Hand of AI: Skill/MCP Packs &amp; Inline Identity Drawer">#</a></h2>
+<p><a href="../../hand-of-ai/">Hand of AI</a> organizes all Skills, MCP servers, and composable tool packs in one library so unused tools never bloat your prompt or clash across projects:</p>
+<ul><li><strong>Install Once, Linked Across 38 Harnesses</strong>: Resources stay under <code>~/.hikoo</code> and attach via links to any supported local client at launch—no re-registration when switching engines.</li><li><strong>Session-Scoped Tool Packs</strong>: Fold clean packs for Backend Audit, Deep Research, or Weekly Notes so each chat loads only the tools that belong to that task.</li><li><strong>Inline Tool Configuration Drawer inside Identities</strong>: Fine-tune Skills and MCP attachments directly from an identity's detail panel via the slide-out drawer without breaking focus.</li><li><strong>Open Marketplace &amp; Editable Forks</strong>: Pull individual plugins or complete packs from the <a href="https://hikoohq.com/market">Hikoo Marketplace</a> as local forks; sharing back automatically strips local folders and private tags.</li></ul>
+<h2 id="library-of-ai">Library of AI: Git Worktrees &amp; APFS CoW Zero-Copy<a class="doc-heading-anchor" href="#library-of-ai" aria-label="Link to section: Library of AI: Git Worktrees &amp; APFS CoW Zero-Copy">#</a></h2>
+<p><a href="../../library-of-ai/">Library of AI</a> replaces ad-hoc repo duplication with OS-level zero-copy isolation:</p>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>Mechanism</th><th>How It Works</th><th>Practical Gain</th></tr></thead><tbody><tr><td><strong>In-Place Registration</strong></td><td>Registers existing local Git repositories without moving folders or touching native AI history paths</td><td>Zero disruption to existing IDEs and scripts</td></tr><tr><td><strong>OS-Level Zero-Copy</strong></td><td>Combines <code>git worktree</code> with macOS <strong>APFS <code>clonefile</code></strong> / Linux <strong><code>reflink</code></strong> copy-on-write for large dependencies</td><td>Parallel branches share multi-gigabyte dependencies at near-zero extra disk cost</td></tr><tr><td><strong>Multi-Repo Batching</strong></td><td>Manages related repos together inside one workspace and spawns aligned branches in one pass</td><td>Fast isolation for full-stack cross-repo tasks</td></tr><tr><td><strong>Export &amp; Cleanup Guardrails</strong></td><td>Exports automatically exclude login dirs, browser caches, and external symlinks; cleanup hard-blocks dirty git edits or active sessions</td><td>Prevents accidental data loss and leaky archives</td></tr></tbody></table></div>
+<div class="doc-code-block"><div class="doc-code-head"><span class="doc-code-lang">bash</span><button class="doc-copy-btn" type="button" data-copy-code>Copy</button></div><pre><code># Inspect open Library of AI workspaces (original Git repos remain untouched in place)
+ls -la ~/.hikoo/workspaces/</code></pre></div>
+<h2 id="echoes-of-ai">Echoes of AI: Background Incremental Index &amp; Yiting<a class="doc-heading-anchor" href="#echoes-of-ai" aria-label="Link to section: Echoes of AI: Background Incremental Index &amp; Yiting">#</a></h2>
+<p><a href="../../echoes-of-ai/">Echoes of AI</a> turns scattered conversations across local AI clients into a <strong>100% one-way read-only</strong> searchable archive:</p>
+<ul><li><strong>Background Automatic Incremental Indexing</strong>: Continuously indexes authorized native histories (Claude Code, Codex, OpenCode, Antigravity, and more) <strong>without ever editing or moving original files</strong>, with per-source pause toggles.</li><li><strong>Millisecond Cross-Engine Full-Text Search</strong>: Locate verbatim decisions by keyword, private tag, or note across engines, then resume natively or launch an editable cross-engine handoff.</li><li><strong>Knowledge Base (Yiting) &amp; 3-Layer Open Markdown</strong>: Select <code>1–20</code> archived threads (or group chats plus numbered docs inside the main app) for <strong>Yiting</strong> to synthesize into a structured draft. After your review, notes save as plain local <code>.md</code> files across <strong>Workspace Notes</strong>, <strong>Repository Docs</strong>, and <strong>Global Knowledge</strong>—outliving temporary worktrees forever.</li></ul>
+<div class="doc-callout doc-callout--note" role="note"><p class="doc-callout-title">NOTE</p><div class="doc-callout-body"><p>All five tools share the open <code>~/.hikoo</code> specification. Continue to <a href="../../docs/open-directory-and-security/">Open Directory ~/.hikoo &amp; Security Boundaries</a> for full directory structure, Vault isolation, and licensing details.</p></div></div></template>
+    <template id="tpl-en-toc"><ul class="doc-toc-list"><li><a class="doc-toc-link" href="#gate-of-ai">Gate of AI: 48 Provider Presets &amp; SOCKS5h Proxy</a></li><li><a class="doc-toc-link" href="#hand-of-ai">Hand of AI: Skill/MCP Packs &amp; Inline Identity Drawer</a></li><li><a class="doc-toc-link" href="#library-of-ai">Library of AI: Git Worktrees &amp; APFS CoW Zero-Copy</a></li><li><a class="doc-toc-link" href="#echoes-of-ai">Echoes of AI: Background Incremental Index &amp; Yiting</a></li></ul></template>
+  </main>
+  <script src="../../assets/scripts/content-lang-init.js"></script>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-link" href="../../" aria-label="Hikoo">
+            <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="var(--ink-primary)"/>
+          <rect x="3.5" y="3.5" width="25" height="25" rx="4.5" stroke="var(--ink-inverse)" stroke-opacity="0.24" stroke-width="1"/>
+          <path d="M9.5 8.5V23.5M22.5 8.5V23.5M9.5 16H22.5" stroke="var(--ink-inverse)" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="22.5" cy="9.5" r="2.2" fill="var(--accent)"/>
+        </svg>
+            <span class="brand-name">Hikoo</span>
+          </a>
+          <p class="footer-tagline" data-i18n="footer_tagline">本地优先的多 Agent 协作桌面工作台。开放格式 ~/.hikoo，开源透明。</p>
+          <a class="footer-studio-link" href="https://hikoohq.com/" data-i18n="footer_studio_link">希可工作室（hikoohq.com）</a>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title" data-i18n="footer_col_product">产品分册与下载</h3>
+          <ul class="footer-links">
+            <li><a href="../../" data-i18n="footer_link_home">全系总览</a></li>
+            <li><a href="../../as-ai-has-written/" data-i18n="footer_link_main_app">如AI所书（主应用）</a></li>
+            <li><a href="../../docs/" data-i18n="footer_link_docs">说明书（使用手册）</a></li>
+            <li><a href="../../download/" data-i18n="footer_link_download">六应用下载页</a></li>
+            <li><a href="https://github.com/hikoohq/hikoo/releases" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_releases">GitHub Releases</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title" data-i18n="footer_col_ecosystem">平台、推送与公司</h3>
+          <ul class="footer-links">
+            <li><a href="../../posts/" data-i18n="footer_link_posts">官方推送</a></li>
+            <li><a href="https://hikoohq.com/market" data-i18n="footer_link_market">平台市场</a></li>
+            <li><a href="https://hikoohq.com/eval" data-i18n="footer_link_eval">评测大厅</a></li>
+            <li><a href="../../eval/" data-i18n="footer_link_eval_page">情景评测理念</a></li>
+            <li><a href="https://hikoohq.com/" data-i18n="footer_link_company">关于希可工作室</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title" data-i18n="footer_col_community">社区与联系</h3>
+          <ul class="footer-links">
+            <li><a href="https://github.com/hikoohq/hikoo" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_repo">GitHub 主仓库</a></li>
+            <li><a href="https://github.com/hikoohq/market-of-ai" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_market_repo">开源市场仓 (market-of-ai)</a></li>
+            <li><a href="https://github.com/hikoohq/hikoo/issues" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_issues">开源问题反馈</a></li>
+            <li><a href="mailto:hikoohq@gmail.com" data-i18n="footer_link_contact">hikoohq@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footer_copyright">© 2026 希可工作室 · Hikoo Studio</span>
+        <span data-i18n="footer_legal_note">各组件正式许可条款以对应 GitHub 仓库根目录 LICENSE / NOTICE / LICENSING.md / PRIVACY.md 为准。</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../../assets/scripts/site-chrome.js"></script>
+  <script type="module" src="../../assets/scripts/docs-posts.js"></script>
+</body>
+</html>

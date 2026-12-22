@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>快速开始：安装与首次启动 — Hikoo 说明书</title>
+  <meta name="description" content="下载并校验 Hikoo v0.1.3 六大桌面应用，了解主工作台与五款独立插件共享 ~/.hikoo 的方式，或从八仓源码本地启动。">
+  <link rel="canonical" href="https://asai.ink/docs/">
+  <link rel="alternate" type="application/rss+xml" title="Hikoo Official Posts" href="../posts/feed.xml">
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+  <script src="../assets/scripts/theme-init.js"></script>
+  <link rel="stylesheet" href="../assets/styles/tokens.css">
+  <link rel="stylesheet" href="../assets/styles/main.css">
+  <link rel="stylesheet" href="../assets/styles/docs-posts.css">
+</head>
+<body data-page="doc" data-title-zh="快速开始：安装与首次启动 — Hikoo 说明书" data-title-en="Quickstart: Install &amp; First Launch — Hikoo User Guide" data-desc-zh="下载并校验 Hikoo v0.1.3 六大桌面应用，了解主工作台与五款独立插件共享 ~/.hikoo 的方式，或从八仓源码本地启动。" data-desc-en="Download and verify the six Hikoo v0.1.3 desktop apps, understand how the main workbench and five standalone plugins share ~/.hikoo, or launch from source.">
+  <a class="skip-link" href="#main-content" data-i18n="nav_skip">跳至正文内容</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand-link" href="../" aria-label="Hikoo">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="var(--ink-primary)"/>
+          <rect x="3.5" y="3.5" width="25" height="25" rx="4.5" stroke="var(--ink-inverse)" stroke-opacity="0.24" stroke-width="1"/>
+          <path d="M9.5 8.5V23.5M22.5 8.5V23.5M9.5 16H22.5" stroke="var(--ink-inverse)" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="22.5" cy="9.5" r="2.2" fill="var(--accent)"/>
+        </svg>
+        <span class="brand-name">Hikoo</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <a class="nav-link" href="../" data-i18n="nav_product">产品</a>
+        <a class="nav-link is-current" aria-current="page" href="../docs/" data-i18n="nav_docs">文档</a>
+        <a class="nav-link" href="../download/" data-i18n="nav_download">下载</a>
+        <a class="nav-link" href="https://hikoohq.com/market" data-i18n="nav_market">市场</a>
+        <a class="nav-link" href="https://hikoohq.com/eval" data-i18n="nav_eval">评测</a>
+        <a class="nav-link" href="https://hikoohq.com/" data-i18n="nav_company">公司</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="utility-links">
+          <a class="nav-link" href="https://github.com/hikoohq/hikoo" target="_blank" rel="noopener noreferrer" data-i18n="nav_github">GitHub</a>
+        </div>
+
+        <button class="control-btn" type="button" data-lang-toggle data-i18n-aria="lang_toggle_label" aria-label="切换为英文">
+          <span data-i18n="lang_toggle_text">EN</span>
+        </button>
+
+        <button class="control-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="切换至夜间墨色主题">
+          <svg class="theme-icon-sun" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="10" cy="10" r="3.5" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M10 2.5V4.2M10 15.8V17.5M2.5 10H4.2M15.8 10H17.5M4.7 4.7L5.9 5.9M14.1 14.1L15.3 15.3M15.3 4.7L14.1 5.9M5.9 14.1L4.7 15.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <svg class="theme-icon-moon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M15.8 12.6A6.5 6.5 0 0 1 7.4 4.2A6.5 6.5 0 1 0 15.8 12.6Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span data-theme-label>日</span>
+        </button>
+
+        <button class="control-btn menu-toggle-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav-drawer" data-i18n-aria="nav_menu_open" aria-label="打开导航菜单">
+          <svg class="icon menu-icon-open" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3.5 6H16.5M3.5 10H16.5M3.5 14H16.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <svg class="icon menu-icon-close" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="series-bar docs-subbar">
+      <div class="container series-inner docs-subbar-inner">
+        <span class="series-kicker" data-i18n="docs_hub_kicker">HIKOO 文档中心</span>
+        <nav class="series-links" data-i18n-aria="docs_hub_nav_aria" aria-label="文档中心导航">
+          <a href="../docs/" class="is-current" aria-current="page" data-i18n="docs_tab_guide">说明书</a>
+          <a href="../posts/" data-i18n="docs_tab_posts">官方推送</a>
+        </nav>
+        <div class="docs-subbar-actions">
+        <button class="docs-drawer-btn" type="button" data-docs-drawer-toggle aria-expanded="false" aria-controls="docs-chapter-drawer">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 5.5H16.5M3.5 10H13M3.5 14.5H16.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span data-i18n="docs_chapters_btn">章节目录</span>
+        </button>
+      </div>
+      </div>
+    </div>
+
+    <div id="mobile-nav-drawer" class="mobile-drawer" hidden>
+      <div class="mobile-drawer-section" data-mobile-global>
+        <p class="mobile-drawer-heading" data-i18n="nav_drawer_global">全站导航</p>
+        <div class="mobile-drawer-list">
+          <a class="mobile-drawer-link" href="../" data-i18n="nav_product">产品</a>
+          <a class="mobile-drawer-link is-current" aria-current="page" href="../docs/" data-i18n="nav_docs">文档</a>
+          <a class="mobile-drawer-link" href="../download/" data-i18n="nav_download">下载</a>
+          <a class="mobile-drawer-link" href="https://hikoohq.com/market" data-i18n="nav_market">市场</a>
+          <a class="mobile-drawer-link" href="https://hikoohq.com/eval" data-i18n="nav_eval">评测</a>
+          <a class="mobile-drawer-link" href="https://hikoohq.com/" data-i18n="nav_company">公司</a>
+        </div>
+      </div>
+      <div class="mobile-drawer-section">
+        <p class="mobile-drawer-heading" data-i18n="docs_hub_kicker">HIKOO 文档中心</p>
+        <div class="mobile-drawer-list">
+          <a class="mobile-drawer-link is-current" aria-current="page" href="../docs/" data-i18n="docs_tab_guide">说明书</a>
+          <a class="mobile-drawer-link" href="../posts/" data-i18n="docs_tab_posts">官方推送</a>
+        </div>
+      </div>
+      <div class="mobile-drawer-section">
+        <p class="mobile-drawer-heading" data-i18n="nav_drawer_external">社区与源码</p>
+        <div class="mobile-drawer-list">
+          <a class="mobile-drawer-link" href="https://github.com/hikoohq/hikoo" target="_blank" rel="noopener noreferrer" data-i18n="nav_github">GitHub</a>
+          <a class="mobile-drawer-link" href="https://github.com/hikoohq/hikoo/issues" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_issues">开源问题反馈</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div id="docs-drawer-backdrop" class="docs-drawer-backdrop" hidden></div>
+  <aside id="docs-chapter-drawer" class="docs-chapter-drawer" tabindex="-1" hidden data-i18n-aria="docs_sidebar_aria" aria-label="说明书章节目录">
+    <div class="docs-drawer-head">
+      <p class="docs-drawer-heading" data-i18n="docs_drawer_title">说明书目录</p>
+      <button class="docs-drawer-close" type="button" data-docs-drawer-close data-i18n-aria="docs_drawer_close" aria-label="关闭目录">
+        <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="docs-drawer-body">
+      <div class="docs-nav-group">
+        <p class="docs-nav-group-title" data-zh="快速上手" data-en="Getting Started">快速上手</p>
+        <ul class="docs-nav-list">
+          <li><a class="docs-nav-link is-current" aria-current="page" href="../docs/" data-zh="快速开始：安装与首次启动" data-en="Quickstart: Install &amp; First Launch">快速开始：安装与首次启动</a></li>
+          <li><a class="docs-nav-link" href="../docs/engines-and-secretary/" data-zh="连接本机 AI 引擎与首位私人秘书" data-en="Connect Local AI Engines &amp; Your First Secretary">连接本机 AI 引擎与首位私人秘书</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-group">
+        <p class="docs-nav-group-title" data-zh="核心协作" data-en="Core Collaboration">核心协作</p>
+        <ul class="docs-nav-list">
+          <li><a class="docs-nav-link" href="../docs/secretary-and-groups/" data-zh="私人秘书统筹审批与多 AI 项目组群聊" data-en="Secretary Approval &amp; Multi-AI Project Groups">私人秘书统筹审批与多 AI 项目组群聊</a></li>
+          <li><a class="docs-nav-link" href="../docs/relay-and-channels/" data-zh="多身份接力工作台、权限切换与 9 大外部渠道" data-en="Multi-Identity Relay, Permission Tiers &amp; 9 External Channels">多身份接力工作台、权限切换与 9 大外部渠道</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-group">
+        <p class="docs-nav-group-title" data-zh="进阶与安全" data-en="Advanced &amp; Security">进阶与安全</p>
+        <ul class="docs-nav-list">
+          <li><a class="docs-nav-link" href="../docs/modular-tools/" data-zh="网关、Skill/MCP、零拷贝工作区与忆庭" data-en="Gateway, Skill/MCP, Zero-Copy Workspaces &amp; Yiting">网关、Skill/MCP、零拷贝工作区与忆庭</a></li>
+          <li><a class="docs-nav-link" href="../docs/open-directory-and-security/" data-zh="开放目录 ~/.hikoo 与隐私安全边界" data-en="Open Directory ~/.hikoo &amp; Security Boundaries">开放目录 ~/.hikoo 与隐私安全边界</a></li>
+        </ul>
+      </div>
+    </div>
+  </aside>
+
+  <main id="main-content" class="docs-shell">
+    <div class="docs-container">
+      <div class="docs-grid">
+        <aside class="docs-sidebar" data-i18n-aria="docs_sidebar_aria" aria-label="说明书章节目录">
+          <div class="docs-nav-group">
+        <p class="docs-nav-group-title" data-zh="快速上手" data-en="Getting Started">快速上手</p>
+        <ul class="docs-nav-list">
+          <li><a class="docs-nav-link is-current" aria-current="page" href="../docs/" data-zh="快速开始：安装与首次启动" data-en="Quickstart: Install &amp; First Launch">快速开始：安装与首次启动</a></li>
+          <li><a class="docs-nav-link" href="../docs/engines-and-secretary/" data-zh="连接本机 AI 引擎与首位私人秘书" data-en="Connect Local AI Engines &amp; Your First Secretary">连接本机 AI 引擎与首位私人秘书</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-group">
+        <p class="docs-nav-group-title" data-zh="核心协作" data-en="Core Collaboration">核心协作</p>
+        <ul class="docs-nav-list">
+          <li><a class="docs-nav-link" href="../docs/secretary-and-groups/" data-zh="私人秘书统筹审批与多 AI 项目组群聊" data-en="Secretary Approval &amp; Multi-AI Project Groups">私人秘书统筹审批与多 AI 项目组群聊</a></li>
+          <li><a class="docs-nav-link" href="../docs/relay-and-channels/" data-zh="多身份接力工作台、权限切换与 9 大外部渠道" data-en="Multi-Identity Relay, Permission Tiers &amp; 9 External Channels">多身份接力工作台、权限切换与 9 大外部渠道</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-group">
+        <p class="docs-nav-group-title" data-zh="进阶与安全" data-en="Advanced &amp; Security">进阶与安全</p>
+        <ul class="docs-nav-list">
+          <li><a class="docs-nav-link" href="../docs/modular-tools/" data-zh="网关、Skill/MCP、零拷贝工作区与忆庭" data-en="Gateway, Skill/MCP, Zero-Copy Workspaces &amp; Yiting">网关、Skill/MCP、零拷贝工作区与忆庭</a></li>
+          <li><a class="docs-nav-link" href="../docs/open-directory-and-security/" data-zh="开放目录 ~/.hikoo 与隐私安全边界" data-en="Open Directory ~/.hikoo &amp; Security Boundaries">开放目录 ~/.hikoo 与隐私安全边界</a></li>
+        </ul>
+      </div>
+        </aside>
+
+        <div class="doc-main-col">
+          <article class="doc-article-sheet">
+            <header class="doc-header">
+              <div class="doc-breadcrumb">
+                <a href="../docs/" data-i18n="docs_breadcrumb_guide">说明书</a>
+                <span class="doc-breadcrumb-sep" aria-hidden="true">/</span>
+                <span data-zh="快速上手" data-en="Getting Started">快速上手</span>
+              </div>
+              <h1 class="doc-title" data-zh="快速开始：安装与首次启动" data-en="Quickstart: Install &amp; First Launch">快速开始：安装与首次启动</h1>
+              <p class="doc-summary" data-zh="下载并校验 Hikoo v0.1.3 六大桌面应用，了解主工作台与五款独立插件共享 ~/.hikoo 的方式，或从八仓源码本地启动。" data-en="Download and verify the six Hikoo v0.1.3 desktop apps, understand how the main workbench and five standalone plugins share ~/.hikoo, or launch from source.">下载并校验 Hikoo v0.1.3 六大桌面应用，了解主工作台与五款独立插件共享 ~/.hikoo 的方式，或从八仓源码本地启动。</p>
+            </header>
+
+            <div id="doc-prose" class="doc-prose">
+<p>欢迎来到 Hikoo 使用手册。Hikoo 是一座<strong>本地优先</strong>的多 Agent 协作桌面工作台：所有身份、工作区、Skill、MCP 与知识沉淀默认以开放可读的文件格式保存在本机 <code>~/.hikoo</code> 目录中，不绑定任何云端黑盒。</p>
+<div class="doc-callout doc-callout--tip" role="note"><p class="doc-callout-title">TIP · 提示</p><div class="doc-callout-body"><p>你可以直接安装完整主应用 <strong>Hikoo（如AI所书）</strong> 一次拥有全部能力，也可以只下载五款独立插件中的任意一件轻装起步——两者读写同一份 <code>~/.hikoo</code> 数据目录，随时平滑升级、零迁移成本。</p></div></div>
+<figure class="doc-figure"><button class="doc-figure-trigger" type="button" data-lightbox-trigger aria-label="点击放大查看图片：Hikoo v0.1.3 主工作台「如AI所书」桌面实景：左侧秘书与项目组、中间多 AI 群聊画幅、右侧全系功能书签"><img class="doc-figure-img" src="../assets/showcase/hikoo-main-day.webp" alt="Hikoo v0.1.3 主工作台「如AI所书」桌面实景：左侧秘书与项目组、中间多 AI 群聊画幅、右侧全系功能书签" width="1380" height="860" decoding="async" data-lightbox-img></button><figcaption class="doc-figcaption">Hikoo v0.1.3 主工作台「如AI所书」桌面实景：左侧秘书与项目组、中间多 AI 群聊画幅、右侧全系功能书签</figcaption></figure>
+<h2 id="install">下载与安装 v0.1.3<a class="doc-heading-anchor" href="#install" aria-label="定位到章节：下载与安装 v0.1.3">#</a></h2>
+<p>前往 <a href="../download/">Hikoo 六应用下载页</a>，页面会自动识别当前操作系统与 CPU 架构，并为每一份安装包提供官方发布地址与 SHA256 校验值。当前稳定版 <code>v0.1.3</code> 已覆盖全部三大桌面平台：</p>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>平台</th><th>架构</th><th>主应用安装包格式</th><th>签名与说明</th></tr></thead><tbody><tr><td>macOS</td><td>Apple Silicon (<code>arm64</code>) / Intel (<code>x64</code>)</td><td><code>.dmg</code> 安装包 / <code>.zip</code> 压缩包</td><td>已完成 Apple 开发者签名与公证（Notarized）</td></tr><tr><td>Windows</td><td><code>x64</code></td><td><code>-setup.exe</code> 安装向导</td><td>一键安装至用户目录，支持直接更新</td></tr><tr><td>Linux</td><td><code>x64</code></td><td><code>.deb</code>（Debian/Ubuntu）/ <code>-installer.tar.gz</code></td><td>提供系统包与免 Root 解压安装包</td></tr></tbody></table></div>
+<h3 id="six-apps">主应用与五款独立桌面应用<a class="doc-heading-anchor" href="#six-apps" aria-label="定位到章节：主应用与五款独立桌面应用">#</a></h3>
+<p>Hikoo 桌面生态由 1 座集成主工作台与 5 款可独立窗口运行的专精应用组成：</p>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>应用</th><th>定位</th><th>独立运行方式</th></tr></thead><tbody><tr><td><strong>Hikoo（如AI所书）</strong></td><td>旗舰主工作台：首席秘书、多 AI 项目组、知识库「忆庭」并原生合体下方全部五件工具</td><td><a href="../download/">下载主应用</a> · <a href="../as-ai-has-written/">功能分册</a></td></tr><tr><td><strong>万径通 · Gate of AI</strong></td><td>本机多供应商模型网关：48 供应商预设、跨协议自动换路、<code>SOCKS5h</code> 代理与本机 Vault</td><td><a href="../gate-of-ai/">功能分册</a></td></tr><tr><td><strong>AI之手 · Hand of AI</strong></td><td>Skill、MCP 与场景工具组合统一收纳，链接跨引擎共用与身份页就地抽屉</td><td><a href="../hand-of-ai/">功能分册</a></td></tr><tr><td><strong>命途 · Path of AI</strong></td><td>38 引擎适配器、纯人物与账号解耦、多账号与本机原生账号统一顺序池</td><td><a href="../path-of-ai/">功能分册</a></td></tr><tr><td><strong>友AI之馆 · Library of AI</strong></td><td>开放工作区、原位 Git 仓库、Git Worktree 与 APFS CoW 零拷贝隔离</td><td><a href="../library-of-ai/">功能分册</a></td></tr><tr><td><strong>AI的回响 · Echoes of AI</strong></td><td>后台自动增量索引、100% 只读跨引擎会话检索、预览交接与忆庭沉淀</td><td><a href="../echoes-of-ai/">功能分册</a></td></tr></tbody></table></div>
+<h2 id="verify-sha256">SHA256 完整性校验<a class="doc-heading-anchor" href="#verify-sha256" aria-label="定位到章节：SHA256 完整性校验">#</a></h2>
+<p>下载完成后，建议核对本地文件摘要与 <a href="../download/">下载页</a> 或 GitHub Release 页面展示的 SHA256 指纹是否一致：</p>
+<div class="doc-code-block"><div class="doc-code-head"><span class="doc-code-lang">bash</span><button class="doc-copy-btn" type="button" data-copy-code>复制</button></div><pre><code># macOS / Linux 校验主应用安装包
+shasum -a 256 Hikoo-darwin-arm64.dmg</code></pre></div>
+<div class="doc-code-block"><div class="doc-code-head"><span class="doc-code-lang">powershell</span><button class="doc-copy-btn" type="button" data-copy-code>复制</button></div><pre><code># Windows (PowerShell) 校验主应用安装包
+Get-FileHash .\Hikoo-win32-x64-setup.exe -Algorithm SHA256</code></pre></div>
+<div class="doc-callout doc-callout--note" role="note"><p class="doc-callout-title">NOTE · 说明</p><div class="doc-callout-body"><p><code>v0.1.3</code> 主应用安装包托管于 <code>hikoohq/hikoo</code> Releases，五款独立插件安装包托管于各自对应仓库 Releases；<a href="../download/">下载页</a> 会统一汇总六款应用的最新版本、文件体积与一键复制校验值。</p></div></div>
+<h2 id="first-launch">首次启动与渐进式接入<a class="doc-heading-anchor" href="#first-launch" aria-label="定位到章节：首次启动与渐进式接入">#</a></h2>
+<p>首次打开 Hikoo 主应用时，引导向导不会覆盖或改写你电脑上原有 AI 工具的任何配置文件：</p>
+<ol><li><strong>自动扫描本机 Harness</strong>：识别已安装的 Claude Code、Codex、Gemini CLI、OpenCode、Cursor 等本地 AI 客户端，并将其保留为只读的<strong>默认身份（Default Identity）</strong>兜底。</li><li><strong>初始化 <code>~/.hikoo</code> 目录</strong>：在用户主目录建立开放结构的资源目录，用于保存工作区登记、插件包、网关配置与项目组文档。</li><li><strong>按需启用模块</strong>：你可以先只绑定本机引擎与第一位私人秘书，再随日常需求逐步开启项目组群聊、模型容灾网关或零拷贝工作区。</li></ol>
+<p>下一步建议阅读 <a href="../docs/engines-and-secretary/">连接本机 AI 引擎与首位私人秘书</a>，完成 38 引擎接入与秘书初始化。</p>
+<h2 id="build-from-source">从八仓源码本地构建<a class="doc-heading-anchor" href="#build-from-source" aria-label="定位到章节：从八仓源码本地构建">#</a></h2>
+<p>如果你想直接阅读或修改源码，需准备 <strong>Git</strong>、<strong>Node.js 22.12+</strong> 与 <strong>pnpm 10.31.0</strong>，在同一工作目录下并排克隆八个开源代码仓：</p>
+<div class="doc-code-block"><div class="doc-code-head"><span class="doc-code-lang">bash</span><button class="doc-copy-btn" type="button" data-copy-code>复制</button></div><pre><code>for repo in vortex-of-ai as-ai-has-written gate-of-ai hand-of-ai path-of-ai \
+  library-of-ai echoes-of-ai market-of-ai; do
+  git clone &quot;https://github.com/hikoohq/${repo}.git&quot; || break
+done</code></pre></div>
+<p>检出完成后，进入桌面壳与核心基座仓库 <code>vortex-of-ai</code> 完成安装、编译并拉起开发版桌面窗口：</p>
+<div class="doc-code-block"><div class="doc-code-head"><span class="doc-code-lang">bash</span><button class="doc-copy-btn" type="button" data-copy-code>复制</button></div><pre><code>cd vortex-of-ai
+pnpm install --frozen-lockfile &amp;&amp; pnpm run build &amp;&amp; pnpm desktop:dev</code></pre></div>
+<p>若只需在开发态直接拉起某一款已安装的独立插件窗口，可附带 <code>--open &lt;pluginId&gt;</code> 参数：</p>
+<div class="doc-code-block"><div class="doc-code-head"><span class="doc-code-lang">bash</span><button class="doc-copy-btn" type="button" data-copy-code>复制</button></div><pre><code>pnpm desktop:dev --open gate-of-ai</code></pre></div>
+<div class="doc-callout doc-callout--important" role="note"><p class="doc-callout-title">IMPORTANT · 重要</p><div class="doc-callout-body"><p>八个源码仓中的桌面壳与核心原语按分层协议开源（详情见 <a href="../docs/open-directory-and-security/">开放目录与隐私安全边界</a>）。相邻插件仓可按需单独构建与验证，且共享同一默认数据目录 <code>~/.hikoo</code>。</p></div></div>
+            </div>
+          </article>
+
+          <nav class="doc-pager" aria-label="Chapter pagination">
+            
+            <a class="doc-pager-card doc-pager-card--next" href="../docs/engines-and-secretary/"><span class="doc-pager-dir"><span data-i18n="docs_next_label">下一篇</span> →</span><span class="doc-pager-title" data-zh="连接本机 AI 引擎与首位私人秘书" data-en="Connect Local AI Engines &amp; Your First Secretary">连接本机 AI 引擎与首位私人秘书</span></a>
+          </nav>
+        </div>
+
+        <aside class="doc-toc-aside" data-i18n-aria="docs_toc_aria" aria-label="本页大纲目录">
+          <p class="doc-toc-heading" data-i18n="docs_toc_heading">本页目录</p>
+          <nav id="doc-toc-nav" data-i18n-aria="docs_toc_aria" aria-label="本页大纲目录">
+            <ul class="doc-toc-list"><li><a class="doc-toc-link" href="#install">下载与安装 v0.1.3</a></li><li><a class="doc-toc-link doc-toc-link--h3" href="#six-apps">主应用与五款独立桌面应用</a></li><li><a class="doc-toc-link" href="#verify-sha256">SHA256 完整性校验</a></li><li><a class="doc-toc-link" href="#first-launch">首次启动与渐进式接入</a></li><li><a class="doc-toc-link" href="#build-from-source">从八仓源码本地构建</a></li></ul>
+          </nav>
+        </aside>
+      </div>
+    </div>
+
+    <template id="tpl-en-prose"><p>Welcome to the Hikoo User Guide. Hikoo is a <strong>local-first</strong> desktop workbench for multi-agent collaboration: identities, workspaces, Skills, MCP servers, and distilled notes live in open, human-readable files under <code>~/.hikoo</code> with zero cloud lock-in.</p>
+<div class="doc-callout doc-callout--tip" role="note"><p class="doc-callout-title">TIP</p><div class="doc-callout-body"><p>Install the flagship <strong>Hikoo (As AI Has Written)</strong> desktop workbench to get every capability in one window, or start lightweight with any of the five standalone plugin apps. Both read and write the same <code>~/.hikoo</code> directory, so stepping up later requires zero migration.</p></div></div>
+<figure class="doc-figure"><button class="doc-figure-trigger" type="button" data-lightbox-trigger aria-label="Enlarge image: Hikoo v0.1.3 main workbench (As AI Has Written): secretary &amp; project groups on the left, multi-AI collaboration desk in the center, and vertical suite tabs on the right"><img class="doc-figure-img" src="../assets/showcase/hikoo-main-day.webp" alt="Hikoo v0.1.3 main workbench (As AI Has Written): secretary &amp; project groups on the left, multi-AI collaboration desk in the center, and vertical suite tabs on the right" width="1380" height="860" decoding="async" data-lightbox-img></button><figcaption class="doc-figcaption">Hikoo v0.1.3 main workbench (As AI Has Written): secretary &amp; project groups on the left, multi-AI collaboration desk in the center, and vertical suite tabs on the right</figcaption></figure>
+<h2 id="install">Download &amp; Install v0.1.3<a class="doc-heading-anchor" href="#install" aria-label="Link to section: Download &amp; Install v0.1.3">#</a></h2>
+<p>Open the <a href="../download/">Hikoo Download Center</a> to auto-detect your operating system and CPU architecture with direct installer links and SHA256 checksums. Stable release <code>v0.1.3</code> ships across all three desktop platforms:</p>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>Platform</th><th>Architecture</th><th>Main App Installer</th><th>Signing &amp; Notes</th></tr></thead><tbody><tr><td>macOS</td><td>Apple Silicon (<code>arm64</code>) / Intel (<code>x64</code>)</td><td><code>.dmg</code> installer / <code>.zip</code> archive</td><td>Apple Developer signed and notarized</td></tr><tr><td>Windows</td><td><code>x64</code></td><td><code>-setup.exe</code> installer</td><td>Per-user installer with clean upgrades</td></tr><tr><td>Linux</td><td><code>x64</code></td><td><code>.deb</code> (Debian/Ubuntu) / <code>-installer.tar.gz</code></td><td>Native package and rootless tarball</td></tr></tbody></table></div>
+<h3 id="six-apps">Main Workbench &amp; Five Standalone Apps<a class="doc-heading-anchor" href="#six-apps" aria-label="Link to section: Main Workbench &amp; Five Standalone Apps">#</a></h3>
+<p>The Hikoo desktop suite combines one unified main workbench with five focused tools that also run in standalone windows:</p>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>Application</th><th>Role</th><th>More Info</th></tr></thead><tbody><tr><td><strong>Hikoo (As AI Has Written)</strong></td><td>Flagship workbench: Chief Secretary, multi-AI project groups, Knowledge Base (Yiting), and all five tools integrated natively</td><td><a href="../download/">Download</a> · <a href="../as-ai-has-written/">Overview</a></td></tr><tr><td><strong>Gate of AI</strong></td><td>Local multi-provider model gateway: 48 vendor presets, cross-protocol failover, <code>SOCKS5h</code> proxy exits, and local Vault</td><td><a href="../gate-of-ai/">Overview</a></td></tr><tr><td><strong>Hand of AI</strong></td><td>Unified library for Skills, MCP servers, and composable tool packs, linked across engines plus an inline Identity tool drawer</td><td><a href="../hand-of-ai/">Overview</a></td></tr><tr><td><strong>Path of AI</strong></td><td>38 harness adapters, persona-decoupled identities, unified sequential account pools, and quota monitoring</td><td><a href="../path-of-ai/">Overview</a></td></tr><tr><td><strong>Library of AI</strong></td><td>Open workspaces, in-place Git repos, Git worktrees, and APFS CoW / reflink zero-copy isolation</td><td><a href="../library-of-ai/">Overview</a></td></tr><tr><td><strong>Echoes of AI</strong></td><td>Background automatic incremental indexing, 100% read-only cross-engine search, editable handoffs, and Yiting recaps</td><td><a href="../echoes-of-ai/">Overview</a></td></tr></tbody></table></div>
+<h2 id="verify-sha256">Verify SHA256 Checksums<a class="doc-heading-anchor" href="#verify-sha256" aria-label="Link to section: Verify SHA256 Checksums">#</a></h2>
+<p>After downloading an installer, verify that its local SHA256 hash matches the fingerprint published on the <a href="../download/">Download Center</a> or GitHub Releases:</p>
+<div class="doc-code-block"><div class="doc-code-head"><span class="doc-code-lang">bash</span><button class="doc-copy-btn" type="button" data-copy-code>Copy</button></div><pre><code># macOS / Linux verification
+shasum -a 256 Hikoo-darwin-arm64.dmg</code></pre></div>
+<div class="doc-code-block"><div class="doc-code-head"><span class="doc-code-lang">powershell</span><button class="doc-copy-btn" type="button" data-copy-code>Copy</button></div><pre><code># Windows (PowerShell) verification
+Get-FileHash .\Hikoo-win32-x64-setup.exe -Algorithm SHA256</code></pre></div>
+<div class="doc-callout doc-callout--note" role="note"><p class="doc-callout-title">NOTE</p><div class="doc-callout-body"><p><code>v0.1.3</code> main-app installers are published in <code>hikoohq/hikoo</code> Releases, while each standalone app publishes in its own repository's Releases. The <a href="../download/">Download Center</a> aggregates all six apps, sizes, and copyable SHA256 hashes in one place.</p></div></div>
+<h2 id="first-launch">First Launch &amp; Progressive Onboarding<a class="doc-heading-anchor" href="#first-launch" aria-label="Link to section: First Launch &amp; Progressive Onboarding">#</a></h2>
+<p>Launching Hikoo for the first time never overwrites or relocates your existing AI client configuration:</p>
+<ol><li><strong>Detect Local Harnesses</strong>: Scans installed clients such as Claude Code, Codex, Gemini CLI, OpenCode, and Cursor, exposing each native login as a read-only <strong>Default Identity</strong>.</li><li><strong>Initialize <code>~/.hikoo</code></strong>: Creates the open local folder structure for workspaces, plugin packs, gateway profiles, and numbered project documents.</li><li><strong>Adopt Modules Incrementally</strong>: Start with your local engines and a Chief Secretary, then enable multi-AI project groups, failover routing, or zero-copy worktrees whenever your workflow calls for them.</li></ol>
+<p>Continue to <a href="../docs/engines-and-secretary/">Connect Local AI Engines &amp; Your First Secretary</a> to set up harness adapters and wake up your secretary.</p>
+<h2 id="build-from-source">Build from the Eight Open Repositories<a class="doc-heading-anchor" href="#build-from-source" aria-label="Link to section: Build from the Eight Open Repositories">#</a></h2>
+<p>To inspect or build Hikoo locally, install <strong>Git</strong>, <strong>Node.js 22.12+</strong>, and <strong>pnpm 10.31.0</strong>, then clone all eight sibling repositories side by side:</p>
+<div class="doc-code-block"><div class="doc-code-head"><span class="doc-code-lang">bash</span><button class="doc-copy-btn" type="button" data-copy-code>Copy</button></div><pre><code>for repo in vortex-of-ai as-ai-has-written gate-of-ai hand-of-ai path-of-ai \
+  library-of-ai echoes-of-ai market-of-ai; do
+  git clone &quot;https://github.com/hikoohq/${repo}.git&quot; || break
+done</code></pre></div>
+<p>Next, build the Vortex foundation and launch the desktop shell:</p>
+<div class="doc-code-block"><div class="doc-code-head"><span class="doc-code-lang">bash</span><button class="doc-copy-btn" type="button" data-copy-code>Copy</button></div><pre><code>cd vortex-of-ai
+pnpm install --frozen-lockfile &amp;&amp; pnpm run build &amp;&amp; pnpm desktop:dev</code></pre></div>
+<p>To open a specific installed standalone plugin window during local development, pass <code>--open &lt;pluginId&gt;</code>:</p>
+<div class="doc-code-block"><div class="doc-code-head"><span class="doc-code-lang">bash</span><button class="doc-copy-btn" type="button" data-copy-code>Copy</button></div><pre><code>pnpm desktop:dev --open gate-of-ai</code></pre></div>
+<div class="doc-callout doc-callout--important" role="note"><p class="doc-callout-title">IMPORTANT</p><div class="doc-callout-body"><p>The eight repositories use layered open-source licenses detailed in <a href="../docs/open-directory-and-security/">Open Directory ~/.hikoo &amp; Security Boundaries</a>. Sibling plugin repositories can be built and verified independently while sharing <code>~/.hikoo</code>.</p></div></div></template>
+    <template id="tpl-en-toc"><ul class="doc-toc-list"><li><a class="doc-toc-link" href="#install">Download &amp; Install v0.1.3</a></li><li><a class="doc-toc-link doc-toc-link--h3" href="#six-apps">Main Workbench &amp; Five Standalone Apps</a></li><li><a class="doc-toc-link" href="#verify-sha256">Verify SHA256 Checksums</a></li><li><a class="doc-toc-link" href="#first-launch">First Launch &amp; Progressive Onboarding</a></li><li><a class="doc-toc-link" href="#build-from-source">Build from the Eight Open Repositories</a></li></ul></template>
+  </main>
+  <script src="../assets/scripts/content-lang-init.js"></script>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-link" href="../" aria-label="Hikoo">
+            <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="var(--ink-primary)"/>
+          <rect x="3.5" y="3.5" width="25" height="25" rx="4.5" stroke="var(--ink-inverse)" stroke-opacity="0.24" stroke-width="1"/>
+          <path d="M9.5 8.5V23.5M22.5 8.5V23.5M9.5 16H22.5" stroke="var(--ink-inverse)" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="22.5" cy="9.5" r="2.2" fill="var(--accent)"/>
+        </svg>
+            <span class="brand-name">Hikoo</span>
+          </a>
+          <p class="footer-tagline" data-i18n="footer_tagline">本地优先的多 Agent 协作桌面工作台。开放格式 ~/.hikoo，开源透明。</p>
+          <a class="footer-studio-link" href="https://hikoohq.com/" data-i18n="footer_studio_link">希可工作室（hikoohq.com）</a>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title" data-i18n="footer_col_product">产品分册与下载</h3>
+          <ul class="footer-links">
+            <li><a href="../" data-i18n="footer_link_home">全系总览</a></li>
+            <li><a href="../as-ai-has-written/" data-i18n="footer_link_main_app">如AI所书（主应用）</a></li>
+            <li><a href="../docs/" data-i18n="footer_link_docs">说明书（使用手册）</a></li>
+            <li><a href="../download/" data-i18n="footer_link_download">六应用下载页</a></li>
+            <li><a href="https://github.com/hikoohq/hikoo/releases" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_releases">GitHub Releases</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title" data-i18n="footer_col_ecosystem">平台、推送与公司</h3>
+          <ul class="footer-links">
+            <li><a href="../posts/" data-i18n="footer_link_posts">官方推送</a></li>
+            <li><a href="https://hikoohq.com/market" data-i18n="footer_link_market">平台市场</a></li>
+            <li><a href="https://hikoohq.com/eval" data-i18n="footer_link_eval">评测大厅</a></li>
+            <li><a href="../eval/" data-i18n="footer_link_eval_page">情景评测理念</a></li>
+            <li><a href="https://hikoohq.com/" data-i18n="footer_link_company">关于希可工作室</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title" data-i18n="footer_col_community">社区与联系</h3>
+          <ul class="footer-links">
+            <li><a href="https://github.com/hikoohq/hikoo" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_repo">GitHub 主仓库</a></li>
+            <li><a href="https://github.com/hikoohq/market-of-ai" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_market_repo">开源市场仓 (market-of-ai)</a></li>
+            <li><a href="https://github.com/hikoohq/hikoo/issues" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_issues">开源问题反馈</a></li>
+            <li><a href="mailto:hikoohq@gmail.com" data-i18n="footer_link_contact">hikoohq@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footer_copyright">© 2026 希可工作室 · Hikoo Studio</span>
+        <span data-i18n="footer_legal_note">各组件正式许可条款以对应 GitHub 仓库根目录 LICENSE / NOTICE / LICENSING.md / PRIVACY.md 为准。</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../assets/scripts/site-chrome.js"></script>
+  <script type="module" src="../assets/scripts/docs-posts.js"></script>
+</body>
+</html>

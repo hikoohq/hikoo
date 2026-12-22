@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>如 AI 所书 · 01｜我们给 AI 搭了个 10 人研发群，Token 竟然比单挑还省 — Hikoo 官方推送</title>
+  <meta name="description" content="希可工作室 6 人小团队首次开源「如AI所书」：拆解我们自用的 9 席 + 1 秘书多并发旗舰研发组、三路背靠背审查、双常识裁判“双减”机制，以及为何分工协作比单模型更省 Token。">
+  <link rel="canonical" href="https://asai.ink/posts/as-ai-has-written-01-ten-agent-dev-group/">
+  <link rel="alternate" type="application/rss+xml" title="Hikoo Official Posts" href="../feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Hikoo">
+  <meta property="og:title" content="如 AI 所书 · 01｜我们给 AI 搭了个 10 人研发群，Token 竟然比单挑还省">
+  <meta property="og:description" content="希可工作室 6 人小团队首次开源「如AI所书」：拆解我们自用的 9 席 + 1 秘书多并发旗舰研发组、三路背靠背审查、双常识裁判“双减”机制，以及为何分工协作比单模型更省 Token。">
+  <meta property="og:url" content="https://asai.ink/posts/as-ai-has-written-01-ten-agent-dev-group/">
+  <meta property="og:image" content="https://asai.ink/assets/posts/as-ai-has-written-01/cover.webp">
+  <meta property="article:published_time" content="2026-12-21">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="如 AI 所书 · 01｜我们给 AI 搭了个 10 人研发群，Token 竟然比单挑还省">
+  <meta name="twitter:description" content="希可工作室 6 人小团队首次开源「如AI所书」：拆解我们自用的 9 席 + 1 秘书多并发旗舰研发组、三路背靠背审查、双常识裁判“双减”机制，以及为何分工协作比单模型更省 Token。">
+  <meta name="twitter:image" content="https://asai.ink/assets/posts/as-ai-has-written-01/cover.webp">
+  <link rel="icon" type="image/png" sizes="64x64" href="../../assets/favicon.png">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <script src="../../assets/scripts/theme-init.js"></script>
+  <link rel="stylesheet" href="../../assets/styles/tokens.css">
+  <link rel="stylesheet" href="../../assets/styles/main.css">
+  <link rel="stylesheet" href="../../assets/styles/docs-posts.css">
+</head>
+<body data-page="post" data-title-zh="如 AI 所书 · 01｜我们给 AI 搭了个 10 人研发群，Token 竟然比单挑还省 — Hikoo 官方推送" data-title-en="As AI Has Written · 01 | We Built a 10-Agent Engineering Group—and Spent Fewer Tokens Than Going Solo — Hikoo Official Posts" data-desc-zh="希可工作室 6 人小团队首次开源「如AI所书」：拆解我们自用的 9 席 + 1 秘书多并发旗舰研发组、三路背靠背审查、双常识裁判“双减”机制，以及为何分工协作比单模型更省 Token。" data-desc-en="Hikoo Studio's 6-person indie team open-sources As AI Has Written: a deep dive into our 9-seat + 1-secretary engineering group, three-way blind code review, dual common-sense arbitration, and why specialization spends fewer tokens than going solo.">
+  <a class="skip-link" href="#main-content" data-i18n="nav_skip">跳至正文内容</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand-link" href="../../" aria-label="Hikoo">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="var(--ink-primary)"/>
+          <rect x="3.5" y="3.5" width="25" height="25" rx="4.5" stroke="var(--ink-inverse)" stroke-opacity="0.24" stroke-width="1"/>
+          <path d="M9.5 8.5V23.5M22.5 8.5V23.5M9.5 16H22.5" stroke="var(--ink-inverse)" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="22.5" cy="9.5" r="2.2" fill="var(--accent)"/>
+        </svg>
+        <span class="brand-name">Hikoo</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <a class="nav-link" href="../../" data-i18n="nav_product">产品</a>
+        <a class="nav-link is-current" aria-current="page" href="../../docs/" data-i18n="nav_docs">文档</a>
+        <a class="nav-link" href="../../download/" data-i18n="nav_download">下载</a>
+        <a class="nav-link" href="https://hikoohq.com/market" data-i18n="nav_market">市场</a>
+        <a class="nav-link" href="https://hikoohq.com/eval" data-i18n="nav_eval">评测</a>
+        <a class="nav-link" href="https://hikoohq.com/" data-i18n="nav_company">公司</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="utility-links">
+          <a class="nav-link" href="https://github.com/hikoohq/hikoo" target="_blank" rel="noopener noreferrer" data-i18n="nav_github">GitHub</a>
+        </div>
+
+        <button class="control-btn" type="button" data-lang-toggle data-i18n-aria="lang_toggle_label" aria-label="切换为英文">
+          <span data-i18n="lang_toggle_text">EN</span>
+        </button>
+
+        <button class="control-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="切换至夜间墨色主题">
+          <svg class="theme-icon-sun" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="10" cy="10" r="3.5" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M10 2.5V4.2M10 15.8V17.5M2.5 10H4.2M15.8 10H17.5M4.7 4.7L5.9 5.9M14.1 14.1L15.3 15.3M15.3 4.7L14.1 5.9M5.9 14.1L4.7 15.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <svg class="theme-icon-moon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M15.8 12.6A6.5 6.5 0 0 1 7.4 4.2A6.5 6.5 0 1 0 15.8 12.6Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span data-theme-label>日</span>
+        </button>
+
+        <button class="control-btn menu-toggle-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav-drawer" data-i18n-aria="nav_menu_open" aria-label="打开导航菜单">
+          <svg class="icon menu-icon-open" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3.5 6H16.5M3.5 10H16.5M3.5 14H16.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <svg class="icon menu-icon-close" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="series-bar docs-subbar">
+      <div class="container series-inner docs-subbar-inner">
+        <span class="series-kicker" data-i18n="docs_hub_kicker">HIKOO 文档中心</span>
+        <nav class="series-links" data-i18n-aria="docs_hub_nav_aria" aria-label="文档中心导航">
+          <a href="../../docs/" data-i18n="docs_tab_guide">说明书</a>
+          <a href="../../posts/" class="is-current" aria-current="page" data-i18n="docs_tab_posts">官方推送</a>
+        </nav>
+        <div class="docs-subbar-actions">
+        <a class="docs-rss-link" href="../../posts/feed.xml">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 15.5A1 1 0 1 0 4.5 13.5A1 1 0 0 0 4.5 15.5Z" fill="currentColor"/><path d="M4 9.5A6.5 6.5 0 0 1 10.5 16M4 4.5A11.5 11.5 0 0 1 15.5 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>RSS</span>
+        </a>
+      </div>
+      </div>
+    </div>
+
+    <div id="mobile-nav-drawer" class="mobile-drawer" hidden>
+      <div class="mobile-drawer-section" data-mobile-global>
+        <p class="mobile-drawer-heading" data-i18n="nav_drawer_global">全站导航</p>
+        <div class="mobile-drawer-list">
+          <a class="mobile-drawer-link" href="../../" data-i18n="nav_product">产品</a>
+          <a class="mobile-drawer-link is-current" aria-current="page" href="../../docs/" data-i18n="nav_docs">文档</a>
+          <a class="mobile-drawer-link" href="../../download/" data-i18n="nav_download">下载</a>
+          <a class="mobile-drawer-link" href="https://hikoohq.com/market" data-i18n="nav_market">市场</a>
+          <a class="mobile-drawer-link" href="https://hikoohq.com/eval" data-i18n="nav_eval">评测</a>
+          <a class="mobile-drawer-link" href="https://hikoohq.com/" data-i18n="nav_company">公司</a>
+        </div>
+      </div>
+      <div class="mobile-drawer-section">
+        <p class="mobile-drawer-heading" data-i18n="docs_hub_kicker">HIKOO 文档中心</p>
+        <div class="mobile-drawer-list">
+          <a class="mobile-drawer-link" href="../../docs/" data-i18n="docs_tab_guide">说明书</a>
+          <a class="mobile-drawer-link is-current" aria-current="page" href="../../posts/" data-i18n="docs_tab_posts">官方推送</a>
+        </div>
+      </div>
+      <div class="mobile-drawer-section">
+        <p class="mobile-drawer-heading" data-i18n="nav_drawer_external">社区与源码</p>
+        <div class="mobile-drawer-list">
+          <a class="mobile-drawer-link" href="https://github.com/hikoohq/hikoo" target="_blank" rel="noopener noreferrer" data-i18n="nav_github">GitHub</a>
+          <a class="mobile-drawer-link" href="https://github.com/hikoohq/hikoo/issues" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_issues">开源问题反馈</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="docs-shell">
+    <div class="docs-container">
+      <div class="post-detail-grid">
+        <div class="doc-main-col">
+          <article class="doc-article-sheet">
+            <div class="post-top-bar">
+              <a class="post-back-link" href="../" data-i18n="posts_back_list">← 返回官方推送</a>
+              <button id="btn-copy-post-link" class="post-copy-link-btn" type="button">
+                <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M8.5 11.5L11.5 8.5M7 13L5.5 14.5A2.5 2.5 0 0 1 2 11L4.5 8.5A2.5 2.5 0 0 1 8 8.5M13 7L14.5 5.5A2.5 2.5 0 0 1 18 9L15.5 11.5A2.5 2.5 0 0 1 12 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <span data-copy-link-label data-i18n="posts_copy_link">复制原文链接</span>
+              </button>
+            </div>
+
+            <header class="doc-header">
+              <div class="post-meta-row">
+                <time class="post-date" datetime="2026-12-21">2026-12-21</time>
+                <span class="post-cat-badge post-cat-badge--engineering" data-zh="工程手记" data-en="Engineering Notes">工程手记</span>
+                <span class="post-reading-time" data-zh="约 8 分钟阅读" data-en="8 min read">约 8 分钟阅读</span>
+              </div>
+              <h1 class="doc-title" data-zh="如 AI 所书 · 01｜我们给 AI 搭了个 10 人研发群，Token 竟然比单挑还省" data-en="As AI Has Written · 01 | We Built a 10-Agent Engineering Group—and Spent Fewer Tokens Than Going Solo">如 AI 所书 · 01｜我们给 AI 搭了个 10 人研发群，Token 竟然比单挑还省</h1>
+              <p class="doc-summary" data-zh="希可工作室 6 人小团队首次开源「如AI所书」：拆解我们自用的 9 席 + 1 秘书多并发旗舰研发组、三路背靠背审查、双常识裁判“双减”机制，以及为何分工协作比单模型更省 Token。" data-en="Hikoo Studio's 6-person indie team open-sources As AI Has Written: a deep dive into our 9-seat + 1-secretary engineering group, three-way blind code review, dual common-sense arbitration, and why specialization spends fewer tokens than going solo.">希可工作室 6 人小团队首次开源「如AI所书」：拆解我们自用的 9 席 + 1 秘书多并发旗舰研发组、三路背靠背审查、双常识裁判“双减”机制，以及为何分工协作比单模型更省 Token。</p>
+            </header>
+
+            <figure class="post-cover-figure">
+              <button class="doc-figure-trigger" type="button" data-lightbox-trigger data-i18n-aria="docs_lightbox_zoom" aria-label="点击放大查看图片">
+                <img class="post-cover-img" src="../../assets/posts/as-ai-has-written-01/cover.webp" alt="如 AI 所书 · 让一群 AI 各司其职，共写下一章 · 希可工作室" data-alt-zh="如 AI 所书 · 让一群 AI 各司其职，共写下一章 · 希可工作室" data-alt-en="As AI Has Written — Letting a Team of AIs Play to Their Strengths and Co-Write the Next Chapter · Hikoo Studio" width="1600" height="900" decoding="async" data-lightbox-img>
+              </button>
+              <figcaption class="doc-figcaption" data-zh="如 AI 所书 · 让一群 AI 各司其职，共写下一章 · 希可工作室" data-en="As AI Has Written — Letting a Team of AIs Play to Their Strengths and Co-Write the Next Chapter · Hikoo Studio">如 AI 所书 · 让一群 AI 各司其职，共写下一章 · 希可工作室</figcaption>
+            </figure>
+
+            <div id="doc-prose" class="doc-prose">
+<p>大家好，初次见面！我们是<strong>希可工作室</strong>，一个只有 6 个人的小团队。在 AI 浪潮下，几个朋友一拍即合，凑成了这个昼伏夜出的“兴趣组织”——与其说是团队，不如说大家都在做着自己真正感兴趣的事。</p>
+<p>不过今天我们不急着自我介绍，而是想先向你介绍一位新朋友：我们的第一款开源项目——<strong>如AI所书</strong>（<a href="https://github.com/hikoohq/hikoo" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>）。</p>
+<p>这套项目源于我们内部近半年摸索出来的工作流，因为实在好用，决定开源出来和大家分享。它的核心逻辑很简单：<strong>我们给 AI 搭了一个群组，让它们在里面分工交流，再选出一位“秘书”专门负责向你汇报。</strong> 靠这套流程，我们完成了应用本身的自我迭代——不仅几乎不占用开发者的精力，实测下来的 Token 消耗甚至比单模型还要低。</p>
+<p>你可以<a href="../../download/">直接下载体验效果</a>，后文我们也会详细拆解。但在正式介绍之前，想先问大家一个问题，顺便聊聊我们的出发点：</p>
+<figure class="doc-figure"><button class="doc-figure-trigger" type="button" data-lightbox-trigger aria-label="点击放大查看图片：如 AI 所书主工作台双风格实拍（左：日间典籍画框模式 ｜ 右：无边框专注模式，顶栏一键切换）· 双方向并发、架构师降级顶班与实时运行态"><img class="doc-figure-img" src="../../assets/posts/as-ai-has-written-01/workbench-day.webp" alt="如AI所书 v0.1.4 主工作台双模式实拍对比（左：日间典籍画框模式；右：无边框专注模式，顶栏一键切换释放更大对话视野）：双方向并发推进、架构师由大圣女（Opus 5.6）自动降级至碳猫猫（Carbon High）顶班、成员实时运行态与中肥鱼 10 分钟定时巡检" width="2240" height="794" decoding="async" data-lightbox-img></button><figcaption class="doc-figcaption">如 AI 所书主工作台双风格实拍（左：日间典籍画框模式 ｜ 右：无边框专注模式，顶栏一键切换）· 双方向并发、架构师降级顶班与实时运行态</figcaption></figure>
+<h2 id="why-solo-ai-hurts">为什么单打独斗的 AI 总让人血压上升？<a class="doc-heading-anchor" href="#why-solo-ai-hurts" aria-label="定位到章节：为什么单打独斗的 AI 总让人血压上升？">#</a></h2>
+<p>不知道大家有没有遇到过一个很现实、也很让人头疼的问题：AI 有时候不太说人话。</p>
+<p>当然，这里的“不说人话”，并不是说 AI 在所有场景下都不说人话，也不是说它说出来的话一定听不懂。更准确地说，有时候每个字你都认识，每句话单看也没毛病，但整段读完，你还是不知道它到底想说什么。也有可能它其实已经回答了，只是为了避免把话说得太绝对，它先说明了哪些情况不适用，又补充了几个可能的例外，最后提醒你具体情况还得具体分析。话说回来，这些补充也不是没有价值。比如你问它“这事到底能不能办”，它至少能帮你确认一件事：这个问题确实不能简单地用“能”或者“不能”来回答。至于到底能不能办，还得看具体情况。</p>
+<p>如果你读完上面这段话已经开始血压上升，那恭喜你，这个项目大概率能帮上大忙。</p>
+<p>不过先把血压降下来，冷静想想：防御性这么强的 AI 一无是处吗？当然不是。但如果放任它独自开发一个项目，它很容易把你的仓库写得耦合度极高，甚至失去可迭代性。反过来，只“说人话”、干脆利落的 AI 就一定更好吗？也不是——你会发现某些你想不到的边界场景它也想不到，最后上线的酒馆，还是会因为一位顾客进来点了份蛋炒饭而当场炸掉。</p>
+<p>那怎么办？</p>
+<p>我们一直把 AI 当作同事来看待，它们各具性格，团队内部也习惯给它们起了“花名”。先放一张花名对照表，方便大家看懂后文的分工：</p>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>内部花名</th><th>对应模型</th><th>特点与擅长</th></tr></thead><tbody><tr><td>大圣女</td><td>Claude Opus 5.6 (Max)</td><td>架构把控与审美在线，擅长全局骨架、反过度设计与核心兜底（全局架构师主力）</td></tr><tr><td>中圣女</td><td>Claude Opus 5.5 (High)</td><td>审慎克制、重工程洁癖，专注空头审查、砍过度设计与防御套娃</td></tr><tr><td>猫猫</td><td>Gemini 4 Neon (xHigh)</td><td>沟通自然、发散与前端实现强，适合做总控秘书与方向负责人</td></tr><tr><td>碳猫猫</td><td>Gemini 4 Carbon (High)</td><td>结构严谨、组件抽象能力强，作为全局架构师的跨厂商降级接管席</td></tr><tr><td>氦猫猫</td><td>Gemini Helium (xHigh)</td><td>视觉与操作感敏锐，专注样式审查与纯黑盒交互体验走查</td></tr><tr><td>大龙女</td><td>GPT-6.2 Sol (Max)</td><td>逻辑严密、执行扎实，专注纯后端核心逻辑与精简单测</td></tr><tr><td>特大龙女</td><td>GPT-6.3 Astra (Max)</td><td>极其严谨爱挑刺，擅长深度边界审计与安全漏洞排查</td></tr><tr><td>大肥鱼 / 中肥鱼</td><td>DeepSeek-V4.1-Flash-1214 (Max / High)</td><td>速度快、性价比高，High 档适合高频调度巡检，Max 档适合常识减法裁决</td></tr></tbody></table></div>
+<div class="doc-callout doc-callout--note" role="note"><p class="doc-callout-title">NOTE · 说明</p><div class="doc-callout-body"><p>说明：本文的项目组配置目前以我们团队订阅的 ChatGPT 与 Gemini（辅以 Claude 与 DeepSeek）为例进行介绍；我们正在持续测评更多国产模型在各个研发岗位上的真实表现，后续会专门发文为大家分享实测结果与国产模型编组方案。</p></div></div>
+<p>既然人类团队会按特长分工，为什么不给 AI 也做分工呢？让速度快的模型做调度，发散能力强的做规划，架构能力强的搭骨架，防御性强的做审核。</p>
+<p>而且在「如AI所书」里，我们把<strong>身份和岗位做了彻底解耦</strong>：每个岗位都支持 <code>{identity}</code> 动态称谓，关键岗位还可以配置<strong>跨厂商降级接管</strong>——比如在我们的实战模板里，<strong>全局架构师</strong>以<strong>大圣女</strong>（<code>Claude Opus 5.6 Max</code>）为主力，同时挂了<strong>碳猫猫</strong>（<code>Gemini 4 Carbon High</code>）作为降级替补：本机没配 Claude 或主力额度耗尽时，由碳猫猫自动接管顶班，岗位称谓也动态变为「架构碳猫猫」，头像同步叠出原身份角标，整个项目组无需中断。</p>
+<h2 id="ten-agent-flagship-group">可横向扩展的多并发旗舰研发组（双方向示范 · 可累加）<a class="doc-heading-anchor" href="#ten-agent-flagship-group" aria-label="定位到章节：可横向扩展的多并发旗舰研发组（双方向示范 · 可累加）">#</a></h2>
+<p>这套旗舰研发组既能接住随口丢过去的小需求“直接许愿”，也能按业务模块横向累加出<strong>方向 1、方向 2 乃至更多方向</strong>的多线并行开发——遇到复杂项目时，你随时可以和秘书聊清方向再推进。我们把团队拆成了 1 位秘书 + 2 个全局调度席 + 可按方向无限复制的 7 席研发闭环，整个协作按五个阶段顺畅流转：</p>
+<figure class="doc-figure"><button class="doc-figure-trigger" type="button" data-lightbox-trigger aria-label="点击放大查看图片：可横向扩展的多并发旗舰研发组（双方向示范 · 可继续累加）· 组织层级、架构师降级接管与多方向并行流转"><img class="doc-figure-img" src="../../assets/posts/as-ai-has-written-01/arch-diagram.webp" alt="可横向扩展的多并发旗舰研发组（双方向示范 · 可继续累加）：如 AI 所书组织层级、架构师降级接管与多方向并行流转" width="1344" height="756" decoding="async" data-lightbox-img></button><figcaption class="doc-figcaption">可横向扩展的多并发旗舰研发组（双方向示范 · 可继续累加）· 组织层级、架构师降级接管与多方向并行流转</figcaption></figure>
+<h3 id="stage-intake">1. 需求接入与全局调度（双线异步）<a class="doc-heading-anchor" href="#stage-intake" aria-label="定位到章节：1. 需求接入与全局调度（双线异步）">#</a></h3>
+<ul><li><strong>总控秘书</strong>（<strong>猫猫</strong> <code>Gemini 4 Neon xHigh</code>）：专门和你聊需求，把方向讨论清楚后，转入项目组的需求池。</li><li><strong>项目组负责人</strong>（全局席，<strong>中肥鱼</strong> <code>DeepSeek-V4.1-Flash-1214 High</code>）：绝不写代码、也不碰技术细节，只管接收秘书转来的需求、汇报进展、拆排期、每 10 分钟巡检催接棒、替全组清障并统筹最终发版。</li></ul>
+<p>当你和秘书讨论新想法时，项目组负责人依然在后台盯着团队推进已有任务，完全不会阻塞；等你交代完需求，大可以去喝杯咖啡或休息，回来直接验收成品即可。</p>
+<h3 id="stage-architecture">2. 业务拆解与方案唯一评审<a class="doc-heading-anchor" href="#stage-architecture" aria-label="定位到章节：2. 业务拆解与方案唯一评审">#</a></h3>
+<ul><li><strong>全局架构师</strong>（全局席，主力<strong>大圣女</strong> <code>Claude Opus 5.6 Max</code>，<strong>降级接管 → 碳猫猫</strong> <code>Gemini 4 Carbon High</code>；本机没配 Claude 或额度耗尽时由碳猫猫自动顶上并动态显示为「架构碳猫猫」）：项目负责人观察架构师负载后择机派发需求，由架构师接管业务方向与技术骨架，拆出可并行推进的多个业务方向（方向 1、方向 2 … 按需累加；小型项目也可直接出方案交纯后端实现）。</li><li><strong>方向负责人</strong>（按方向扩展，<strong>猫猫</strong> <code>Gemini 4 Neon xHigh</code>）：每个业务方向配一位，负责该方向的技术方案与接口契约设计，提交给架构师及有上下游交互的其他方向负责人做<strong>唯一一轮评审</strong>，按意见微调后立刻开工。</li></ul>
+<h3 id="stage-implementation">3. 前后端并行施工<a class="doc-heading-anchor" href="#stage-implementation" aria-label="定位到章节：3. 前后端并行施工">#</a></h3>
+<ul><li><strong>方向负责人</strong>（猫猫）亲自切入本方向的前端界面与交互开发。</li><li><strong>方向纯后端</strong>（按方向扩展，<strong>大龙女</strong> <code>GPT-6.2 Sol Max</code>，可按需配多位，与方向负责人呈 <code>1:N</code> 关系）：听从方向负责人安排，在独立工位专心写底层逻辑与精简单测，严守边界绝不碰一行前端代码；自测通过后交付方向负责人合流。</li></ul>
+<h3 id="stage-review">4. 三路背靠背独立审查<a class="doc-heading-anchor" href="#stage-review" aria-label="定位到章节：4. 三路背靠背独立审查">#</a></h3>
+<p>方向负责人集齐前后端代码并附上一份极简《用户操作手册》后，同时交给本方向的三位审查员做<strong>唯一一轮</strong>并行 CR（三路互不参考，意见各自回复方向负责人）：</p>
+<ul><li><strong>多头审查员</strong>（<strong>特大龙女</strong> <code>GPT-6.3 Astra Max</code>）：专抓“少做了什么”——遗漏的边界缺口、并发/状态漏洞与安全问题。</li><li><strong>空头审查员</strong>（<strong>中圣女</strong> <code>Claude Opus 5.5 High</code>）：专抓“多做了什么”——过度设计、冗余抽象与测试膨胀。</li><li><strong>样式审查员</strong>（<strong>氦猫猫</strong> <code>Gemini Helium xHigh</code>）：纯黑盒体验官，不看一行代码，只按操作手册把流程完整走一遍，核对样式细节与真实交互体验（本轮无前端改动则不启动）。</li></ul>
+<h3 id="stage-arbitration">5. 双常识裁判“双减”与单轮合流<a class="doc-heading-anchor" href="#stage-arbitration" aria-label="定位到章节：5. 双常识裁判“双减”与单轮合流">#</a></h3>
+<ul><li><strong>常识裁判 A &amp; B</strong>（两位均为<strong>大肥鱼</strong> <code>DeepSeek-V4.1-Flash-1214 Max</code>）：方向负责人收齐三路审查意见后，转交给两位裁判<strong>背靠背独立裁剪</strong>，大刀砍掉过度防御与极端伪边界，只留真正伤及用户的硬伤。</li><li>裁剪后的必改项回到<strong>方向负责人</strong>手里最终拍板，分发给对应成员<strong>集中修改这一轮</strong>；单测通过即合并分支，并同步全局架构师与项目组负责人。</li></ul>
+<figure class="doc-figure"><button class="doc-figure-trigger" type="button" data-lightbox-trigger aria-label="点击放大查看图片：三路背靠背独立 CR（多头 / 空头 / 样式）+ 双大肥鱼常识裁判「能复现 ≠ 有道理」双减裁决实景"><img class="doc-figure-img" src="../../assets/posts/as-ai-has-written-01/review-arbitration.webp" alt="同一需求下的三路背靠背独立审查与双常识裁判「双减」裁决实景：多头特大龙女抓漏、空头中圣女删冗余、样式审查氦猫猫黑盒实拍、双大肥鱼裁判按「能复现 ≠ 有道理」一轮拍板合流" width="1680" height="1088" decoding="async" data-lightbox-img></button><figcaption class="doc-figcaption">三路背靠背独立 CR（多头 / 空头 / 样式）+ 双大肥鱼常识裁判「能复现 ≠ 有道理」双减裁决实景</figcaption></figure>
+<p>只要架构师拆得出方向，这套 7 席闭环就能横向复制、多线并发。<strong>「如AI所书」自身的版本迭代，就是靠这套模式跑出来的。</strong> 日常的改造需求同样好使——比如 UU 远程收费后，团队改用开源的 RustDesk 做平替（顺便一提，如AI所书也在研发远程能力，目前已内置微信、飞书、钉钉、企业微信、Telegram 等 9 个外部渠道插件，支持多个 Bot 直接连上秘书，更完整的移动端与多机互联能力正在开发中），但部分安卓厂商会拦截外设输入、macOS 手势适配也不习惯，我们直接 Fork 了源码丢给项目组改造，它们完整落了地，现在团队用起来非常顺手。</p>
+<figure class="doc-figure"><button class="doc-figure-trigger" type="button" data-lightbox-trigger aria-label="点击放大查看图片：外部消息渠道（微信）随口许愿 → 总控秘书猫猫派单入池 → 后台完工自动回传验收状态卡"><img class="doc-figure-img" src="../../assets/posts/as-ai-has-written-01/channel-secretary.webp" alt="通过微信外部渠道向总控秘书猫猫随口许愿改造 RustDesk：秒级拉起 9 席研发组入池，完工后自动回传「群聊 @ 你」验收状态卡" width="1680" height="1088" decoding="async" data-lightbox-img></button><figcaption class="doc-figcaption">外部消息渠道（微信）随口许愿 → 总控秘书猫猫派单入池 → 后台完工自动回传验收状态卡</figcaption></figure>
+<h2 id="three-design-ideas">三个核心设计思路（不用我们的软件也能借鉴）<a class="doc-heading-anchor" href="#three-design-ideas" aria-label="定位到章节：三个核心设计思路（不用我们的软件也能借鉴）">#</a></h2>
+<p>即使你暂时不打算使用「如AI所书」，这套工作流里沉淀出的三个底层思路，我们也希望能分享给你：</p>
+<h3 id="idea-dual-arbitration">1. 为什么审查之后还要加两位裁判做“双减”？<a class="doc-heading-anchor" href="#idea-dual-arbitration" aria-label="定位到章节：1. 为什么审查之后还要加两位裁判做“双减”？">#</a></h3>
+<p>空头审查（中圣女 <code>Claude Opus 5.5 High</code>）抓过度设计，多头审查（特大龙女）抓考虑不周的漏洞，两者的意见汇总后会交给两只大肥鱼（<code>DeepSeek-V4.1-Flash-1214 Max</code>）做“双减”，砍掉不合理的挑刺，之后研发团队<strong>只改这一轮</strong>——多轮修改极易陷入无休止的拉锯对抗。特大龙女很擅长找出稀奇古怪、但确实能复现的极端 Case，单靠一只裁判很难拿捏，所以我们给裁判立了铁律：<strong>“能复现 ≠ 有道理”</strong>，只有真正阻塞用户的硬伤才放行。设置双席位一是因为对可复现缺陷的裁剪存在概率性，双裁判背靠背能大幅提升准确率；二是因为轻量模型足够便宜，多加一只几乎没有成本，却能显著保住项目的可迭代性。</p>
+<h3 id="idea-top-level-split">2. 为什么要把顶层调度拆得这么细？<a class="doc-heading-anchor" href="#idea-top-level-split" aria-label="定位到章节：2. 为什么要把顶层调度拆得这么细？">#</a></h3>
+<p>把顶层拆成秘书、架构师和项目负责人三个岗位，是为了彻底解决并发瓶颈。想象一下现实中的 TL：既要定方向、分任务、保架构、做 CR，还要随时应付老板过来打听旧代码逻辑——只要有一项并行不过来，全组就会卡壳。所以我们把职责拆开：秘书负责“应付老板”，架构师负责业务与技术的取舍，项目负责人就能心无旁骛地盯进度。对于这种纯调度岗位，我们推荐响应极快的模型，比如 <code>DeepSeek-V4.1-Flash-1214</code>（High 档）。</p>
+<h3 id="idea-token-efficiency">3. 开这么多模型，Token 消耗会不会爆炸？<a class="doc-heading-anchor" href="#idea-token-efficiency" aria-label="定位到章节：3. 开这么多模型，Token 消耗会不会爆炸？">#</a></h3>
+<p>这是大家最常担心的问题，但实测结果恰恰相反：这套流程消耗的 Token 比单模型硬写更少，代码也更健壮。因为分工让合适的模型干合适的事，避免了单兵作战时的“过度思考”和反复返工。过去社区里多 Bot 协作容易翻车，在我们看来往往是因为大家用了同一种模型、同一套思维惯性——开再多窗口也只是隔离了上下文，该走偏的地方依然会走偏，甚至在代码审查时陷入“防御竞赛”。</p>
+<p>上述模板面向的是常见的前后端协作场景，你完全可以根据自己的业务随时调整——不需要手改复杂配置，<strong>直接跟你的秘书聊就行</strong>。如果你调教出了趁手的项目组配置，也欢迎通过分享功能发布到 <strong><a href="https://hikoohq.com/market">AI 市集</a></strong>，和大家一起交流。</p>
+<figure class="doc-figure"><button class="doc-figure-trigger" type="button" data-lightbox-trigger aria-label="点击放大查看图片：AI 市集 · 旗舰研发组拉取配位预览：架构师由大圣女（Opus 5.6 Max）自动降级接管至碳猫猫（Carbon High）"><img class="doc-figure-img" src="../../assets/posts/as-ai-has-written-01/market-template-preview.webp" alt="插件与市场中旗舰研发组模板详情与架构师降级接管预览：全组仅全局架构师配置降级，本机缺主模型大圣女（Opus 5.6 Max）时自动标为「暂留待配（未配置时自动降级）」并由替补 1「碳猫猫（Carbon High）」自动接管" width="1680" height="1088" decoding="async" data-lightbox-img></button><figcaption class="doc-figcaption">AI 市集 · 旗舰研发组拉取配位预览：架构师由大圣女（Opus 5.6 Max）自动降级接管至碳猫猫（Carbon High）</figcaption></figure>
+<h2 id="closing-notes">写在最后<a class="doc-heading-anchor" href="#closing-notes" aria-label="定位到章节：写在最后">#</a></h2>
+<p>其实这套工作流我们在内部用了很久，之前一直没公开，主要是因为当时核心岗位重度依赖 Claude，对国内大多数朋友来说使用门槛太高。直到最近 Gemini 新模型发布，我们在内部实测中发现，它在绝大多数场合已经能无缝接棒 Claude 承担相应角色（加上我们的跨厂商自动候补机制，没有 Claude 也能直接跑满全套流程），这才趁着这个契机开源出来，分享给大家。</p>
+<p>英雄所见略同的是，我们也看到社区里有不少朋友在探索类似的思路。不过说句实话，<strong>这是我们 6 个人第一次做开源项目</strong>，开发过程中发散了很多天马行空的想法，再加上我们自己日常用到的场景有限，<strong>软件里其实还有不少路径和边界场景是没经过真实压力验证的</strong>。我们绝不是来端着架子输出什么“标准答案”的，只是想把这套自己用着顺手的底座先摊开来，<strong>和大家一起边用边改、一起共建一个真正开放的 AI 协作生态</strong>。</p>
+<p>所以，哪怕你只是遇到了一点点卡顿、一个让你疑惑的交互，或者冒出一个“这里要是能这样就好了”的念头，都非常欢迎随时丢给我们。为了让你提意见不用来回折腾，我们在应用<strong>右下角</strong>专门放了一个一眼就能看到的 <strong>「提反馈 / 有问题点我」</strong> 入口（平时嫌碍眼也可以随时在设置里关掉）：</p>
+<ul><li><strong>不跳页、浮窗随手直提</strong>：点开前系统会自动帮你纯净截取当前画面（不会把浮窗自己截进去），直接在原页面浮窗里选个分类、写两句话就能提交并看到回执，也可以顺手勾选脱敏后一键同步到公开 GitHub Issue；</li><li><strong>复杂问题无缝展开</strong>：如果要给截图打码、附带诊断日志或离线导出，点一下浮窗里的 <strong>「展开详细反馈」</strong>，刚刚填好的分类、草稿和截图会原封不动带过去，完全不用重填。</li></ul>
+<p>这款项目是纯 Vibe Coding 磨出来的，初期一定有不够丝滑的地方，你的每一条吐槽和建议，都会直接决定它下一章长成什么样。</p>
+<p>明天，我们还会和大家分享这款应用里最具特色的一个设计——<strong>《AI 的命途》</strong>，敬请期待！</p>
+            </div>
+          </article>
+
+          <nav class="doc-pager" aria-label="Post pagination">
+            
+            <a class="doc-pager-card doc-pager-card--next" href="../hikoo-v0-1-3-open-source-release/"><span class="doc-pager-dir"><span data-i18n="docs_next_label">下一篇</span> →</span><span class="doc-pager-title" data-zh="Hikoo v0.1.3 正式开源：六大桌面应用、38 引擎适配器与八仓架构全量公开" data-en="Hikoo v0.1.3 Open-Source Release: Six Desktop Apps, 38 Harness Adapters &amp; Eight Repositories">Hikoo v0.1.3 正式开源：六大桌面应用、38 引擎适配器与八仓架构全量公开</span></a>
+          </nav>
+
+          <aside class="post-cta-card">
+            <p class="post-cta-kicker" data-i18n="posts_cta_kicker">GET STARTED · 立即体验与共建</p>
+            <h2 class="post-cta-title" data-i18n="posts_cta_title">在本地桌面体验 Hikoo v0.1.3，或逛逛开源配置市场</h2>
+            <p class="post-cta-desc" data-i18n="posts_cta_desc">下载主应用与五大独立插件（含 SHA256 校验），或在开源市场直接取用现成的项目组蓝图、Skill 与 MCP 工具包。</p>
+            <div class="post-cta-actions">
+              <a class="btn btn-primary" href="../../download/" data-i18n="posts_cta_download">下载 Hikoo 桌面端 →</a>
+              <a class="btn btn-secondary" href="https://hikoohq.com/market" data-i18n="posts_cta_market">浏览开源配置市场</a>
+            </div>
+          </aside>
+        </div>
+
+        <aside class="doc-toc-aside" data-i18n-aria="docs_toc_aria" aria-label="本页大纲目录">
+          <p class="doc-toc-heading" data-i18n="docs_toc_heading">本页目录</p>
+          <nav id="doc-toc-nav" data-i18n-aria="docs_toc_aria" aria-label="本页大纲目录">
+            <ul class="doc-toc-list"><li><a class="doc-toc-link" href="#why-solo-ai-hurts">为什么单打独斗的 AI 总让人血压上升？</a></li><li><a class="doc-toc-link" href="#ten-agent-flagship-group">可横向扩展的多并发旗舰研发组（双方向示范 · 可累加）</a></li><li><a class="doc-toc-link doc-toc-link--h3" href="#stage-intake">1. 需求接入与全局调度（双线异步）</a></li><li><a class="doc-toc-link doc-toc-link--h3" href="#stage-architecture">2. 业务拆解与方案唯一评审</a></li><li><a class="doc-toc-link doc-toc-link--h3" href="#stage-implementation">3. 前后端并行施工</a></li><li><a class="doc-toc-link doc-toc-link--h3" href="#stage-review">4. 三路背靠背独立审查</a></li><li><a class="doc-toc-link doc-toc-link--h3" href="#stage-arbitration">5. 双常识裁判“双减”与单轮合流</a></li><li><a class="doc-toc-link" href="#three-design-ideas">三个核心设计思路（不用我们的软件也能借鉴）</a></li><li><a class="doc-toc-link doc-toc-link--h3" href="#idea-dual-arbitration">1. 为什么审查之后还要加两位裁判做“双减”？</a></li><li><a class="doc-toc-link doc-toc-link--h3" href="#idea-top-level-split">2. 为什么要把顶层调度拆得这么细？</a></li><li><a class="doc-toc-link doc-toc-link--h3" href="#idea-token-efficiency">3. 开这么多模型，Token 消耗会不会爆炸？</a></li><li><a class="doc-toc-link" href="#closing-notes">写在最后</a></li></ul>
+          </nav>
+        </aside>
+      </div>
+    </div>
+
+    <template id="tpl-en-prose"><p>Hey everyone, nice to meet you! We are <strong>Hikoo Studio</strong>, a six-person indie team. Caught up in the AI wave, six friends clicked and formed this nocturnal passion crew—less a traditional company, more a bunch of builders working on things we genuinely care about.</p>
+<p>Instead of spending today talking about ourselves, we want to introduce a new friend first: our very first open-source project—<strong>As AI Has Written</strong> (<a href="https://github.com/hikoohq/hikoo" target="_blank" rel="noopener noreferrer">GitHub Repository</a>).</p>
+<p>This project grew out of an internal workflow we spent nearly half a year refining. It worked so well for us that we decided to open-source the whole thing. The core idea is dead simple: <strong>we put our AIs in a shared group chat where each plays to its own strengths, and pick one &quot;Secretary&quot; to report back to you.</strong> That exact loop built and iterated the desktop app itself—hardly demanding any babysitting from us, while burning <em>fewer</em> tokens in practice than running a single model solo.</p>
+<p>You can <a href="../../download/">download it and try it right away</a>, and we'll unpack the whole setup below. Before diving in, let's start with a familiar headache that kicked this whole thing off:</p>
+<figure class="doc-figure"><button class="doc-figure-trigger" type="button" data-lightbox-trigger aria-label="Enlarge image: As AI Has Written Workbench Modes (Left: Daylight Book Frame | Right: Borderless Focus Mode, One-Click Toggle) · Two-Track Concurrency &amp; Architect Fallback Takeover"><img class="doc-figure-img" src="../../assets/posts/as-ai-has-written-01/workbench-day.webp" alt="As AI Has Written v0.1.4 workbench side-by-side mode comparison (Left: Daylight Archival Book Frame; Right: Borderless Focus Mode, one-click toggle in the top bar for a wider chat canvas): two parallel tracks running concurrently, Global Architect fallen back from Saintess (Opus 5.6) to Carbon Kitty (Carbon High) with stacked avatar badge, live member states, and Mid Fatfish's 10-minute patrol" width="2240" height="794" decoding="async" data-lightbox-img></button><figcaption class="doc-figcaption">As AI Has Written Workbench Modes (Left: Daylight Book Frame | Right: Borderless Focus Mode, One-Click Toggle) · Two-Track Concurrency &amp; Architect Fallback Takeover</figcaption></figure>
+<h2 id="why-solo-ai-hurts">Why Does a Solo AI Always Raise Your Blood Pressure?<a class="doc-heading-anchor" href="#why-solo-ai-hurts" aria-label="Link to section: Why Does a Solo AI Always Raise Your Blood Pressure?">#</a></h2>
+<p>Have you ever run into a very real, very frustrating quirk: sometimes an AI just refuses to talk like a human being.</p>
+<p>Of course, by &quot;refuses to talk like a human,&quot; we don't mean it never speaks plainly in every situation, nor that its sentences are literally unreadable. More accurately, you recognize every single word and each sentence looks fine on its own, yet after reading the whole paragraph you still have no idea what it's actually trying to say. Or maybe it <em>did</em> answer—except to avoid sounding too absolute, it first lists where the answer doesn't apply, adds a few hypothetical exceptions, and finishes by reminding you that it depends on the specific context. To be fair, those caveats aren't totally worthless. Ask it &quot;can we do this or not?&quot; and at least it confirms one thing: the question cannot simply be answered with a plain &quot;yes&quot; or &quot;no.&quot; Whether it's doable depends on the situation.</p>
+<p>If reading that paragraph already raised your blood pressure, congratulations—this project will probably save you a lot of grief.</p>
+<p>Now take a deep breath and think: is an ultra-defensive AI useless? Not at all. Leave it alone to build an entire codebase, though, and it will happily bury your repo in tight coupling until nothing is maintainable. Flip the coin: is a snappy, plain-spoken AI automatically better? Nope—it'll breeze right past edge cases you never thought of, and the tavern you ship will still explode the moment a customer walks in and orders fried rice.</p>
+<p>So what do you do?</p>
+<p>We treat our AI models like real teammates with distinct personalities—and inside our studio, we gave them playful nicknames. Here is our quick nickname roster so the rest of the breakdown makes sense:</p>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>Internal Nickname</th><th>Model</th><th>Personality &amp; Strengths</th></tr></thead><tbody><tr><td>Saintess (Da Shengnu)</td><td>Claude Opus 5.6 (Max)</td><td>Strong architectural taste and discipline; excels at system skeletons, fighting over-engineering, and core guardrails (Global Architect primary)</td></tr><tr><td>Mid Saintess (Zhong Shengnu)</td><td>Claude Opus 5.5 (High)</td><td>Restrained and clean-code obsessed; focused on Bear Review to strip bloat and defensive over-engineering</td></tr><tr><td>Kitty (Maomao)</td><td>Gemini 4 Neon (xHigh)</td><td>Natural communicator, creative thinker, and strong frontend builder; great for Chief Secretary and Track Lead</td></tr><tr><td>Carbon Kitty (Tan Maomao)</td><td>Gemini 4 Carbon (High)</td><td>Structured and sharp on abstractions; serves as the cross-vendor fallback takeover seat for the Global Architect</td></tr><tr><td>Helium Kitty (Hai Maomao)</td><td>Gemini Helium (xHigh)</td><td>Sharp eye for visual polish and UX feel; dedicated to pure black-box UI &amp; style walkthroughs</td></tr><tr><td>Elder Dragon (Da Longnu)</td><td>GPT-6.2 Sol (Max)</td><td>Rigorous logic and steady execution; focused purely on core backend logic and concise unit tests</td></tr><tr><td>Grand Dragon (Te Da Longnu)</td><td>GPT-6.3 Astra (Max)</td><td>Relentlessly picky and thorough; excels at deep edge-case audits and security vulnerability hunting</td></tr><tr><td>Big / Mid Fatfish (Da / Zhong Feiyu)</td><td>DeepSeek-V4.1-Flash-1214 (Max / High)</td><td>Blazing fast and cost-effective; High tier handles frequent dispatch patrols, Max tier handles common-sense arbitration cuts</td></tr></tbody></table></div>
+<div class="doc-callout doc-callout--note" role="note"><p class="doc-callout-title">NOTE</p><div class="doc-callout-body"><p>Note: This walkthrough uses our current ChatGPT and Gemini subscriptions (alongside Claude and DeepSeek) as concrete examples. We are actively benchmarking more Chinese domestic models across these engineering roles and will share full test results and domestic-model squad configurations in upcoming posts.</p></div></div>
+<p>Human engineering teams divide roles by strength—so why not divide roles for AIs too? Put fast models on dispatch, divergent thinkers on planning, taste-driven architects on system structure, and paranoid auditors on review.</p>
+<p>Even better, inside <strong>As AI Has Written</strong>, we completely <strong>decoupled identities from seats</strong>: every seat supports <code>{identity}</code> dynamic addressing, and critical seats can configure <strong>cross-vendor fallback takeover</strong>. In our flagship blueprint, <strong>only the Global Architect</strong> carries a fallback chain—primary <strong>Saintess</strong> (<code>Claude Opus 5.6 Max</code>) falling back to <strong>Carbon Kitty</strong> (<code>Gemini 4 Carbon High</code>). When Claude isn't configured locally or runs out of quota, Carbon Kitty steps in seamlessly, the seat name dynamically shifts to &quot;Architect Carbon Kitty&quot; with a stacked original-identity avatar badge, and the whole squad keeps moving without stalling.</p>
+<h2 id="ten-agent-flagship-group">A Horizontally Scalable Multi-Track Flagship Dev Group (Two Tracks Shown · Stackable to N)<a class="doc-heading-anchor" href="#ten-agent-flagship-group" aria-label="Link to section: A Horizontally Scalable Multi-Track Flagship Dev Group (Two Tracks Shown · Stackable to N)">#</a></h2>
+<p>This flagship engineering group handles casual one-liner &quot;wish&quot; tasks effortlessly and scales horizontally across <strong>Track 1, Track 2, and as many additional tracks as your architecture can split</strong>—whenever a task gets complex, just talk it through with your secretary first. We split the squad into 1 Secretary + 2 global coordination seats + a 7-seat delivery loop that replicates per track, moving smoothly through five stages:</p>
+<figure class="doc-figure"><button class="doc-figure-trigger" type="button" data-lightbox-trigger aria-label="Enlarge image: Horizontally Scalable Multi-Track Flagship Dev Group (Two Tracks · Stackable to N) · Hierarchy, Architect Fallback &amp; Parallel Flow"><img class="doc-figure-img" src="../../assets/posts/as-ai-has-written-01/arch-diagram.webp" alt="Horizontally scalable multi-track flagship dev group (two parallel tracks shown, stackable to N): As AI Has Written hierarchy, architect fallback takeover, and parallel handoff flow" width="1344" height="756" decoding="async" data-lightbox-img></button><figcaption class="doc-figcaption">Horizontally Scalable Multi-Track Flagship Dev Group (Two Tracks · Stackable to N) · Hierarchy, Architect Fallback &amp; Parallel Flow</figcaption></figure>
+<h3 id="stage-intake">1. Requirement Intake &amp; Global Dispatch (Dual-Line Async)<a class="doc-heading-anchor" href="#stage-intake" aria-label="Link to section: 1. Requirement Intake &amp; Global Dispatch (Dual-Line Async)">#</a></h3>
+<ul><li><strong>Chief Secretary</strong> (<strong>Kitty</strong> <code>Gemini 4 Neon xHigh</code>): Chats directly with you to clarify goals and drops confirmed requests into the project group's backlog.</li><li><strong>Group Lead</strong> (Global seat: <strong>Mid Fatfish</strong> <code>DeepSeek-V4.1-Flash-1214 High</code>): Never writes a single line of code and stays out of implementation weeds—strictly handles secretary intake, progress reporting, scheduling, 10-minute patrol nudges, clearing blockers, and release coordination.</li></ul>
+<p>While you brainstorm a new idea with your secretary, the Group Lead keeps existing tracks moving in the background without blocking anything. Once you hand off a request, go grab a coffee or take a break—and come back to review the finished work.</p>
+<h3 id="stage-architecture">2. Decomposition &amp; Single-Pass Architecture Review<a class="doc-heading-anchor" href="#stage-architecture" aria-label="Link to section: 2. Decomposition &amp; Single-Pass Architecture Review">#</a></h3>
+<ul><li><strong>Global Architect</strong> (Global seat, primary: <strong>Saintess</strong> <code>Claude Opus 5.6 Max</code>, <strong>fallback takeover → Carbon Kitty</strong> <code>Gemini 4 Carbon High</code>; when Claude is unavailable or exhausted, Carbon Kitty steps in automatically as &quot;Architect Carbon Kitty&quot;): Dispatched by the Group Lead based on capacity, owns business direction and technical boundaries, and splits work into multiple parallel tracks (Track 1, Track 2, and beyond; for small features, the architect can write a lean spec straight for the backend seat).</li><li><strong>Track Lead</strong> (Per track: <strong>Kitty</strong> <code>Gemini 4 Neon xHigh</code>): One per parallel track; drafts the track's technical spec and interface contracts, runs a <strong>single round of review</strong> with the Architect and any upstream/downstream Track Leads, tweaks once, and starts building immediately.</li></ul>
+<h3 id="stage-implementation">3. Parallel Frontend &amp; Backend Construction<a class="doc-heading-anchor" href="#stage-implementation" aria-label="Link to section: 3. Parallel Frontend &amp; Backend Construction">#</a></h3>
+<ul><li><strong>Track Lead</strong> (Kitty) jumps straight into frontend UI and interaction engineering for that track.</li><li><strong>Pure Backend</strong> (Per track: <strong>Elder Dragon</strong> <code>GPT-6.2 Sol Max</code>, scalable <code>1:N</code> with the Track Lead): Follows the Track Lead's spec in an isolated seat, focusing strictly on backend core logic and lean unit tests without touching a single line of frontend code, then hands back to the Track Lead to integrate.</li></ul>
+<h3 id="stage-review">4. Three-Way Blind Independent Review<a class="doc-heading-anchor" href="#stage-review" aria-label="Link to section: 4. Three-Way Blind Independent Review">#</a></h3>
+<p>Once the Track Lead integrates frontend and backend with a concise User Operation Guide, it dispatches a <strong>single parallel CR round</strong> to three independent reviewers (none of the three sees the others' feedback; all report back directly to the Track Lead):</p>
+<ul><li><strong>Bull Reviewer / Defect Hunter</strong> (<strong>Grand Dragon</strong> <code>GPT-6.3 Astra Max</code>): Hunts for what was <em>missed</em>—edge-case gaps, concurrency or state bugs, and security holes.</li><li><strong>Bear Reviewer / Bloat Hunter</strong> (<strong>Mid Saintess</strong> <code>Claude Opus 5.5 High</code>): Hunts for what was <em>overdone</em>—over-engineering, redundant abstractions, and bloated tests.</li><li><strong>Style &amp; UX Reviewer</strong> (<strong>Helium Kitty</strong> <code>Gemini Helium xHigh</code>): Pure black-box tester who never reads a line of source code—follows the operation guide end-to-end to verify visual polish and real interaction flow (skipped automatically when a round has no UI changes).</li></ul>
+<h3 id="stage-arbitration">5. Dual Common-Sense Arbitration (&quot;Double Cut&quot;) &amp; One-Pass Merge<a class="doc-heading-anchor" href="#stage-arbitration" aria-label="Link to section: 5. Dual Common-Sense Arbitration (&quot;Double Cut&quot;) &amp; One-Pass Merge">#</a></h3>
+<ul><li><strong>Common-Sense Arbitrators A &amp; B</strong> (Both <strong>Big Fatfish</strong> <code>DeepSeek-V4.1-Flash-1214 Max</code>): After gathering all three review reports, the Track Lead hands them to two blind arbitrators running in parallel to slash over-defensive nitpicks and contrived pseudo-edge cases, keeping only genuine user-impacting issues.</li><li>The trimmed must-fix list returns to the <strong>Track Lead</strong> for final sign-off and <strong>one concentrated fix pass</strong>; once unit tests go green, the branch merges and updates the Global Architect and Group Lead.</li></ul>
+<figure class="doc-figure"><button class="doc-figure-trigger" type="button" data-lightbox-trigger aria-label="Enlarge image: Three-Way Blind CR (Bull / Bear / Style) + Dual Big Fatfish Arbitration Enforcing 'Reproducible ≠ Reasonable'"><img class="doc-figure-img" src="../../assets/posts/as-ai-has-written-01/review-arbitration.webp" alt="Three-way blind code review and dual common-sense arbitration in one thread: Bull (Grand Dragon), Bear (Mid Saintess), Style &amp; UX (Helium Kitty), and dual Big Fatfish arbitrators enforcing &quot;reproducible does not mean reasonable&quot;" width="1680" height="1088" decoding="async" data-lightbox-img></button><figcaption class="doc-figcaption">Three-Way Blind CR (Bull / Bear / Style) + Dual Big Fatfish Arbitration Enforcing 'Reproducible ≠ Reasonable'</figcaption></figure>
+<p>As long as the Architect can split independent tracks, that 7-seat loop replicates horizontally for multi-track concurrency. <strong>As AI Has Written iterates on itself using this exact setup.</strong> Everyday side fixes work just as smoothly—for instance, after a remote-desktop tool went paid, our team switched to open-source RustDesk (by the way, As AI Has Written is also building remote capabilities; today it already ships 9 external channel plugins including WeChat, Lark, DingTalk, WeCom, and Telegram so multiple bots can connect straight to your secretary, with richer mobile and multi-machine sync in progress). When some Android devices blocked peripheral input and macOS gestures felt off, we forked the repo and handed it straight to our dev group—they shipped the fixes cleanly, and our team uses the fork every day.</p>
+<figure class="doc-figure"><button class="doc-figure-trigger" type="button" data-lightbox-trigger aria-label="Enlarge image: WeChat External Channel Wish → Chief Secretary Kitty Dispatch → Live Group Completion Status Card"><img class="doc-figure-img" src="../../assets/posts/as-ai-has-written-01/channel-secretary.webp" alt="Sending a casual RustDesk fork request via WeChat external channel to Chief Secretary Kitty: instant 9-seat dispatch and live completion status card pushed back from the project group" width="1680" height="1088" decoding="async" data-lightbox-img></button><figcaption class="doc-figcaption">WeChat External Channel Wish → Chief Secretary Kitty Dispatch → Live Group Completion Status Card</figcaption></figure>
+<h2 id="three-design-ideas">Three Core Design Ideas (Useful Even Without Our App)<a class="doc-heading-anchor" href="#three-design-ideas" aria-label="Link to section: Three Core Design Ideas (Useful Even Without Our App)">#</a></h2>
+<p>Even if you aren't planning to install As AI Has Written yet, we want to share three underlying principles distilled from this workflow:</p>
+<h3 id="idea-dual-arbitration">1. Why Add Two Arbitrators for a &quot;Double Cut&quot; After Code Review?<a class="doc-heading-anchor" href="#idea-dual-arbitration" aria-label="Link to section: 1. Why Add Two Arbitrators for a &quot;Double Cut&quot; After Code Review?">#</a></h3>
+<p>The Bear Reviewer (Mid Saintess <code>Claude Opus 5.5 High</code>) catches over-engineering while the Bull Reviewer (Grand Dragon) catches missed flaws. We feed both reports to two Big Fatfish (<code>DeepSeek-V4.1-Flash-1214 Max</code>) instances for a blind &quot;double cut&quot; that strips unreasonable nitpicks, and the team does <strong>exactly one fix pass</strong>—multi-round review loops almost always spiral into endless tug-of-war. Grand Dragon is astonishingly good at finding bizarre, technically reproducible edge cases that a single judge struggles to weigh, so we gave our arbitrators one iron rule: <strong>&quot;Reproducible does not mean reasonable.&quot;</strong> Only real user-blocking defects pass. Running two blind seats works because probabilistic trimming gets dramatically more accurate in pairs—and lightweight models are cheap enough that adding a second judge costs almost nothing while preserving long-term maintainability.</p>
+<h3 id="idea-top-level-split">2. Why Split Top-Level Coordination Into Three Separate Roles?<a class="doc-heading-anchor" href="#idea-top-level-split" aria-label="Link to section: 2. Why Split Top-Level Coordination Into Three Separate Roles?">#</a></h3>
+<p>Splitting top-level coordination into Secretary, Global Architect, and Group Lead eliminates the concurrency bottleneck. Picture a real-world tech lead forced to set direction, assign tickets, guard architecture, do code reviews, <em>and</em> answer sudden questions from the boss about legacy code—the moment one thread stalls, the whole team freezes. Separating the three lets the Secretary handle human conversation, the Architect focus on technical trade-offs, and the Group Lead track execution relentlessly. For pure dispatch seats like the Group Lead, pick a blazing-fast model such as <code>DeepSeek-V4.1-Flash-1214</code> (High tier).</p>
+<h3 id="idea-token-efficiency">3. Doesn't Running This Many Models Make Token Spend Explode?<a class="doc-heading-anchor" href="#idea-token-efficiency" aria-label="Link to section: 3. Doesn't Running This Many Models Make Token Spend Explode?">#</a></h3>
+<p>That's everyone's first worry, yet real measurements showed the exact opposite: this workflow spends <em>fewer</em> tokens than forcing one model to brute-force everything—and yields sturdier code. Specialization lets each model do what it's naturally good at instead of spinning in overthinking loops and endless rewrites. Many community multi-bot experiments went off the rails because every bot used the exact same model with the exact same blind spots—opening more windows only isolated context while repeating the same mistakes, or even spiraling into a defensive arms race during review.</p>
+<p>This template targets typical full-stack work, and you can tailor it freely to your own domain—no hand-editing gnarly config files; <strong>just tell your secretary what you want</strong>. If you dial in a squad blueprint you love, publish it to the <strong><a href="https://hikoohq.com/market">AI Marketplace</a></strong> so everyone can remix it.</p>
+<figure class="doc-figure"><button class="doc-figure-trigger" type="button" data-lightbox-trigger aria-label="Enlarge image: AI Marketplace · Flagship Blueprint Preview: Architect Fallback from Saintess (Opus 5.6 Max) to Carbon Kitty (Carbon High)"><img class="doc-figure-img" src="../../assets/posts/as-ai-has-written-01/market-template-preview.webp" alt="AI Marketplace seat-preview for the flagship dev-group blueprint: only the Global Architect carries fallback—when Saintess (Opus 5.6 Max) isn't configured locally, Hikoo automatically marks it deferred-with-fallback and promotes Backup 1 Carbon Kitty (Carbon High)" width="1680" height="1088" decoding="async" data-lightbox-img></button><figcaption class="doc-figcaption">AI Marketplace · Flagship Blueprint Preview: Architect Fallback from Saintess (Opus 5.6 Max) to Carbon Kitty (Carbon High)</figcaption></figure>
+<h2 id="closing-notes">Closing Notes<a class="doc-heading-anchor" href="#closing-notes" aria-label="Link to section: Closing Notes">#</a></h2>
+<p>We used this workflow internally for a long time before releasing it, mostly because key seats relied heavily on Claude—which raised the bar too high for many developers locally. Once the latest Gemini models landed and proved in internal runs that they could seamlessly pick up those roles (paired with our cross-vendor automatic fallback chains so the full workflow runs even with zero Claude access), it finally felt like the right moment to open-source it for everyone.</p>
+<p>It's exciting to see plenty of folks in the community exploring similar territory. Honestly though, <strong>this is the six of us shipping an open-source project for the very first time</strong>. Along the way we chased plenty of wild ideas, and because our own daily scenarios only cover so much ground, <strong>plenty of code paths and edge cases haven't met real-world stress yet</strong>. We're definitely not here pretending to hand down some &quot;official standard&quot;—we just want to put the foundation we actually use every day on the table and <strong>improve it openly alongside you to co-build a genuinely open AI collaboration ecosystem</strong>.</p>
+<p>So if you hit even a tiny stutter, a confusing button, or a &quot;hey, wouldn't it be nice if...&quot; thought, throw it our way anytime. To keep feedback effortless, we tucked a visible <strong>&quot;Feedback / Report Issue&quot;</strong> trigger right in the <strong>bottom-right corner</strong> of the app (and you can hide it in Settings anytime if you want a clean frame):</p>
+<ul><li><strong>In-place popover, zero context switch</strong>: Clicking it cleanly captures your current screen <em>before</em> the popover opens (never screenshotting itself); pick a category, jot two lines, submit right there for confirmation, or optionally scrub sensitive info and publish straight to a public GitHub Issue in one click.</li><li><strong>Seamless escalation for complex bugs</strong>: Need to blur parts of a screenshot, attach diagnostic logs, or export offline? Hit <strong>&quot;Expand Detailed Feedback&quot;</strong> inside the popover and your category, draft, and screenshot carry straight over with zero retyping.</li></ul>
+<p>This whole app was forged through pure vibe coding—there are bound to be rough corners early on, and every candid critique or idea you share directly shapes what its next chapter looks like.</p>
+<p>Tomorrow, we'll share one of the app's most distinctive designs—<strong>Path of AI</strong>—stay tuned!</p></template>
+    <template id="tpl-en-toc"><ul class="doc-toc-list"><li><a class="doc-toc-link" href="#why-solo-ai-hurts">Why Does a Solo AI Always Raise Your Blood Pressure?</a></li><li><a class="doc-toc-link" href="#ten-agent-flagship-group">A Horizontally Scalable Multi-Track Flagship Dev Group (Two Tracks Shown · Stackable to N)</a></li><li><a class="doc-toc-link doc-toc-link--h3" href="#stage-intake">1. Requirement Intake &amp; Global Dispatch (Dual-Line Async)</a></li><li><a class="doc-toc-link doc-toc-link--h3" href="#stage-architecture">2. Decomposition &amp; Single-Pass Architecture Review</a></li><li><a class="doc-toc-link doc-toc-link--h3" href="#stage-implementation">3. Parallel Frontend &amp; Backend Construction</a></li><li><a class="doc-toc-link doc-toc-link--h3" href="#stage-review">4. Three-Way Blind Independent Review</a></li><li><a class="doc-toc-link doc-toc-link--h3" href="#stage-arbitration">5. Dual Common-Sense Arbitration (&quot;Double Cut&quot;) &amp; One-Pass Merge</a></li><li><a class="doc-toc-link" href="#three-design-ideas">Three Core Design Ideas (Useful Even Without Our App)</a></li><li><a class="doc-toc-link doc-toc-link--h3" href="#idea-dual-arbitration">1. Why Add Two Arbitrators for a &quot;Double Cut&quot; After Code Review?</a></li><li><a class="doc-toc-link doc-toc-link--h3" href="#idea-top-level-split">2. Why Split Top-Level Coordination Into Three Separate Roles?</a></li><li><a class="doc-toc-link doc-toc-link--h3" href="#idea-token-efficiency">3. Doesn't Running This Many Models Make Token Spend Explode?</a></li><li><a class="doc-toc-link" href="#closing-notes">Closing Notes</a></li></ul></template>
+  </main>
+  <script src="../../assets/scripts/content-lang-init.js"></script>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-link" href="../../" aria-label="Hikoo">
+            <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="var(--ink-primary)"/>
+          <rect x="3.5" y="3.5" width="25" height="25" rx="4.5" stroke="var(--ink-inverse)" stroke-opacity="0.24" stroke-width="1"/>
+          <path d="M9.5 8.5V23.5M22.5 8.5V23.5M9.5 16H22.5" stroke="var(--ink-inverse)" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="22.5" cy="9.5" r="2.2" fill="var(--accent)"/>
+        </svg>
+            <span class="brand-name">Hikoo</span>
+          </a>
+          <p class="footer-tagline" data-i18n="footer_tagline">本地优先的多 Agent 协作桌面工作台。开放格式 ~/.hikoo，开源透明。</p>
+          <a class="footer-studio-link" href="https://hikoohq.com/" data-i18n="footer_studio_link">希可工作室（hikoohq.com）</a>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title" data-i18n="footer_col_product">产品分册与下载</h3>
+          <ul class="footer-links">
+            <li><a href="../../" data-i18n="footer_link_home">全系总览</a></li>
+            <li><a href="../../as-ai-has-written/" data-i18n="footer_link_main_app">如AI所书（主应用）</a></li>
+            <li><a href="../../docs/" data-i18n="footer_link_docs">说明书（使用手册）</a></li>
+            <li><a href="../../download/" data-i18n="footer_link_download">六应用下载页</a></li>
+            <li><a href="https://github.com/hikoohq/hikoo/releases" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_releases">GitHub Releases</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title" data-i18n="footer_col_ecosystem">平台、推送与公司</h3>
+          <ul class="footer-links">
+            <li><a href="../../posts/" data-i18n="footer_link_posts">官方推送</a></li>
+            <li><a href="https://hikoohq.com/market" data-i18n="footer_link_market">平台市场</a></li>
+            <li><a href="https://hikoohq.com/eval" data-i18n="footer_link_eval">评测大厅</a></li>
+            <li><a href="../../eval/" data-i18n="footer_link_eval_page">情景评测理念</a></li>
+            <li><a href="https://hikoohq.com/" data-i18n="footer_link_company">关于希可工作室</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title" data-i18n="footer_col_community">社区与联系</h3>
+          <ul class="footer-links">
+            <li><a href="https://github.com/hikoohq/hikoo" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_repo">GitHub 主仓库</a></li>
+            <li><a href="https://github.com/hikoohq/market-of-ai" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_market_repo">开源市场仓 (market-of-ai)</a></li>
+            <li><a href="https://github.com/hikoohq/hikoo/issues" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_issues">开源问题反馈</a></li>
+            <li><a href="mailto:hikoohq@gmail.com" data-i18n="footer_link_contact">hikoohq@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footer_copyright">© 2026 希可工作室 · Hikoo Studio</span>
+        <span data-i18n="footer_legal_note">各组件正式许可条款以对应 GitHub 仓库根目录 LICENSE / NOTICE / LICENSING.md / PRIVACY.md 为准。</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../../assets/scripts/site-chrome.js"></script>
+  <script type="module" src="../../assets/scripts/docs-posts.js"></script>
+</body>
+</html>

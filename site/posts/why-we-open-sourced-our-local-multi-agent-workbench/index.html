@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>为什么我们把内部多 AI 研发流开源为一座本地优先的桌面工作台 — Hikoo 官方推送</title>
+  <meta name="description" content="从一线研发里的三个反直觉追问出发，复盘 Hikoo 为什么放弃封闭全家桶与云端托管，选择开放目录 ~/.hikoo、编排 38 引擎、六应用模块化拆解与真实岗位情景评测。">
+  <link rel="canonical" href="https://asai.ink/posts/why-we-open-sourced-our-local-multi-agent-workbench/">
+  <link rel="alternate" type="application/rss+xml" title="Hikoo Official Posts" href="../feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Hikoo">
+  <meta property="og:title" content="为什么我们把内部多 AI 研发流开源为一座本地优先的桌面工作台">
+  <meta property="og:description" content="从一线研发里的三个反直觉追问出发，复盘 Hikoo 为什么放弃封闭全家桶与云端托管，选择开放目录 ~/.hikoo、编排 38 引擎、六应用模块化拆解与真实岗位情景评测。">
+  <meta property="og:url" content="https://asai.ink/posts/why-we-open-sourced-our-local-multi-agent-workbench/">
+  <meta property="og:image" content="https://asai.ink/assets/showcase/path-standalone-day.webp">
+  <meta property="article:published_time" content="2026-12-19">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="为什么我们把内部多 AI 研发流开源为一座本地优先的桌面工作台">
+  <meta name="twitter:description" content="从一线研发里的三个反直觉追问出发，复盘 Hikoo 为什么放弃封闭全家桶与云端托管，选择开放目录 ~/.hikoo、编排 38 引擎、六应用模块化拆解与真实岗位情景评测。">
+  <meta name="twitter:image" content="https://asai.ink/assets/showcase/path-standalone-day.webp">
+  <link rel="icon" type="image/png" sizes="64x64" href="../../assets/favicon.png">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <script src="../../assets/scripts/theme-init.js"></script>
+  <link rel="stylesheet" href="../../assets/styles/tokens.css">
+  <link rel="stylesheet" href="../../assets/styles/main.css">
+  <link rel="stylesheet" href="../../assets/styles/docs-posts.css">
+</head>
+<body data-page="post" data-title-zh="为什么我们把内部多 AI 研发流开源为一座本地优先的桌面工作台 — Hikoo 官方推送" data-title-en="Why We Open-Sourced Our Internal Multi-Agent Engineering Workflow as a Local-First Workbench — Hikoo Official Posts" data-desc-zh="从一线研发里的三个反直觉追问出发，复盘 Hikoo 为什么放弃封闭全家桶与云端托管，选择开放目录 ~/.hikoo、编排 38 引擎、六应用模块化拆解与真实岗位情景评测。" data-desc-en="Starting from three counterintuitive lessons in daily engineering, we share why Hikoo chose open ~/.hikoo formats, 38-engine orchestration, six modular apps, and real-world scenario evaluation over closed cloud monoliths.">
+  <a class="skip-link" href="#main-content" data-i18n="nav_skip">跳至正文内容</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand-link" href="../../" aria-label="Hikoo">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="var(--ink-primary)"/>
+          <rect x="3.5" y="3.5" width="25" height="25" rx="4.5" stroke="var(--ink-inverse)" stroke-opacity="0.24" stroke-width="1"/>
+          <path d="M9.5 8.5V23.5M22.5 8.5V23.5M9.5 16H22.5" stroke="var(--ink-inverse)" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="22.5" cy="9.5" r="2.2" fill="var(--accent)"/>
+        </svg>
+        <span class="brand-name">Hikoo</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <a class="nav-link" href="../../" data-i18n="nav_product">产品</a>
+        <a class="nav-link is-current" aria-current="page" href="../../docs/" data-i18n="nav_docs">文档</a>
+        <a class="nav-link" href="../../download/" data-i18n="nav_download">下载</a>
+        <a class="nav-link" href="https://hikoohq.com/market" data-i18n="nav_market">市场</a>
+        <a class="nav-link" href="https://hikoohq.com/eval" data-i18n="nav_eval">评测</a>
+        <a class="nav-link" href="https://hikoohq.com/" data-i18n="nav_company">公司</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="utility-links">
+          <a class="nav-link" href="https://github.com/hikoohq/hikoo" target="_blank" rel="noopener noreferrer" data-i18n="nav_github">GitHub</a>
+        </div>
+
+        <button class="control-btn" type="button" data-lang-toggle data-i18n-aria="lang_toggle_label" aria-label="切换为英文">
+          <span data-i18n="lang_toggle_text">EN</span>
+        </button>
+
+        <button class="control-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="切换至夜间墨色主题">
+          <svg class="theme-icon-sun" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="10" cy="10" r="3.5" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M10 2.5V4.2M10 15.8V17.5M2.5 10H4.2M15.8 10H17.5M4.7 4.7L5.9 5.9M14.1 14.1L15.3 15.3M15.3 4.7L14.1 5.9M5.9 14.1L4.7 15.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <svg class="theme-icon-moon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M15.8 12.6A6.5 6.5 0 0 1 7.4 4.2A6.5 6.5 0 1 0 15.8 12.6Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span data-theme-label>日</span>
+        </button>
+
+        <button class="control-btn menu-toggle-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav-drawer" data-i18n-aria="nav_menu_open" aria-label="打开导航菜单">
+          <svg class="icon menu-icon-open" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3.5 6H16.5M3.5 10H16.5M3.5 14H16.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <svg class="icon menu-icon-close" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="series-bar docs-subbar">
+      <div class="container series-inner docs-subbar-inner">
+        <span class="series-kicker" data-i18n="docs_hub_kicker">HIKOO 文档中心</span>
+        <nav class="series-links" data-i18n-aria="docs_hub_nav_aria" aria-label="文档中心导航">
+          <a href="../../docs/" data-i18n="docs_tab_guide">说明书</a>
+          <a href="../../posts/" class="is-current" aria-current="page" data-i18n="docs_tab_posts">官方推送</a>
+        </nav>
+        <div class="docs-subbar-actions">
+        <a class="docs-rss-link" href="../../posts/feed.xml">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 15.5A1 1 0 1 0 4.5 13.5A1 1 0 0 0 4.5 15.5Z" fill="currentColor"/><path d="M4 9.5A6.5 6.5 0 0 1 10.5 16M4 4.5A11.5 11.5 0 0 1 15.5 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>RSS</span>
+        </a>
+      </div>
+      </div>
+    </div>
+
+    <div id="mobile-nav-drawer" class="mobile-drawer" hidden>
+      <div class="mobile-drawer-section" data-mobile-global>
+        <p class="mobile-drawer-heading" data-i18n="nav_drawer_global">全站导航</p>
+        <div class="mobile-drawer-list">
+          <a class="mobile-drawer-link" href="../../" data-i18n="nav_product">产品</a>
+          <a class="mobile-drawer-link is-current" aria-current="page" href="../../docs/" data-i18n="nav_docs">文档</a>
+          <a class="mobile-drawer-link" href="../../download/" data-i18n="nav_download">下载</a>
+          <a class="mobile-drawer-link" href="https://hikoohq.com/market" data-i18n="nav_market">市场</a>
+          <a class="mobile-drawer-link" href="https://hikoohq.com/eval" data-i18n="nav_eval">评测</a>
+          <a class="mobile-drawer-link" href="https://hikoohq.com/" data-i18n="nav_company">公司</a>
+        </div>
+      </div>
+      <div class="mobile-drawer-section">
+        <p class="mobile-drawer-heading" data-i18n="docs_hub_kicker">HIKOO 文档中心</p>
+        <div class="mobile-drawer-list">
+          <a class="mobile-drawer-link" href="../../docs/" data-i18n="docs_tab_guide">说明书</a>
+          <a class="mobile-drawer-link is-current" aria-current="page" href="../../posts/" data-i18n="docs_tab_posts">官方推送</a>
+        </div>
+      </div>
+      <div class="mobile-drawer-section">
+        <p class="mobile-drawer-heading" data-i18n="nav_drawer_external">社区与源码</p>
+        <div class="mobile-drawer-list">
+          <a class="mobile-drawer-link" href="https://github.com/hikoohq/hikoo" target="_blank" rel="noopener noreferrer" data-i18n="nav_github">GitHub</a>
+          <a class="mobile-drawer-link" href="https://github.com/hikoohq/hikoo/issues" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_issues">开源问题反馈</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="docs-shell">
+    <div class="docs-container">
+      <div class="post-detail-grid">
+        <div class="doc-main-col">
+          <article class="doc-article-sheet">
+            <div class="post-top-bar">
+              <a class="post-back-link" href="../" data-i18n="posts_back_list">← 返回官方推送</a>
+              <button id="btn-copy-post-link" class="post-copy-link-btn" type="button">
+                <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M8.5 11.5L11.5 8.5M7 13L5.5 14.5A2.5 2.5 0 0 1 2 11L4.5 8.5A2.5 2.5 0 0 1 8 8.5M13 7L14.5 5.5A2.5 2.5 0 0 1 18 9L15.5 11.5A2.5 2.5 0 0 1 12 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <span data-copy-link-label data-i18n="posts_copy_link">复制原文链接</span>
+              </button>
+            </div>
+
+            <header class="doc-header">
+              <div class="post-meta-row">
+                <time class="post-date" datetime="2026-12-19">2026-12-19</time>
+                <span class="post-cat-badge post-cat-badge--engineering" data-zh="工程手记" data-en="Engineering Notes">工程手记</span>
+                <span class="post-reading-time" data-zh="约 6 分钟阅读" data-en="6 min read">约 6 分钟阅读</span>
+              </div>
+              <h1 class="doc-title" data-zh="为什么我们把内部多 AI 研发流开源为一座本地优先的桌面工作台" data-en="Why We Open-Sourced Our Internal Multi-Agent Engineering Workflow as a Local-First Workbench">为什么我们把内部多 AI 研发流开源为一座本地优先的桌面工作台</h1>
+              <p class="doc-summary" data-zh="从一线研发里的三个反直觉追问出发，复盘 Hikoo 为什么放弃封闭全家桶与云端托管，选择开放目录 ~/.hikoo、编排 38 引擎、六应用模块化拆解与真实岗位情景评测。" data-en="Starting from three counterintuitive lessons in daily engineering, we share why Hikoo chose open ~/.hikoo formats, 38-engine orchestration, six modular apps, and real-world scenario evaluation over closed cloud monoliths.">从一线研发里的三个反直觉追问出发，复盘 Hikoo 为什么放弃封闭全家桶与云端托管，选择开放目录 ~/.hikoo、编排 38 引擎、六应用模块化拆解与真实岗位情景评测。</p>
+            </header>
+
+            <figure class="post-cover-figure">
+              <button class="doc-figure-trigger" type="button" data-lightbox-trigger data-i18n-aria="docs_lightbox_zoom" aria-label="点击放大查看图片">
+                <img class="post-cover-img" src="../../assets/showcase/path-standalone-day.webp" alt="命途（Path of AI）独立窗口实景：纯人物身份与底层账号解耦、统一顺序池与额度监控" data-alt-zh="命途（Path of AI）独立窗口实景：纯人物身份与底层账号解耦、统一顺序池与额度监控" data-alt-en="Path of AI standalone desktop window: persona-decoupled identities, unified sequential pools, and quota monitoring" width="1280" height="820" decoding="async" data-lightbox-img>
+              </button>
+              <figcaption class="doc-figcaption" data-zh="命途（Path of AI）独立窗口实景：纯人物身份与底层账号解耦、统一顺序池与额度监控" data-en="Path of AI standalone desktop window: persona-decoupled identities, unified sequential pools, and quota monitoring">命途（Path of AI）独立窗口实景：纯人物身份与底层账号解耦、统一顺序池与额度监控</figcaption>
+            </figure>
+
+            <div id="doc-prose" class="doc-prose">
+<p>Hikoo 最初并不是一个面向大众规划的商业软件，而是我们团队在日常研发交付中为了解决自己的摩擦，一点点长出来的内部工作流。当我们决定把整套流程整理成开源桌面工作台发布时，回头看塑造它形态的，其实是三个在一线工程里反复撞见的真实问题。</p>
+<h2 id="question-benchmarks">追问一：跑分越高的模型，协作体感就一定越出色吗？<a class="doc-heading-anchor" href="#question-benchmarks" aria-label="定位到章节：追问一：跑分越高的模型，协作体感就一定越出色吗？">#</a></h2>
+<p>在长时间跨代码仓交付中，我们很快观察到一个和榜单直觉相反的事实：基准测试排名第一的模型，未必在所有真实岗位里都是最顺手的搭档。</p>
+<p>真实工程从来不是单轮答题竞赛，它考验的是<strong>修改边界感、多轮上下文纪律、对既有代码风格的尊重以及遇到不确定性时的沟通默契</strong>。架构推演、局部缺陷修复、日志排障、交互审查与长文沉淀各自要求不同——让同一个模型以同一种提示词包打天下，反而经常出现「过度发散」或「改坏边界」的隐性返工。</p>
+<p>这直接促使我们在 <a href="../../as-ai-has-written/">如AI所书（As AI Has Written）</a> 中把单窗口对话改造成<strong>分席位的项目组协作桌</strong>，并用 <a href="../../path-of-ai/">命途（Path of AI）</a> 把纯人物角色与底层引擎账号解耦：让合适的模型坐进合适的席位，而不是把所有工作押注在单一榜单冠军上。</p>
+<h2 id="question-cost-cadence">追问二：必须始终追最贵或最新发布的模型吗？<a class="doc-heading-anchor" href="#question-cost-cadence" aria-label="定位到章节：追问二：必须始终追最贵或最新发布的模型吗？">#</a></h2>
+<p>第二个一线教训与成本和节奏有关。并非每一项日常巡检、文案整理或回归检查都需要动用最高单价的旗舰模型；更隐蔽的成本在于，每次第一时间追逐新版本发布，团队都要重新磨合它的输出习惯与工具调用边界，反而打断原本稳定的交付节奏。</p>
+<p>因此我们在内部逐渐形成了一套更务实的编排习惯：</p>
+<ul><li><strong>按场景分层配置</strong>：核心架构与高风险修改配稳健主力模型，批量检索与轻量梳理配高性价比路线，离线草稿直接走本机离线推理模型。</li><li><strong>把容灾交给网关而非人工</strong>：当主力线路撞上 <code>429</code> 限流或超时波动时，由 <a href="../../gate-of-ai/">万径通（Gate of AI）</a> 在本机后台自动完成跨协议换路，再叠加项目组席位的顺序账号池替补链，让长任务不再半途断片。</li><li><strong>用真实场景衡量综合性价比</strong>：顺着这个追问，我们推出了公开透明的 <a href="../../eval/">情景评测理念</a> 与 <a href="https://hikoohq.com/eval">评测大厅</a>，用真实多步协作任务替代纸面跑分，把「稳不稳、顺不顺手、花多少钱」摊在台面上看。</li></ul>
+<h2 id="question-orchestration">追问三：为什么选择「接入与编排」，而非重造底层引擎？<a class="doc-heading-anchor" href="#question-orchestration" aria-label="定位到章节：追问三：为什么选择「接入与编排」，而非重造底层引擎？">#</a></h2>
+<p>基础大模型与一线 AI 编程终端正处于极高速的演进期，汇集了整个行业最密集的算力与工程投入。我们很清楚自己不该在底层推理或代码终端上重复造轮子。</p>
+<p>更健康的分工是尊重底层基础设施的持续突破，把全部精力聚焦在<strong>贴近业务现场的协作、隔离与组织层</strong>：</p>
+<ul><li>通过开放契约接入 <strong>38 个官方 Harness 适配器</strong> 与 <strong>48 个模型供应商预设</strong>，让底层引擎每前进一步，整套协作流程自动受益。</li><li>通过 <strong>友AI之馆（Library of AI）</strong> 的 Git Worktree 与 APFS CoW 零拷贝隔离，以及 <strong>AI之手（Hand of AI）</strong> 的按场景插件包，解决多任务并行时的硬盘膨胀、上下文污染与误删风险。</li><li>通过 <strong>AI的回响（Echoes of AI）</strong> 100% 只读归档与知识库「<strong>忆庭</strong>」，把每次跨引擎排查的教训沉淀成你本机硬盘上的开放 Markdown，不再随着关闭聊天窗口而归零。</li></ul>
+<figure class="doc-figure"><button class="doc-figure-trigger" type="button" data-lightbox-trigger aria-label="点击放大查看图片：AI之手（Hand of AI）独立窗口实景：统一收纳 Skill 与 MCP，按场景折包启动并跨引擎链接共用"><img class="doc-figure-img" src="../../assets/showcase/hand-standalone-day.webp" alt="AI之手（Hand of AI）独立窗口实景：统一收纳 Skill 与 MCP，按场景折包启动并跨引擎链接共用" width="1280" height="820" decoding="async" data-lightbox-img></button><figcaption class="doc-figcaption">AI之手（Hand of AI）独立窗口实景：统一收纳 Skill 与 MCP，按场景折包启动并跨引擎链接共用</figcaption></figure>
+<figure class="doc-figure"><button class="doc-figure-trigger" type="button" data-lightbox-trigger aria-label="点击放大查看图片：AI的回响（Echoes of AI）独立窗口实景：100% 单向只读归档、跨引擎毫秒检索与可编辑交接单"><img class="doc-figure-img" src="../../assets/showcase/echoes-standalone-day.webp" alt="AI的回响（Echoes of AI）独立窗口实景：100% 单向只读归档、跨引擎毫秒检索与可编辑交接单" width="1280" height="820" decoding="async" data-lightbox-img></button><figcaption class="doc-figcaption">AI的回响（Echoes of AI）独立窗口实景：100% 单向只读归档、跨引擎毫秒检索与可编辑交接单</figcaption></figure>
+<div class="doc-callout doc-callout--tip" role="note"><p class="doc-callout-title">TIP · 提示</p><div class="doc-callout-body"><p>真正的本地优先意味着控制权不外包：即便未来某一天你决定换掉官方的某一款插件，你的 <code>~/.hikoo</code> 目录、原位 Git 仓库、原生 AI 历史记录与三层 Markdown 知识库依然 100% 完好可读。</p></div></div>
+<h2 id="why-open-source">为什么要彻底模块化并向社区开源？<a class="doc-heading-anchor" href="#why-open-source" aria-label="定位到章节：为什么要彻底模块化并向社区开源？">#</a></h2>
+<p>工作现场千差万别，没有任何一支团队能替所有人设计出唯一正确的 AI 工作流。把整套内部流程拆成 1 座主工作台 + 5 款可独立安装的小工具，再配合开放规范与 <a href="https://hikoohq.com/market">开源市场</a>，正是为了让你能够按需取用、自由替换、温和 Fork。</p>
+<p>如果你也在探索如何让多个 AI 在本地可靠地协作、接力与沉淀经验，欢迎翻开 <a href="../../docs/">说明书</a> 试跑 <code>v0.1.3</code>，也欢迎在 GitHub 与我们一起打磨下一代开放协作工作台。</p>
+            </div>
+          </article>
+
+          <nav class="doc-pager" aria-label="Post pagination">
+            <a class="doc-pager-card" href="../hikoo-v0-1-3-open-source-release/"><span class="doc-pager-dir">← <span data-i18n="docs_prev_label">上一篇</span></span><span class="doc-pager-title" data-zh="Hikoo v0.1.3 正式开源：六大桌面应用、38 引擎适配器与八仓架构全量公开" data-en="Hikoo v0.1.3 Open-Source Release: Six Desktop Apps, 38 Harness Adapters &amp; Eight Repositories">Hikoo v0.1.3 正式开源：六大桌面应用、38 引擎适配器与八仓架构全量公开</span></a>
+            
+          </nav>
+
+          <aside class="post-cta-card">
+            <p class="post-cta-kicker" data-i18n="posts_cta_kicker">GET STARTED · 立即体验与共建</p>
+            <h2 class="post-cta-title" data-i18n="posts_cta_title">在本地桌面体验 Hikoo v0.1.3，或逛逛开源配置市场</h2>
+            <p class="post-cta-desc" data-i18n="posts_cta_desc">下载主应用与五大独立插件（含 SHA256 校验），或在开源市场直接取用现成的项目组蓝图、Skill 与 MCP 工具包。</p>
+            <div class="post-cta-actions">
+              <a class="btn btn-primary" href="../../download/" data-i18n="posts_cta_download">下载 Hikoo 桌面端 →</a>
+              <a class="btn btn-secondary" href="https://hikoohq.com/market" data-i18n="posts_cta_market">浏览开源配置市场</a>
+            </div>
+          </aside>
+        </div>
+
+        <aside class="doc-toc-aside" data-i18n-aria="docs_toc_aria" aria-label="本页大纲目录">
+          <p class="doc-toc-heading" data-i18n="docs_toc_heading">本页目录</p>
+          <nav id="doc-toc-nav" data-i18n-aria="docs_toc_aria" aria-label="本页大纲目录">
+            <ul class="doc-toc-list"><li><a class="doc-toc-link" href="#question-benchmarks">追问一：跑分越高的模型，协作体感就一定越出色吗？</a></li><li><a class="doc-toc-link" href="#question-cost-cadence">追问二：必须始终追最贵或最新发布的模型吗？</a></li><li><a class="doc-toc-link" href="#question-orchestration">追问三：为什么选择「接入与编排」，而非重造底层引擎？</a></li><li><a class="doc-toc-link" href="#why-open-source">为什么要彻底模块化并向社区开源？</a></li></ul>
+          </nav>
+        </aside>
+      </div>
+    </div>
+
+    <template id="tpl-en-prose"><p>Hikoo did not begin as a commercial product spec. It grew organically inside our team to remove daily friction from real software delivery. When we prepared the workflow for open-source release, we realized its architecture had been shaped by three counterintuitive questions we ran into week after week.</p>
+<h2 id="question-benchmarks">Question 1: Does a Higher Benchmark Score Guarantee Better Collaboration?<a class="doc-heading-anchor" href="#question-benchmarks" aria-label="Link to section: Question 1: Does a Higher Benchmark Score Guarantee Better Collaboration?">#</a></h2>
+<p>Over months of cross-repository delivery, we observed a pattern that contradicted leaderboard intuition: the top-ranked model on synthetic benchmarks is not always the best teammate for a given seat.</p>
+<p>Real engineering is not a single-shot puzzle. It depends on <strong>scope discipline, multi-turn context hygiene, respect for existing conventions, and clear handoffs when ambiguity appears</strong>. Architecture design, targeted bug fixes, log forensics, black-box UX review, and technical writing each reward different strengths. Forcing one model and one prompt to wear every hat often introduces subtle regressions and unnecessary churn.</p>
+<p>That observation led us to build seat-based project groups in <a href="../../as-ai-has-written/">As AI Has Written</a> and decouple personas from credentials in <a href="../../path-of-ai/">Path of AI</a>—putting the right engine in each seat rather than betting everything on a single leaderboard rank.</p>
+<h2 id="question-cost-cadence">Question 2: Must You Always Chase the Most Expensive or Newest Release?<a class="doc-heading-anchor" href="#question-cost-cadence" aria-label="Link to section: Question 2: Must You Always Chase the Most Expensive or Newest Release?">#</a></h2>
+<p>The second lesson was about cost and cadence. Routine verification, recap drafting, and targeted audits rarely need the priciest flagship tier. Even more costly is the hidden drag of chasing every release on day one: teams spend hours relearning a model's formatting habits and tool boundaries, stalling an otherwise steady delivery rhythm.</p>
+<p>Instead, we settled on a pragmatic operating discipline:</p>
+<ul><li><strong>Match Tiers to Scenarios</strong>: Reserve high-reasoning seats for architecture and high-risk refactors, route lightweight tasks to fast value models, and keep offline drafts on local offline inference models.</li><li><strong>Automate Failover Locally</strong>: Let <a href="../../gate-of-ai/">Gate of AI</a> handle <code>429</code> limits and <code>5xx</code> hiccups via silent cross-protocol failover on <code>127.0.0.1</code>, paired with seat-level sequential account pools so long tasks never stall mid-run.</li><li><strong>Evaluate in Real Scenarios</strong>: Following this thread led directly to our <a href="../../eval/">Scenario Eval Philosophy</a> and live <a href="https://hikoohq.com/eval">Eval Portal</a>—judging reliability, handoff smoothness, and total cost on realistic multi-step work instead of static scores.</li></ul>
+<h2 id="question-orchestration">Question 3: Why Orchestrate Local Engines Instead of Building One From Scratch?<a class="doc-heading-anchor" href="#question-orchestration" aria-label="Link to section: Question 3: Why Orchestrate Local Engines Instead of Building One From Scratch?">#</a></h2>
+<p>Foundation models and frontline AI coding harnesses evolve at breakneck speed, backed by enormous industry investment. Rebuilding another proprietary coding runtime from scratch made little sense.</p>
+<p>A cleaner division of labor respects rapid upstream progress while focusing deeply on <strong>coordination, isolation, and local ownership</strong>:</p>
+<ul><li>Openly orchestrate <strong>38 official Harness adapters</strong> and <strong>48 provider presets</strong> so every upstream improvement flows straight into your existing workflow.</li><li>Eliminate disk bloat, prompt clutter, and cleanup accidents using APFS CoW zero-copy worktrees in <a href="../../library-of-ai/">Library of AI</a> and session-scoped tool packs in <a href="../../hand-of-ai/">Hand of AI</a>.</li><li>Preserve hard-won lessons across engines with 100% read-only indexing and <strong>Yiting</strong> Markdown distillation in <a href="../../echoes-of-ai/">Echoes of AI</a>, ensuring knowledge never evaporates when a window closes.</li></ul>
+<figure class="doc-figure"><button class="doc-figure-trigger" type="button" data-lightbox-trigger aria-label="Enlarge image: Hand of AI standalone desktop window: session-scoped Skill and MCP packs shared via links across engines"><img class="doc-figure-img" src="../../assets/showcase/hand-standalone-day.webp" alt="Hand of AI standalone desktop window: session-scoped Skill and MCP packs shared via links across engines" width="1280" height="820" decoding="async" data-lightbox-img></button><figcaption class="doc-figcaption">Hand of AI standalone desktop window: session-scoped Skill and MCP packs shared via links across engines</figcaption></figure>
+<figure class="doc-figure"><button class="doc-figure-trigger" type="button" data-lightbox-trigger aria-label="Enlarge image: Echoes of AI standalone desktop window: 100% read-only archiving, cross-engine full-text search, and editable handoff briefs"><img class="doc-figure-img" src="../../assets/showcase/echoes-standalone-day.webp" alt="Echoes of AI standalone desktop window: 100% read-only archiving, cross-engine full-text search, and editable handoff briefs" width="1280" height="820" decoding="async" data-lightbox-img></button><figcaption class="doc-figcaption">Echoes of AI standalone desktop window: 100% read-only archiving, cross-engine full-text search, and editable handoff briefs</figcaption></figure>
+<div class="doc-callout doc-callout--tip" role="note"><p class="doc-callout-title">TIP</p><div class="doc-callout-body"><p>True local-first software keeps ownership on your disk: even if you swap out any official Hikoo plugin tomorrow, your <code>~/.hikoo</code> directory, in-place Git repos, native AI histories, and three-layer Markdown knowledge base remain 100% intact and readable.</p></div></div>
+<h2 id="why-open-source">Why Modular Open Source?<a class="doc-heading-anchor" href="#why-open-source" aria-label="Link to section: Why Modular Open Source?">#</a></h2>
+<p>No single team can prescribe one rigid AI workflow for every engineer. Splitting our internal stack into one flagship workbench plus five standalone tools—connected through open formats and the <a href="https://hikoohq.com/market">Open Marketplace</a>—lets you adopt one piece at a time, fork templates gently, and replace any part freely.</p>
+<p>If you are building your own multi-agent engineering practice on local hardware, dive into the <a href="../../docs/">User Guide</a> with <code>v0.1.3</code> and join us on GitHub to keep refining an open, modular desktop workbench together.</p></template>
+    <template id="tpl-en-toc"><ul class="doc-toc-list"><li><a class="doc-toc-link" href="#question-benchmarks">Question 1: Does a Higher Benchmark Score Guarantee Better Collaboration?</a></li><li><a class="doc-toc-link" href="#question-cost-cadence">Question 2: Must You Always Chase the Most Expensive or Newest Release?</a></li><li><a class="doc-toc-link" href="#question-orchestration">Question 3: Why Orchestrate Local Engines Instead of Building One From Scratch?</a></li><li><a class="doc-toc-link" href="#why-open-source">Why Modular Open Source?</a></li></ul></template>
+  </main>
+  <script src="../../assets/scripts/content-lang-init.js"></script>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-link" href="../../" aria-label="Hikoo">
+            <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="var(--ink-primary)"/>
+          <rect x="3.5" y="3.5" width="25" height="25" rx="4.5" stroke="var(--ink-inverse)" stroke-opacity="0.24" stroke-width="1"/>
+          <path d="M9.5 8.5V23.5M22.5 8.5V23.5M9.5 16H22.5" stroke="var(--ink-inverse)" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="22.5" cy="9.5" r="2.2" fill="var(--accent)"/>
+        </svg>
+            <span class="brand-name">Hikoo</span>
+          </a>
+          <p class="footer-tagline" data-i18n="footer_tagline">本地优先的多 Agent 协作桌面工作台。开放格式 ~/.hikoo，开源透明。</p>
+          <a class="footer-studio-link" href="https://hikoohq.com/" data-i18n="footer_studio_link">希可工作室（hikoohq.com）</a>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title" data-i18n="footer_col_product">产品分册与下载</h3>
+          <ul class="footer-links">
+            <li><a href="../../" data-i18n="footer_link_home">全系总览</a></li>
+            <li><a href="../../as-ai-has-written/" data-i18n="footer_link_main_app">如AI所书（主应用）</a></li>
+            <li><a href="../../docs/" data-i18n="footer_link_docs">说明书（使用手册）</a></li>
+            <li><a href="../../download/" data-i18n="footer_link_download">六应用下载页</a></li>
+            <li><a href="https://github.com/hikoohq/hikoo/releases" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_releases">GitHub Releases</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title" data-i18n="footer_col_ecosystem">平台、推送与公司</h3>
+          <ul class="footer-links">
+            <li><a href="../../posts/" data-i18n="footer_link_posts">官方推送</a></li>
+            <li><a href="https://hikoohq.com/market" data-i18n="footer_link_market">平台市场</a></li>
+            <li><a href="https://hikoohq.com/eval" data-i18n="footer_link_eval">评测大厅</a></li>
+            <li><a href="../../eval/" data-i18n="footer_link_eval_page">情景评测理念</a></li>
+            <li><a href="https://hikoohq.com/" data-i18n="footer_link_company">关于希可工作室</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title" data-i18n="footer_col_community">社区与联系</h3>
+          <ul class="footer-links">
+            <li><a href="https://github.com/hikoohq/hikoo" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_repo">GitHub 主仓库</a></li>
+            <li><a href="https://github.com/hikoohq/market-of-ai" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_market_repo">开源市场仓 (market-of-ai)</a></li>
+            <li><a href="https://github.com/hikoohq/hikoo/issues" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_issues">开源问题反馈</a></li>
+            <li><a href="mailto:hikoohq@gmail.com" data-i18n="footer_link_contact">hikoohq@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footer_copyright">© 2026 希可工作室 · Hikoo Studio</span>
+        <span data-i18n="footer_legal_note">各组件正式许可条款以对应 GitHub 仓库根目录 LICENSE / NOTICE / LICENSING.md / PRIVACY.md 为准。</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../../assets/scripts/site-chrome.js"></script>
+  <script type="module" src="../../assets/scripts/docs-posts.js"></script>
+</body>
+</html>
