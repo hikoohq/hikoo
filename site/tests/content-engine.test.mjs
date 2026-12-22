@@ -187,6 +187,20 @@ test('post cover frontmatter renders 16:9 thumbnail, detail cover, and og:image 
   assert.match(detailWithout, /property="og:image" content="https:\/\/asai\.ink\/assets\/showcase\/hikoo-main-day\.webp"/);
   assert.doesNotMatch(detailWithout, /class="post-cover-figure"/);
   assert.equal(resolveAbsoluteAssetUrl(''), 'https://asai.ink/assets/showcase/hikoo-main-day.webp');
+
+  // Optional cover_en emits data-src-zh / data-src-en on both index & detail without breaking posts lacking cover_en
+  assert.doesNotMatch(listHtml, /data-src-en=/);
+  assert.doesNotMatch(detailWith, /data-src-en=/);
+
+  const withBilingualCover = {
+    ...withCover,
+    cover_en: '/assets/showcase/hikoo-main-day.webp',
+  };
+  const biListHtml = renderPostsIndexPage([withBilingualCover, withoutCover]);
+  assert.match(biListHtml, /src="\.\.\/assets\/showcase\/path-standalone-day\.webp" data-src-zh="\.\.\/assets\/showcase\/path-standalone-day\.webp" data-src-en="\.\.\/assets\/showcase\/hikoo-main-day\.webp"/);
+
+  const biDetailHtml = renderPostDetailPage(withBilingualCover, [withBilingualCover, withoutCover], 0);
+  assert.match(biDetailHtml, /src="\.\.\/\.\.\/assets\/showcase\/path-standalone-day\.webp" data-src-zh="\.\.\/\.\.\/assets\/showcase\/path-standalone-day\.webp" data-src-en="\.\.\/\.\.\/assets\/showcase\/hikoo-main-day\.webp"/);
 });
 
 test('generated site/docs and site/posts are strictly in sync with site/content sources', () => {

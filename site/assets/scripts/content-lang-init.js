@@ -53,6 +53,15 @@
       if (altVal !== null) imgs[j].setAttribute('alt', altVal);
     }
 
+    var srcAttr = target === 'en' ? 'data-src-en' : 'data-src-zh';
+    var srcImgs = document.querySelectorAll('[data-src-zh][data-src-en]');
+    for (var k = 0; k < srcImgs.length; k += 1) {
+      var srcVal = srcImgs[k].getAttribute(srcAttr);
+      if (srcVal !== null && srcImgs[k].getAttribute('src') !== srcVal) {
+        srcImgs[k].setAttribute('src', srcVal);
+      }
+    }
+
     var body = document.body;
     if (body) {
       var nextTitle = body.getAttribute(target === 'en' ? 'data-title-en' : 'data-title-zh');

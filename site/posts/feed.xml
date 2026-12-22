@@ -8,12 +8,12 @@
     <lastBuildDate>Mon, 21 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://asai.ink/posts/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>如 AI 所书 · 01｜我们给 AI 搭了个 10 人研发群，Token 竟然比单挑还省</title>
+      <title>圣诞前夕，送给所有 Vibe Coder 一份开源礼物</title>
       <link>https://asai.ink/posts/as-ai-has-written-01-ten-agent-dev-group/</link>
       <guid isPermaLink="true">https://asai.ink/posts/as-ai-has-written-01-ten-agent-dev-group/</guid>
       <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
       <category>工程手记</category>
-      <description>希可工作室 6 人小团队首次开源「如AI所书」：拆解我们自用的 9 席 + 1 秘书多并发旗舰研发组、三路背靠背审查、双常识裁判“双减”机制，以及为何分工协作比单模型更省 Token。 / Hikoo Studio&apos;s 6-person indie team open-sources As AI Has Written: a deep dive into our 9-seat + 1-secretary engineering group, three-way blind code review, dual common-sense arbitration, and why specialization spends fewer tokens than going solo.</description>
+      <description>圣诞前夕，希可工作室 6 人小团队开源「如AI所书」——一份送给所有 Vibe Coder 的本地多 AI 协作工作台。本文拆解我们自用的多方向旗舰研发组、三路背靠背审查、双常识裁判“双减”机制，以及为何分工协作更能减少反复返工与 Token 消耗。 / Before Christmas, Hikoo Studio&apos;s 6-person indie team shares As AI Has Written—a local-first multi-AI workbench built for Vibe Coders. Inside: our custom multi-track flagship dev group, three-way blind review, dual common-sense &quot;Double Cut&quot; arbitration, and how specialization cuts rework and token waste.</description>
     </item>
     <item>
       <title>Hikoo v0.1.3 正式开源：六大桌面应用、38 引擎适配器与八仓架构全量公开</title>

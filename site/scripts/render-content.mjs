@@ -862,12 +862,16 @@ export function renderPostsIndexPage(posts, siteRoot = DEFAULT_SITE_ROOT) {
       const readZh = `约 ${post.reading_min} 分钟阅读`;
       const readEn = `${post.reading_min} min read`;
       const coverSrc = post.cover ? resolveImageSrc(post.cover, relRoot) : '';
+      const coverEnSrc = (post.cover && post.cover_en) ? resolveImageSrc(post.cover_en, relRoot) : '';
+      const coverSrcAttrs = coverEnSrc
+        ? ` data-src-zh="${escapeHtml(coverSrc)}" data-src-en="${escapeHtml(coverEnSrc)}"`
+        : '';
       const coverDims = post.cover ? formatImgDimAttrs(post.cover, siteRoot) : '';
       const coverAltZh = post.cover_alt_zh || post.title_zh;
       const coverAltEn = post.cover_alt_en || post.title_en;
       const coverHtml = coverSrc
         ? `<div class="post-card-cover">
-              <img src="${escapeHtml(coverSrc)}" alt="${escapeHtml(coverAltZh)}" data-alt-zh="${escapeHtml(coverAltZh)}" data-alt-en="${escapeHtml(coverAltEn)}"${coverDims} loading="lazy" decoding="async">
+              <img src="${escapeHtml(coverSrc)}"${coverSrcAttrs} alt="${escapeHtml(coverAltZh)}" data-alt-zh="${escapeHtml(coverAltZh)}" data-alt-en="${escapeHtml(coverAltEn)}"${coverDims} loading="lazy" decoding="async">
             </div>`
         : '';
       return `<article class="post-card${coverSrc ? ' post-card--has-cover' : ''}" data-post-card data-post-cat="${escapeHtml(post.category)}">
@@ -971,13 +975,17 @@ export function renderPostDetailPage(post, posts, index, siteRoot = DEFAULT_SITE
   const readZh = `约 ${post.reading_min} 分钟阅读`;
   const readEn = `${post.reading_min} min read`;
   const coverSrc = post.cover ? resolveImageSrc(post.cover, relRoot) : '';
+  const coverEnSrc = (post.cover && post.cover_en) ? resolveImageSrc(post.cover_en, relRoot) : '';
+  const coverSrcAttrs = coverEnSrc
+    ? ` data-src-zh="${escapeHtml(coverSrc)}" data-src-en="${escapeHtml(coverEnSrc)}"`
+    : '';
   const coverDims = post.cover ? formatImgDimAttrs(post.cover, siteRoot) : '';
   const coverAltZh = post.cover_alt_zh || post.title_zh;
   const coverAltEn = post.cover_alt_en || post.title_en;
   const coverFigureHtml = coverSrc
     ? `<figure class="post-cover-figure">
               <button class="doc-figure-trigger" type="button" data-lightbox-trigger data-i18n-aria="docs_lightbox_zoom" aria-label="点击放大查看图片">
-                <img class="post-cover-img" src="${escapeHtml(coverSrc)}" alt="${escapeHtml(coverAltZh)}" data-alt-zh="${escapeHtml(coverAltZh)}" data-alt-en="${escapeHtml(coverAltEn)}"${coverDims} decoding="async" data-lightbox-img>
+                <img class="post-cover-img" src="${escapeHtml(coverSrc)}"${coverSrcAttrs} alt="${escapeHtml(coverAltZh)}" data-alt-zh="${escapeHtml(coverAltZh)}" data-alt-en="${escapeHtml(coverAltEn)}"${coverDims} decoding="async" data-lightbox-img>
               </button>
               <figcaption class="doc-figcaption" data-zh="${escapeHtml(coverAltZh)}" data-en="${escapeHtml(coverAltEn)}">${escapeHtml(coverAltZh)}</figcaption>
             </figure>`
@@ -1206,6 +1214,9 @@ function loadPosts(siteRoot) {
     if (meta.cover && !resolveImageSrc(meta.cover, '../')) {
       throw new Error(`Invalid cover URL "${meta.cover}" in content/posts/${filename}`);
     }
+    if (meta.cover_en && !resolveImageSrc(meta.cover_en, '../')) {
+      throw new Error(`Invalid cover_en URL "${meta.cover_en}" in content/posts/${filename}`);
+    }
     const parsedMin = Number.parseInt(meta.reading_min || '', 10);
     posts.push({
       filename,
@@ -1214,6 +1225,7 @@ function loadPosts(siteRoot) {
       category: meta.category,
       reading_min: Number.isFinite(parsedMin) && parsedMin > 0 ? parsedMin : estimateReadingMinutes(zh, en),
       cover: meta.cover || '',
+      cover_en: meta.cover_en || '',
       cover_alt_zh: meta.cover_alt_zh || '',
       cover_alt_en: meta.cover_alt_en || '',
       title_zh: meta.title_zh,

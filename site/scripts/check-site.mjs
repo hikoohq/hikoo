@@ -395,7 +395,7 @@ export function runSiteChecks(siteRoot = SITE_ROOT) {
     const htmlForLinks = relPath === '404.html'
       ? html.replace(/<base\s+href="\/"\s*\/?>/i, '')
       : html;
-    for (const match of htmlForLinks.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
+    for (const match of htmlForLinks.matchAll(/\b(?:href|src|data-src-zh|data-src-en)="([^"]+)"/g)) {
       checkRelativeTarget(siteRoot, pageDir, match[1], relPath, errors);
     }
 
