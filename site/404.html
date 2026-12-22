@@ -4,15 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <base href="/">
-  <script>
-    (function () {
-      if (location.hostname.endsWith('.github.io')) {
-        var seg = location.pathname.split('/').filter(Boolean)[0];
-        var b = document.querySelector('base');
-        if (seg && b) b.href = '/' + seg + '/';
-      }
-    })();
-  </script>
+  <script src="./assets/scripts/base-init.js"></script>
   <title>页面未找到 — Hikoo</title>
   <link rel="icon" type="image/png" sizes="64x64" href="./assets/favicon.png">
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
