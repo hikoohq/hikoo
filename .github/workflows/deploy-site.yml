@@ -95,3 +95,28 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy dist/site --project-name=${{ vars.CLOUDFLARE_PAGES_PROJECT }}
+
+  dispatch-deploy:
+    name: Trigger Private Deployment Pipeline (Optional)
+    needs: build
+    if: ${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Dispatch production site deployment
+        env:
+          DISPATCH_URL: ${{ secrets.SITE_DEPLOY_DISPATCH_URL }}
+          DISPATCH_TOKEN: ${{ secrets.SITE_DEPLOY_DISPATCH_TOKEN }}
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${DISPATCH_URL}" || -z "${DISPATCH_TOKEN}" ]]; then
+            echo "Private deployment dispatch secrets not configured; skipping."
+            exit 0
+          fi
+          curl -fsS -X POST "${DISPATCH_URL}" \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${DISPATCH_TOKEN}" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            -d "{\"event_type\":\"deploy-asai-ink\",\"client_payload\":{\"sha\":\"${SOURCE_SHA}\"}}"
+          echo "Dispatched deploy-asai-ink for ${SOURCE_SHA}."
