@@ -118,5 +118,5 @@ jobs:
             -H "Accept: application/vnd.github+json" \
             -H "Authorization: Bearer ${DISPATCH_TOKEN}" \
             -H "X-GitHub-Api-Version: 2022-11-28" \
-            -d "{\"event_type\":\"deploy-asai-ink\",\"client_payload\":{\"sha\":\"${SOURCE_SHA}\"}}"
-          echo "Dispatched deploy-asai-ink for ${SOURCE_SHA}."
+            -d '{"ref":"main","inputs":{"ref":"main"}}'
+          echo "Dispatched production site deployment for ${SOURCE_SHA}."
