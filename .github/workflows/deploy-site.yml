@@ -24,7 +24,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
-          ref: main
+          ref: ${{ github.sha }}
           persist-credentials: false
 
       - name: Setup Node.js
@@ -36,7 +36,9 @@ jobs:
         run: node --test site/tests/*.test.mjs
 
       - name: Validate & build public static site
-        run: node site/scripts/build.mjs --out dist/site
+        env:
+          SITE_BASE_PATH: ${{ vars.SITE_BASE_PATH || '/' }}
+        run: node site/scripts/build.mjs --out dist/site --base "${SITE_BASE_PATH}"
 
       - name: Upload static site bundle
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -114,12 +116,14 @@ jobs:
             echo "Private deployment dispatch secrets not configured; skipping."
             exit 0
           fi
+          PAYLOAD="$(jq -nc --arg sha "${SOURCE_SHA}" '{ref:"main",inputs:{ref:$sha}}')"
           RESP_FILE="$(mktemp)"
           HTTP_CODE="$(curl -sS -o "${RESP_FILE}" -w '%{http_code}' -X POST "${DISPATCH_URL}" \
             -H "Accept: application/vnd.github+json" \
+            -H "Content-Type: application/json" \
             -H "Authorization: Bearer ${DISPATCH_TOKEN}" \
             -H "X-GitHub-Api-Version: 2022-11-28" \
-            -d '{"ref":"main","inputs":{"ref":"main"}}')"
+            -d "${PAYLOAD}")"
           if [[ "${HTTP_CODE}" != "204" && "${HTTP_CODE}" != "200" ]]; then
             echo "Dispatch failed with HTTP ${HTTP_CODE}: $(jq -r '.message // "unknown"' "${RESP_FILE}" 2>/dev/null || echo 'non-json')" >&2
             rm -f "${RESP_FILE}"
