@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import vm from 'node:vm';
 import * as buildMod from '../scripts/build.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -85,6 +86,62 @@ describe('#175 hikoo site subpath 404 base build', () => {
       fs.rmSync(outDefault, { recursive: true, force: true });
       fs.rmSync(outSubpath, { recursive: true, force: true });
       fs.rmSync(outEnv, { recursive: true, force: true });
+    }
+  });
+
+  it('B13: built 404.html keeps explicit root, single-level, and multi-level <base> intact on *.github.io even after running any included head scripts', () => {
+    const outRoot = makeTempOutDir('hikoo-b13-root-');
+    const outSingle = makeTempOutDir('hikoo-b13-single-');
+    const outNested = makeTempOutDir('hikoo-b13-nested-');
+    const runBuilt404Scripts = (distDir, pathname) => {
+      const html = fs.readFileSync(path.join(distDir, '404.html'), 'utf8');
+      const baseMatch = html.match(/<base\s+href="([^"]+)"/i);
+      assert.ok(baseMatch, 'built 404.html must contain <base href="...">');
+      const baseEl = {
+        href: baseMatch[1],
+        getAttribute(name) {
+          return name === 'href' ? this.href : null;
+        },
+      };
+      const scriptRe = /<script\s+src="([^"]+)"\s*><\/script>/gi;
+      let m;
+      while ((m = scriptRe.exec(html)) !== null) {
+        if (!m[1].includes('base-init.js')) continue;
+        const scriptCode = fs.readFileSync(path.join(distDir, 'assets/scripts/base-init.js'), 'utf8');
+        vm.runInNewContext(scriptCode, {
+          location: { hostname: 'example.github.io', pathname },
+          document: { querySelector: (sel) => (sel === 'base' ? baseEl : null) },
+        });
+      }
+      return baseEl.href;
+    };
+
+    try {
+      buildMod.buildSite(outRoot, { base: '/' });
+      buildMod.buildSite(outSingle, { base: '/hikoo/' });
+      buildMod.buildSite(outNested, { base: '/docs/hikoo/' });
+
+      assert.equal(runBuilt404Scripts(outRoot, '/missing/page'), '/', 'root / build must not be rewritten to /missing/');
+      assert.equal(runBuilt404Scripts(outSingle, '/hikoo/missing/page'), '/hikoo/', 'single-level /hikoo/ must stay /hikoo/');
+      assert.equal(runBuilt404Scripts(outNested, '/docs/hikoo/missing/page'), '/docs/hikoo/', 'multi-level /docs/hikoo/ must not be truncated to /docs/');
+
+      // Also verify base-init.js itself never clobbers a non-root explicit base if executed directly
+      const baseInitCode = fs.readFileSync(path.resolve(__dirname, '..', 'assets/scripts/base-init.js'), 'utf8');
+      const explicitBase = {
+        href: '/docs/hikoo/',
+        getAttribute(name) {
+          return name === 'href' ? this.href : null;
+        },
+      };
+      vm.runInNewContext(baseInitCode, {
+        location: { hostname: 'example.github.io', pathname: '/docs/hikoo/missing/page' },
+        document: { querySelector: (sel) => (sel === 'base' ? explicitBase : null) },
+      });
+      assert.equal(explicitBase.href, '/docs/hikoo/', 'base-init.js must preserve explicit non-root <base>');
+    } finally {
+      fs.rmSync(outRoot, { recursive: true, force: true });
+      fs.rmSync(outSingle, { recursive: true, force: true });
+      fs.rmSync(outNested, { recursive: true, force: true });
     }
   });
 });

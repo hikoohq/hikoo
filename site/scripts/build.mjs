@@ -12,6 +12,7 @@ import { PUBLIC_ENTRIES, SITE_ROOT, runSiteChecks } from './check-site.mjs';
 import { renderContent } from './render-content.mjs';
 
 const BASE_TAG_RE = /<base\s+href="\/"\s*\/?>/i;
+const BASE_INIT_SCRIPT_RE = /\n?[ \t]*<script\s+src="\.\/assets\/scripts\/base-init\.js"\s*><\/script>/i;
 const FORBIDDEN_BASE_CHARS_RE = /[\s:?#"'<>\\\x00-\x1f\x7f]/;
 
 /**
@@ -108,8 +109,12 @@ export function buildSite(outDir, options = {}) {
     if (!BASE_TAG_RE.test(html)) {
       throw new Error('Built 404.html is missing expected <base href="/"> placeholder.');
     }
-    if (basePath !== '/') {
-      fs.writeFileSync(built404Path, html.replace(BASE_TAG_RE, `<base href="${basePath}">`), 'utf8');
+    let nextHtml = basePath !== '/' ? html.replace(BASE_TAG_RE, `<base href="${basePath}">`) : html;
+    // Built 404.html carries an authoritative build-time <base>; strip the runtime github.io fallback script
+    // so root "/" and multi-segment "/a/b/" builds are never rewritten to "/<first-seg>/" at runtime.
+    nextHtml = nextHtml.replace(BASE_INIT_SCRIPT_RE, '');
+    if (nextHtml !== html) {
+      fs.writeFileSync(built404Path, nextHtml, 'utf8');
     }
   }
 
