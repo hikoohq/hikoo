@@ -7,4 +7,4 @@
 - 单文件双语：正文默认写简体中文，使用单独一行 `<!-- lang:en -->` 切入英文正文；双语章节标题请共用相同 `{#anchor}`。
 - 站内路径统一以 `/` 开头（如 `/download/`、`/assets/showcase/...`），构建时自动转为相对路径；`https://hikoohq.com/...` 自动当前页跨站同步主题与语言。
 - 写完执行 `node site/scripts/render-content.mjs` 生成 `site/docs/`、`site/posts/` 与 `site/posts/feed.xml`。
-- 提交前运行 `node --test site/tests/*.test.mjs && node site/scripts/check-site.mjs` 确保零漂移、零断链且总产物 ≤ 4 MiB。
+- 提交前运行 `node --test site/tests/*.test.mjs && node site/scripts/check-site.mjs` 确保零漂移、零断链且总产物 ≤ 10 MiB。

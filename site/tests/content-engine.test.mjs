@@ -226,7 +226,7 @@ test('all bilingual docs and posts maintain identical heading anchors across zh 
   const postFiles = fs.readdirSync(postsDir).filter((f) => f.endsWith('.md')).sort();
 
   assert.equal(docFiles.length, 7);
-  assert.equal(postFiles.length, 4);
+  assert.equal(postFiles.length, 5);
 
   for (const [dir, files] of [[docsDir, docFiles], [postsDir, postFiles]]) {
     for (const file of files) {

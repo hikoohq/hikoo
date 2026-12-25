@@ -462,7 +462,7 @@ test('formatting and URL safety helpers handle edge cases cleanly', () => {
   assert.equal(formatPublishedDate('not-a-date', 'zh'), null);
 });
 
-test('site static integrity, red-lines, contrast, i18n parity, links, and <=4MB budget all pass', () => {
+test('site static integrity, red-lines, contrast, i18n parity, links, and <=10MB budget all pass', () => {
   const result = runSiteChecks(SITE_ROOT);
   assert.equal(result.ok, true, `Site checks failed:\n${result.errors.join('\n')}`);
 });

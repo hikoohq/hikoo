@@ -75,6 +75,8 @@ summary_en: Unwrapping our second Christmas Eve gift—Path of AI, the foundatio
 > **跨身份随便混搭，单身份内部绝不串扣。**
 > 组里完全可以让架构师刷订阅顺序池、让巡检员走网关 API；但在**同一个身份自己身上**，优先级固定为 `模型网关 > 托管官方账号/顺序池 > 本机原装`——只要你给这个身份绑了模型网关，它就彻底不看本机 CLI 的订阅登录态了，**绝对不会在后台静默回退去扣另一条路的额度**。谁吃了多少 Token、订阅号还剩多少 5h / 7d 配额，打开 **「身份用量」** 面板一眼就能查清。
 
+![命途「身份用量」真实界面：上方汇总 Claude Code、Codex、OpenCode 各顺序池账号的 5h / 7d 实时配额余量与重置倒计时，下方一屏展示 7 天总 Token 消耗、等效 API 费用、缓存命中率、请求回合数与按日用量趋势柱状图](/assets/posts/as-ai-has-written-02/path-usage-zh.webp "命途「身份用量」总账实景 · 多账号 5h/7d 实时配额卡 + 跨身份 Token 消耗、缓存命中与趋势柱状图")
+
 ### 3. 不拉群的时候，单聊换人接棒也不用“人肉复制粘贴” {#cross-identity-relay}
 
 平时不想兴师动众开项目组，只想先找擅长发散的身份把方案草稿聊透，再换另一款引擎上写代码更稳的身份来落地？以前只能滑上去翻几十屏聊天记录，自己当人肉复制粘贴机。现在在**多身份接力工作台**里勾一下最近的关键轮次，系统会自动理出一份**发出去前还能随手改两句的交接单**，点一下就能直接喊下一位同事开干净的新会话接着干。
@@ -91,9 +93,19 @@ summary_en: Unwrapping our second Christmas Eve gift—Path of AI, the foundatio
 
 只单装一个「命途」小窗，完全不碰多 AI 群聊，平时就能这么偷懒：
 
-1. **不动老配置，哪怕只有一个号也送你两个“救急开关”**：点一下顶栏 **「本机引擎」** 扫描完，你电脑上原有的工具会以只读**「默认身份」**排在最上头，不改原目录一个字节。哪怕你手头只有一个账号，也能随手用上两个很香的小开关——觉得今天 CLI 突然变笨、怀疑是哪个旧插件污染了上下文？点开**「纯净隔离模式」**，保留原生登录态、一秒屏蔽本机旧插件做个干净排查；反过来，不想在三四个 CLI 里重复配同一套工具？打开 **Skills 软链与 MCP Vault 跨引擎共享**，一处配好跨引擎通用，关掉就无损断开。
-2. **同款 CLI 左右多开不顶号，网页登录也不碰日常浏览器**：在支持的 **27 款 CLI** 上，按活计随手拆出「上班写代码」「周末搞副业」「剪视频写文档」几个独立身份（想拿现成身份派生副号时，点**「复制」**只带走模型和提示词，绝不把旧登录态和 Cookie 一块拷过去添乱）。点 **「在终端里打开」**（或直接用内置 **「CLI 工作台」**），左边窗口挂工作号改业务，右边窗口挂个人号跑脚本，井水不犯河水；需要网页 OAuth 授权或看官方额度页时，点 **「打开独立浏览器」** 会在独立 `--user-data-dir` 目录里弹窗，再也不会搅乱你日常 Chrome / Safari 里的登录态。
-3. **所有家当都在 `~/.hikoo`，以后想进群随时“拎包入职”**：
+### 1. 不动老配置，哪怕只有一个号也送你两个“救急开关” {#standalone-native-switches}
+
+点一下顶栏 **「本机引擎」** 扫描完，你电脑上原有的工具会以只读**「默认身份」**排在最上头，不改原目录一个字节。哪怕你手头只有一个账号，也能随手用上两个很香的小开关——觉得今天 CLI 突然变笨、怀疑是哪个旧插件污染了上下文？点开**「纯净隔离模式」**（关闭直通原生插件与配置），保留原生登录态、一秒屏蔽本机旧插件做个干净排查；反过来，不想在三四个 CLI 里重复配同一套工具？打开 **「共享原生 Skills 与 MCP 到 Hikoo（跨引擎可用）」**，标准 Skills 软链共用、MCP 敏感键存入本机 Vault，一处配好跨引擎通用，关掉就无损断开。
+
+![命途本机基类引擎「原生扩展与资产共享」真实界面：选中 Claude Code CLI 基类后，一键切换「共享原生 Skills 与 MCP 到 Hikoo（跨引擎可用）」与「本机原生引擎直通原生插件与配置」两大开关，下方自动列出已扫描的 3 个 Skills、2 个 MCP 与 1 个原生插件](/assets/posts/as-ai-has-written-02/path-native-switches-zh.webp "本机基类「原生扩展与资产共享」实景 · 跨引擎 Skills/MCP 只读软链共享与原生插件纯净隔离开关")
+
+### 2. 同款 CLI 左右多开不顶号，网页登录也不碰日常浏览器 {#standalone-multi-open}
+
+在支持的 **27 款 CLI** 上，按活计随手拆出「上班写代码」「周末搞副业」「剪视频写文档」几个独立身份（想拿现成身份派生副号时，点**「复制」**只带走模型和提示词，绝不把旧登录态和 Cookie 一块拷过去添乱）。切到 **「启动与独立浏览器」**，点 **「启动 AI CLI（工作台 / 默认终端）」**（或直接用内置 **「CLI 工作台」**），左边窗口挂工作号改业务，右边窗口挂个人号跑脚本，井水不犯河水；需要网页 OAuth 授权或看官方额度页时，点 **「打开独立隔离浏览器」** 会在独立 `--user-data-dir` 目录里弹窗，再也不会搅乱你日常 Chrome / Safari 里的登录态。
+
+![命途自定义身份「启动与独立浏览器」真实界面：针对「大圣女 · 全局架构」一键提供「启动 AI CLI（工作台 / 默认终端）」、「打开独立隔离浏览器」与「纯 Shell 调试环境」三大隔离入口，上方同步显示顺序池 #1 工作订阅号实时 5h / 7d 额度](/assets/posts/as-ai-has-written-02/path-launch-browser-zh.webp "自定义身份「启动与独立浏览器」实景 · 一键拉起隔离终端、独立防串号浏览器与纯 Shell 调试环境")
+
+### 3. 所有家当都在 `~/.hikoo`，以后想进群随时“拎包入职” {#standalone-zero-migration}
 
 ![命途单装与四阶渐进选搭路线图：上方展示从①单装命途小窗、②按需加装万径通网关、③按需加装AI之手工具，到④零迁移合体主应用如AI所书（单装养好的身份直接进群继承岗位手册与插件）；左下方展示单身份三路供能互斥优先级，右下方展示原生默认身份的纯净隔离与跨引擎共享开关](/assets/posts/as-ai-has-written-02/progressive-pairing.webp "单装与按需选搭路线 · 单装「命途」即用，按需可搭「万径通」「AI之手」，养好的身份随时零迁移进「如AI所书」上岗")
 
@@ -176,6 +188,8 @@ And when it comes to your wallet, we drew a crystal-clear boundary:
 > **Mix freely across teammates; strictly one active wallet inside a single identity.**
 > Let your Architect sip from a subscription pool while your Patrol Lead uses gateway APIs. Inside **any single identity**, though, priority is locked to `Model Gateway > Managed Account / Sequential Pool > Native Default`—the moment an identity is wired to a gateway, it stops looking at your local CLI subscription completely and **never quietly falls back in the background to charge a different route**. Check **Identity Usage** anytime to see exact token spend and readable 5h / 7d quota balances in one place.
 
+![Real Identity Usage dashboard inside Path of AI: top band tracks live 5h / 7d quotas across Claude Code, Codex, and OpenCode pool accounts; below, unified 7-day total tokens, equivalent API cost, cache hit rate, request count, and daily stacked usage trend chart](/assets/posts/as-ai-has-written-02/path-usage-en.webp "Path of AI Identity Usage Dashboard · Live 5h/7d Account Pool Quotas Alongside Unified Token Spend, Cache Hit Rate & Daily Trends")
+
 ### 3. Switching Teammates in 1-on-1 Chats Without Playing Human Copy-Paste {#cross-identity-relay}
 
 Don't need a full project group today—just want one creative identity to riff on a design sketch, then pass it to a sharper backend identity on another CLI to write the code? Instead of scrolling up forty screens to copy-paste chat logs, pick the key turns in **Multi-Identity Relay** to generate a short **handoff note you can edit right before sending**, and launch the next teammate in a fresh window in one click.
@@ -192,9 +206,19 @@ If you juggle both a company subscription and a personal subscription—or bounc
 
 Install standalone *Path of AI* on its own—zero group chats required—and here's how you can use it every day:
 
-1. **Zero edits to your existing folders—plus two handy rescue switches even if you only own one account**: Hit **Local Engines** in the top bar and your installed tools show up at the top as read-only **Default Identities**, leaving your original config directories completely untouched. Even with a single account, you immediately get two switches worth keeping around: CLI suddenly acting weird and you suspect a stale plugin polluted the context? Flip **Pure Isolation Mode** to mask local plugins in one click while keeping your sign-in. Tired of configuring the same tools across four CLIs? Flip **Skills symlink & MCP Vault cross-engine sharing** to share them everywhere and unlink cleanly whenever you switch it off.
-2. **Side-by-side CLI windows without kicking yourself offline + a cookie-safe OAuth browser**: Across **27 supported CLIs**, spin up separate identities like *"Day Job Coding"*, *"Weekend Side Project"*, or *"Video & Docs"* (hit **Duplicate** anytime to clone model settings and prompts without dragging old cookies or login sessions along). Click **Open in Terminal** (or use the built-in **CLI Bench**) to run work and personal accounts side by side in peace; hit **Open Isolated Browser** (`--user-data-dir`) whenever you need web OAuth login or quota pages without hijacking your everyday Chrome or Safari.
-3. **Everything lives in `~/.hikoo`—so if you ever try team mode later, everyone's already hired**:
+### 1. Zero Edits to Your Existing Folders—Plus Two Handy Rescue Switches Even With One Account {#standalone-native-switches}
+
+Hit **Local Engines** in the top bar and your installed tools show up at the top as read-only **Default Identities**, leaving your original config directories completely untouched. Even with a single account, you immediately get two switches worth keeping around: CLI suddenly acting weird and you suspect a stale plugin polluted the context? Toggle off **Pass through native plugins & config** to launch in **Pure Isolation Mode** while keeping your sign-in. Tired of configuring the same tools across four CLIs? Flip **Share native Skills & MCP into Hikoo (cross-engine)** to symlink standard Skills and map MCP secrets into Vault—and unlink cleanly whenever you switch it off.
+
+![Real Base Harness Native Assets & Read-Only Sharing view in Path of AI: selecting Claude Code CLI reveals two instant toggles—Share native Skills & MCP into Hikoo (cross-engine) and Pass through native plugins & config—plus scanned native assets summary (3 Skills, 2 MCPs, 1 plugin)](/assets/posts/as-ai-has-written-02/path-native-switches-en.webp "Base Harness Native Assets & Sharing · One-Click Cross-Engine Symlink Sharing and Pure Isolation Toggle Without Touching Native Folders")
+
+### 2. Side-by-Side CLI Windows Without Kicking Yourself Offline + a Cookie-Safe OAuth Browser {#standalone-multi-open}
+
+Across **27 supported CLIs**, spin up separate identities like *"Day Job Coding"*, *"Weekend Side Project"*, or *"Video & Docs"* (hit **Duplicate** anytime to clone model settings and prompts without dragging old cookies or login sessions along). Open **Launch & Browser** and click **Launch AI CLI (Workbench / Default Terminal)** (or use the built-in **CLI Bench**) to run work and personal accounts side by side in peace; hit **Open Isolated Browser** (`--user-data-dir`) whenever you need web OAuth login or quota pages without hijacking your everyday Chrome or Safari.
+
+![Real Launch & Browser panel for a custom identity in Path of AI: one-click Launch AI CLI (Workbench / Default Terminal), Open Isolated Browser, and Pure Shell Debug controls paired with live #1 Work Sub sequential pool 5h / 7d quota readout](/assets/posts/as-ai-has-written-02/path-launch-browser-en.webp "Custom Identity Launch & Browser Panel · One-Click Isolated CLI Terminal, Dedicated OAuth Browser Profile & Pure Shell Debug")
+
+### 3. Everything Lives in `~/.hikoo`—So If You Ever Try Team Mode Later, Everyone's Already Hired {#standalone-zero-migration}
 
 ![Path of AI four-stage progressive pairing and supply rules: top row shows starting solo with Path of AI, optionally adding Gate of AI (gateway) or Hand of AI (tools), and stepping into As AI Has Written where solo-trained identities join groups and inherit seat manuals & plugins with zero migration; bottom left shows single-identity 3-way mutually exclusive supply priority; bottom right shows Native Default Identity's Pure Isolation and Skills/MCP cross-engine sharing switches](/assets/posts/as-ai-has-written-02/progressive-pairing-en.webp "Solo Multi-Open & Progressive Pairing · Start Solo With Path of AI, Optionally Layer Gate of AI or Hand of AI, and Seat Your Identities Straight Into As AI Has Written Anytime")
 
