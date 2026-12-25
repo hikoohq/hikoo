@@ -86,7 +86,11 @@ function copyEntry(src, dest) {
 
 export function buildSite(outDir, options = {}) {
   const basePath = normalizeBasePath(options.base ?? process.env.HIKOO_SITE_BASE);
-  renderContent({ siteRoot: SITE_ROOT });
+  const content = renderContent({ siteRoot: SITE_ROOT, checkOnly: true });
+  if (!content.ok) {
+    const detail = content.diffs.map((diff) => `  - ${diff}`).join('\n');
+    throw new Error(`Generated content check failed:\n${detail}`);
+  }
   const check = runSiteChecks(SITE_ROOT);
   if (!check.ok) {
     const detail = check.errors.map((e) => `  - ${e}`).join('\n');
