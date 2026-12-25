@@ -211,7 +211,7 @@ test('generated site/docs and site/posts are strictly in sync with site/content 
   const result = renderContent({ checkOnly: true });
   assert.equal(result.ok, true, `Content drift detected:\n${result.diffs.join('\n')}`);
   assert.equal(result.docCount, 7);
-  assert.equal(result.postCount, 4);
+  assert.equal(result.postCount, 5);
 });
 
 test('all bilingual docs and posts maintain identical heading anchors across zh and en (with synthetic drift counterexample)', () => {

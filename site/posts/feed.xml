@@ -16,11 +16,19 @@
       <description>复盘 Hikoo 从 v0.1.5 到 v0.1.7 的三次关键工程取舍：为什么把终端收编进主工作台做成留格不塌的 CLI 组与五分区三层侧栏，为什么设计默认关闭的本地外部 MCP 7 工具桥接，以及如何通过升级 Electron 45.8.2 与 tar 8 将全 8 仓 1,172 条安全告警清零并践行单人桌面端现实主义。 / Three real engineering trade-offs from Hikoo v0.1.5 to v0.1.7: folding terminals into the main workbench as non-collapsing Herdr-style CLI Groups in a 5-section 3-tier sidebar, shipping an opt-in 7-tool local stdio MCP bridge for Claude Desktop and Claude Code, and driving 1,172 dependency alerts across 8 repos down to zero via Electron 45.8.2 and tar 8.</description>
     </item>
     <item>
+      <title>平安夜，送给 Vibe Coder 的第二份开源礼物：让同一款 AI 分身有术</title>
+      <link>https://asai.ink/posts/as-ai-has-written-02-path-of-ai/</link>
+      <guid isPermaLink="true">https://asai.ink/posts/as-ai-has-written-02-path-of-ai/</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+      <category>社交媒体</category>
+      <description>平安夜继续拆礼物！聊聊 Hikoo 最底层也最让我们兴奋的身份模块《命途》：为什么把“上学打的个人底子”和“工位发的入职装备”拆开，能让手头两三款 CLI 拉起一整支不怕换模型、也不怕半夜限流的 AI 团队？哪怕你平时只一个人敲终端，也能把它当成独立多开小工具单拎出来用。 / Unwrapping our second Christmas Eve gift—Path of AI, the foundational Identity module underneath Hikoo: why separating &quot;schooling that follows the person&quot; from &quot;gear that stays at the desk&quot; lets two or three local CLIs staff a resilient AI squad, and how you can also run it solo as a tiny standalone app.</description>
+    </item>
+    <item>
       <title>圣诞前夕，送给所有 Vibe Coder 一份开源礼物</title>
       <link>https://asai.ink/posts/as-ai-has-written-01-ten-agent-dev-group/</link>
       <guid isPermaLink="true">https://asai.ink/posts/as-ai-has-written-01-ten-agent-dev-group/</guid>
       <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
-      <category>工程手记</category>
+      <category>社交媒体</category>
       <description>圣诞前夕，希可工作室 6 人小团队开源「如AI所书」——一份送给所有 Vibe Coder 的本地多 AI 协作工作台。本文拆解我们自用的多方向旗舰研发组、三路背靠背审查、双常识裁判“双减”机制，以及为何分工协作更能减少反复返工与 Token 消耗。 / Before Christmas, Hikoo Studio&apos;s 6-person indie team shares As AI Has Written—a local-first multi-AI workbench built for Vibe Coders. Inside: our custom multi-track flagship dev group, three-way blind review, dual common-sense &quot;Double Cut&quot; arbitration, and how specialization cuts rework and token waste.</description>
     </item>
     <item>

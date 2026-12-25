@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>命途 · Path of AI — 同款 AI 拆出多个独立身份，多开不顶号</title>
-  <meta name="description" content="独立轻量工具 命途：把电脑上各类支持的本地 Harness（如 Claude Code、Codex、OpenCode 等）拆出多个独立身份，在隔离终端里多开并行互不顶号，并配专属隔离浏览器完成防串号 OAuth 网页登录与网页端访问；可按需选搭万径通 或 AI之手。">
+  <meta name="description" content="独立轻量工具 命途：内置 38 个官方引擎适配器（27 款 CLI 支持独立目录多开），将纯人物角色与底层账号彻底解耦，支持多账号与本机原生账号统一顺序池自动接力、身份用量监控、原生纯净隔离与跨引擎共享，并配独立终端与防串号浏览器；可按需选搭万径通或 AI之手。">
   <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
@@ -1291,7 +1291,7 @@
 
           <div class="cover-rubric">
             <span class="rubric-text" data-i18n="cover.rubric">卷叁 · 命途 · PATH OF AI</span>
-            <span class="rubric-aside" data-i18n="cover.aside">轻量独立小窗 · 同款 AI 多开隔离，单装也能选搭</span>
+            <span class="rubric-aside" data-i18n="cover.aside">轻量独立小窗 · 38 引擎适配器、27 款 CLI 多开与额度总账</span>
           </div>
 
           <h1 class="cover-title" id="cover-title">
@@ -1316,7 +1316,7 @@
                 原版只留一个默认位：不同订阅号来回顶掉、Cookie 互相覆盖，写代码和剪视频的配置全搅在一块，真让人心烦呀。
               </p>
               <p class="verso-copy" data-i18n-html="cover.copy">
-                单装 命途 就够啦——把各类本地 Harness 拆出多个独立身份，各在隔离终端里并行干活，再配专属隔离浏览器完成防串号登录与网页端访问；需要时再按需选搭 <a class="app-jump" href="../gate-of-ai/">万径通 ↗</a> 或 <a class="app-jump" href="../hand-of-ai/">AI之手 ↗</a> 哦。
+                单装 命途 就够啦——内置 38 个官方引擎适配器（27 款 CLI 原生支持独立目录多开），将纯人物设定与底层账号解耦：支持多账号 + 本机原生账号编入统一顺序池与身份用量监控，各在隔离终端并行干活互不顶号；需要时再按需选搭 <a class="app-jump" href="../gate-of-ai/">万径通 ↗</a> 或 <a class="app-jump" href="../hand-of-ai/">AI之手 ↗</a>。
               </p>
               <div class="cover-actions">
                 <a class="ink-action" href="#multi-open" data-i18n="cover.ctaPrimary">试试多开隔离 →</a>
@@ -1326,16 +1326,16 @@
 
             <dl class="verso-anchors">
               <div>
-                <dt data-i18n="cover.a1n">壹 · 同款多开</dt>
-                <dd data-i18n="cover.a1t">单装即用：同款 AI 拆出独立目录在隔离终端多开，并配隔离浏览器防 OAuth 串号。</dd>
+                <dt data-i18n="cover.a1n">壹 · 38 引擎与顺序池</dt>
+                <dd data-i18n="cover.a1t">38 个官方适配器（27 款 CLI 独立多开），多账号与原生账号纳入统一顺序池与身份用量总账。</dd>
               </div>
               <div>
-                <dt data-i18n="cover.a2n">贰 · 自由选搭</dt>
-                <dd data-i18n-html="cover.a2t">按需单搭 <a class="app-jump" href="../gate-of-ai/">万径通 ↗</a> 或 <a class="app-jump" href="../hand-of-ai/">AI之手 ↗</a>，边界清清楚楚。</dd>
+                <dt data-i18n="cover.a2n">贰 · 纯人物解耦与选搭</dt>
+                <dd data-i18n-html="cover.a2t">纯人物性格/提示词与供能账号解耦，默认身份支持一键纯净隔离与 Skills/MCP 跨引擎共享，并可按需轻搭 <a class="app-jump" href="../gate-of-ai/">万径通 ↗</a> 或 <a class="app-jump" href="../hand-of-ai/">AI之手 ↗</a>。</dd>
               </div>
               <div>
                 <dt data-i18n="cover.a3n">叁 · 复制与市场</dt>
-                <dd data-i18n="cover.a3t">干净复制不拷登录态，还能去市场淘模板或分享。</dd>
+                <dd data-i18n="cover.a3t">干净复制不拷登录态，还能一键抱回公开市场纯人物模板自由微调。</dd>
               </div>
             </dl>
           </div>
@@ -1396,7 +1396,7 @@
               同款 AI，拆成多窗并行。
             </h2>
             <p class="act-lead" data-i18n="ch1.lead">
-              单装这一小窗就够纯粹啦——电脑上的一套本地 Harness（以 Claude Code、Codex、OpenCode 等为例）可以按用途拆出多个独立身份：主干活入口是各自的隔离终端，各读独立登录目录互不顶号；每个身份还配一扇专属隔离浏览器，专门用来防串号 OAuth 网页授权，或顺手打开该账号的网页端对话与控制台，绝不碰日常 Chrome。
+              单装这一小窗就够纯粹啦——支持独立登录隔离的 27 款本地 CLI 引擎（涵盖 Claude Code、Codex、OpenCode、Gemini CLI、Antigravity CLI、Qwen Code、Kimi、Trae 等）均可按用途拆出多个独立身份：主干活入口是各自的隔离终端（或内置 CLI 工作台），各读独立登录目录互不顶号；每个身份还配一扇专属隔离浏览器，专管防串号 OAuth 网页授权与网页端访问，绝不碰日常 Chrome。
             </p>
           </div>
         </div>
@@ -1819,7 +1819,7 @@
               <circle cx="0" cy="0" r="2" fill="var(--seal)" fill-opacity="0.55" stroke="none" />
             </g>
           </svg>
-          <span class="interlude-wax-seal" aria-hidden="true">路</span>
+          <span class="interlude-wax-seal" aria-hidden="true">途</span>
           <blockquote class="interlude-quote">
             <p data-i18n="interlude.line1">「同款 AI 也能分身有术呀。」</p>
             <p data-i18n="interlude.line2">单装守好独立多开，按需再搭万径通 或 AI之手——各走各的路，谁都不串号。</p>
@@ -1842,7 +1842,7 @@
             </h2>
           </div>
           <p class="showcase-lead" data-i18n="showcase.lead">
-            单装这一个小窗就行，自带「Harness 管理」。右边三枚书签正好对应前三章，点图可以放大细看哦。
+            单装这一个小窗就行，自带本机引擎扫描、身份用量总账与内置 CLI 工作台。右边三枚书签对应核心工作区，点图可以放大细看哦。
           </p>
         </div>
 
@@ -1874,21 +1874,21 @@
                 <span class="callout-num">①</span>
                 <div>
                   <h3 data-i18n="showcase.c1Title">左侧 · 默认兜底与自定义多开（第一章）</h3>
-                  <p data-i18n="showcase.c1Body">保留各类本地 Harness 的只读默认身份，下方并排陈列你的自定义多开身份。</p>
+                  <p data-i18n="showcase.c1Body">顶部保留各类本地引擎的只读默认身份（支持一键纯净隔离与 Skills/MCP 跨引擎共享），下方并排陈列自定义多开身份。</p>
                 </div>
               </li>
               <li data-callout="2">
                 <span class="callout-num">②</span>
                 <div>
-                  <h3 data-i18n="showcase.c2Title">右侧 · 个人配置与选搭入口（第二章）</h3>
-                  <p data-i18n-html="showcase.c2Body">一站设好名称、模型与登录方式；选搭 <a class="app-jump" href="../gate-of-ai/">万径通 ↗</a> 或 <a class="app-jump" href="../hand-of-ai/">AI之手 ↗</a> 后可顺手绑模型组或挂载工具包。</p>
+                  <h3 data-i18n="showcase.c2Title">右侧 · 纯人物配置、顺序池与选搭（第二章）</h3>
+                  <p data-i18n-html="showcase.c2Body">一站设好名称、模型与三路互斥供能（原装 / 顺序账号池 / 网关）；选搭 <a class="app-jump" href="../gate-of-ai/">万径通 ↗</a> 或 <a class="app-jump" href="../hand-of-ai/">AI之手 ↗</a> 后可顺手绑模型组或挂载工具包。</p>
                 </div>
               </li>
               <li data-callout="3">
                 <span class="callout-num">③</span>
                 <div>
-                  <h3 data-i18n="showcase.c3Title">顶栏「市场」与「Harness 管理」（第三章）</h3>
-                  <p data-i18n="showcase.c3Body">扫描识别本机各类 AI 即可独立多开；切到「市场」能一键淘模板或分享。</p>
+                  <h3 data-i18n="showcase.c3Title">顶栏引擎扫描、用量总账与市场模板（第三章）</h3>
+                  <p data-i18n="showcase.c3Body">一键扫描识别本机 38 款引擎适配器并查看身份用量余量；还可直接抱回公开市场纯人物模板自由微调。</p>
                 </div>
               </li>
             </ol>
@@ -1956,8 +1956,8 @@
         <ol class="steps-grid">
           <li>
             <span class="step-num">01</span>
-            <h3 data-i18n="finale.s1Title">装上应用，绑定本机 Harness</h3>
-            <p data-i18n="finale.s1Body">在「Harness 管理」里扫描你正在用的任意本地 Harness，自动带出原版只读「默认身份」，完全不打乱现有配置哦。</p>
+            <h3 data-i18n="finale.s1Title">装上应用，扫描本机引擎</h3>
+            <p data-i18n="finale.s1Body">在顶栏「本机引擎（Harness 管理）」里扫描正在用的本地客户端，自动带出只读「默认身份」（支持纯净隔离与跨引擎共享），完全不打乱现有配置哦。</p>
             <figure class="step-figure">
               
               <div class="step-shot-slot">
@@ -1965,15 +1965,15 @@
                   <span class="step-shot-dots" aria-hidden="true"><i></i><i></i><i></i></span>
                   <span class="step-shot-badge" data-i18n="finale.shotBadge">操作流程 · STEP</span>
                 </div>
-                <div class="step-shot-flow" data-i18n="finale.s1Flow">扫描现有 Harness → 自动生成只读「默认身份」兜底</div>
-                <figcaption class="step-shot-desc" data-i18n="finale.s1Shot">界面指引：右上角「Harness 管理」识别本机现有客户端，左侧顶部自动保留原生只读「默认身份」。</figcaption>
+                <div class="step-shot-flow" data-i18n="finale.s1Flow">扫描本机引擎 → 自动生成只读「默认身份」兜底</div>
+                <figcaption class="step-shot-desc" data-i18n="finale.s1Shot">界面指引：顶栏「本机引擎」按 38 个官方适配器识别现有客户端，左侧顶部自动保留原生只读「默认身份」。</figcaption>
               </div>
             </figure>
           </li>
           <li>
             <span class="step-num">02</span>
-            <h3 data-i18n="finale.s2Title">按用途新建独立身份</h3>
-            <p data-i18n-html="finale.s2Body">新建「写代码用」「剪视频用」等身份，各自配独立订阅号与提示词；选搭 <a class="app-jump" href="../gate-of-ai/">万径通 ↗</a> 或 <a class="app-jump" href="../hand-of-ai/">AI之手 ↗</a> 还能顺手选模型组或工具包。</p>
+            <h3 data-i18n="finale.s2Title">新建纯人物身份与顺序账号池</h3>
+            <p data-i18n-html="finale.s2Body">抱回公开市场纯人物模板或新建「写代码用」「剪视频用」等身份，绑定托管订阅或统一顺序账号池并在「身份用量」查看余量；选搭 <a class="app-jump" href="../gate-of-ai/">万径通 ↗</a> 或 <a class="app-jump" href="../hand-of-ai/">AI之手 ↗</a> 还能顺手绑模型组或工具包。</p>
             <figure class="step-figure">
               
               <div class="step-shot-slot">
@@ -1981,8 +1981,8 @@
                   <span class="step-shot-dots" aria-hidden="true"><i></i><i></i><i></i></span>
                   <span class="step-shot-badge" data-i18n="finale.shotBadge">操作流程 · STEP</span>
                 </div>
-                <div class="step-shot-flow" data-i18n="finale.s2Flow">新建用途身份 → 设独立订阅/提示词（可选挂网关或插件包）</div>
-                <figcaption class="step-shot-desc" data-i18n="finale.s2Shot">界面指引：在右侧详情页设置名称、底层 Harness、独立订阅目录与推理强度，并可按需挂载网关与工具。</figcaption>
+                <div class="step-shot-flow" data-i18n="finale.s2Flow">新建纯人物身份 → 配统一顺序账号池与用量监控（可选挂网关或插件包）</div>
+                <figcaption class="step-shot-desc" data-i18n="finale.s2Shot">界面指引：在右侧详情页设置名称、底层引擎、统一顺序账号池与推理强度，并可按需挂载网关与工具。</figcaption>
               </div>
             </figure>
           </li>
@@ -2006,26 +2006,26 @@
 
         <div class="colophon-cta">
           <div class="colophon-brand">
-            <span class="seal-mark seal-mark--lg" aria-hidden="true">路</span>
+            <span class="seal-mark seal-mark--lg" aria-hidden="true">途</span>
             <div>
               <strong class="colophon-title" data-i18n="finale.brand">命途 · Path of AI</strong>
-              <p class="colophon-tagline" data-i18n="finale.tagline">同款 AI 拆出多个独立身份，同时多开互不顶号。</p>
+              <p class="colophon-tagline" data-i18n="finale.tagline">38 引擎适配器（27 款 CLI 独立多开）、纯人物解耦、统一顺序池与身份用量监控。</p>
             </div>
           </div>
 
           <div class="colophon-actions">
             <a class="ink-action" href="../download/#sub-identity" data-i18n="finale.ctaDownload">前往下载页获取安装包 →</a>
             <button type="button" class="rule-link" id="btn-get-started" aria-expanded="false" aria-controls="launch-tip" data-i18n="finale.cta">
-              带走 命途
+              快速上手提示
             </button>
             <a class="rule-link" href="../as-ai-has-written/" data-i18n="finale.mainApp">直接看主应用「如AI所书」→</a>
-            <a class="rule-link" href="../" data-i18n="finale.back">浏览Hikoo 全系</a>
+            <a class="rule-link" href="../" data-i18n="finale.back">浏览 Hikoo 全系</a>
           </div>
         </div>
 
         <div class="launch-tip" id="launch-tip" hidden>
           <p data-i18n-html="finale.tip">
-            <strong>渐进式接入，单装即用哦：</strong>自带「Harness 管理」，扫描现有本地 AI 即可保留默认身份并拆分多开；后续按需搭 <a class="app-jump" href="../gate-of-ai/">万径通 ↗</a>、<a class="app-jump" href="../hand-of-ai/">AI之手 ↗</a> 或直接翻开 <a class="app-jump" href="../as-ai-has-written/">如AI所书 ↗</a> 就好啦。
+            <strong>渐进式接入，单装即用哦：</strong>自带「本机引擎」扫描、「身份用量」与「CLI 工作台」，保留默认身份（支持纯净隔离与跨引擎共享）并拆分多开；后续按需搭 <a class="app-jump" href="../gate-of-ai/">万径通 ↗</a>、<a class="app-jump" href="../hand-of-ai/">AI之手 ↗</a> 或直接翻开 <a class="app-jump" href="../as-ai-has-written/">如AI所书 ↗</a> 就好啦。
           </p>
           <button type="button" class="rule-btn" id="btn-close-tip" data-i18n="finale.close">收起</button>
         </div>
@@ -2046,7 +2046,7 @@
         <img src="../assets/showcase/path-standalone-day.webp" data-i18n-alt="showcase.imgAlt" alt="命途 日间独立窗口高清实景放大视图" width="1280" height="820">
       </div>
       <p class="lightbox-caption" data-i18n="showcase.lbCap">
-        ① 左侧：默认只读身份与自定义多开　·　② 右侧：个人配置与选搭入口　·　③ 顶栏「市场」与「Harness 管理」
+        ① 左侧：默认只读身份（纯净隔离/共享）与自定义多开　·　② 右侧：纯人物配置与三路供能　·　③ 顶栏引擎扫描、身份用量与市场模板
       </p>
     </div>
   </div>

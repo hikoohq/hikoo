@@ -970,6 +970,12 @@
   border-color: var(--gold-border);
 }
 
+.post-cat-badge--social {
+  color: var(--slate);
+  background-color: var(--slate-soft);
+  border-color: var(--slate-border);
+}
+
 .post-card-title {
   margin: 0;
   font-family: var(--font-serif);
