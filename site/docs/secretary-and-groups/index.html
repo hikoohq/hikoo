@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>私人秘书统筹审批与多 AI 项目组群聊 — Hikoo 说明书</title>
-  <meta name="description" content="掌握首席秘书的任务拆解与可改字提案审批机制、多 AI 项目组持久群聊、成员认证 MCP、编号文档与额度自动替补。">
+  <meta name="description" content="掌握五分区可排序三层侧栏、首席秘书可改字提案审批、多 AI 项目组持久群聊、成员认证 MCP、编号文档与实时额度自动替补。">
   <link rel="canonical" href="https://asai.ink/docs/secretary-and-groups/">
   <link rel="alternate" type="application/rss+xml" title="Hikoo Official Posts" href="../../posts/feed.xml">
   <link rel="icon" type="image/png" sizes="64x64" href="../../assets/favicon.png">
@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="../../assets/styles/main.css">
   <link rel="stylesheet" href="../../assets/styles/docs-posts.css">
 </head>
-<body data-page="doc" data-title-zh="私人秘书统筹审批与多 AI 项目组群聊 — Hikoo 说明书" data-title-en="Secretary Approval &amp; Multi-AI Project Groups — Hikoo User Guide" data-desc-zh="掌握首席秘书的任务拆解与可改字提案审批机制、多 AI 项目组持久群聊、成员认证 MCP、编号文档与额度自动替补。" data-desc-en="Master Chief Secretary task dispatch with editable approval cards, persistent multi-AI project group chat, authenticated member MCP, numbered docs, and quota fallback.">
+<body data-page="doc" data-title-zh="私人秘书统筹审批与多 AI 项目组群聊 — Hikoo 说明书" data-title-en="Secretary Approval &amp; Multi-AI Project Groups — Hikoo User Guide" data-desc-zh="掌握五分区可排序三层侧栏、首席秘书可改字提案审批、多 AI 项目组持久群聊、成员认证 MCP、编号文档与实时额度自动替补。" data-desc-en="Master the 5-section sortable 3-tier sidebar, Chief Secretary editable approval cards, persistent multi-AI project group chat, authenticated member MCP, numbered docs, and live-quota fallback.">
   <a class="skip-link" href="#main-content" data-i18n="nav_skip">跳至正文内容</a>
 
   <header class="site-header" id="top">
@@ -143,6 +143,7 @@
         <ul class="docs-nav-list">
           <li><a class="docs-nav-link" href="../../docs/modular-tools/" data-zh="网关、Skill/MCP、零拷贝工作区与忆庭" data-en="Gateway, Skill/MCP, Zero-Copy Workspaces &amp; Yiting">网关、Skill/MCP、零拷贝工作区与忆庭</a></li>
           <li><a class="docs-nav-link" href="../../docs/open-directory-and-security/" data-zh="开放目录 ~/.hikoo 与隐私安全边界" data-en="Open Directory ~/.hikoo &amp; Security Boundaries">开放目录 ~/.hikoo 与隐私安全边界</a></li>
+          <li><a class="docs-nav-link" href="../../docs/external-mcp-and-cli-groups/" data-zh="外部客户端 MCP 接入与 Herdr 风格 CLI 组实战" data-en="External Client MCP &amp; Herdr-Style CLI Groups in Practice">外部客户端 MCP 接入与 Herdr 风格 CLI 组实战</a></li>
         </ul>
       </div>
     </div>
@@ -171,6 +172,7 @@
         <ul class="docs-nav-list">
           <li><a class="docs-nav-link" href="../../docs/modular-tools/" data-zh="网关、Skill/MCP、零拷贝工作区与忆庭" data-en="Gateway, Skill/MCP, Zero-Copy Workspaces &amp; Yiting">网关、Skill/MCP、零拷贝工作区与忆庭</a></li>
           <li><a class="docs-nav-link" href="../../docs/open-directory-and-security/" data-zh="开放目录 ~/.hikoo 与隐私安全边界" data-en="Open Directory ~/.hikoo &amp; Security Boundaries">开放目录 ~/.hikoo 与隐私安全边界</a></li>
+          <li><a class="docs-nav-link" href="../../docs/external-mcp-and-cli-groups/" data-zh="外部客户端 MCP 接入与 Herdr 风格 CLI 组实战" data-en="External Client MCP &amp; Herdr-Style CLI Groups in Practice">外部客户端 MCP 接入与 Herdr 风格 CLI 组实战</a></li>
         </ul>
       </div>
         </aside>
@@ -184,31 +186,32 @@
                 <span data-zh="核心协作" data-en="Core Collaboration">核心协作</span>
               </div>
               <h1 class="doc-title" data-zh="私人秘书统筹审批与多 AI 项目组群聊" data-en="Secretary Approval &amp; Multi-AI Project Groups">私人秘书统筹审批与多 AI 项目组群聊</h1>
-              <p class="doc-summary" data-zh="掌握首席秘书的任务拆解与可改字提案审批机制、多 AI 项目组持久群聊、成员认证 MCP、编号文档与额度自动替补。" data-en="Master Chief Secretary task dispatch with editable approval cards, persistent multi-AI project group chat, authenticated member MCP, numbered docs, and quota fallback.">掌握首席秘书的任务拆解与可改字提案审批机制、多 AI 项目组持久群聊、成员认证 MCP、编号文档与额度自动替补。</p>
+              <p class="doc-summary" data-zh="掌握五分区可排序三层侧栏、首席秘书可改字提案审批、多 AI 项目组持久群聊、成员认证 MCP、编号文档与实时额度自动替补。" data-en="Master the 5-section sortable 3-tier sidebar, Chief Secretary editable approval cards, persistent multi-AI project group chat, authenticated member MCP, numbered docs, and live-quota fallback.">掌握五分区可排序三层侧栏、首席秘书可改字提案审批、多 AI 项目组持久群聊、成员认证 MCP、编号文档与实时额度自动替补。</p>
             </header>
 
             <div id="doc-prose" class="doc-prose">
-<p>当单靠一个 AI 窗口已经难以同时兼顾架构推演、代码实现、回归审校与文档沉淀时，<strong>如AI所书（As AI Has Written）</strong> 提供了一套结构化的协作桌：由<strong>首席秘书</strong>替你统筹审批，由<strong>多 AI 项目组</strong>在持久群聊内分工接力。</p>
+<p>当单靠一个 AI 窗口已经难以同时兼顾架构推演、代码实现、回归审校与文档沉淀时，<strong>如AI所书（As AI Has Written）</strong> 提供了一套结构化的主工作台：左侧以<strong>五分区可排序三层侧栏</strong>统一收口所有协作入口，由<strong>首席秘书</strong>替你统筹审批，由<strong>多 AI 项目组</strong>在持久群聊内分工接力。</p>
+<p>主工作台左侧栏采用三层结构：顶部固定 <strong>「置顶」（<code>Pinned</code>）</strong>、底部固定 <strong>「已归档」（<code>Archived</code>）</strong>，中段五大工作分区——<strong>「秘书」（<code>Secretaries</code>）</strong>、<strong>「项目组」（<code>Project Groups</code>）</strong>、<strong>「多身份工作台」（<code>Relay Workbench</code>）</strong>、<strong>「CLI 组」（<code>CLI Groups</code>）</strong> 与 <strong>「外部派发」（<code>External Dispatch</code>）</strong>——支持自由上下排序或拖拽调整顺序；右侧面板按需展开 <strong>「成员 / 文档 / 文件 / 预览」</strong>，不再割裂为独立的终端页签。</p>
 <h2 id="approval-gate">首席秘书统筹与关键动作审批<a class="doc-heading-anchor" href="#approval-gate" aria-label="定位到章节：首席秘书统筹与关键动作审批">#</a></h2>
-<p>私人首席秘书位于你与各个项目组之间，承担日常沟通、长任务盯办与收口汇报职责，但<strong>绝不越权代替你拍板</strong>：</p>
+<p>私人首席秘书位于左侧栏 <strong>「秘书」</strong> 分区，处在你与各个项目组之间，承担日常沟通、长任务盯办与收口汇报职责，但<strong>绝不越权代替你拍板</strong>：</p>
 <ul><li><strong>1 对 1 私人上下文</strong>：日常杂事、跨项目提醒与外部手机渠道来信，严格只进入你与秘书的 1 对 1 私聊，绝不向研发群聊灌水。</li><li><strong>可编辑审批提案卡（Editable Proposal Cards）</strong>：当秘书拟定要创建新项目组、向某个项目组下发关键指令或修改交付计划时，系统会先弹出<strong>可改字的提案卡</strong>——你可以直接修改正文中的细节，再决定「批准执行」或「退回重写」。</li><li><strong>长任务后台盯办</strong>：即使你离桌开会或通勤，秘书仍会持续关注各项目组进展栏；仅在真正需要人工拍板、遭遇阻塞或全量收官交付时主动通知你。</li></ul>
 <div class="doc-callout doc-callout--important" role="note"><p class="doc-callout-title">IMPORTANT · 重要</p><div class="doc-callout-body"><p>审批闸门是硬边界：未经你点击批准的高风险提案不会自动发往项目组或执行破坏性变更。你可以放心让秘书草拟方案，把最终放行权始终握在自己手里。</p></div></div>
 <h2 id="project-groups">多 AI 项目组持久群聊<a class="doc-heading-anchor" href="#project-groups" aria-label="定位到章节：多 AI 项目组持久群聊">#</a></h2>
 <p>一个项目组通常围绕一个明确目标与对应工作区组建（例如 4 席软件交付组：组长、架构师、开发负责、交互审查；或 3 席研究编辑组：调研员、核验官、主编）。你既可以从零定制，也可以直接从 <a href="https://hikoohq.com/market">开源平台市场</a> 导入整套经过验证的项目组模板。</p>
 <h3 id="group-primitives">持久群聊、认证成员 MCP 与编号文档<a class="doc-heading-anchor" href="#group-primitives" aria-label="定位到章节：持久群聊、认证成员 MCP 与编号文档">#</a></h3>
 <p>项目组并非简单的多窗口拼接，而是由三项原生工程原语支撑：</p>
-<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>协作原语</th><th>核心作用</th><th>解决的痛点</th></tr></thead><tbody><tr><td><strong>持久群聊与 @ 接力</strong></td><td>成员按角色在共享频道内直接 <code>@</code> 下一棒交接任务，你随时可以插话纠偏</td><td>彻底告别在多个 AI 窗口之间人肉复制粘贴</td></tr><tr><td><strong>经认证的成员 MCP</strong></td><td>每位成员通过会话绑定的认证 MCP 读取未读消息、回报结论、读写共享文档与更新进展</td><td>避免成员伪造身份或串群误操作</td></tr><tr><td><strong>编号文档（<code>docs/</code>）与共享进展栏</strong></td><td>方案定稿、交接手册与评审清单以编号 Markdown（如 <code>001</code>、<code>002</code>、<code>003</code>）落盘，并同步推进共享任务进度条</td><td>长文不淹没在聊天流里，随时可回溯审计</td></tr></tbody></table></div>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>协作原语</th><th>核心作用</th><th>解决的痛点</th></tr></thead><tbody><tr><td><strong>持久群聊与 @ 接力</strong></td><td>成员按角色在共享频道内直接 <code>@</code> 下一棒交接任务，你随时可以插话纠偏</td><td>彻底告别在多个 AI 窗口之间人肉复制粘贴</td></tr><tr><td><strong>经认证的成员 MCP</strong></td><td>每位成员通过会话绑定的认证 MCP 读取未读消息、回报结论、读写共享文档与更新进展</td><td>避免成员伪造身份或串群误操作</td></tr><tr><td><strong>编号文档（<code>docs/</code>）与右侧四栏面板</strong></td><td>方案定稿、交接手册与评审清单以编号 Markdown（如 <code>001</code>、<code>002</code>、<code>003</code>）落盘，在右侧「成员 / 文档 / 文件 / 预览」面板与共享进展栏中随时检视</td><td>长文不淹没在聊天流里，随时可回溯审计与本地预览</td></tr></tbody></table></div>
 <div class="doc-code-block"><div class="doc-code-head"><span class="doc-code-lang">text</span><button class="doc-copy-btn" type="button" data-copy-code>复制</button></div><pre><code>典型 4 席研发项目组流转：
   你 / 首席秘书审批放行
       └─▶ @lead（调度、巡检、收口，不直接写业务代码）
             ├─▶ @architect（审定模块边界与编号方案文档 001）
             ├─▶ @dev-lead（按 001 落地实现、本地自测并交付手册 002）
             └─▶ @reviewer（黑盒实拍验收、回报问题清单 → 1 轮速修回验）</code></pre></div>
-<h2 id="quota-fallback">成员额度耗尽自动替补与健康巡检<a class="doc-heading-anchor" href="#quota-fallback" aria-label="定位到章节：成员额度耗尽自动替补与健康巡检">#</a></h2>
-<p>真实研发往往持续数小时，单一模型账号中途撞上限流（<code>429</code>）或额度见底极易让整场协作停摆。Hikoo 在项目组席位层面原生支持<strong>替补链（Fallback Chain）</strong>：</p>
-<ol><li><strong>按席位绑定替补顺序</strong>：为架构、开发、审校等席位分别配置主力身份与候补身份列表。</li><li><strong>无缝接续同一对话现场</strong>：当某席位触发限流或配额耗尽时，系统保留既有群聊上下文与编号文档索引，平滑切换至候补身份继续推进，不丢失历史记忆。</li><li><strong>异常中断可观测</strong>：项目组右侧的成员状态栏会明确展示每个席位的当前引擎、运行态（待命 / 工作中 / 阻塞）与切换记录，绝不静默丢消息。</li></ol>
+<h2 id="quota-fallback">成员额度耗尽自动替补与实时水位巡检<a class="doc-heading-anchor" href="#quota-fallback" aria-label="定位到章节：成员额度耗尽自动替补与实时水位巡检">#</a></h2>
+<p>真实研发往往持续数小时，单一模型账号中途撞上限流（<code>429</code>）或额度见底极易让整场协作停摆。Hikoo 在项目组席位层面原生支持<strong>替补链（Fallback Chain）</strong>，并与守护进程的<strong>后台统一实时剩余额度轮询</strong>联动：</p>
+<ol><li><strong>按席位绑定替补顺序</strong>：为架构、开发、审校等席位分别配置主力身份与候补身份列表。</li><li><strong>无缝接续同一对话现场</strong>：当某席位触发限流或配额耗尽时，系统保留既有群聊上下文与编号文档索引，平滑切换至候补身份继续推进，不丢失历史记忆。</li><li><strong>实时剩余额度与运行态可观测</strong>：项目组右侧「成员」面板与左侧栏会同步展示每个席位的当前引擎、后台轮询到的实时剩余额度、运行态（待命 / 工作中 / 阻塞）与切换记录，绝不静默丢消息。</li></ol>
 <div class="doc-callout doc-callout--tip" role="note"><p class="doc-callout-title">TIP · 提示</p><div class="doc-callout-body"><p>想知道不同模型与角色在真实多步任务里的合作默契与成本表现？可以结合 <a href="../../eval/">情景评测理念</a> 与 <a href="https://hikoohq.com/eval">Hikoo 评测大厅</a> 参考真实任务表现，为每个席位挑出最稳、最省心的组合。</p></div></div>
-<p>下一章将介绍 <a href="../../docs/relay-and-channels/">多身份接力工作台、权限切换与 9 大外部渠道</a>，带你掌握跨引擎续跑与手机远程指挥。</p>
+<p>下一章将介绍 <a href="../../docs/relay-and-channels/">多身份接力工作台、权限切换与 9 大外部渠道</a>，带你掌握跨引擎续跑、系统级写沙箱与手机远程指挥。</p>
             </div>
           </article>
 
@@ -221,34 +224,35 @@
         <aside class="doc-toc-aside" data-i18n-aria="docs_toc_aria" aria-label="本页大纲目录">
           <p class="doc-toc-heading" data-i18n="docs_toc_heading">本页目录</p>
           <nav id="doc-toc-nav" data-i18n-aria="docs_toc_aria" aria-label="本页大纲目录">
-            <ul class="doc-toc-list"><li><a class="doc-toc-link" href="#approval-gate">首席秘书统筹与关键动作审批</a></li><li><a class="doc-toc-link" href="#project-groups">多 AI 项目组持久群聊</a></li><li><a class="doc-toc-link doc-toc-link--h3" href="#group-primitives">持久群聊、认证成员 MCP 与编号文档</a></li><li><a class="doc-toc-link" href="#quota-fallback">成员额度耗尽自动替补与健康巡检</a></li></ul>
+            <ul class="doc-toc-list"><li><a class="doc-toc-link" href="#approval-gate">首席秘书统筹与关键动作审批</a></li><li><a class="doc-toc-link" href="#project-groups">多 AI 项目组持久群聊</a></li><li><a class="doc-toc-link doc-toc-link--h3" href="#group-primitives">持久群聊、认证成员 MCP 与编号文档</a></li><li><a class="doc-toc-link" href="#quota-fallback">成员额度耗尽自动替补与实时水位巡检</a></li></ul>
           </nav>
         </aside>
       </div>
     </div>
 
-    <template id="tpl-en-prose"><p>When real engineering demands architecture planning, implementation, review, and documentation at the same time, a single chat window quickly turns into copy-paste fatigue. <strong>As AI Has Written</strong> provides a structured shared desk where your <strong>Chief Secretary</strong> guards approvals while a <strong>multi-AI project group</strong> relays work persistently.</p>
+    <template id="tpl-en-prose"><p>When real engineering demands architecture planning, implementation, review, and documentation at the same time, a single chat window quickly turns into copy-paste fatigue. <strong>As AI Has Written</strong> brings every workflow into one structured workbench—organized by a <strong>five-section sortable three-tier sidebar</strong>, where your <strong>Chief Secretary</strong> guards approvals while a <strong>multi-AI project group</strong> relays work persistently.</p>
+<p>The left sidebar uses three tiers: <strong>Pinned</strong> stays anchored at the top and <strong>Archived</strong> stays at the bottom, while the five middle work sections—<strong>Secretaries</strong>, <strong>Project Groups</strong>, <strong>Relay Workbench</strong>, <strong>CLI Groups</strong>, and <strong>External Dispatch</strong>—can be reordered freely via arrows or drag-and-drop. Along the right edge, the <strong>Members / Docs / Files / Preview</strong> rail expands on demand without splitting terminals into a disconnected tab.</p>
 <h2 id="approval-gate">Chief Secretary Coordination &amp; Approval Gate<a class="doc-heading-anchor" href="#approval-gate" aria-label="Link to section: Chief Secretary Coordination &amp; Approval Gate">#</a></h2>
-<p>Your Chief Secretary sits between you and your project groups—handling daily follow-ups, watching long-running work, and summarizing outcomes—while <strong>never taking high-stakes decisions without your sign-off</strong>:</p>
+<p>Living inside the <strong>Secretaries</strong> section, your Chief Secretary sits between you and your project groups—handling daily follow-ups, watching long-running work, and summarizing outcomes—while <strong>never taking high-stakes decisions without your sign-off</strong>:</p>
 <ul><li><strong>Strict 1-to-1 Context</strong>: Everyday requests, cross-project reminders, and external mobile messages stay inside your private Secretary DM and never flood engineering group chats.</li><li><strong>Editable Proposal Cards</strong>: Whenever your secretary proposes creating a group, dispatching key directives, or changing a delivery plan, Hikoo presents an <strong>editable approval card</strong>. Tweak any line directly before clicking Approve or Send Back.</li><li><strong>Quiet Background Watch</strong>: Step into a meeting or commute without stalling long runs; your secretary tracks shared progress bars and surfaces concise notifications only when a real decision, blocker, or final handoff arrives.</li></ul>
 <div class="doc-callout doc-callout--important" role="note"><p class="doc-callout-title">IMPORTANT</p><div class="doc-callout-body"><p>Approval gates are hard boundaries. Proposals waiting for your sign-off never auto-execute or forward to a project group until you explicitly approve them.</p></div></div>
 <h2 id="project-groups">Persistent Multi-AI Project Groups<a class="doc-heading-anchor" href="#project-groups" aria-label="Link to section: Persistent Multi-AI Project Groups">#</a></h2>
 <p>Each project group gathers specialist AI seats around one goal and workspace—for example, a 4-seat software delivery team (Lead, Architect, Implementation Lead, UX Reviewer) or a 3-seat research editorial desk. Build groups from scratch or import battle-tested blueprints from the <a href="https://hikoohq.com/market">Open Marketplace</a>.</p>
 <h3 id="group-primitives">Persistent Chat, Authenticated Member MCP &amp; Numbered Docs<a class="doc-heading-anchor" href="#group-primitives" aria-label="Link to section: Persistent Chat, Authenticated Member MCP &amp; Numbered Docs">#</a></h3>
 <p>Project groups run on three native engineering primitives rather than ad-hoc window stitching:</p>
-<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>Primitive</th><th>Purpose</th><th>Problem Solved</th></tr></thead><tbody><tr><td><strong>Persistent Chat &amp; <code>@</code> Handoffs</strong></td><td>Specialist seats hand tasks directly to the next seat in one shared stream; step in anytime to steer</td><td>Eliminates manual copy-pasting across separate AI windows</td></tr><tr><td><strong>Authenticated Member MCP</strong></td><td>Each seat uses session-bound authenticated MCP tools to read messages, update progress, and read/write docs</td><td>Prevents identity spoofing and cross-group mistakes</td></tr><tr><td><strong>Numbered Docs (<code>docs/</code>) &amp; Progress Bar</strong></td><td>Architecture specs, handoff guides, and review audits land as numbered Markdown (<code>001</code>, <code>002</code>, <code>003</code>) beside a shared progress tracker</td><td>Keeps long specs readable, auditable, and out of noisy chat logs</td></tr></tbody></table></div>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>Primitive</th><th>Purpose</th><th>Problem Solved</th></tr></thead><tbody><tr><td><strong>Persistent Chat &amp; <code>@</code> Handoffs</strong></td><td>Specialist seats hand tasks directly to the next seat in one shared stream; step in anytime to steer</td><td>Eliminates manual copy-pasting across separate AI windows</td></tr><tr><td><strong>Authenticated Member MCP</strong></td><td>Each seat uses session-bound authenticated MCP tools to read messages, update progress, and read/write docs</td><td>Prevents identity spoofing and cross-group mistakes</td></tr><tr><td><strong>Numbered Docs (<code>docs/</code>) &amp; Right Rail</strong></td><td>Architecture specs, handoff guides, and review audits land as numbered Markdown (<code>001</code>, <code>002</code>, <code>003</code>), viewable alongside live files and previews in the <strong>Members / Docs / Files / Preview</strong> rail</td><td>Keeps long specs readable, auditable, and out of noisy chat logs</td></tr></tbody></table></div>
 <div class="doc-code-block"><div class="doc-code-head"><span class="doc-code-lang">text</span><button class="doc-copy-btn" type="button" data-copy-code>Copy</button></div><pre><code>Typical 4-seat delivery flow:
   You / Chief Secretary Approval Gate
       └─▶ @lead (dispatches, monitors, clears blockers)
             ├─▶ @architect (publishes numbered spec doc 001)
             ├─▶ @dev-lead (implements per 001, runs gates, writes guide 002)
             └─▶ @reviewer (runs black-box E2E verification &amp; regression recheck)</code></pre></div>
-<h2 id="quota-fallback">Automatic Quota Fallback &amp; Seat Health<a class="doc-heading-anchor" href="#quota-fallback" aria-label="Link to section: Automatic Quota Fallback &amp; Seat Health">#</a></h2>
-<p>Long multi-agent sessions routinely hit <code>429</code> rate limits or quota ceilings. Hikoo builds <strong>seat-level fallback chains</strong> directly into project groups:</p>
-<ol><li><strong>Per-Seat Fallback Chains</strong>: Assign a primary identity and ordered backup identities for each seat based on task needs.</li><li><strong>Continuous Context Preservation</strong>: When a seat hits a rate limit or quota boundary, Hikoo transitions to the next eligible identity while keeping the group transcript and numbered docs intact.</li><li><strong>Clear Runtime Visibility</strong>: The group's member rail displays each seat's live state (working, waiting, blocked) and active engine so nothing fails silently.</li></ol>
+<h2 id="quota-fallback">Automatic Quota Fallback &amp; Live Quota Visibility<a class="doc-heading-anchor" href="#quota-fallback" aria-label="Link to section: Automatic Quota Fallback &amp; Live Quota Visibility">#</a></h2>
+<p>Long multi-agent sessions routinely hit <code>429</code> rate limits or quota ceilings. Hikoo builds <strong>seat-level fallback chains</strong> directly into project groups and pairs them with daemon-managed <strong>background live remaining-quota polling</strong>:</p>
+<ol><li><strong>Per-Seat Fallback Chains</strong>: Assign a primary identity and ordered backup identities for each seat based on task needs.</li><li><strong>Continuous Context Preservation</strong>: When a seat hits a rate limit or quota boundary, Hikoo transitions to the next eligible identity while keeping the group transcript and numbered docs intact.</li><li><strong>Live Quota &amp; Runtime Visibility</strong>: The sidebar and the right-hand <strong>Members</strong> rail display each seat's active engine, daemon-polled remaining quota, live state (working, waiting, blocked), and fallback switches so nothing fails silently.</li></ol>
 <div class="doc-callout doc-callout--tip" role="note"><p class="doc-callout-title">TIP</p><div class="doc-callout-body"><p>Want real-world evidence on which models collaborate most reliably per seat? Check our <a href="../../eval/">Scenario Eval Philosophy</a> and live <a href="https://hikoohq.com/eval">Eval Portal</a> to compare real task outcomes rather than synthetic benchmarks.</p></div></div>
-<p>Next, explore <a href="../../docs/relay-and-channels/">Multi-Identity Relay, Permission Tiers &amp; 9 External Channels</a> for cross-engine handoffs and mobile command.</p></template>
-    <template id="tpl-en-toc"><ul class="doc-toc-list"><li><a class="doc-toc-link" href="#approval-gate">Chief Secretary Coordination &amp; Approval Gate</a></li><li><a class="doc-toc-link" href="#project-groups">Persistent Multi-AI Project Groups</a></li><li><a class="doc-toc-link doc-toc-link--h3" href="#group-primitives">Persistent Chat, Authenticated Member MCP &amp; Numbered Docs</a></li><li><a class="doc-toc-link" href="#quota-fallback">Automatic Quota Fallback &amp; Seat Health</a></li></ul></template>
+<p>Next, explore <a href="../../docs/relay-and-channels/">Multi-Identity Relay, Permission Tiers &amp; 9 External Channels</a> for cross-engine handoffs, OS write sandboxes, and mobile command.</p></template>
+    <template id="tpl-en-toc"><ul class="doc-toc-list"><li><a class="doc-toc-link" href="#approval-gate">Chief Secretary Coordination &amp; Approval Gate</a></li><li><a class="doc-toc-link" href="#project-groups">Persistent Multi-AI Project Groups</a></li><li><a class="doc-toc-link doc-toc-link--h3" href="#group-primitives">Persistent Chat, Authenticated Member MCP &amp; Numbered Docs</a></li><li><a class="doc-toc-link" href="#quota-fallback">Automatic Quota Fallback &amp; Live Quota Visibility</a></li></ul></template>
   </main>
   <script src="../../assets/scripts/content-lang-init.js"></script>
 

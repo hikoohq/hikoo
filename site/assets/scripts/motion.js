@@ -369,6 +369,37 @@ function initScrollReveals() {
     { threshold: 0.05, rootMargin: '0px 0px -32px 0px' }
   );
 
+  const revealHashTarget = () => {
+    if (!window.location.hash || window.location.hash.length <= 1) return;
+    let id;
+    try {
+      id = decodeURIComponent(window.location.hash.slice(1));
+    } catch (_) {
+      id = window.location.hash.slice(1);
+    }
+    const section = document.getElementById(id);
+    if (!section) return;
+    targets.forEach((el) => {
+      if (el === section || section.contains(el)) {
+        el.classList.add('is-visible');
+        observer.unobserve(el);
+      }
+    });
+  };
+
+  const revealInViewport = () => {
+    revealHashTarget();
+    const curVh = window.innerHeight || 900;
+    targets.forEach((el) => {
+      if (el.classList.contains('is-visible')) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.top < curVh * 0.98 && rect.bottom > 0) {
+        el.classList.add('is-visible');
+        observer.unobserve(el);
+      }
+    });
+  };
+
   targets.forEach((el, idx) => {
     const rect = el.getBoundingClientRect();
     el.classList.add('t-reveal');
@@ -378,12 +409,17 @@ function initScrollReveals() {
     } else {
       el.style.transitionDelay = `${(idx % 2) * 40}ms`;
     }
-    if (rect.top < vh * 0.94) {
+    if (rect.top < vh * 0.94 && rect.bottom > 0) {
       el.classList.add('is-visible');
     } else {
       observer.observe(el);
     }
   });
+
+  revealHashTarget();
+  window.addEventListener('hashchange', () => window.requestAnimationFrame(revealInViewport), { passive: true });
+  window.addEventListener('load', () => window.requestAnimationFrame(revealInViewport), { once: true });
+  window.requestAnimationFrame(revealInViewport);
 }
 
 function blurSwap(el) {

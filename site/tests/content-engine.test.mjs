@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import test from 'node:test';
 import {
+  DEFAULT_SITE_ROOT,
   buildRssFeed,
   parseFrontmatter,
   parseImageDimensionsFromBuffer,
@@ -206,6 +210,149 @@ test('post cover frontmatter renders 16:9 thumbnail, detail cover, and og:image 
 test('generated site/docs and site/posts are strictly in sync with site/content sources', () => {
   const result = renderContent({ checkOnly: true });
   assert.equal(result.ok, true, `Content drift detected:\n${result.diffs.join('\n')}`);
-  assert.equal(result.docCount, 6);
-  assert.equal(result.postCount, 3);
+  assert.equal(result.docCount, 7);
+  assert.equal(result.postCount, 4);
+});
+
+test('all bilingual docs and posts maintain identical heading anchors across zh and en (with synthetic drift counterexample)', () => {
+  const collectHeadingSignature = (md, lang) => {
+    const { headings } = renderMarkdown(md, { relRoot: '../../', lang });
+    return headings.map((h) => `${h.level}:${h.id}`);
+  };
+
+  const docsDir = path.join(DEFAULT_SITE_ROOT, 'content', 'docs');
+  const postsDir = path.join(DEFAULT_SITE_ROOT, 'content', 'posts');
+  const docFiles = fs.readdirSync(docsDir).filter((f) => f.endsWith('.md')).sort();
+  const postFiles = fs.readdirSync(postsDir).filter((f) => f.endsWith('.md')).sort();
+
+  assert.equal(docFiles.length, 7);
+  assert.equal(postFiles.length, 4);
+
+  for (const [dir, files] of [[docsDir, docFiles], [postsDir, postFiles]]) {
+    for (const file of files) {
+      const raw = fs.readFileSync(path.join(dir, file), 'utf8');
+      const { body } = parseFrontmatter(raw, file);
+      const { zh, en } = splitBilingualBody(body, file);
+      const zhSig = collectHeadingSignature(zh, 'zh');
+      const enSig = collectHeadingSignature(en, 'en');
+      assert.ok(zhSig.length > 0, `Expected at least one heading in ${file}`);
+      assert.deepEqual(zhSig, enSig, `Bilingual heading anchor mismatch in ${file}`);
+    }
+  }
+
+  // Synthetic counterexample: omitting or misspelling an explicit {#anchor} on one side breaks parity
+  const driftedZh = collectHeadingSignature('## 安装说明\n\n### 核对摘要 {#verify}', 'zh');
+  const driftedEn = collectHeadingSignature('## Install Guide {#install}\n\n### Verify Hash {#verify-typo}', 'en');
+  assert.notDeepEqual(driftedZh, driftedEn);
+});
+
+test('malformed frontmatter, invalid bilingual separators, missing required fields, and duplicate slugs throw deterministically', () => {
+  assert.throws(
+    () => parseFrontmatter('Plain markdown without frontmatter', 'no-fm.md'),
+    /Missing YAML frontmatter/,
+  );
+
+  assert.throws(
+    () => splitBilingualBody('只有中文正文，缺少英文分隔符', 'missing-sep.md'),
+    /Expected exactly one "<!-- lang:en -->" separator/,
+  );
+
+  assert.throws(
+    () => splitBilingualBody('中文\n\n<!-- lang:en -->\n\nEnglish\n\n<!-- lang:en -->\n\nExtra', 'double-sep.md'),
+    /Expected exactly one "<!-- lang:en -->" separator/,
+  );
+
+  // Fixture 1: missing required frontmatter field in renderContent()
+  const missingFieldRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'hikoo-content-missing-'));
+  try {
+    const docsDir = path.join(missingFieldRoot, 'content', 'docs');
+    fs.mkdirSync(docsDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(docsDir, '01-missing.md'),
+      `---
+slug: missing-field
+group: getting-started
+order: 10
+title_zh: 缺少字段
+title_en: Missing Field
+summary_zh: 仅有中文摘要
+---
+
+中文正文
+
+<!-- lang:en -->
+
+English body
+`,
+      'utf8',
+    );
+    assert.throws(
+      () => renderContent({ siteRoot: missingFieldRoot, checkOnly: true }),
+      /Missing required frontmatter "summary_en"/,
+    );
+  } finally {
+    fs.rmSync(missingFieldRoot, { recursive: true, force: true });
+  }
+
+  // Fixture 2: duplicate doc slug in renderContent()
+  const dupDocRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'hikoo-content-dupdoc-'));
+  try {
+    const docsDir = path.join(dupDocRoot, 'content', 'docs');
+    fs.mkdirSync(docsDir, { recursive: true });
+    const makeDoc = (order) => `---
+slug: duplicate-doc
+group: getting-started
+order: ${order}
+title_zh: 重复文档
+title_en: Duplicate Doc
+summary_zh: 摘要
+summary_en: Summary
+---
+
+## 标题 {#same}
+
+<!-- lang:en -->
+
+## Heading {#same}
+`;
+    fs.writeFileSync(path.join(docsDir, '01-a.md'), makeDoc(10), 'utf8');
+    fs.writeFileSync(path.join(docsDir, '02-b.md'), makeDoc(20), 'utf8');
+    assert.throws(
+      () => renderContent({ siteRoot: dupDocRoot, checkOnly: true }),
+      /Duplicate doc slug "duplicate-doc"/,
+    );
+  } finally {
+    fs.rmSync(dupDocRoot, { recursive: true, force: true });
+  }
+
+  // Fixture 3: duplicate post slug in renderContent()
+  const dupPostRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'hikoo-content-duppost-'));
+  try {
+    const postsDir = path.join(dupPostRoot, 'content', 'posts');
+    fs.mkdirSync(postsDir, { recursive: true });
+    const makePost = (date) => `---
+slug: duplicate-post
+date: ${date}
+category: engineering
+title_zh: 重复文章
+title_en: Duplicate Post
+summary_zh: 摘要
+summary_en: Summary
+---
+
+## 章节 {#sec}
+
+<!-- lang:en -->
+
+## Section {#sec}
+`;
+    fs.writeFileSync(path.join(postsDir, '2026-12-24-a.md'), makePost('2026-12-24'), 'utf8');
+    fs.writeFileSync(path.join(postsDir, '2026-12-25-b.md'), makePost('2026-12-25'), 'utf8');
+    assert.throws(
+      () => renderContent({ siteRoot: dupPostRoot, checkOnly: true }),
+      /Duplicate post slug "duplicate-post"/,
+    );
+  } finally {
+    fs.rmSync(dupPostRoot, { recursive: true, force: true });
+  }
 });

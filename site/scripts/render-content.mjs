@@ -1065,7 +1065,7 @@ ${zhRendered.html}
 
           <aside class="post-cta-card">
             <p class="post-cta-kicker" data-i18n="posts_cta_kicker">GET STARTED · 立即体验与共建</p>
-            <h2 class="post-cta-title" data-i18n="posts_cta_title">在本地桌面体验 Hikoo v0.1.3，或逛逛开源配置市场</h2>
+            <h2 class="post-cta-title" data-i18n="posts_cta_title">在本地桌面体验 Hikoo 桌面工作台，或逛逛开源配置市场</h2>
             <p class="post-cta-desc" data-i18n="posts_cta_desc">下载主应用与五大独立插件（含 SHA256 校验），或在开源市场直接取用现成的项目组蓝图、Skill 与 MCP 工具包。</p>
             <div class="post-cta-actions">
               <a class="btn btn-primary" href="${relRoot}download/" data-i18n="posts_cta_download">下载 Hikoo 桌面端 →</a>
