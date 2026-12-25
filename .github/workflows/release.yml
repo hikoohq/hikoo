@@ -61,6 +61,7 @@ jobs:
     environment: release
     outputs:
       hikoo_sha: ${{ steps.check.outputs.hikoo_sha }}
+      vortex_sha: ${{ steps.check.outputs.vortex_sha }}
       release_version: ${{ steps.check.outputs.release_version }}
       release_tag: ${{ steps.check.outputs.release_tag }}
       apps_mode: ${{ steps.check.outputs.apps_mode }}
@@ -144,12 +145,11 @@ jobs:
     needs: preflight
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 180
-    environment: release
     env:
       HIKOO_SHA: ${{ needs.preflight.outputs.hikoo_sha }}
     strategy:
       fail-fast: false
-      matrix:
+      matrix: &release_matrix
         include:
           - { runner: macos-latest, os: macos, platform: darwin, arch: arm64 }
           - { runner: macos-15-intel, os: macos, platform: darwin, arch: x64 }
@@ -192,7 +192,6 @@ jobs:
             node vortex-of-ai/scripts/release/preflight-check.mjs --pins _hikoo/release-pins.json --repos-dir . --release-version "$RELEASE_VERSION"
           fi
       - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
-        id: pnpm
         with:
           package_json_file: vortex-of-ai/package.json
       - name: Install and build Vortex
@@ -210,21 +209,130 @@ jobs:
             (cd "$repo" && pnpm install --frozen-lockfile)
           done
           (cd market-of-ai && pnpm run build)
-      - name: Install NSIS and locate Windows signing tools
+      - name: Assemble unsigned apps and plugins
+        env:
+          APPS_MODE: ${{ needs.preflight.outputs.apps_mode }}
+          RELEASE_VERSION: ${{ needs.preflight.outputs.release_version }}
+          MIN_SUPPORTED_VERSION: ${{ needs.preflight.outputs.min_supported_version }}
+          WINDOWS_SIGNED: ${{ needs.preflight.outputs.windows_signed }}
+          RELEASE_PLATFORM: ${{ matrix.platform }}
+          RELEASE_ARCH: ${{ matrix.arch }}
+        run: |
+          set -euo pipefail
+          export electron_config_cache="$RUNNER_TEMP/electron-cache"
+          if [[ "$RELEASE_PLATFORM" == win32 ]]; then
+            pnpm_probe="$(mktemp -d "$RUNNER_TEMP/pnpm-probe.XXXXXX")"
+            trap 'rm -rf "$pnpm_probe"' EXIT
+            printf '%s\n' '{"scripts":{"probe":"node -e \"process.stdout.write(process.env.npm_execpath || String())\""}}' > "$pnpm_probe/package.json"
+            raw_execpath="$(cd "$pnpm_probe" && pnpm -s run probe | tr -d '\r\n')"
+            if [[ -z "$raw_execpath" ]]; then
+              echo "::error::Windows release build could not resolve npm_execpath from pnpm."
+              exit 1
+            fi
+            npm_execpath="$(cygpath -m "$raw_execpath")"
+            if [[ ! -f "$npm_execpath" ]]; then
+              echo "::error::Resolved Windows npm_execpath does not exist."
+              exit 1
+            fi
+            export npm_execpath
+          fi
+          args=(--apps "$APPS_MODE" --workspace . --platform "$RELEASE_PLATFORM" --arch "$RELEASE_ARCH"
+            --app-version "$RELEASE_VERSION" --out unsigned-stage)
+          if [[ -n "$MIN_SUPPORTED_VERSION" ]]; then args+=(--min-supported-version "$MIN_SUPPORTED_VERSION"); fi
+          if [[ "$RELEASE_PLATFORM" == win32 && "$WINDOWS_SIGNED" == true ]]; then args+=(--windows-signed); fi
+          node vortex-of-ai/scripts/release/assemble-release.mjs --stage-unsigned "${args[@]}"
+      - name: Archive the unsigned stage
+        run: |
+          set -euo pipefail
+          COPYFILE_DISABLE=1 tar -cf unsigned-stage.tar -C unsigned-stage unsigned-stage.json plugins desktop
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: unsigned-${{ matrix.os }}-${{ matrix.arch }}
+          path: unsigned-stage.tar
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+
+  sign:
+    name: Sign ${{ matrix.os }} (${{ matrix.arch }})
+    needs: [preflight, build]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 180
+    environment: release
+    env:
+      HIKOO_SHA: ${{ needs.preflight.outputs.hikoo_sha }}
+    strategy:
+      fail-fast: false
+      matrix: *release_matrix
+    steps:
+      - *checkout_pinned_hikoo
+      - *verify_pinned_hikoo
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: Check out pinned signing scripts
+        env:
+          HIKOO_ORG_READ_TOKEN: ${{ secrets.HIKOO_ORG_READ_TOKEN }}
+          VORTEX_SHA: ${{ needs.preflight.outputs.vortex_sha }}
+        run: |
+          set -euo pipefail
+          node _hikoo/scripts/checkout-pinned-repos.mjs --mode checkout --pins _hikoo/release-pins.json --only vortex-of-ai --dest _vortex
+          if [[ ! "$VORTEX_SHA" =~ ^[0-9a-f]{40}$ || "$(git -C _vortex rev-parse HEAD)" != "$VORTEX_SHA" ]]; then
+            echo "::error::Vortex signing scripts do not match the preflight SHA."
+            exit 1
+          fi
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: unsigned-${{ matrix.os }}-${{ matrix.arch }}
+          path: _unsigned
+      - name: Unpack the unsigned stage
+        run: |
+          set -euo pipefail
+          mkdir unsigned-stage
+          COPYFILE_DISABLE=1 tar -xf _unsigned/unsigned-stage.tar -C unsigned-stage unsigned-stage.json plugins desktop
+      - name: Locate the Windows installer toolchain
         if: matrix.platform == 'win32'
         shell: pwsh
         env:
           WINDOWS_SIGNED: ${{ needs.preflight.outputs.windows_signed }}
         run: |
-          choco install nsis -y
-          if ($LASTEXITCODE -ne 0) { throw "NSIS installation failed" }
-          foreach ($programFiles in @(${env:ProgramFiles(x86)}, $env:ProgramFiles)) {
-            $dir = Join-Path $programFiles "NSIS"
-            if (Test-Path (Join-Path $dir "makensis.exe")) {
-              Add-Content -Path $env:GITHUB_PATH -Value $dir -Encoding utf8
-              break
+          $nsis = (Get-Command makensis.exe -CommandType Application -ErrorAction SilentlyContinue).Source
+          if (-not $nsis) {
+            foreach ($programFiles in @(${env:ProgramFiles(x86)}, $env:ProgramFiles)) {
+              if (-not $programFiles) { continue }
+              $candidate = Join-Path $programFiles "NSIS\makensis.exe"
+              if (Test-Path -LiteralPath $candidate -PathType Leaf) {
+                $nsis = $candidate
+                break
+              }
             }
           }
+          if (-not $nsis) {
+            $zip = Join-Path $env:RUNNER_TEMP "nsis-3.11.zip"
+            $dest = Join-Path $env:RUNNER_TEMP "release-nsis"
+            $expectedSha256 = 'c7d27f780ddb6cffb4730138cd1591e841f4b7edb155856901cdf5f214394fa1'
+            try {
+              try {
+                Invoke-WebRequest -Uri 'https://downloads.sourceforge.net/project/nsis/NSIS%203/3.11/nsis-3.11.zip' -OutFile $zip -TimeoutSec 45 -ErrorAction Stop
+              } catch {
+                Invoke-WebRequest -Uri 'https://github.com/tauri-apps/binary-releases/releases/download/nsis-3.11/nsis-3.11.zip' -OutFile $zip -TimeoutSec 45 -ErrorAction Stop
+              }
+              $actualSha256 = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant()
+              if ($actualSha256 -cne $expectedSha256) {
+                throw "NSIS 3.11 portable archive SHA-256 mismatch."
+              }
+              Expand-Archive -LiteralPath $zip -DestinationPath $dest -Force
+              $dir = Join-Path $dest "nsis-3.11"
+              $nsis = Join-Path $dir "makensis.exe"
+              if (-not (Test-Path -LiteralPath $nsis -PathType Leaf) -or
+                  -not (Test-Path -LiteralPath (Join-Path $dir "Stubs") -PathType Container)) {
+                throw "NSIS portable archive is missing makensis.exe or Stubs."
+              }
+            } finally {
+              if (Test-Path -LiteralPath $zip) { Remove-Item -LiteralPath $zip -Force }
+            }
+          }
+          Add-Content -Path $env:GITHUB_PATH -Value (Split-Path -Parent $nsis) -Encoding utf8
           if ($env:WINDOWS_SIGNED -eq "true" -and -not (Get-Command signtool -ErrorAction SilentlyContinue)) {
             $kits = Get-ItemPropertyValue 'HKLM:\SOFTWARE\Microsoft\Windows Kits\Installed Roots' KitsRoot10
             $sdk = Get-ChildItem (Join-Path $kits "bin") -Directory |
@@ -244,28 +352,23 @@ jobs:
           umask 077
           keychain="$RUNNER_TEMP/hikoo-signing.keychain-db"
           password="$(openssl rand -hex 24)"
+          trap 'rm -f "$RUNNER_TEMP/cert.p12"' EXIT
           printf '%s' "$MACOS_CERTIFICATE_P12" | base64 --decode > "$RUNNER_TEMP/cert.p12"
           security create-keychain -p "$password" "$keychain"
           security set-keychain-settings -lut 21600 "$keychain"
           security unlock-keychain -p "$password" "$keychain"
-          security import "$RUNNER_TEMP/cert.p12" -P "$MACOS_CERTIFICATE_PASSWORD" -A -t cert -f pkcs12 -k "$keychain"
-          security set-key-partition-list -S apple-tool:,apple: -k "$password" "$keychain"
+          security import "$RUNNER_TEMP/cert.p12" -P "$MACOS_CERTIFICATE_PASSWORD" -T /usr/bin/codesign -t cert -f pkcs12 -k "$keychain"
+          security set-key-partition-list -S apple-tool:,apple: -s -k "$password" "$keychain"
           security list-keychains -d user -s "$keychain"
-          rm -f "$RUNNER_TEMP/cert.p12"
-      - name: Assemble apps with one signed plugin build
+      - name: Sign staged release
         env:
-          APPS_MODE: ${{ needs.preflight.outputs.apps_mode }}
-          RELEASE_VERSION: ${{ needs.preflight.outputs.release_version }}
-          MIN_SUPPORTED_VERSION: ${{ needs.preflight.outputs.min_supported_version }}
           DRY_RUN: ${{ needs.preflight.outputs.dry_run }}
-          UNSIGNED_BUILD: ${{ needs.preflight.outputs.unsigned_build }}
           REQUIRE_METADATA_SIGNED: ${{ needs.preflight.outputs.require_metadata_signed }}
           MACOS_SIGNED: ${{ needs.preflight.outputs.macos_signed }}
           WINDOWS_SIGNED: ${{ needs.preflight.outputs.windows_signed }}
           RELEASE_OS: ${{ matrix.os }}
           RELEASE_PLATFORM: ${{ matrix.platform }}
           RELEASE_ARCH: ${{ matrix.arch }}
-          PNPM_DIR: ${{ steps.pnpm.outputs.dest }}
           HIKOO_RELEASE_PRIVATE_KEY_PEM: ${{ needs.preflight.outputs.require_metadata_signed == 'true' && secrets.HIKOO_RELEASE_PRIVATE_KEY_PEM || '' }}
           HIKOO_RELEASE_PUBLIC_KEY_PEM: ${{ needs.preflight.outputs.require_metadata_signed == 'true' && secrets.HIKOO_RELEASE_PUBLIC_KEY_PEM || '' }}
           MACOS_SIGN_IDENTITY: ${{ matrix.platform == 'darwin' && needs.preflight.outputs.macos_signed == 'true' && secrets.MACOS_SIGN_IDENTITY || '' }}
@@ -276,109 +379,37 @@ jobs:
           WIN_CSC_KEY_PASSWORD: ${{ matrix.platform == 'win32' && needs.preflight.outputs.windows_signed == 'true' && secrets.WIN_CSC_KEY_PASSWORD || '' }}
         run: |
           set -euo pipefail
-          previous_umask="$(umask)"
-          umask 077
-          trap 'rm -f "$RUNNER_TEMP/release-key.pem" "$RUNNER_TEMP/AuthKey.p8" "$RUNNER_TEMP/release-pub.pem"' EXIT
-          if [[ "$REQUIRE_METADATA_SIGNED" != true ]]; then
-            node -e '
-              const { generateKeyPairSync } = require("node:crypto");
-              const { writeFileSync } = require("node:fs");
-              const { join } = require("node:path");
-              const { privateKey, publicKey } = generateKeyPairSync("ed25519");
-              const dir = process.env.RUNNER_TEMP;
-              writeFileSync(join(dir, "release-key.pem"), privateKey.export({type:"pkcs8",format:"pem"}), {mode:0o600});
-              writeFileSync(join(dir, "release-pub.pem"), publicKey.export({type:"spki",format:"pem"}));
-            '
-          else
+          args=(--stage unsigned-stage --out "out/$RELEASE_OS-$RELEASE_ARCH")
+          if [[ "$REQUIRE_METADATA_SIGNED" == true ]]; then
             if [[ -z "$HIKOO_RELEASE_PRIVATE_KEY_PEM" || -z "$HIKOO_RELEASE_PUBLIC_KEY_PEM" ]]; then
               echo "::error::Release signing keypair is missing."
               exit 1
             fi
-            printf '%s\n' "$HIKOO_RELEASE_PRIVATE_KEY_PEM" > "$RUNNER_TEMP/release-key.pem"
-            printf '%s\n' "$HIKOO_RELEASE_PUBLIC_KEY_PEM" > "$RUNNER_TEMP/release-pub.pem"
+          elif [[ "$DRY_RUN" == true ]]; then
+            args+=(--ephemeral-key)
+          else
+            echo "::error::A published release requires repository signing credentials."
+            exit 1
           fi
-          unset HIKOO_RELEASE_PRIVATE_KEY_PEM HIKOO_RELEASE_PUBLIC_KEY_PEM
-          export electron_config_cache="$RUNNER_TEMP/electron-cache"
-          if [[ "$RELEASE_PLATFORM" == win32 ]]; then
-            pnpm_probe="$RUNNER_TEMP/pnpm-probe"
-            mkdir -p "$pnpm_probe"
-            printf '{"scripts":{"probe":"node -e \\"process.stdout.write(process.env.npm_execpath || String())\\""}}\n' > "$pnpm_probe/package.json"
-            raw_execpath="$(cd "$pnpm_probe" && pnpm -s run probe | tr -d '\r\n')"
-            rm -rf "$pnpm_probe"
-            if [[ -z "$raw_execpath" ]]; then
-              echo "::error::Windows release build could not resolve npm_execpath from pnpm."
-              exit 1
-            fi
-            npm_execpath="$(cygpath -m "$raw_execpath")"
-            if [[ ! -f "$npm_execpath" ]]; then
-              echo "::error::Resolved Windows npm_execpath does not exist: $npm_execpath"
-              exit 1
-            fi
-            export npm_execpath
-            echo "Resolved Windows npm_execpath=$npm_execpath"
+          if [[ "$RELEASE_PLATFORM" == darwin && "$MACOS_SIGNED" == true ]]; then
+            (umask 077; printf '%s\n' "$APPLE_API_KEY_P8" > "$RUNNER_TEMP/AuthKey.p8")
+            export APPLE_API_KEY="$RUNNER_TEMP/AuthKey.p8"
+            args+=(--macos-signed)
           fi
-          common=(--pub "$RUNNER_TEMP/release-pub.pem" --workspace "$PWD"
-            --platform "$RELEASE_PLATFORM" --arch "$RELEASE_ARCH" --app-version "$RELEASE_VERSION")
-          if [[ -n "$MIN_SUPPORTED_VERSION" ]]; then
-            common+=(--min-supported-version "$MIN_SUPPORTED_VERSION")
-          fi
-          case "$RELEASE_PLATFORM" in
-            darwin)
-              common+=(--dmg --zip)
-              if [[ "$MACOS_SIGNED" == true ]]; then
-                MACOS_SIGN_IDENTITY="${MACOS_SIGN_IDENTITY#"${MACOS_SIGN_IDENTITY%%[![:space:]]*}"}"
-                MACOS_SIGN_IDENTITY="${MACOS_SIGN_IDENTITY%"${MACOS_SIGN_IDENTITY##*[![:space:]]}"}"
-                if [[ -z "$MACOS_SIGN_IDENTITY" || "$MACOS_SIGN_IDENTITY" == "-" ]]; then
-                  echo "::error::MACOS_SIGN_IDENTITY must identify a Developer ID certificate."
-                  exit 1
-                fi
-                printf '%s\n' "$APPLE_API_KEY_P8" > "$RUNNER_TEMP/AuthKey.p8"
-                export APPLE_API_KEY="$RUNNER_TEMP/AuthKey.p8"
-                common+=(--identity "$MACOS_SIGN_IDENTITY" --notarize --require-signed)
-              fi
-              ;;
-            win32)
-              if [[ "$WINDOWS_SIGNED" == true ]]; then
-                common+=(--win-sign --require-signed)
-              else
-                unset WIN_CSC_LINK WIN_CSC_KEY_PASSWORD
-              fi
-              ;;
-            linux) common+=(--installer-formats tar.gz,deb) ;;
-          esac
           unset APPLE_API_KEY_P8
-          umask "$previous_umask"
-          apps="$(node --input-type=module -e '
-            import { APPS } from "./vortex-of-ai/scripts/release/release-catalog.mjs";
-            const selected = process.env.APPS_MODE === "all" ? APPS : APPS.slice(0, 1);
-            console.log(selected.map(app => [app.appCode, app.name, app.bundleId, app.pluginId].join("\t")).join("\n"));
-          ')"
-          out="out/$RELEASE_OS-$RELEASE_ARCH"
-          while IFS=$'\t' read -r app name bundle plugin; do
-            app_out="$out/$app"
-            args=(--out "$app_out" --app-name "$name" --bundle-id "$bundle")
-            if [[ -n "$plugin" ]]; then
-              args+=(--reuse-plugins "$out/desktop-main/plugins" --standalone-plugin "$plugin")
-            else
-              args+=(--key "$RUNNER_TEMP/release-key.pem")
-            fi
-            node vortex-of-ai/scripts/release/assemble-release.mjs "${common[@]}" "${args[@]}"
-            if [[ -z "$plugin" ]]; then
-              rm -f "$RUNNER_TEMP/release-key.pem"
-            else
-              rm -rf -- "$app_out/plugins"
-            fi
-            for dir in "$app_out"/desktop/*/; do
-              if [[ -d "$dir" ]]; then rm -rf -- "$dir"; fi
-            done
-          done <<< "$apps"
-      - name: Delete temporary macOS signing files
-        if: always() && matrix.platform == 'darwin' && needs.preflight.outputs.macos_signed == 'true'
+          if [[ "$RELEASE_PLATFORM" == win32 && "$WINDOWS_SIGNED" == true ]]; then args+=(--windows-signed); fi
+          node _vortex/scripts/release/sign-and-pack-release.mjs "${args[@]}"
+      - name: Delete temporary signing material
+        if: always()
+        env:
+          RELEASE_PLATFORM: ${{ matrix.platform }}
         run: |
           set -euo pipefail
-          rm -f "$RUNNER_TEMP/cert.p12"
-          keychain="$RUNNER_TEMP/hikoo-signing.keychain-db"
-          if [[ -f "$keychain" ]]; then security delete-keychain "$keychain"; fi
+          rm -f "$RUNNER_TEMP/release-key.pem" "$RUNNER_TEMP/AuthKey.p8" "$RUNNER_TEMP/cert.p12"
+          if [[ "$RELEASE_PLATFORM" == darwin ]]; then
+            keychain="$RUNNER_TEMP/hikoo-signing.keychain-db"
+            if [[ -f "$keychain" ]]; then security delete-keychain "$keychain"; fi
+          fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: release-${{ matrix.os }}-${{ matrix.arch }}
@@ -388,7 +419,7 @@ jobs:
           retention-days: 7
 
   publish:
-    needs: [preflight, build]
+    needs: [preflight, sign]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     environment: release
