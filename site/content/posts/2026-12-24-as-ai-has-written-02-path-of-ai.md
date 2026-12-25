@@ -186,7 +186,7 @@ At this point, some of you are probably thinking: **"Multi-AI squads sound neat,
 
 Haha—that's the *other* reason we built Identities as Hikoo's lowest-level module! **Not only does it power *As AI Has Written*, we also packaged [Path of AI (命途)](/path-of-ai/) as a tiny, standalone desktop app you can install all by itself** ([grab the standalone installer](/download/#sub-identity)).
 
-![Real daylight parchment window of standalone Path of AI: read-only native default identities preserved at the top left for Claude Code, Codex, OpenCode, and other local engines, custom multi-open identities listed below, and one-stop engine, model, sequential pool, and launcher controls on the right](/assets/showcase/path-standalone-day.webp "Path of AI Standalone Window · Read-Only Default Fallbacks & Custom Multi-Open Identities on the Left, Supply & Launch Controls on the Right")
+![Real daylight parchment window of standalone Path of AI: read-only native default identities preserved at the top left for Claude Code, Codex, OpenCode, and other local engines, custom multi-open identities listed below, and one-stop engine, model, sequential pool, and launcher controls on the right](/assets/posts/as-ai-has-written-02/path-standalone-en.webp "Path of AI Standalone Window · Read-Only Default Fallbacks & Custom Multi-Open Identities on the Left, Supply & Launch Controls on the Right")
 
 If you juggle both a company subscription and a personal subscription—or bounce between serious coding and weekend side quests—you already know the annoyance of a native CLI's single global slot: switching accounts kicks the previous one out, clicking browser OAuth overwrites your daily Chrome cookies, and heavy dev MCPs stay loaded when you just want to draft docs.
 
