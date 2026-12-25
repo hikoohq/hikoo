@@ -1,423 +1,423 @@
 {
   "schemaVersion": 1,
-  "version": "0.1.6",
-  "tag": "v0.1.6",
+  "version": "0.1.7",
+  "tag": "v0.1.7",
   "channel": "stable",
-  "publishedAt": "2026-12-24T12:09:32.040Z",
-  "releaseUrl": "https://github.com/hikoohq/hikoo/releases/tag/v0.1.6",
-  "notes": "## Hikoo v0.1.6\n\n- macOS（Apple Silicon / Intel）、Windows x64、Linux x64\n- 主应用安装包见下方，5 款独立应用安装包在各自源码仓发布\n  - [Gate of AI](https://github.com/hikoohq/gate-of-ai/releases/tag/v0.1.6)\n  - [Hand of AI](https://github.com/hikoohq/hand-of-ai/releases/tag/v0.1.6)\n  - [Path of AI](https://github.com/hikoohq/path-of-ai/releases/tag/v0.1.6)\n  - [Library of AI](https://github.com/hikoohq/library-of-ai/releases/tag/v0.1.6)\n  - [Echoes of AI](https://github.com/hikoohq/echoes-of-ai/releases/tag/v0.1.6)\n- macOS 安装包已签名及公证\n",
+  "publishedAt": "2026-12-25T02:45:31.392Z",
+  "releaseUrl": "https://github.com/hikoohq/hikoo/releases/tag/v0.1.7",
+  "notes": "## Hikoo v0.1.7\n\n- macOS（Apple Silicon / Intel）、Windows x64、Linux x64\n- 主应用安装包见下方，5 款独立应用安装包在各自源码仓发布\n  - [Gate of AI](https://github.com/hikoohq/gate-of-ai/releases/tag/v0.1.7)\n  - [Hand of AI](https://github.com/hikoohq/hand-of-ai/releases/tag/v0.1.7)\n  - [Path of AI](https://github.com/hikoohq/path-of-ai/releases/tag/v0.1.7)\n  - [Library of AI](https://github.com/hikoohq/library-of-ai/releases/tag/v0.1.7)\n  - [Echoes of AI](https://github.com/hikoohq/echoes-of-ai/releases/tag/v0.1.7)\n- macOS 安装包已签名及公证\n",
   "apps": {
     "desktop-main": {
       "name": "Hikoo",
-      "version": "0.1.6",
+      "version": "0.1.7",
       "artifacts": [
         {
           "os": "macos",
           "arch": "arm64",
           "format": "dmg",
           "filename": "Hikoo-darwin-arm64.dmg",
-          "url": "https://github.com/hikoohq/hikoo/releases/download/v0.1.6/Hikoo-darwin-arm64.dmg",
-          "sha256": "dd859b87292344a081adba475b157afaf54a51d7b9c910970b857c00b6d854e5",
-          "sizeBytes": 154141193
+          "url": "https://github.com/hikoohq/hikoo/releases/download/v0.1.7/Hikoo-darwin-arm64.dmg",
+          "sha256": "897554a061e1e834803e01a5393b00189fd5a041aea2f9ef9197d6372a8d0571",
+          "sizeBytes": 156292218
         },
         {
           "os": "macos",
           "arch": "arm64",
           "format": "zip",
           "filename": "Hikoo-darwin-arm64.zip",
-          "url": "https://github.com/hikoohq/hikoo/releases/download/v0.1.6/Hikoo-darwin-arm64.zip",
-          "sha256": "aa0ef6970e4cf3975ac917ba2cee490d1d4f1b14e7c1013e6e010791e6f89bb3",
-          "sizeBytes": 154129575
+          "url": "https://github.com/hikoohq/hikoo/releases/download/v0.1.7/Hikoo-darwin-arm64.zip",
+          "sha256": "f2e7ab28aa5bdf92b7a1ae423b145bbd4c5e739f1eeb3f26168f51cf095e0244",
+          "sizeBytes": 154785278
         },
         {
           "os": "macos",
           "arch": "x64",
           "format": "dmg",
           "filename": "Hikoo-darwin-x64.dmg",
-          "url": "https://github.com/hikoohq/hikoo/releases/download/v0.1.6/Hikoo-darwin-x64.dmg",
-          "sha256": "fac54bab087b209cf88b8612b242869e062686647e96e2374a0b98d23a44bf41",
-          "sizeBytes": 161097072
+          "url": "https://github.com/hikoohq/hikoo/releases/download/v0.1.7/Hikoo-darwin-x64.dmg",
+          "sha256": "7a1c0d6f838b75d438e952fb4bee5530f13029a235455b3a9e463558275d8ba4",
+          "sizeBytes": 161878141
         },
         {
           "os": "macos",
           "arch": "x64",
           "format": "zip",
           "filename": "Hikoo-darwin-x64.zip",
-          "url": "https://github.com/hikoohq/hikoo/releases/download/v0.1.6/Hikoo-darwin-x64.zip",
-          "sha256": "6f0a11cdaaf395508b62f9ba7a0d1645f8717858c46f1b83e06990fc2d9df4b0",
-          "sizeBytes": 161590814
+          "url": "https://github.com/hikoohq/hikoo/releases/download/v0.1.7/Hikoo-darwin-x64.zip",
+          "sha256": "6ecdc9000b5939dcd61f622f27545360993539abf760309fd5f79c883bf9a9d8",
+          "sizeBytes": 162233170
         },
         {
           "os": "windows",
           "arch": "x64",
           "format": "exe",
           "filename": "Hikoo-win32-x64-setup.exe",
-          "url": "https://github.com/hikoohq/hikoo/releases/download/v0.1.6/Hikoo-win32-x64-setup.exe",
-          "sha256": "5b394d751156994d19b7a8166982f96f0328e55836e77ac77ba51732c01cb30c",
-          "sizeBytes": 188538057
+          "url": "https://github.com/hikoohq/hikoo/releases/download/v0.1.7/Hikoo-win32-x64-setup.exe",
+          "sha256": "9cdadcebd1aabfdff173fdae1f976cdcf12fc5bf7dd5af2c32b02104ffd6b506",
+          "sizeBytes": 188975990
         },
         {
           "os": "linux",
           "arch": "x64",
           "format": "deb",
           "filename": "Hikoo-linux-x64.deb",
-          "url": "https://github.com/hikoohq/hikoo/releases/download/v0.1.6/Hikoo-linux-x64.deb",
-          "sha256": "ab21489f081fc4ba303472e8c4dfd3659a05dacc41ccf21f02bec01a05628e5a",
-          "sizeBytes": 120683530
+          "url": "https://github.com/hikoohq/hikoo/releases/download/v0.1.7/Hikoo-linux-x64.deb",
+          "sha256": "3b9c02d9f48628c77d5d0a6df8c5f30b67d9bf4a046532d9de758b006a7837c0",
+          "sizeBytes": 121086688
         },
         {
           "os": "linux",
           "arch": "x64",
           "format": "tar.gz",
           "filename": "Hikoo-linux-x64-installer.tar.gz",
-          "url": "https://github.com/hikoohq/hikoo/releases/download/v0.1.6/Hikoo-linux-x64-installer.tar.gz",
-          "sha256": "f66f593d2bf4d27f0d5a78d16481e36256c1a2b80715f4c588b64741535ce42e",
-          "sizeBytes": 155044159
+          "url": "https://github.com/hikoohq/hikoo/releases/download/v0.1.7/Hikoo-linux-x64-installer.tar.gz",
+          "sha256": "38f45867279b4537f7815218dd8a67c9668efd3c42e0e980ad5bb51cd164a45b",
+          "sizeBytes": 155770431
         }
       ]
     },
     "sub-gateway": {
       "name": "Gate of AI",
-      "version": "0.1.6",
+      "version": "0.1.7",
       "artifacts": [
         {
           "os": "macos",
           "arch": "arm64",
           "format": "dmg",
           "filename": "Gate-of-AI-darwin-arm64.dmg",
-          "url": "https://github.com/hikoohq/gate-of-ai/releases/download/v0.1.6/Gate-of-AI-darwin-arm64.dmg",
-          "sha256": "efeb9928ccca5f63c2c8fa1f96d93cca29b670093e9b823f53edb565a270638a",
-          "sizeBytes": 143125124
+          "url": "https://github.com/hikoohq/gate-of-ai/releases/download/v0.1.7/Gate-of-AI-darwin-arm64.dmg",
+          "sha256": "64f0a456a09233b12624a2184affdb5a3321a449c97c0781348d559d7558ec16",
+          "sizeBytes": 144448526
         },
         {
           "os": "macos",
           "arch": "arm64",
           "format": "zip",
           "filename": "Gate-of-AI-darwin-arm64.zip",
-          "url": "https://github.com/hikoohq/gate-of-ai/releases/download/v0.1.6/Gate-of-AI-darwin-arm64.zip",
-          "sha256": "93043df70f7f64b8a1d44748afab41ffdf6e30a02ba2498ca4839ae46b933207",
-          "sizeBytes": 142505411
+          "url": "https://github.com/hikoohq/gate-of-ai/releases/download/v0.1.7/Gate-of-AI-darwin-arm64.zip",
+          "sha256": "6097a543f04080e81f2c9cbcb75fb3cf71ecc8cc2d93abe6755a98aa043428e4",
+          "sizeBytes": 143141096
         },
         {
           "os": "macos",
           "arch": "x64",
           "format": "dmg",
           "filename": "Gate-of-AI-darwin-x64.dmg",
-          "url": "https://github.com/hikoohq/gate-of-ai/releases/download/v0.1.6/Gate-of-AI-darwin-x64.dmg",
-          "sha256": "719f9fc43edf14f3ba512c7af04a2b2c9c4781ce987c053d8a4093eae955a468",
-          "sizeBytes": 149973611
+          "url": "https://github.com/hikoohq/gate-of-ai/releases/download/v0.1.7/Gate-of-AI-darwin-x64.dmg",
+          "sha256": "b13873afb1e3d62981f55c7dd21faa85aeb465403de9053220d1912fd6139935",
+          "sizeBytes": 150730389
         },
         {
           "os": "macos",
           "arch": "x64",
           "format": "zip",
           "filename": "Gate-of-AI-darwin-x64.zip",
-          "url": "https://github.com/hikoohq/gate-of-ai/releases/download/v0.1.6/Gate-of-AI-darwin-x64.zip",
-          "sha256": "ffbb815ada80020f616d6c8f34d157e94e1fc215aa78d1e8b7db59876481ed7c",
-          "sizeBytes": 149963625
+          "url": "https://github.com/hikoohq/gate-of-ai/releases/download/v0.1.7/Gate-of-AI-darwin-x64.zip",
+          "sha256": "2823d9b936a25380b05d1d6c608edb7cf1200bfa64d67b59889d9ff5ab630d01",
+          "sizeBytes": 150586218
         },
         {
           "os": "windows",
           "arch": "x64",
           "format": "exe",
           "filename": "Gate-of-AI-win32-x64-setup.exe",
-          "url": "https://github.com/hikoohq/gate-of-ai/releases/download/v0.1.6/Gate-of-AI-win32-x64-setup.exe",
-          "sha256": "87a3058ee5d2ce31fb43d576a7175f629dfeac6b0950bd823c063bece50d6518",
-          "sizeBytes": 177232708
+          "url": "https://github.com/hikoohq/gate-of-ai/releases/download/v0.1.7/Gate-of-AI-win32-x64-setup.exe",
+          "sha256": "4c78f4dbe480a3c1b6a7a0a783848cf34e54c571ec1741f1dfa48f443f6faef1",
+          "sizeBytes": 177644622
         },
         {
           "os": "linux",
           "arch": "x64",
           "format": "deb",
           "filename": "Gate-of-AI-linux-x64.deb",
-          "url": "https://github.com/hikoohq/gate-of-ai/releases/download/v0.1.6/Gate-of-AI-linux-x64.deb",
-          "sha256": "2797328e68096bf20dcd82e6d9f43883ea23922d321a27449b2e09c53d6bbf09",
-          "sizeBytes": 110054270
+          "url": "https://github.com/hikoohq/gate-of-ai/releases/download/v0.1.7/Gate-of-AI-linux-x64.deb",
+          "sha256": "8d5d3f785ef6e36fb862060ec7781fef7d1dc514314fd1e2ec8aa78036e896f0",
+          "sizeBytes": 110388572
         },
         {
           "os": "linux",
           "arch": "x64",
           "format": "tar.gz",
           "filename": "Gate-of-AI-linux-x64-installer.tar.gz",
-          "url": "https://github.com/hikoohq/gate-of-ai/releases/download/v0.1.6/Gate-of-AI-linux-x64-installer.tar.gz",
-          "sha256": "d7f4dc08cfe5b6406c3788e4dda539584ea9687f6b732cd0661242e73695f7d0",
-          "sizeBytes": 143947241
+          "url": "https://github.com/hikoohq/gate-of-ai/releases/download/v0.1.7/Gate-of-AI-linux-x64-installer.tar.gz",
+          "sha256": "f22f9d4fa55d74a8af4ffe29ae81718eb401c26d0c6a315ceaa6952a3c58c3aa",
+          "sizeBytes": 144648522
         }
       ]
     },
     "sub-skill-mcp": {
       "name": "Hand of AI",
-      "version": "0.1.6",
+      "version": "0.1.7",
       "artifacts": [
         {
           "os": "macos",
           "arch": "arm64",
           "format": "dmg",
           "filename": "Hand-of-AI-darwin-arm64.dmg",
-          "url": "https://github.com/hikoohq/hand-of-ai/releases/download/v0.1.6/Hand-of-AI-darwin-arm64.dmg",
-          "sha256": "334cee30657b1c844c0d89f36248034503e5546b6c435364bbc0a4a976c52e1f",
-          "sizeBytes": 142668154
+          "url": "https://github.com/hikoohq/hand-of-ai/releases/download/v0.1.7/Hand-of-AI-darwin-arm64.dmg",
+          "sha256": "08391a406e88b44db8cfb4555b40be17288e3744e7d665abc8bcbcf82001b6da",
+          "sizeBytes": 144304871
         },
         {
           "os": "macos",
           "arch": "arm64",
           "format": "zip",
           "filename": "Hand-of-AI-darwin-arm64.zip",
-          "url": "https://github.com/hikoohq/hand-of-ai/releases/download/v0.1.6/Hand-of-AI-darwin-arm64.zip",
-          "sha256": "d792f21cdc2dd288290a43af514a276f486e46244cbbf067c3fea560eed03562",
-          "sizeBytes": 142300981
+          "url": "https://github.com/hikoohq/hand-of-ai/releases/download/v0.1.7/Hand-of-AI-darwin-arm64.zip",
+          "sha256": "f46b33a9bb1d1b08a4f739349d2a2166daa12426cfbeefa602d7fe0abf29ca9e",
+          "sizeBytes": 142936421
         },
         {
           "os": "macos",
           "arch": "x64",
           "format": "dmg",
           "filename": "Hand-of-AI-darwin-x64.dmg",
-          "url": "https://github.com/hikoohq/hand-of-ai/releases/download/v0.1.6/Hand-of-AI-darwin-x64.dmg",
-          "sha256": "6c5c9e7e0bae334b346da87432eb9923b40bf5fd6efb82f1936f3987effbbb1c",
-          "sizeBytes": 149911607
+          "url": "https://github.com/hikoohq/hand-of-ai/releases/download/v0.1.7/Hand-of-AI-darwin-x64.dmg",
+          "sha256": "cf32852f6f32bc8801926ec210869351d37171e74d340b7fe58bc01eae9f4e95",
+          "sizeBytes": 150302840
         },
         {
           "os": "macos",
           "arch": "x64",
           "format": "zip",
           "filename": "Hand-of-AI-darwin-x64.zip",
-          "url": "https://github.com/hikoohq/hand-of-ai/releases/download/v0.1.6/Hand-of-AI-darwin-x64.zip",
-          "sha256": "4b09949b09f05ab8f13f262bb5d3f4e24a041e4efb91132d43238978555737d9",
-          "sizeBytes": 149758728
+          "url": "https://github.com/hikoohq/hand-of-ai/releases/download/v0.1.7/Hand-of-AI-darwin-x64.zip",
+          "sha256": "9ee908ca3454fe034e907179cca40a0a0576d12230dde608334669095416fc76",
+          "sizeBytes": 150381140
         },
         {
           "os": "windows",
           "arch": "x64",
           "format": "exe",
           "filename": "Hand-of-AI-win32-x64-setup.exe",
-          "url": "https://github.com/hikoohq/hand-of-ai/releases/download/v0.1.6/Hand-of-AI-win32-x64-setup.exe",
-          "sha256": "0f7336a4ae834b07d657ce98243aa003573712631eb33f0f39c504129cd327b4",
-          "sizeBytes": 176958282
+          "url": "https://github.com/hikoohq/hand-of-ai/releases/download/v0.1.7/Hand-of-AI-win32-x64-setup.exe",
+          "sha256": "4e2881aae8b96b62ae3afb239fe9bbb369c2ef478210deafccae743cafaa0e3a",
+          "sizeBytes": 177377544
         },
         {
           "os": "linux",
           "arch": "x64",
           "format": "deb",
           "filename": "Hand-of-AI-linux-x64.deb",
-          "url": "https://github.com/hikoohq/hand-of-ai/releases/download/v0.1.6/Hand-of-AI-linux-x64.deb",
-          "sha256": "cf6b38653bd6d2e92c02350bbacf135c4444593abdb350087c7cab087565e9f3",
-          "sizeBytes": 109789240
+          "url": "https://github.com/hikoohq/hand-of-ai/releases/download/v0.1.7/Hand-of-AI-linux-x64.deb",
+          "sha256": "a6cc37343f3884adcdb6a788527bc4e864663140840f08eb39109a5b353b9e03",
+          "sizeBytes": 110138132
         },
         {
           "os": "linux",
           "arch": "x64",
           "format": "tar.gz",
           "filename": "Hand-of-AI-linux-x64-installer.tar.gz",
-          "url": "https://github.com/hikoohq/hand-of-ai/releases/download/v0.1.6/Hand-of-AI-linux-x64-installer.tar.gz",
-          "sha256": "e35cc0b86a0372a26df5d398cf8d28a3cf55fe249f39d54702d2a86667de6cfe",
-          "sizeBytes": 143680169
+          "url": "https://github.com/hikoohq/hand-of-ai/releases/download/v0.1.7/Hand-of-AI-linux-x64-installer.tar.gz",
+          "sha256": "0508f62215040bd968134fda6382f2cdf1c0bd82e4a8b9b77d7cec1ba6e23ed5",
+          "sizeBytes": 144385867
         }
       ]
     },
     "sub-identity": {
       "name": "Path of AI",
-      "version": "0.1.6",
+      "version": "0.1.7",
       "artifacts": [
         {
           "os": "macos",
           "arch": "arm64",
           "format": "dmg",
           "filename": "Path-of-AI-darwin-arm64.dmg",
-          "url": "https://github.com/hikoohq/path-of-ai/releases/download/v0.1.6/Path-of-AI-darwin-arm64.dmg",
-          "sha256": "0f46024f94bae0f10e4690cf14257383c411e75de842dbe52a0ed6c861411bb7",
-          "sizeBytes": 142938995
+          "url": "https://github.com/hikoohq/path-of-ai/releases/download/v0.1.7/Path-of-AI-darwin-arm64.dmg",
+          "sha256": "a9a15fd2d361aa42beb4208b83c71ec992b77ccc6414ebf63f014cade4200e00",
+          "sizeBytes": 144221649
         },
         {
           "os": "macos",
           "arch": "arm64",
           "format": "zip",
           "filename": "Path-of-AI-darwin-arm64.zip",
-          "url": "https://github.com/hikoohq/path-of-ai/releases/download/v0.1.6/Path-of-AI-darwin-arm64.zip",
-          "sha256": "4820bb5f81b7fd5903325db4c9681d2e4fbf0bf9a68e3edcc8f740e741d0a375",
-          "sizeBytes": 142225423
+          "url": "https://github.com/hikoohq/path-of-ai/releases/download/v0.1.7/Path-of-AI-darwin-arm64.zip",
+          "sha256": "3f9c57714e17904b5075ab43f5da99b281157af3741da864614a763557bccaef",
+          "sizeBytes": 142860429
         },
         {
           "os": "macos",
           "arch": "x64",
           "format": "dmg",
           "filename": "Path-of-AI-darwin-x64.dmg",
-          "url": "https://github.com/hikoohq/path-of-ai/releases/download/v0.1.6/Path-of-AI-darwin-x64.dmg",
-          "sha256": "55e54280da8e577f013744d733e1c1cc8222fa76d9b666971d1037777c14b10e",
-          "sizeBytes": 149846687
+          "url": "https://github.com/hikoohq/path-of-ai/releases/download/v0.1.7/Path-of-AI-darwin-x64.dmg",
+          "sha256": "186e331539d4ff335e031864da3bdef0fb873c550f447d5d64ec92bdd96f4118",
+          "sizeBytes": 151340597
         },
         {
           "os": "macos",
           "arch": "x64",
           "format": "zip",
           "filename": "Path-of-AI-darwin-x64.zip",
-          "url": "https://github.com/hikoohq/path-of-ai/releases/download/v0.1.6/Path-of-AI-darwin-x64.zip",
-          "sha256": "bad4dfb912109496d9f18862fc70702bf8d45907325fec85c6151268d4d8a474",
-          "sizeBytes": 149683094
+          "url": "https://github.com/hikoohq/path-of-ai/releases/download/v0.1.7/Path-of-AI-darwin-x64.zip",
+          "sha256": "9832cdf3abf729141ccef1697345ac98bc7c892f61fbf23e061a801526b2c042",
+          "sizeBytes": 150305197
         },
         {
           "os": "windows",
           "arch": "x64",
           "format": "exe",
           "filename": "Path-of-AI-win32-x64-setup.exe",
-          "url": "https://github.com/hikoohq/path-of-ai/releases/download/v0.1.6/Path-of-AI-win32-x64-setup.exe",
-          "sha256": "b113bfc114ec9bfb2cd8ab54d3c5d59031487d7d6d370878afd91e96e96fc189",
-          "sizeBytes": 176918637
+          "url": "https://github.com/hikoohq/path-of-ai/releases/download/v0.1.7/Path-of-AI-win32-x64-setup.exe",
+          "sha256": "58ca5dfbfe6477c8ae49706fb9795af363cf83b212aeb69436ac3d42be781069",
+          "sizeBytes": 177334210
         },
         {
           "os": "linux",
           "arch": "x64",
           "format": "deb",
           "filename": "Path-of-AI-linux-x64.deb",
-          "url": "https://github.com/hikoohq/path-of-ai/releases/download/v0.1.6/Path-of-AI-linux-x64.deb",
-          "sha256": "394895c3348b7d3e07b8229100e484146cb8685d03fda82a600b819bf2233836",
-          "sizeBytes": 109757710
+          "url": "https://github.com/hikoohq/path-of-ai/releases/download/v0.1.7/Path-of-AI-linux-x64.deb",
+          "sha256": "a8aa40767fe027db783d6b302c9ca65ee61c1bc6602e11f783a993c55694f296",
+          "sizeBytes": 110079530
         },
         {
           "os": "linux",
           "arch": "x64",
           "format": "tar.gz",
           "filename": "Path-of-AI-linux-x64-installer.tar.gz",
-          "url": "https://github.com/hikoohq/path-of-ai/releases/download/v0.1.6/Path-of-AI-linux-x64-installer.tar.gz",
-          "sha256": "10ea5fc082ea598753e19df9fb6114783e122257f856b4c8a3751264561ccf19",
-          "sizeBytes": 143635450
+          "url": "https://github.com/hikoohq/path-of-ai/releases/download/v0.1.7/Path-of-AI-linux-x64-installer.tar.gz",
+          "sha256": "f3b16b830d2eff774949f5ccbca7f507e7f823d6c5229cd11e0de5c6158cd9a2",
+          "sizeBytes": 144339613
         }
       ]
     },
     "sub-workspace": {
       "name": "Library of AI",
-      "version": "0.1.6",
+      "version": "0.1.7",
       "artifacts": [
         {
           "os": "macos",
           "arch": "arm64",
           "format": "dmg",
           "filename": "Library-of-AI-darwin-arm64.dmg",
-          "url": "https://github.com/hikoohq/library-of-ai/releases/download/v0.1.6/Library-of-AI-darwin-arm64.dmg",
-          "sha256": "ed677abeda154a81fdf0863054b1325c1e8c06a9f17a93481ad2eba831891bc4",
-          "sizeBytes": 142988324
+          "url": "https://github.com/hikoohq/library-of-ai/releases/download/v0.1.7/Library-of-AI-darwin-arm64.dmg",
+          "sha256": "352d1ef9ebd554cfdac976da27ab0fb01c55396bafee4d120a35c79c234bb6f1",
+          "sizeBytes": 143429319
         },
         {
           "os": "macos",
           "arch": "arm64",
           "format": "zip",
           "filename": "Library-of-AI-darwin-arm64.zip",
-          "url": "https://github.com/hikoohq/library-of-ai/releases/download/v0.1.6/Library-of-AI-darwin-arm64.zip",
-          "sha256": "4cf5394faf1c7c51ed0d8fb360af0dd85dedf4b757e4f025f14f0e2ef9cf4d9a",
-          "sizeBytes": 142349039
+          "url": "https://github.com/hikoohq/library-of-ai/releases/download/v0.1.7/Library-of-AI-darwin-arm64.zip",
+          "sha256": "894eb7275e892bd521ee2c404e651bf68c3cd18107e805aae7ee8d525e6298a2",
+          "sizeBytes": 142985200
         },
         {
           "os": "macos",
           "arch": "x64",
           "format": "dmg",
           "filename": "Library-of-AI-darwin-x64.dmg",
-          "url": "https://github.com/hikoohq/library-of-ai/releases/download/v0.1.6/Library-of-AI-darwin-x64.dmg",
-          "sha256": "ba55087b437d0350165c3d0a01b2c8cf993af2fb0535ebe89ae1fcaf92641682",
-          "sizeBytes": 149879456
+          "url": "https://github.com/hikoohq/library-of-ai/releases/download/v0.1.7/Library-of-AI-darwin-x64.dmg",
+          "sha256": "1a36af71cc0820f7e25da1f20edb8d8fcec73737384b98f340db8aaee56ba479",
+          "sizeBytes": 150622296
         },
         {
           "os": "macos",
           "arch": "x64",
           "format": "zip",
           "filename": "Library-of-AI-darwin-x64.zip",
-          "url": "https://github.com/hikoohq/library-of-ai/releases/download/v0.1.6/Library-of-AI-darwin-x64.zip",
-          "sha256": "fa77558a6d898b55ab2d083b422f8651c7d2ae684047548761e5dfa72dfe6f42",
-          "sizeBytes": 149806963
+          "url": "https://github.com/hikoohq/library-of-ai/releases/download/v0.1.7/Library-of-AI-darwin-x64.zip",
+          "sha256": "e003337d8c18eae92a79d8260e040d4e085561cf56f7057b896db63b9fa2dce3",
+          "sizeBytes": 150429964
         },
         {
           "os": "windows",
           "arch": "x64",
           "format": "exe",
           "filename": "Library-of-AI-win32-x64-setup.exe",
-          "url": "https://github.com/hikoohq/library-of-ai/releases/download/v0.1.6/Library-of-AI-win32-x64-setup.exe",
-          "sha256": "4fb9e65bad628e1a41a6295d5c68d1503a38edf0b6b6c30a983292f211975aa0",
-          "sizeBytes": 177065976
+          "url": "https://github.com/hikoohq/library-of-ai/releases/download/v0.1.7/Library-of-AI-win32-x64-setup.exe",
+          "sha256": "0c199fcb9873630882744c097bbc7f2b3a3c3062c7c0b873f0cad8591a5a7764",
+          "sizeBytes": 177477640
         },
         {
           "os": "linux",
           "arch": "x64",
           "format": "deb",
           "filename": "Library-of-AI-linux-x64.deb",
-          "url": "https://github.com/hikoohq/library-of-ai/releases/download/v0.1.6/Library-of-AI-linux-x64.deb",
-          "sha256": "37090d6dcb8cbf4d22fab8a68bb8798e9c2df0b3ebc9c21eb9b5a0bd885bb345",
-          "sizeBytes": 109907826
+          "url": "https://github.com/hikoohq/library-of-ai/releases/download/v0.1.7/Library-of-AI-linux-x64.deb",
+          "sha256": "03cb0fd6b8c1998c4a186887127f5a90b1b3fdb688316254e4a8f5ca5bab8e35",
+          "sizeBytes": 110228890
         },
         {
           "os": "linux",
           "arch": "x64",
           "format": "tar.gz",
           "filename": "Library-of-AI-linux-x64-installer.tar.gz",
-          "url": "https://github.com/hikoohq/library-of-ai/releases/download/v0.1.6/Library-of-AI-linux-x64-installer.tar.gz",
-          "sha256": "b259862f2b860a68720f3e578d1f14ee0982812d1793f8ebc4941593df174770",
-          "sizeBytes": 143782222
+          "url": "https://github.com/hikoohq/library-of-ai/releases/download/v0.1.7/Library-of-AI-linux-x64-installer.tar.gz",
+          "sha256": "97a3a71c6b1b99cdf459cc93e217ee8955141e17e17546539c46f8890a92331b",
+          "sizeBytes": 144486022
         }
       ]
     },
     "sub-session": {
       "name": "Echoes of AI",
-      "version": "0.1.6",
+      "version": "0.1.7",
       "artifacts": [
         {
           "os": "macos",
           "arch": "arm64",
           "format": "dmg",
           "filename": "Echoes-of-AI-darwin-arm64.dmg",
-          "url": "https://github.com/hikoohq/echoes-of-ai/releases/download/v0.1.6/Echoes-of-AI-darwin-arm64.dmg",
-          "sha256": "471bf65b874af639ce5b048ffe8cde336a4bf571d85d8db8293431d4f1dd1d6b",
-          "sizeBytes": 142881548
+          "url": "https://github.com/hikoohq/echoes-of-ai/releases/download/v0.1.7/Echoes-of-AI-darwin-arm64.dmg",
+          "sha256": "ccf2f67384f43ecaba70c90c7920bd60de9b5c63ada10e081e4e1c0f3342fed8",
+          "sizeBytes": 146137027
         },
         {
           "os": "macos",
           "arch": "arm64",
           "format": "zip",
           "filename": "Echoes-of-AI-darwin-arm64.zip",
-          "url": "https://github.com/hikoohq/echoes-of-ai/releases/download/v0.1.6/Echoes-of-AI-darwin-arm64.zip",
-          "sha256": "e3e080f9df83f80af1885278cec416994f6a0fe172717039dfd5e70d2db01c87",
-          "sizeBytes": 142174920
+          "url": "https://github.com/hikoohq/echoes-of-ai/releases/download/v0.1.7/Echoes-of-AI-darwin-arm64.zip",
+          "sha256": "3ee8b0e688a0d6ea8f1096385135d2669e8913cda62a863987d7e4dbfc7e79ce",
+          "sizeBytes": 142809802
         },
         {
           "os": "macos",
           "arch": "x64",
           "format": "dmg",
           "filename": "Echoes-of-AI-darwin-x64.dmg",
-          "url": "https://github.com/hikoohq/echoes-of-ai/releases/download/v0.1.6/Echoes-of-AI-darwin-x64.dmg",
-          "sha256": "815a6dd4e7d9c05a505f3c95eb95218c7de05ac9342ae64258cc21834f79a096",
-          "sizeBytes": 149852755
+          "url": "https://github.com/hikoohq/echoes-of-ai/releases/download/v0.1.7/Echoes-of-AI-darwin-x64.dmg",
+          "sha256": "c72837caffd55a9cd7b3195963e6f863da3f575b077c56733d06ed0db4aa110f",
+          "sizeBytes": 150655305
         },
         {
           "os": "macos",
           "arch": "x64",
           "format": "zip",
           "filename": "Echoes-of-AI-darwin-x64.zip",
-          "url": "https://github.com/hikoohq/echoes-of-ai/releases/download/v0.1.6/Echoes-of-AI-darwin-x64.zip",
-          "sha256": "ff536b4f4c4785fdfea3b40d6fa33334a81c165e926e38735528eda5976ca779",
-          "sizeBytes": 149632907
+          "url": "https://github.com/hikoohq/echoes-of-ai/releases/download/v0.1.7/Echoes-of-AI-darwin-x64.zip",
+          "sha256": "7c0a7cbd2e54733547b35d997bf99bbda50cf94ac52f698306a3aee340bf2946",
+          "sizeBytes": 150254534
         },
         {
           "os": "windows",
           "arch": "x64",
           "format": "exe",
           "filename": "Echoes-of-AI-win32-x64-setup.exe",
-          "url": "https://github.com/hikoohq/echoes-of-ai/releases/download/v0.1.6/Echoes-of-AI-win32-x64-setup.exe",
-          "sha256": "35385716fa554f726e330f65fdde4451f25d211bb1d09c72afd1e1d46ed9f904",
-          "sizeBytes": 176919736
+          "url": "https://github.com/hikoohq/echoes-of-ai/releases/download/v0.1.7/Echoes-of-AI-win32-x64-setup.exe",
+          "sha256": "76f6435c43ba9a2ff829c4649f6fe85b064cadae527bef3df591463b3b77db6c",
+          "sizeBytes": 177329295
         },
         {
           "os": "linux",
           "arch": "x64",
           "format": "deb",
           "filename": "Echoes-of-AI-linux-x64.deb",
-          "url": "https://github.com/hikoohq/echoes-of-ai/releases/download/v0.1.6/Echoes-of-AI-linux-x64.deb",
-          "sha256": "620eda9ed49cc5cbfe035db8759705dd78717314caa6a8560460369e823e12c3",
-          "sizeBytes": 109745526
+          "url": "https://github.com/hikoohq/echoes-of-ai/releases/download/v0.1.7/Echoes-of-AI-linux-x64.deb",
+          "sha256": "88bfd9d5fa76b9fdff5a787d004f43737b13f19bbf3c650c6a4e23d0331d520a",
+          "sizeBytes": 110070780
         },
         {
           "os": "linux",
           "arch": "x64",
           "format": "tar.gz",
           "filename": "Echoes-of-AI-linux-x64-installer.tar.gz",
-          "url": "https://github.com/hikoohq/echoes-of-ai/releases/download/v0.1.6/Echoes-of-AI-linux-x64-installer.tar.gz",
-          "sha256": "b16ab49032e49ee6d0c3d2adf6fe5087a32f1ace132a2e44ce541df20f45a022",
-          "sizeBytes": 143621837
+          "url": "https://github.com/hikoohq/echoes-of-ai/releases/download/v0.1.7/Echoes-of-AI-linux-x64-installer.tar.gz",
+          "sha256": "4a60455b5635f2b5ff240d9fa1947b39227ecb5394b956655a60b901db1a95d7",
+          "sizeBytes": 144329884
         }
       ]
     }
