@@ -345,6 +345,21 @@ function initImageLightbox() {
   });
 }
 
+function alignToCurrentHash() {
+  if (!window.location.hash || window.location.hash.length <= 1) return;
+  let targetId;
+  try {
+    targetId = decodeURIComponent(window.location.hash.slice(1));
+  } catch (_) {
+    targetId = window.location.hash.slice(1);
+  }
+  const targetEl = document.getElementById(targetId);
+  if (!targetEl) return;
+  window.requestAnimationFrame(() => {
+    targetEl.scrollIntoView({ behavior: 'instant', block: 'start' });
+  });
+}
+
 function initDocsPosts() {
   initCodeCopy();
   initPostCopyLink();
@@ -353,16 +368,8 @@ function initDocsPosts() {
   initPostsFilter();
   initImageLightbox();
 
-  // If page loaded in EN with a #hash, ensure exact scroll positioning after layout settles
-  if (window.location.hash && window.location.hash.length > 1) {
-    const targetId = decodeURIComponent(window.location.hash.slice(1));
-    const targetEl = document.getElementById(targetId);
-    if (targetEl) {
-      window.requestAnimationFrame(() => {
-        targetEl.scrollIntoView({ behavior: 'auto', block: 'start' });
-      });
-    }
-  }
+  // If page loaded with a #hash (e.g. EN pre-paint swap), align below sticky chrome after layout settles
+  alignToCurrentHash();
 
   window.addEventListener('hikoo:lang', (ev) => {
     const nextLang = ev?.detail?.lang || getCurrentLang();
@@ -371,6 +378,7 @@ function initDocsPosts() {
     }
     bindTocScrollSpy();
     syncCrossSiteLinks(getCurrentTheme(), nextLang);
+    alignToCurrentHash();
   });
 }
 

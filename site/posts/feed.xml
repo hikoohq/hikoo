@@ -5,8 +5,16 @@
     <link>https://asai.ink/posts/</link>
     <description>Hikoo 桌面工作台版本发布、工程手记与工作室动态 / Release announcements, engineering notes, and updates from Hikoo.</description>
     <language>zh-CN</language>
-    <lastBuildDate>Mon, 21 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://asai.ink/posts/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>从 v0.1.5 到 v0.1.7 工程手记：收编 Herdr 风格 CLI 组、本地外部 MCP 与 1,172 条依赖告警清零</title>
+      <link>https://asai.ink/posts/hikoo-v0-1-7-external-mcp-cli-groups-and-zero-alerts/</link>
+      <guid isPermaLink="true">https://asai.ink/posts/hikoo-v0-1-7-external-mcp-cli-groups-and-zero-alerts/</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <category>工程手记</category>
+      <description>复盘 Hikoo 从 v0.1.5 到 v0.1.7 的三次关键工程取舍：为什么把终端收编进主工作台做成留格不塌的 CLI 组与五分区三层侧栏，为什么设计默认关闭的本地外部 MCP 7 工具桥接，以及如何通过升级 Electron 45.8.2 与 tar 8 将全 8 仓 1,172 条安全告警清零并践行单人桌面端现实主义。 / Three real engineering trade-offs from Hikoo v0.1.5 to v0.1.7: folding terminals into the main workbench as non-collapsing Herdr-style CLI Groups in a 5-section 3-tier sidebar, shipping an opt-in 7-tool local stdio MCP bridge for Claude Desktop and Claude Code, and driving 1,172 dependency alerts across 8 repos down to zero via Electron 45.8.2 and tar 8.</description>
+    </item>
     <item>
       <title>圣诞前夕，送给所有 Vibe Coder 一份开源礼物</title>
       <link>https://asai.ink/posts/as-ai-has-written-01-ten-agent-dev-group/</link>

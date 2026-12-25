@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>从 v0.1.5 到 v0.1.7 工程手记：收编 Herdr 风格 CLI 组、本地外部 MCP 与 1,172 条依赖告警清零 — Hikoo 官方推送</title>
+  <meta name="description" content="复盘 Hikoo 从 v0.1.5 到 v0.1.7 的三次关键工程取舍：为什么把终端收编进主工作台做成留格不塌的 CLI 组与五分区三层侧栏，为什么设计默认关闭的本地外部 MCP 7 工具桥接，以及如何通过升级 Electron 45.8.2 与 tar 8 将全 8 仓 1,172 条安全告警清零并践行单人桌面端现实主义。">
+  <link rel="canonical" href="https://asai.ink/posts/hikoo-v0-1-7-external-mcp-cli-groups-and-zero-alerts/">
+  <link rel="alternate" type="application/rss+xml" title="Hikoo Official Posts" href="../feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Hikoo">
+  <meta property="og:title" content="从 v0.1.5 到 v0.1.7 工程手记：收编 Herdr 风格 CLI 组、本地外部 MCP 与 1,172 条依赖告警清零">
+  <meta property="og:description" content="复盘 Hikoo 从 v0.1.5 到 v0.1.7 的三次关键工程取舍：为什么把终端收编进主工作台做成留格不塌的 CLI 组与五分区三层侧栏，为什么设计默认关闭的本地外部 MCP 7 工具桥接，以及如何通过升级 Electron 45.8.2 与 tar 8 将全 8 仓 1,172 条安全告警清零并践行单人桌面端现实主义。">
+  <meta property="og:url" content="https://asai.ink/posts/hikoo-v0-1-7-external-mcp-cli-groups-and-zero-alerts/">
+  <meta property="og:image" content="https://asai.ink/assets/showcase/hikoo-main-day.webp">
+  <meta property="article:published_time" content="2026-12-25">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="从 v0.1.5 到 v0.1.7 工程手记：收编 Herdr 风格 CLI 组、本地外部 MCP 与 1,172 条依赖告警清零">
+  <meta name="twitter:description" content="复盘 Hikoo 从 v0.1.5 到 v0.1.7 的三次关键工程取舍：为什么把终端收编进主工作台做成留格不塌的 CLI 组与五分区三层侧栏，为什么设计默认关闭的本地外部 MCP 7 工具桥接，以及如何通过升级 Electron 45.8.2 与 tar 8 将全 8 仓 1,172 条安全告警清零并践行单人桌面端现实主义。">
+  <meta name="twitter:image" content="https://asai.ink/assets/showcase/hikoo-main-day.webp">
+  <link rel="icon" type="image/png" sizes="64x64" href="../../assets/favicon.png">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+  <script src="../../assets/scripts/theme-init.js"></script>
+  <link rel="stylesheet" href="../../assets/styles/tokens.css">
+  <link rel="stylesheet" href="../../assets/styles/main.css">
+  <link rel="stylesheet" href="../../assets/styles/docs-posts.css">
+</head>
+<body data-page="post" data-title-zh="从 v0.1.5 到 v0.1.7 工程手记：收编 Herdr 风格 CLI 组、本地外部 MCP 与 1,172 条依赖告警清零 — Hikoo 官方推送" data-title-en="Hikoo v0.1.5 to v0.1.7 Engineering Notes: Herdr-Style CLI Groups, Opt-In External MCP, and Zero Dependency Alerts — Hikoo Official Posts" data-desc-zh="复盘 Hikoo 从 v0.1.5 到 v0.1.7 的三次关键工程取舍：为什么把终端收编进主工作台做成留格不塌的 CLI 组与五分区三层侧栏，为什么设计默认关闭的本地外部 MCP 7 工具桥接，以及如何通过升级 Electron 45.8.2 与 tar 8 将全 8 仓 1,172 条安全告警清零并践行单人桌面端现实主义。" data-desc-en="Three real engineering trade-offs from Hikoo v0.1.5 to v0.1.7: folding terminals into the main workbench as non-collapsing Herdr-style CLI Groups in a 5-section 3-tier sidebar, shipping an opt-in 7-tool local stdio MCP bridge for Claude Desktop and Claude Code, and driving 1,172 dependency alerts across 8 repos down to zero via Electron 45.8.2 and tar 8.">
+  <a class="skip-link" href="#main-content" data-i18n="nav_skip">跳至正文内容</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand-link" href="../../" aria-label="Hikoo">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="var(--ink-primary)"/>
+          <rect x="3.5" y="3.5" width="25" height="25" rx="4.5" stroke="var(--ink-inverse)" stroke-opacity="0.24" stroke-width="1"/>
+          <path d="M9.5 8.5V23.5M22.5 8.5V23.5M9.5 16H22.5" stroke="var(--ink-inverse)" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="22.5" cy="9.5" r="2.2" fill="var(--accent)"/>
+        </svg>
+        <span class="brand-name">Hikoo</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <a class="nav-link" href="../../" data-i18n="nav_product">产品</a>
+        <a class="nav-link is-current" aria-current="page" href="../../docs/" data-i18n="nav_docs">文档</a>
+        <a class="nav-link" href="../../download/" data-i18n="nav_download">下载</a>
+        <a class="nav-link" href="https://hikoohq.com/market" data-i18n="nav_market">市场</a>
+        <a class="nav-link" href="https://hikoohq.com/eval" data-i18n="nav_eval">评测</a>
+        <a class="nav-link" href="https://hikoohq.com/" data-i18n="nav_company">公司</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="utility-links">
+          <a class="nav-link" href="https://github.com/hikoohq/hikoo" target="_blank" rel="noopener noreferrer" data-i18n="nav_github">GitHub</a>
+        </div>
+
+        <button class="control-btn" type="button" data-lang-toggle data-i18n-aria="lang_toggle_label" aria-label="切换为英文">
+          <span data-i18n="lang_toggle_text">EN</span>
+        </button>
+
+        <button class="control-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="切换至夜间墨色主题">
+          <svg class="theme-icon-sun" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="10" cy="10" r="3.5" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M10 2.5V4.2M10 15.8V17.5M2.5 10H4.2M15.8 10H17.5M4.7 4.7L5.9 5.9M14.1 14.1L15.3 15.3M15.3 4.7L14.1 5.9M5.9 14.1L4.7 15.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <svg class="theme-icon-moon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M15.8 12.6A6.5 6.5 0 0 1 7.4 4.2A6.5 6.5 0 1 0 15.8 12.6Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span data-theme-label>日</span>
+        </button>
+
+        <button class="control-btn menu-toggle-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav-drawer" data-i18n-aria="nav_menu_open" aria-label="打开导航菜单">
+          <svg class="icon menu-icon-open" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3.5 6H16.5M3.5 10H16.5M3.5 14H16.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <svg class="icon menu-icon-close" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="series-bar docs-subbar">
+      <div class="container series-inner docs-subbar-inner">
+        <span class="series-kicker" data-i18n="docs_hub_kicker">HIKOO 文档中心</span>
+        <nav class="series-links" data-i18n-aria="docs_hub_nav_aria" aria-label="文档中心导航">
+          <a href="../../docs/" data-i18n="docs_tab_guide">说明书</a>
+          <a href="../../posts/" class="is-current" aria-current="page" data-i18n="docs_tab_posts">官方推送</a>
+        </nav>
+        <div class="docs-subbar-actions">
+        <a class="docs-rss-link" href="../../posts/feed.xml">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 15.5A1 1 0 1 0 4.5 13.5A1 1 0 0 0 4.5 15.5Z" fill="currentColor"/><path d="M4 9.5A6.5 6.5 0 0 1 10.5 16M4 4.5A11.5 11.5 0 0 1 15.5 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>RSS</span>
+        </a>
+      </div>
+      </div>
+    </div>
+
+    <div id="mobile-nav-drawer" class="mobile-drawer" hidden>
+      <div class="mobile-drawer-section" data-mobile-global>
+        <p class="mobile-drawer-heading" data-i18n="nav_drawer_global">全站导航</p>
+        <div class="mobile-drawer-list">
+          <a class="mobile-drawer-link" href="../../" data-i18n="nav_product">产品</a>
+          <a class="mobile-drawer-link is-current" aria-current="page" href="../../docs/" data-i18n="nav_docs">文档</a>
+          <a class="mobile-drawer-link" href="../../download/" data-i18n="nav_download">下载</a>
+          <a class="mobile-drawer-link" href="https://hikoohq.com/market" data-i18n="nav_market">市场</a>
+          <a class="mobile-drawer-link" href="https://hikoohq.com/eval" data-i18n="nav_eval">评测</a>
+          <a class="mobile-drawer-link" href="https://hikoohq.com/" data-i18n="nav_company">公司</a>
+        </div>
+      </div>
+      <div class="mobile-drawer-section">
+        <p class="mobile-drawer-heading" data-i18n="docs_hub_kicker">HIKOO 文档中心</p>
+        <div class="mobile-drawer-list">
+          <a class="mobile-drawer-link" href="../../docs/" data-i18n="docs_tab_guide">说明书</a>
+          <a class="mobile-drawer-link is-current" aria-current="page" href="../../posts/" data-i18n="docs_tab_posts">官方推送</a>
+        </div>
+      </div>
+      <div class="mobile-drawer-section">
+        <p class="mobile-drawer-heading" data-i18n="nav_drawer_external">社区与源码</p>
+        <div class="mobile-drawer-list">
+          <a class="mobile-drawer-link" href="https://github.com/hikoohq/hikoo" target="_blank" rel="noopener noreferrer" data-i18n="nav_github">GitHub</a>
+          <a class="mobile-drawer-link" href="https://github.com/hikoohq/hikoo/issues" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_issues">开源问题反馈</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="docs-shell">
+    <div class="docs-container">
+      <div class="post-detail-grid">
+        <div class="doc-main-col">
+          <article class="doc-article-sheet">
+            <div class="post-top-bar">
+              <a class="post-back-link" href="../" data-i18n="posts_back_list">← 返回官方推送</a>
+              <button id="btn-copy-post-link" class="post-copy-link-btn" type="button">
+                <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M8.5 11.5L11.5 8.5M7 13L5.5 14.5A2.5 2.5 0 0 1 2 11L4.5 8.5A2.5 2.5 0 0 1 8 8.5M13 7L14.5 5.5A2.5 2.5 0 0 1 18 9L15.5 11.5A2.5 2.5 0 0 1 12 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <span data-copy-link-label data-i18n="posts_copy_link">复制原文链接</span>
+              </button>
+            </div>
+
+            <header class="doc-header">
+              <div class="post-meta-row">
+                <time class="post-date" datetime="2026-12-25">2026-12-25</time>
+                <span class="post-cat-badge post-cat-badge--engineering" data-zh="工程手记" data-en="Engineering Notes">工程手记</span>
+                <span class="post-reading-time" data-zh="约 7 分钟阅读" data-en="7 min read">约 7 分钟阅读</span>
+              </div>
+              <h1 class="doc-title" data-zh="从 v0.1.5 到 v0.1.7 工程手记：收编 Herdr 风格 CLI 组、本地外部 MCP 与 1,172 条依赖告警清零" data-en="Hikoo v0.1.5 to v0.1.7 Engineering Notes: Herdr-Style CLI Groups, Opt-In External MCP, and Zero Dependency Alerts">从 v0.1.5 到 v0.1.7 工程手记：收编 Herdr 风格 CLI 组、本地外部 MCP 与 1,172 条依赖告警清零</h1>
+              <p class="doc-summary" data-zh="复盘 Hikoo 从 v0.1.5 到 v0.1.7 的三次关键工程取舍：为什么把终端收编进主工作台做成留格不塌的 CLI 组与五分区三层侧栏，为什么设计默认关闭的本地外部 MCP 7 工具桥接，以及如何通过升级 Electron 45.8.2 与 tar 8 将全 8 仓 1,172 条安全告警清零并践行单人桌面端现实主义。" data-en="Three real engineering trade-offs from Hikoo v0.1.5 to v0.1.7: folding terminals into the main workbench as non-collapsing Herdr-style CLI Groups in a 5-section 3-tier sidebar, shipping an opt-in 7-tool local stdio MCP bridge for Claude Desktop and Claude Code, and driving 1,172 dependency alerts across 8 repos down to zero via Electron 45.8.2 and tar 8.">复盘 Hikoo 从 v0.1.5 到 v0.1.7 的三次关键工程取舍：为什么把终端收编进主工作台做成留格不塌的 CLI 组与五分区三层侧栏，为什么设计默认关闭的本地外部 MCP 7 工具桥接，以及如何通过升级 Electron 45.8.2 与 tar 8 将全 8 仓 1,172 条安全告警清零并践行单人桌面端现实主义。</p>
+            </header>
+
+            <figure class="post-cover-figure">
+              <button class="doc-figure-trigger" type="button" data-lightbox-trigger data-i18n-aria="docs_lightbox_zoom" aria-label="点击放大查看图片">
+                <img class="post-cover-img" src="../../assets/showcase/hikoo-main-day.webp" alt="Hikoo 主工作台「如AI所书」桌面实景：五分区三层侧栏、多 Agent 协作画幅与本地可控边界" data-alt-zh="Hikoo 主工作台「如AI所书」桌面实景：五分区三层侧栏、多 Agent 协作画幅与本地可控边界" data-alt-en="Hikoo main workbench (As AI Has Written): five-section three-tier sidebar, multi-agent workspace canvas, and auditable local boundaries" width="1380" height="860" decoding="async" data-lightbox-img>
+              </button>
+              <figcaption class="doc-figcaption" data-zh="Hikoo 主工作台「如AI所书」桌面实景：五分区三层侧栏、多 Agent 协作画幅与本地可控边界" data-en="Hikoo main workbench (As AI Has Written): five-section three-tier sidebar, multi-agent workspace canvas, and auditable local boundaries">Hikoo 主工作台「如AI所书」桌面实景：五分区三层侧栏、多 Agent 协作画幅与本地可控边界</figcaption>
+            </figure>
+
+            <div id="doc-prose" class="doc-prose">
+<p>过去这几个小版本（<code>v0.1.5</code> → <code>v0.1.7</code>），我们没有急着堆砌看起来炫酷的新面板，而是顺着每天自己用 Hikoo 写代码、跑回归、做发版的真实摩擦，连着做了三次偏底层的架构收口：把原本游离在外的终端收编进主工作台、把外部客户端接入做成默认关闭的 7 工具本地 MCP 桥接、把全 8 仓积攒下来的 1,172 条依赖安全告警彻底清零。</p>
+<p>这篇手记不谈宏大愿景，只如实拆解这三次改动背后的工程判断和取舍。如果想直接上手配置，可以配合新版指南 <a href="../../docs/external-mcp-and-cli-groups/">外部客户端 MCP 接入与 Herdr 风格 CLI 组实战</a> 一起看。</p>
+<h2 id="cli-groups-and-sidebar">为什么把终端收编进主工作台：Herdr 风格 CLI 组与五分区三层侧栏<a class="doc-heading-anchor" href="#cli-groups-and-sidebar" aria-label="定位到章节：为什么把终端收编进主工作台：Herdr 风格 CLI 组与五分区三层侧栏">#</a></h2>
+<p>早期版本里，我们曾尝试把本地终端放在主画幅之外的独立区域。自己高强度用了一两周后，割裂感很快暴露出来：一边在项目组里盯着架构师和开发接力，一边要切到另一个抽屉起 dev server、看测试日志、顺手再开个 Claude Code 或 Codex CLI 做对照；终端一旦跑完退出，窗格被顺手收回导致旁边格子跟着重排，节奏经常被打断。</p>
+<p>于是我们在 <code>v0.1.6</code>–<code>v0.1.7</code> 做了一次彻底收敛——把整个主工作台左侧重整为<strong>五分区可排序三层侧栏</strong>：</p>
+<ul><li><strong>上下两层固定锚点</strong>：顶部「置顶（<code>Pinned</code>）」留给当下最高频的会话，底部「已归档（<code>Archived</code>）」收口历史现场。</li><li><strong>中段五分区自由排序</strong>：<strong>「秘书（<code>Secretaries</code>）」「项目组（<code>Project Groups</code>）」「多身份工作台（<code>Relay Workbench</code>）」「CLI 组（<code>CLI Groups</code>）」「外部派发（<code>External Dispatch</code>）」</strong> 全部在同一条左侧栏里平权排布，按你的工作习惯随时拖拽或上下调整顺序；右侧面板也统一收敛为按需展开的 <strong>「成员 / 文档 / 文件 / 预览」</strong>。</li><li><strong>后台守护进程统一额度轮询</strong>：以前多窗口各自探测额度，既容易产生重复轮询竞态，也常出现侧栏和成员卡数字对不上的尴尬。现在改由常驻守护进程在后台统一轮询并去重汇总原生登录、托管顺序池与网关水位，侧栏与项目组成员卡直接读同一份实时剩余额度。</li></ul>
+<p>收编进左侧栏后的 <strong>Herdr 风格 CLI 组</strong>，我们刻意抓住了三个影响每天手感的细节：</p>
+<ol><li><strong>最多 8 格自由二叉树分屏</strong>：提供单格、左右双屏、上下双屏、四宫格预设，允许把普通命令行和 AI 身份 CLI 任意混排在同一网格内，分割线 <code>15%–85%</code> 拖拽调比、双击回到 <code>50/50</code>。</li><li><strong>留格不塌</strong>：进程跑完（<code>已退出</code>）或停止（<code>未启动</code>）绝不把格子直接销毁挤塌布局，而是原地保留槽位，提供「一键重跑」「续接上次会话」「配置窗格」或显式「关掉这格」。</li><li><strong>单格独立 Git Worktree</strong>：同仓库同时开两三个 AI CLI 最怕互相覆盖未提交改动，现在每格可以单独勾选建独立 Worktree，配合可选的目录写边界限制，互不干扰。</li></ol>
+<h2 id="opt-in-external-mcp">为什么设计 opt-in 本地外部 MCP：不强迫迁出顺手工具，做可观测的派活工作台<a class="doc-heading-anchor" href="#opt-in-external-mcp" aria-label="定位到章节：为什么设计 opt-in 本地外部 MCP：不强迫迁出顺手工具，做可观测的派活工作台">#</a></h2>
+<p>我们在社区反馈里反复听到一个很真实的想法：「我已经很习惯在官方 Claude Desktop 或 Claude Code CLI 里聊架构了，不想为了用 Hikoo 里的 Codex 账号池和工作区隔离，把整套对话习惯全部迁出来。」</p>
+<p>这话很有道理。Hikoo 从第一天就承诺<strong>不做封闭全家桶</strong>，既然用户喜欢原来的前台客户端，那就应该把 Hikoo 的派活与隔离能力通过标准协议反向开放给它们。因此我们设计了<strong>默认关闭（opt-in）的本地外部客户端 MCP 桥接</strong>：</p>
+<ul><li><strong>零额外依赖的本地启动器</strong>：在「设置 → 常规与对话 → 外部客户端接入（MCP）」打开开关后，Hikoo 在 <code>~/.hikoo/bin/hikoo-external-mcp</code>（Windows 为 <code>.cmd</code>）落地启动脚本，内部直接利用随包 Electron 二进制的 <code>ELECTRON_RUN_AS_NODE=1</code> 模式以 stdio 桥接本机守护进程，不需要用户额外部署 Node 服务或开放本地 HTTP 监听端口。</li><li><strong>克制的 7 个标准工具</strong>：我们刻意把工具面压到最小足够集合——<code>list_identities</code>、<code>list_workspaces</code>、<code>dispatch_task</code>、<code>get_task</code>、<code>wait_task</code>、<code>list_tasks</code>、<code>stop_task</code>。不堆砌几十个细碎 RPC，让外部模型的工具调用既稳又省上下文。</li><li><strong>用回合锚点防排队串台</strong>：外部客户端连续派发多轮任务时，最容易读错上一轮的旧回复。<code>dispatch_task</code> 会返回本次入队的 <code>userSeq</code>，配合线程快照中的 <code>latestReplyAnchorSeq</code>，调用方可以精确判断哪条回复对应本次派发，不靠模糊的时间戳猜。</li><li><strong>四条硬隔离与止损护栏</strong>：绝不读取外部客户端的账号或密钥；禁止向已绑定多 AI 项目组的工作区派发（只开放给独立工作区，避免外部调用搅乱正在跑的项目组群聊）；全过程实时显示在左侧栏 <strong>「外部派发」</strong> 分区，遇到 <code>ask_user</code> 或权限审批停在 <code>waiting_approval</code> 等你桌面拍板；stdio 连接一旦断开，服务端立刻通过 <code>AbortController</code> 中止挂起等待并清理现场，关闭开关后即刻拒绝新调用。</li></ul>
+<h2 id="zero-alerts-and-sandbox">全 8 仓 1,172 条依赖告警归零：Electron 45.8.2、tar 8 与系统级写沙箱<a class="doc-heading-anchor" href="#zero-alerts-and-sandbox" aria-label="定位到章节：全 8 仓 1,172 条依赖告警归零：Electron 45.8.2、tar 8 与系统级写沙箱">#</a></h2>
+<p>功能跑顺之后，我们回头清理了一笔迟早要还的底座工程债：此前全 8 个开源仓在供应链扫描中累计挂着 <strong>1,172 条依赖安全告警</strong>，绝大多数来自 Electron 旧大版本附带的传递依赖以及 <code>tar 7</code> 等底层归档链。</p>
+<p>这一轮我们没有走「写 ignore 规则屏蔽告警」的捷径，而是把全 8 仓拉齐做了一次彻底的依赖升级与减法：</p>
+<ol><li><strong>运行时与关键包升级</strong>：将桌面壳基座从 <strong>Electron <code>45.5.0</code> 升级至 <code>45.8.2</code></strong>，将归档依赖从 <strong><code>tar 7</code> 升级至 <code>tar 8.1.12</code></strong>，同步清理若干不再需要的冗余直接依赖，并逐仓重锁 <code>pnpm-lock.yaml</code> 与全量回归测试，最终让全 8 仓依赖安全告警<strong>从 1,172 条降为 0</strong>。</li><li><strong>操作系统级写边界沙箱</strong>：单靠在提示词里嘱咐 AI「别改工作区之外的文件」并不靠谱。我们在工作区沙箱权限档与 CLI 组单格写限制上落地了系统级强制约束——macOS 基于 <strong>Seatbelt</strong>、Linux 基于 <strong>Bubblewrap (<code>bwrap</code>)</strong>，由操作系统内核拦截越界写入。</li><li><strong>发布与更新基线收口</strong>：macOS 安装包保持 Apple 开发者签名与公证，应用内置自动更新器默认锁定 <strong>稳定版（<code>Stable</code>）</strong> 通道并强制核对 SHA-256 摘要，消除此前残留的旧渠道口径歧义。</li></ol>
+<h2 id="single-user-desktop-realism">多模型盲审裁决与「单人桌面端现实主义」：向过度防御说不<a class="doc-heading-anchor" href="#single-user-desktop-realism" aria-label="定位到章节：多模型盲审裁决与「单人桌面端现实主义」：向过度防御说不">#</a></h2>
+<p>在打磨 <code>v0.1.6</code>–<code>v0.1.7</code> 的过程中，我们继续用团队自用的多模型项目组流程（多头抓漏 + 空头砍冗余 + 样式黑盒实拍 + 双常识裁判「能复现 ≠ 有道理」裁决）跑完每一轮改动。这几轮实战下来，我们越来越笃定一条设计准则，团队内部叫它 <strong>「单人桌面端现实主义」</strong>：</p>
+<div class="doc-callout doc-callout--important" role="note"><p class="doc-callout-title">IMPORTANT · 重要</p><div class="doc-callout-body"><p><strong>单人本地桌面端的安全威胁模型，不是公网多租户 SaaS。</strong> 把本机同一操作系统用户（同一 UID）当成互不信任的外部攻击者去层层加锁，只会造出大量没人能维护的伪防御代码，真正该守的事故边界反而会被淹没。</p></div></div>
+<p>因此，双常识裁判在这几个版本里帮我们拦下并删掉了不少「听起来很专业、但在本机桌面端毫无道理」的过度防御——比如试图在同用户本地回环通信上再套多层复杂令牌轮换、或者在用户明确勾选运行本机 shell 的地方强加难以关闭的二次确认弹窗。</p>
+<p>相反，我们把全部工程精力集中投入到了<strong>真正能防止研发事故的硬边界</strong>上：</p>
+<ul><li>本机网关默认只监听 <code>127.0.0.1</code> 回环地址，绝不意外暴露到局域网或公网；</li><li>外部客户端 MCP 默认关闭（opt-in），保护项目组现场且断连即止损；</li><li>工作区写边界交给 macOS Seatbelt / Linux Bubblewrap 由操作系统兜底；</li><li>Worktree 清理检出未提交改动或运行中会话直接硬拦停，绝不手抖吞掉代码。</li></ul>
+<p>软件越做越轻快、越做越踏实，往往不是因为「加了多少层防护」，而是因为想清楚了<strong>哪些边界必须用系统级硬锁死守，哪些过度设计应该果断砍掉</strong>。</p>
+<p>欢迎前往 <a href="../../download/">下载中心</a> 获取最新安装包，或直接阅读 <a href="../../docs/external-mcp-and-cli-groups/">外部客户端 MCP 接入与 Herdr 风格 CLI 组实战</a> 开始体验。如果你在日常使用里遇到任何毛刺或好主意，随时在应用右下角浮窗或 <a href="https://github.com/hikoohq/hikoo/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> 丢给我们。</p>
+            </div>
+          </article>
+
+          <nav class="doc-pager" aria-label="Post pagination">
+            
+            <a class="doc-pager-card doc-pager-card--next" href="../as-ai-has-written-01-ten-agent-dev-group/"><span class="doc-pager-dir"><span data-i18n="docs_next_label">下一篇</span> →</span><span class="doc-pager-title" data-zh="圣诞前夕，送给所有 Vibe Coder 一份开源礼物" data-en="Before Christmas, We Have an Open-Source Gift for Every Vibe Coder">圣诞前夕，送给所有 Vibe Coder 一份开源礼物</span></a>
+          </nav>
+
+          <aside class="post-cta-card">
+            <p class="post-cta-kicker" data-i18n="posts_cta_kicker">GET STARTED · 立即体验与共建</p>
+            <h2 class="post-cta-title" data-i18n="posts_cta_title">在本地桌面体验 Hikoo 桌面工作台，或逛逛开源配置市场</h2>
+            <p class="post-cta-desc" data-i18n="posts_cta_desc">下载主应用与五大独立插件（含 SHA256 校验），或在开源市场直接取用现成的项目组蓝图、Skill 与 MCP 工具包。</p>
+            <div class="post-cta-actions">
+              <a class="btn btn-primary" href="../../download/" data-i18n="posts_cta_download">下载 Hikoo 桌面端 →</a>
+              <a class="btn btn-secondary" href="https://hikoohq.com/market" data-i18n="posts_cta_market">浏览开源配置市场</a>
+            </div>
+          </aside>
+        </div>
+
+        <aside class="doc-toc-aside" data-i18n-aria="docs_toc_aria" aria-label="本页大纲目录">
+          <p class="doc-toc-heading" data-i18n="docs_toc_heading">本页目录</p>
+          <nav id="doc-toc-nav" data-i18n-aria="docs_toc_aria" aria-label="本页大纲目录">
+            <ul class="doc-toc-list"><li><a class="doc-toc-link" href="#cli-groups-and-sidebar">为什么把终端收编进主工作台：Herdr 风格 CLI 组与五分区三层侧栏</a></li><li><a class="doc-toc-link" href="#opt-in-external-mcp">为什么设计 opt-in 本地外部 MCP：不强迫迁出顺手工具，做可观测的派活工作台</a></li><li><a class="doc-toc-link" href="#zero-alerts-and-sandbox">全 8 仓 1,172 条依赖告警归零：Electron 45.8.2、tar 8 与系统级写沙箱</a></li><li><a class="doc-toc-link" href="#single-user-desktop-realism">多模型盲审裁决与「单人桌面端现实主义」：向过度防御说不</a></li></ul>
+          </nav>
+        </aside>
+      </div>
+    </div>
+
+    <template id="tpl-en-prose"><p>Across <code>v0.1.5</code> to <code>v0.1.7</code>, we skipped flashy new chrome and focused on three foundational engineering cuts driven straight by daily dogfooding: folding split terminals into the main workbench, opening an opt-in 7-tool local MCP bridge for external clients, and driving 1,172 dependency security alerts across all eight repositories down to zero.</p>
+<p>Here is the honest breakdown of why we made those trade-offs. If you want the step-by-step setup commands, jump straight to our new guide: <a href="../../docs/external-mcp-and-cli-groups/">External Client MCP &amp; Herdr-Style CLI Groups in Practice</a>.</p>
+<h2 id="cli-groups-and-sidebar">Folding Terminals Into the Main Workbench: Herdr-Style CLI Groups &amp; a Five-Section Sidebar<a class="doc-heading-anchor" href="#cli-groups-and-sidebar" aria-label="Link to section: Folding Terminals Into the Main Workbench: Herdr-Style CLI Groups &amp; a Five-Section Sidebar">#</a></h2>
+<p>Earlier builds kept terminals off to the side in a detached view. Using Hikoo all day exposed the friction quickly: watching an architect and engineer relay inside a project group while flipping elsewhere to run a dev server, watch test output, or run a quick side-by-side Claude Code or Codex CLI felt disjointed—and whenever a command exited and closed its pane, neighboring terminals jumped around and broke focus.</p>
+<p>In <code>v0.1.6</code>–<code>v0.1.7</code>, we unified navigation into a <strong>five-section sortable three-tier sidebar</strong>:</p>
+<ul><li><strong>Fixed Top &amp; Bottom Anchors</strong>: <strong>Pinned</strong> stays at the top for active priorities while <strong>Archived</strong> stays cleanly tucked at the bottom.</li><li><strong>Five Freely Reorderable Middle Sections</strong>: <strong>Secretaries</strong>, <strong>Project Groups</strong>, <strong>Relay Workbench</strong>, <strong>CLI Groups</strong>, and <strong>External Dispatch</strong> sit as first-class peers that you can drag or nudge into any order you prefer. On the right edge, the inspector panel consolidates cleanly into <strong>Members / Docs / Files / Preview</strong>.</li><li><strong>Unified Daemon Background Quota Polling</strong>: Previously, separate views polled quotas independently, risking duplicate requests and out-of-sync numbers. Now the resident daemon polls and deduplicates native logins, sequential account pools, and gateway levels in one place, feeding the exact same live remaining quota to both the sidebar and member cards.</li></ul>
+<p>Inside <strong>Herdr-style CLI Groups</strong>, three small ergonomics decisions made the biggest difference:</p>
+<ol><li><strong>Free Binary-Tree Splits up to 8 Panes</strong>: Start from Single, 2 Columns, 2 Rows, or a 2×2 Grid, mix Plain Shells with AI Identity CLIs freely in the same canvas, drag any divider between <code>15%</code> and <code>85%</code>, and double-click a divider to snap back to <code>50/50</code>.</li><li><strong>Non-Collapsing Panes</strong>: When a command finishes (<strong>Exited</strong>) or stops (<strong>Not Started</strong>), the pane holds its exact slot instead of collapsing the grid—offering one-click <strong>Rerun</strong>, <strong>Resume Session</strong>, <strong>Configure Pane</strong>, or an explicit <strong>Close Pane</strong>.</li><li><strong>Per-Pane Git Worktrees</strong>: Running multiple AI CLIs on the same repository is a recipe for clobbered edits. Any pane can now spin up its own isolated Git worktree and optionally restrict writes to its active directory.</li></ol>
+<h2 id="opt-in-external-mcp">Why Opt-In Local External MCP: Keep Your Front Desk, Make Local Dispatch Observable<a class="doc-heading-anchor" href="#opt-in-external-mcp" aria-label="Link to section: Why Opt-In Local External MCP: Keep Your Front Desk, Make Local Dispatch Observable">#</a></h2>
+<p>One piece of community feedback kept coming back: <em>&quot;I already love talking through architecture inside official Claude Desktop or Claude Code CLI. I want to delegate coding runs to my Hikoo Codex pools and isolated workspaces without abandoning my daily front desk.&quot;</em></p>
+<p>That makes complete sense. Hikoo was never meant to be a walled garden. Instead of forcing everyone to migrate out of tools they enjoy, we shipped an <strong>opt-in (default-off) local stdio MCP bridge</strong>:</p>
+<ul><li><strong>Zero Extra Runtime Setup</strong>: Flipping the switch under <strong>Settings → General &amp; Chat → External Clients (MCP)</strong> writes <code>~/.hikoo/bin/hikoo-external-mcp</code> (<code>.cmd</code> on Windows), which reuses Hikoo's bundled Electron binary with <code>ELECTRON_RUN_AS_NODE=1</code> to speak stdio directly to the local daemon—no separate server install and no public HTTP listener required.</li><li><strong>A Lean 7-Tool Surface</strong>: We deliberately kept the contract minimal—<code>list_identities</code>, <code>list_workspaces</code>, <code>dispatch_task</code>, <code>get_task</code>, <code>wait_task</code>, <code>list_tasks</code>, and <code>stop_task</code>—so external models call tools reliably without burning context on dozens of overlapping RPCs.</li><li><strong>Anchored Replies for Queued Turns</strong>: Rapid follow-up dispatches can easily misread an older assistant reply if callers only inspect timestamps. <code>dispatch_task</code> returns <code>userSeq</code> alongside the thread snapshot's <code>latestReplyAnchorSeq</code>, making queued-turn reply matching deterministic.</li><li><strong>Hard Isolation &amp; Clean Disconnects</strong>: The bridge never touches external client accounts or API keys; it refuses to dispatch into workspaces bound to active multi-AI project groups (limiting dispatch to standalone workspaces); every task streams live inside <strong>External Dispatch</strong> and pauses on <code>waiting_approval</code> for desktop sign-off; and if stdio drops, the daemon immediately triggers an <code>AbortController</code> to stop pending waits while disabling the toggle rejects new calls on the spot.</li></ul>
+<h2 id="zero-alerts-and-sandbox">Driving 1,172 Dependency Alerts Across 8 Repos to Zero: Electron 45.8.2, tar 8 &amp; OS Write Sandboxes<a class="doc-heading-anchor" href="#zero-alerts-and-sandbox" aria-label="Link to section: Driving 1,172 Dependency Alerts Across 8 Repos to Zero: Electron 45.8.2, tar 8 &amp; OS Write Sandboxes">#</a></h2>
+<p>Once the core workflows felt sharp, we paid down a major supply-chain debt: across our eight open repositories, automated dependency audits had accumulated <strong>1,172 security alerts</strong>, mostly stemming from transitive dependencies under older Electron builds and the <code>tar 7</code> archive chain.</p>
+<p>Rather than muting alerts with ignore files, we fixed them at the root across every repository:</p>
+<ol><li><strong>Runtime &amp; Archive Upgrades</strong>: We upgraded the desktop shell from <strong>Electron <code>45.5.0</code> to <code>45.8.2</code></strong> and moved <strong><code>tar</code> from <code>7</code> to <code>8.1.12</code></strong>, pruned redundant direct dependencies, refreshed lockfiles across all eight repos, and re-ran full regression suites—bringing total dependency alerts from <strong>1,172 down to 0</strong>.</li><li><strong>OS-Enforced Write Sandboxes</strong>: Asking an AI politely in a prompt not to touch files outside the project directory is not a security boundary. Workspace Scoped permissions and CLI Group directory guards now enforce writes at the OS level using <strong>macOS Seatbelt</strong> and <strong>Linux Bubblewrap (<code>bwrap</code>)</strong>.</li><li><strong>Clean Release &amp; Update Defaults</strong>: macOS packages remain Apple Developer signed and notarized, and the built-in updater defaults squarely to the <strong>Stable</strong> channel with mandatory SHA-256 verification.</li></ol>
+<h2 id="single-user-desktop-realism">Multi-Model Blind Review &amp; Single-User Desktop Realism: Saying No to Defensive Bloat<a class="doc-heading-anchor" href="#single-user-desktop-realism" aria-label="Link to section: Multi-Model Blind Review &amp; Single-User Desktop Realism: Saying No to Defensive Bloat">#</a></h2>
+<p>Every round of <code>v0.1.6</code>–<code>v0.1.7</code> went through our own multi-model workflow: Bull review for missed bugs, Bear review for bloat, black-box UX review, and dual common-sense arbitration anchored by one rule—<strong>&quot;reproducible does not mean reasonable.&quot;</strong> Along the way, we crystallized a design stance we call <strong>Single-User Desktop Realism</strong>:</p>
+<div class="doc-callout doc-callout--important" role="note"><p class="doc-callout-title">IMPORTANT</p><div class="doc-callout-body"><p><strong>A local single-user desktop app is not a public multi-tenant SaaS.</strong> Treating the same local OS user (same UID) as a hostile remote attacker leads to layers of unmaintainable defensive theater that obscure the real guardrails preventing everyday mistakes.</p></div></div>
+<p>Our common-sense arbitrators repeatedly helped us cut pseudo-hardening that looked impressive on paper yet added only friction and complexity on a personal workstation—such as convoluted token choreography over same-UID loopback channels or nagging modal walls around shells the user explicitly launched.</p>
+<p>Instead, we put our engineering weight into the <strong>hard boundaries that actually protect real work</strong>:</p>
+<ul><li>Local gateway listening strictly on <code>127.0.0.1</code> loopback, never exposed accidentally to the network;</li><li>Opt-in (default-off) External Client MCP with project-group isolation and instant abort on disconnect;</li><li>OS-enforced write boundaries via macOS Seatbelt and Linux Bubblewrap;</li><li>Hard stops before worktree cleanup whenever uncommitted edits or active sessions exist.</li></ul>
+<p>Good local tools stay fast and trustworthy not by piling on endless defensive wrappers, but by knowing <strong>which boundaries must be enforced by the OS—and which speculative defenses belong in the trash</strong>.</p>
+<p>Head to the <a href="../../download/">Download Center</a> to grab the latest release, or read <a href="../../docs/external-mcp-and-cli-groups/">External Client MCP &amp; Herdr-Style CLI Groups in Practice</a> to try these workflows yourself. If you hit any rough edge or have a sharper idea, drop a note through the in-app feedback button or <a href="https://github.com/hikoohq/hikoo/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>.</p></template>
+    <template id="tpl-en-toc"><ul class="doc-toc-list"><li><a class="doc-toc-link" href="#cli-groups-and-sidebar">Folding Terminals Into the Main Workbench: Herdr-Style CLI Groups &amp; a Five-Section Sidebar</a></li><li><a class="doc-toc-link" href="#opt-in-external-mcp">Why Opt-In Local External MCP: Keep Your Front Desk, Make Local Dispatch Observable</a></li><li><a class="doc-toc-link" href="#zero-alerts-and-sandbox">Driving 1,172 Dependency Alerts Across 8 Repos to Zero: Electron 45.8.2, tar 8 &amp; OS Write Sandboxes</a></li><li><a class="doc-toc-link" href="#single-user-desktop-realism">Multi-Model Blind Review &amp; Single-User Desktop Realism: Saying No to Defensive Bloat</a></li></ul></template>
+  </main>
+  <script src="../../assets/scripts/content-lang-init.js"></script>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-link" href="../../" aria-label="Hikoo">
+            <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="var(--ink-primary)"/>
+          <rect x="3.5" y="3.5" width="25" height="25" rx="4.5" stroke="var(--ink-inverse)" stroke-opacity="0.24" stroke-width="1"/>
+          <path d="M9.5 8.5V23.5M22.5 8.5V23.5M9.5 16H22.5" stroke="var(--ink-inverse)" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="22.5" cy="9.5" r="2.2" fill="var(--accent)"/>
+        </svg>
+            <span class="brand-name">Hikoo</span>
+          </a>
+          <p class="footer-tagline" data-i18n="footer_tagline">本地优先的多 Agent 协作桌面工作台。开放格式 ~/.hikoo，开源透明。</p>
+          <a class="footer-studio-link" href="https://hikoohq.com/" data-i18n="footer_studio_link">希可工作室（hikoohq.com）</a>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title" data-i18n="footer_col_product">产品分册与下载</h3>
+          <ul class="footer-links">
+            <li><a href="../../" data-i18n="footer_link_home">全系总览</a></li>
+            <li><a href="../../as-ai-has-written/" data-i18n="footer_link_main_app">如AI所书（主应用）</a></li>
+            <li><a href="../../docs/" data-i18n="footer_link_docs">说明书（使用手册）</a></li>
+            <li><a href="../../download/" data-i18n="footer_link_download">六应用下载页</a></li>
+            <li><a href="https://github.com/hikoohq/hikoo/releases" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_releases">GitHub Releases</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title" data-i18n="footer_col_ecosystem">平台、推送与公司</h3>
+          <ul class="footer-links">
+            <li><a href="../../posts/" data-i18n="footer_link_posts">官方推送</a></li>
+            <li><a href="https://hikoohq.com/market" data-i18n="footer_link_market">平台市场</a></li>
+            <li><a href="https://hikoohq.com/eval" data-i18n="footer_link_eval">评测大厅</a></li>
+            <li><a href="../../eval/" data-i18n="footer_link_eval_page">情景评测理念</a></li>
+            <li><a href="https://hikoohq.com/" data-i18n="footer_link_company">关于希可工作室</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title" data-i18n="footer_col_community">社区与联系</h3>
+          <ul class="footer-links">
+            <li><a href="https://github.com/hikoohq/hikoo" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_repo">GitHub 主仓库</a></li>
+            <li><a href="https://github.com/hikoohq/market-of-ai" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_market_repo">开源市场仓 (market-of-ai)</a></li>
+            <li><a href="https://github.com/hikoohq/hikoo/issues" target="_blank" rel="noopener noreferrer" data-i18n="footer_link_issues">开源问题反馈</a></li>
+            <li><a href="mailto:hikoohq@gmail.com" data-i18n="footer_link_contact">hikoohq@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footer_copyright">© 2026 希可工作室 · Hikoo Studio</span>
+        <span data-i18n="footer_legal_note">各组件正式许可条款以对应 GitHub 仓库根目录 LICENSE / NOTICE / LICENSING.md / PRIVACY.md 为准。</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../../assets/scripts/site-chrome.js"></script>
+  <script type="module" src="../../assets/scripts/docs-posts.js"></script>
+</body>
+</html>

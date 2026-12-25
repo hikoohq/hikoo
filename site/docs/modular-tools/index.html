@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>网关、Skill/MCP、零拷贝工作区与忆庭 — Hikoo 说明书</title>
-  <meta name="description" content="深入了解万径通 48 预设与 SOCKS5h 代理、AI之手工具包与身份页就地抽屉、友AI之馆 APFS CoW 零拷贝工作区，以及 AI的回响增量索引与忆庭沉淀。">
+  <meta name="description" content="深入了解万径通 48 预设与 SOCKS5h 代理、AI之手双向 MCP 分工与就地抽屉、友AI之馆 APFS CoW 零拷贝工作区及 CLI 组单格 Worktree 协同，以及 AI的回响与忆庭。">
   <link rel="canonical" href="https://asai.ink/docs/modular-tools/">
   <link rel="alternate" type="application/rss+xml" title="Hikoo Official Posts" href="../../posts/feed.xml">
   <link rel="icon" type="image/png" sizes="64x64" href="../../assets/favicon.png">
@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="../../assets/styles/main.css">
   <link rel="stylesheet" href="../../assets/styles/docs-posts.css">
 </head>
-<body data-page="doc" data-title-zh="网关、Skill/MCP、零拷贝工作区与忆庭 — Hikoo 说明书" data-title-en="Gateway, Skill/MCP, Zero-Copy Workspaces &amp; Yiting — Hikoo User Guide" data-desc-zh="深入了解万径通 48 预设与 SOCKS5h 代理、AI之手工具包与身份页就地抽屉、友AI之馆 APFS CoW 零拷贝工作区，以及 AI的回响增量索引与忆庭沉淀。" data-desc-en="Deep dive into Gate of AI (48 presets &amp; SOCKS5h), Hand of AI tool packs &amp; inline Identity drawer, Library of AI APFS CoW worktrees, and Echoes of AI incremental indexing &amp; Yiting.">
+<body data-page="doc" data-title-zh="网关、Skill/MCP、零拷贝工作区与忆庭 — Hikoo 说明书" data-title-en="Gateway, Skill/MCP, Zero-Copy Workspaces &amp; Yiting — Hikoo User Guide" data-desc-zh="深入了解万径通 48 预设与 SOCKS5h 代理、AI之手双向 MCP 分工与就地抽屉、友AI之馆 APFS CoW 零拷贝工作区及 CLI 组单格 Worktree 协同，以及 AI的回响与忆庭。" data-desc-en="Deep dive into Gate of AI (48 presets &amp; SOCKS5h), Hand of AI bidirectional MCP boundaries &amp; inline drawer, Library of AI APFS CoW worktrees paired with CLI Groups, and Echoes of AI &amp; Yiting.">
   <a class="skip-link" href="#main-content" data-i18n="nav_skip">跳至正文内容</a>
 
   <header class="site-header" id="top">
@@ -143,6 +143,7 @@
         <ul class="docs-nav-list">
           <li><a class="docs-nav-link is-current" aria-current="page" href="../../docs/modular-tools/" data-zh="网关、Skill/MCP、零拷贝工作区与忆庭" data-en="Gateway, Skill/MCP, Zero-Copy Workspaces &amp; Yiting">网关、Skill/MCP、零拷贝工作区与忆庭</a></li>
           <li><a class="docs-nav-link" href="../../docs/open-directory-and-security/" data-zh="开放目录 ~/.hikoo 与隐私安全边界" data-en="Open Directory ~/.hikoo &amp; Security Boundaries">开放目录 ~/.hikoo 与隐私安全边界</a></li>
+          <li><a class="docs-nav-link" href="../../docs/external-mcp-and-cli-groups/" data-zh="外部客户端 MCP 接入与 Herdr 风格 CLI 组实战" data-en="External Client MCP &amp; Herdr-Style CLI Groups in Practice">外部客户端 MCP 接入与 Herdr 风格 CLI 组实战</a></li>
         </ul>
       </div>
     </div>
@@ -171,6 +172,7 @@
         <ul class="docs-nav-list">
           <li><a class="docs-nav-link is-current" aria-current="page" href="../../docs/modular-tools/" data-zh="网关、Skill/MCP、零拷贝工作区与忆庭" data-en="Gateway, Skill/MCP, Zero-Copy Workspaces &amp; Yiting">网关、Skill/MCP、零拷贝工作区与忆庭</a></li>
           <li><a class="docs-nav-link" href="../../docs/open-directory-and-security/" data-zh="开放目录 ~/.hikoo 与隐私安全边界" data-en="Open Directory ~/.hikoo &amp; Security Boundaries">开放目录 ~/.hikoo 与隐私安全边界</a></li>
+          <li><a class="docs-nav-link" href="../../docs/external-mcp-and-cli-groups/" data-zh="外部客户端 MCP 接入与 Herdr 风格 CLI 组实战" data-en="External Client MCP &amp; Herdr-Style CLI Groups in Practice">外部客户端 MCP 接入与 Herdr 风格 CLI 组实战</a></li>
         </ul>
       </div>
         </aside>
@@ -184,7 +186,7 @@
                 <span data-zh="进阶与安全" data-en="Advanced &amp; Security">进阶与安全</span>
               </div>
               <h1 class="doc-title" data-zh="网关、Skill/MCP、零拷贝工作区与忆庭" data-en="Gateway, Skill/MCP, Zero-Copy Workspaces &amp; Yiting">网关、Skill/MCP、零拷贝工作区与忆庭</h1>
-              <p class="doc-summary" data-zh="深入了解万径通 48 预设与 SOCKS5h 代理、AI之手工具包与身份页就地抽屉、友AI之馆 APFS CoW 零拷贝工作区，以及 AI的回响增量索引与忆庭沉淀。" data-en="Deep dive into Gate of AI (48 presets &amp; SOCKS5h), Hand of AI tool packs &amp; inline Identity drawer, Library of AI APFS CoW worktrees, and Echoes of AI incremental indexing &amp; Yiting.">深入了解万径通 48 预设与 SOCKS5h 代理、AI之手工具包与身份页就地抽屉、友AI之馆 APFS CoW 零拷贝工作区，以及 AI的回响增量索引与忆庭沉淀。</p>
+              <p class="doc-summary" data-zh="深入了解万径通 48 预设与 SOCKS5h 代理、AI之手双向 MCP 分工与就地抽屉、友AI之馆 APFS CoW 零拷贝工作区及 CLI 组单格 Worktree 协同，以及 AI的回响与忆庭。" data-en="Deep dive into Gate of AI (48 presets &amp; SOCKS5h), Hand of AI bidirectional MCP boundaries &amp; inline drawer, Library of AI APFS CoW worktrees paired with CLI Groups, and Echoes of AI &amp; Yiting.">深入了解万径通 48 预设与 SOCKS5h 代理、AI之手双向 MCP 分工与就地抽屉、友AI之馆 APFS CoW 零拷贝工作区及 CLI 组单格 Worktree 协同，以及 AI的回响与忆庭。</p>
             </header>
 
             <div id="doc-prose" class="doc-prose">
@@ -196,15 +198,17 @@
 <h2 id="hand-of-ai">AI之手（Hand of AI）：Skill/MCP 编包与身份页就地配置<a class="doc-heading-anchor" href="#hand-of-ai" aria-label="定位到章节：AI之手（Hand of AI）：Skill/MCP 编包与身份页就地配置">#</a></h2>
 <p><a href="../../hand-of-ai/">AI之手（Hand of AI）</a> 负责统一收纳本机全部 Skill、MCP 服务器与场景工具组合，避免无关插件堆积污染上下文或引起风格冲突：</p>
 <ul><li><strong>一次安装，跨 38 类客户端链接共用</strong>：所有插件集中存放在 <code>~/.hikoo</code> 工具库内，通过链接方式按需注入当前启动的本地 AI 客户端，换引擎无需重复注册。</li><li><strong>按场景折包启动</strong>：把「核心后端审校」「深度研报」「会议周报」各自折成轻量插件包，每场会话只带入当前需要的几项 Skill 与 MCP，其余留在库中不占用前置上下文。</li><li><strong>身份页就地工具配置抽屉（Inline Drawer）</strong>：在配置任意 AI 身份或项目组席位时，无需跳出当前页面，直接从身份详情页侧滑拉出<strong>就地工具配置抽屉</strong>即可实时增减该席位的 Skill 与 MCP。</li><li><strong>公开市场淘选与自由 Fork</strong>：支持在 <a href="https://hikoohq.com/market">Hikoo 开源市场</a> 一键拉取单品或整包作为本地可编辑副本；向上游分享时自动剥离本地目录与私人小签。</li></ul>
+<div class="doc-callout doc-callout--note" role="note"><p class="doc-callout-title">NOTE · 说明</p><div class="doc-callout-body"><p><strong>分清双向 MCP</strong>：<strong>AI之手（Hand of AI）</strong> 负责给 Hikoo 里的身份<strong>向外挂载工具 MCP 服务器</strong>（如数据库、浏览器、检索工具）；而主工作台内置的 <strong>外部客户端 MCP（7 个标准工具）</strong> 则是反向能力，允许外部的 Claude Desktop / Claude Code CLI 通过本地 stdio 调用 Hikoo 里的身份干活并实时旁观审批——完整配置见 <a href="../../docs/external-mcp-and-cli-groups/">外部客户端 MCP 接入与 CLI 组实战</a>。</p></div></div>
 <h2 id="library-of-ai">友AI之馆（Library of AI）：Git Worktree 与 APFS CoW 零拷贝<a class="doc-heading-anchor" href="#library-of-ai" aria-label="定位到章节：友AI之馆（Library of AI）：Git Worktree 与 APFS CoW 零拷贝">#</a></h2>
 <p><a href="../../library-of-ai/">友AI之馆（Library of AI）</a> 让多分支并行开发不再靠满硬盘复制整座代码仓库：</p>
 <div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>核心机制</th><th>工程实现</th><th>实际收益</th></tr></thead><tbody><tr><td><strong>原位仓库登记</strong></td><td>原有本地 Git 仓库保持原位不动，不搬迁路径，也不改写任何 AI 原生聊天目录</td><td>零侵入既有开发与编辑器工作流</td></tr><tr><td><strong>系统级零拷贝隔离</strong></td><td>基于 <code>git worktree</code> 并优先调用 macOS <strong>APFS <code>clonefile</code></strong> / Linux <strong><code>reflink</code></strong> 写时复制大体积依赖</td><td>多条并行分支共享数 GB 依赖，额外占盘接近 0 MB、秒级就绪</td></tr><tr><td><strong>多仓批量管理</strong></td><td>单个工作区可同时纳管多个关联仓库（如主服务 + 前端仓），按任务成组拉出副本</td><td>跨仓联调一次建齐隔离环境</td></tr><tr><td><strong>导出与清理硬护栏</strong></td><td>导出自动排除私密登录目录、缓存与外链并拒覆盖旧目标；清理前检出未提交改动或运行中会话直接硬拦停</td><td>杜绝手抖误删未提交代码与交付带出杂物</td></tr></tbody></table></div>
+<p>友AI之馆的 Worktree 能力也与主工作台的 <strong>Herdr 风格 CLI 组</strong> 直接协同：在分屏 CLI 组中，你可以为任意单个 AI CLI 窗格勾选<strong>单独新建 Git Worktree</strong>，让多个终端并行改动同一仓库时彼此物理隔离、互不覆盖（详见 <a href="../../docs/external-mcp-and-cli-groups/#cli-groups-worktrees">CLI 组单格 Worktree 实战</a>）。</p>
 <div class="doc-code-block"><div class="doc-code-head"><span class="doc-code-lang">bash</span><button class="doc-copy-btn" type="button" data-copy-code>复制</button></div><pre><code># 查看友AI之馆工作区结构（原有 Git 仓库保持原位，不改动原目录）
 ls -la ~/.hikoo/workspaces/</code></pre></div>
 <h2 id="echoes-of-ai">AI的回响（Echoes of AI）：后台增量索引与知识库「忆庭」<a class="doc-heading-anchor" href="#echoes-of-ai" aria-label="定位到章节：AI的回响（Echoes of AI）：后台增量索引与知识库「忆庭」">#</a></h2>
 <p><a href="../../echoes-of-ai/">AI的回响（Echoes of AI）</a> 将散落在不同 AI 客户端里的排查思路与定案结论收进一座 <strong>100% 单向只读</strong> 的本地档案馆：</p>
 <ul><li><strong>后台自动增量索引</strong>：自动发现并增量索引本机已授权的 Claude Code、Codex、OpenCode、Antigravity 等原生对话记录，<strong>绝不修改或移动任何原历史文件</strong>；支持按来源随时启停扫描。</li><li><strong>跨引擎毫秒级全文检索</strong>：记不清上次是在哪个客户端敲定的口径？输入关键词、私人标签或备注即可跨引擎瞬间定位原句，并一键发起原会话续聊或跨引擎预览交接。</li><li><strong>内置知识库「忆庭」与三层开放 Markdown</strong>：支持一次勾选 <code>1–20</code> 条跨引擎排查记录（或在主应用项目组中直读群聊与编号文档），由<strong>忆庭</strong>提炼为结构化草稿，经你审阅点头后落盘为纯本地 <code>.md</code> 文件（涵盖<strong>工作区纪要</strong>、<strong>仓库文档</strong>与<strong>全局知识库</strong>三层）。即使临时 Worktree 副本被清理回收，沉淀下来的避坑经验与架构结论仍永久保留在你本机硬盘中。</li></ul>
-<div class="doc-callout doc-callout--note" role="note"><p class="doc-callout-title">NOTE · 说明</p><div class="doc-callout-body"><p>以上五款独立工具共享 <code>~/.hikoo</code> 开放规范；想了解完整目录边界、Vault 安全设计与八仓协议分层，请继续阅读 <a href="../../docs/open-directory-and-security/">开放目录 <code>~/.hikoo</code> 与隐私安全边界</a>。</p></div></div>
+<div class="doc-callout doc-callout--note" role="note"><p class="doc-callout-title">NOTE · 说明</p><div class="doc-callout-body"><p>以上五款独立工具共享 <code>~/.hikoo</code> 开放规范；想了解完整目录边界、Vault 与系统级写沙箱设计，请继续阅读 <a href="../../docs/open-directory-and-security/">开放目录 <code>~/.hikoo</code> 与隐私安全边界</a>。</p></div></div>
             </div>
           </article>
 
@@ -231,15 +235,17 @@ ls -la ~/.hikoo/workspaces/</code></pre></div>
 <h2 id="hand-of-ai">Hand of AI: Skill/MCP Packs &amp; Inline Identity Drawer<a class="doc-heading-anchor" href="#hand-of-ai" aria-label="Link to section: Hand of AI: Skill/MCP Packs &amp; Inline Identity Drawer">#</a></h2>
 <p><a href="../../hand-of-ai/">Hand of AI</a> organizes all Skills, MCP servers, and composable tool packs in one library so unused tools never bloat your prompt or clash across projects:</p>
 <ul><li><strong>Install Once, Linked Across 38 Harnesses</strong>: Resources stay under <code>~/.hikoo</code> and attach via links to any supported local client at launch—no re-registration when switching engines.</li><li><strong>Session-Scoped Tool Packs</strong>: Fold clean packs for Backend Audit, Deep Research, or Weekly Notes so each chat loads only the tools that belong to that task.</li><li><strong>Inline Tool Configuration Drawer inside Identities</strong>: Fine-tune Skills and MCP attachments directly from an identity's detail panel via the slide-out drawer without breaking focus.</li><li><strong>Open Marketplace &amp; Editable Forks</strong>: Pull individual plugins or complete packs from the <a href="https://hikoohq.com/market">Hikoo Marketplace</a> as local forks; sharing back automatically strips local folders and private tags.</li></ul>
+<div class="doc-callout doc-callout--note" role="note"><p class="doc-callout-title">NOTE</p><div class="doc-callout-body"><p><strong>Two directions of MCP</strong>: <strong>Hand of AI</strong> mounts <strong>external tool MCP servers</strong> <em>into</em> Hikoo identities (databases, browsers, search tools). Conversely, the main workbench's built-in <strong>External Client MCP (7 standard tools)</strong> lets external clients like Claude Desktop or Claude Code CLI dispatch tasks <em>into</em> Hikoo identities with live desktop approval—see <a href="../../docs/external-mcp-and-cli-groups/">External Client MCP &amp; Herdr-Style CLI Groups</a>.</p></div></div>
 <h2 id="library-of-ai">Library of AI: Git Worktrees &amp; APFS CoW Zero-Copy<a class="doc-heading-anchor" href="#library-of-ai" aria-label="Link to section: Library of AI: Git Worktrees &amp; APFS CoW Zero-Copy">#</a></h2>
 <p><a href="../../library-of-ai/">Library of AI</a> replaces ad-hoc repo duplication with OS-level zero-copy isolation:</p>
 <div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>Mechanism</th><th>How It Works</th><th>Practical Gain</th></tr></thead><tbody><tr><td><strong>In-Place Registration</strong></td><td>Registers existing local Git repositories without moving folders or touching native AI history paths</td><td>Zero disruption to existing IDEs and scripts</td></tr><tr><td><strong>OS-Level Zero-Copy</strong></td><td>Combines <code>git worktree</code> with macOS <strong>APFS <code>clonefile</code></strong> / Linux <strong><code>reflink</code></strong> copy-on-write for large dependencies</td><td>Parallel branches share multi-gigabyte dependencies at near-zero extra disk cost</td></tr><tr><td><strong>Multi-Repo Batching</strong></td><td>Manages related repos together inside one workspace and spawns aligned branches in one pass</td><td>Fast isolation for full-stack cross-repo tasks</td></tr><tr><td><strong>Export &amp; Cleanup Guardrails</strong></td><td>Exports automatically exclude login dirs, browser caches, and external symlinks; cleanup hard-blocks dirty git edits or active sessions</td><td>Prevents accidental data loss and leaky archives</td></tr></tbody></table></div>
+<p>Library of AI's worktree primitives also pair seamlessly with <strong>Herdr-style CLI Groups</strong> inside the main workbench: toggle a dedicated Git worktree for any individual pane so concurrent AI CLIs in the same split grid never overwrite each other's files (see <a href="../../docs/external-mcp-and-cli-groups/#cli-groups-worktrees">Per-Pane Worktrees in CLI Groups</a>).</p>
 <div class="doc-code-block"><div class="doc-code-head"><span class="doc-code-lang">bash</span><button class="doc-copy-btn" type="button" data-copy-code>Copy</button></div><pre><code># Inspect open Library of AI workspaces (original Git repos remain untouched in place)
 ls -la ~/.hikoo/workspaces/</code></pre></div>
 <h2 id="echoes-of-ai">Echoes of AI: Background Incremental Index &amp; Yiting<a class="doc-heading-anchor" href="#echoes-of-ai" aria-label="Link to section: Echoes of AI: Background Incremental Index &amp; Yiting">#</a></h2>
 <p><a href="../../echoes-of-ai/">Echoes of AI</a> turns scattered conversations across local AI clients into a <strong>100% one-way read-only</strong> searchable archive:</p>
 <ul><li><strong>Background Automatic Incremental Indexing</strong>: Continuously indexes authorized native histories (Claude Code, Codex, OpenCode, Antigravity, and more) <strong>without ever editing or moving original files</strong>, with per-source pause toggles.</li><li><strong>Millisecond Cross-Engine Full-Text Search</strong>: Locate verbatim decisions by keyword, private tag, or note across engines, then resume natively or launch an editable cross-engine handoff.</li><li><strong>Knowledge Base (Yiting) &amp; 3-Layer Open Markdown</strong>: Select <code>1–20</code> archived threads (or group chats plus numbered docs inside the main app) for <strong>Yiting</strong> to synthesize into a structured draft. After your review, notes save as plain local <code>.md</code> files across <strong>Workspace Notes</strong>, <strong>Repository Docs</strong>, and <strong>Global Knowledge</strong>—outliving temporary worktrees forever.</li></ul>
-<div class="doc-callout doc-callout--note" role="note"><p class="doc-callout-title">NOTE</p><div class="doc-callout-body"><p>All five tools share the open <code>~/.hikoo</code> specification. Continue to <a href="../../docs/open-directory-and-security/">Open Directory ~/.hikoo &amp; Security Boundaries</a> for full directory structure, Vault isolation, and licensing details.</p></div></div></template>
+<div class="doc-callout doc-callout--note" role="note"><p class="doc-callout-title">NOTE</p><div class="doc-callout-body"><p>All five tools share the open <code>~/.hikoo</code> specification. Continue to <a href="../../docs/open-directory-and-security/">Open Directory ~/.hikoo &amp; Security Boundaries</a> for full directory structure, Vault isolation, OS write sandboxes, and licensing details.</p></div></div></template>
     <template id="tpl-en-toc"><ul class="doc-toc-list"><li><a class="doc-toc-link" href="#gate-of-ai">Gate of AI: 48 Provider Presets &amp; SOCKS5h Proxy</a></li><li><a class="doc-toc-link" href="#hand-of-ai">Hand of AI: Skill/MCP Packs &amp; Inline Identity Drawer</a></li><li><a class="doc-toc-link" href="#library-of-ai">Library of AI: Git Worktrees &amp; APFS CoW Zero-Copy</a></li><li><a class="doc-toc-link" href="#echoes-of-ai">Echoes of AI: Background Incremental Index &amp; Yiting</a></li></ul></template>
   </main>
   <script src="../../assets/scripts/content-lang-init.js"></script>

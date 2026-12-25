@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hikoo — 本地优先的多 Agent 协作桌面工作台 · 开源我们内部的研发流程</title>
-  <meta name="description" content="Hikoo 开源了我们团队日常使用的多 Agent 协作桌面工作台与六大官方应用：首席秘书、项目组接力、多身份隔离、本机模型网关与开放目录 ~/.hikoo。">
+  <meta name="description" content="Hikoo 开源了我们团队日常使用的多 Agent 协作桌面工作台与六大官方应用：首席秘书、项目组接力、Herdr 风格分屏 CLI 组、外部客户端 MCP 派发、多身份隔离、本机模型网关与开放目录 ~/.hikoo。">
   <link rel="icon" type="image/png" sizes="64x64" href="./assets/favicon.png">
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
@@ -751,7 +751,7 @@
           <div class="origin-ornament" aria-hidden="true">◆</div>
 
           <p class="origin-cover-deck" data-i18n="cover.deck">
-            Hikoo 以开放目录 ~/.hikoo 为基石，把首席秘书统筹、多 Agent 项目组接力、多身份隔离与本机模型容灾网关收拢进一座可审计的桌面工作台。它生长于每天的真实工程实践——由一线研发里的三个真问题塑形，也因此走向可自由替换的开源插件与情景评测。
+            Hikoo 以开放目录 ~/.hikoo 为基石，把首席秘书统筹、多 Agent 项目组接力、多身份隔离、Herdr 风格自由分屏 CLI 组、外部客户端本地 MCP 派发与本机模型容灾网关收拢进一座可审计的桌面工作台。它生长于每天的真实工程实践——由一线研发里的三个真问题塑形，也因此走向可自由替换的开源插件与情景评测。
           </p>
 
           <div class="origin-actions">
@@ -765,7 +765,7 @@
             <a class="origin-btn origin-btn--ghost" href="#observations" data-i18n="cover.ctaStory">从三个真问题读起 ↓</a>
           </div>
 
-          <p id="hero-os-hint" class="origin-os-hint" data-i18n="cover.osHintDefault">支持 macOS（Apple Silicon / Intel）、Windows x64、Linux x64 · 含 SHA256 校验</p>
+          <p id="hero-os-hint" class="origin-os-hint" data-i18n="cover.osHintDefault">支持 macOS（Apple Silicon / Intel，签名与公证）、Windows x64、Linux x64 · 默认稳定版自动校验更新与 SHA256 指纹</p>
 
           <dl class="origin-stats">
             <div class="origin-stat">
@@ -828,7 +828,7 @@
             </div>
             <div class="qa-a-col">
               <p data-i18n="obs.q3P1">基础大模型与一线 AI 编程终端正处于高速演进期，汇聚了行业最顶尖的算力与研发投入。与其在底层能力上重复建设，我们更认同清晰的分工——尊重一线基础设施的持续突破，将精力聚焦在真正贴近业务现场的协作与组织层。</p>
-              <p data-i18n="obs.q3P2">通过开放接入 38 个一线 Harness 引擎与 48 家模型供应商预设，我们将它们编排进统一、可控的本地工作流中。底层能力每前进一步，整套流程便随之自然进化。</p>
+              <p data-i18n="obs.q3P2">通过开放接入 38 个一线 Harness 引擎与 48 家模型供应商预设，我们在主工作台内提供普通终端与 AI CLI 自由分屏混排（单格独立 Worktree），对外也支持 Claude Desktop / Claude Code CLI 通过本地 stdio MCP（7 个标准工具）向 Hikoo 身份派活，并在「外部派发」分区全程旁观审批。底层能力每前进一步，整套本地编排便随之自然进化。</p>
             </div>
           </article>
         </div>
@@ -850,7 +850,7 @@
             <p class="openness-lead" data-i18n="open.lead">工作场景本就千差万别，AI 工具生态更在日新月异。我们不相信封闭的「全家桶」能给出唯一答案。</p>
             <p data-i18n="open.p1">这正是我们将整套流程拆解为 1 座主工作台 + 5 款独立插件的初衷——每一件工具边界清晰、职责纯粹，全部落盘于可读的 ~/.hikoo 开放目录，让你能够按需取用、自由组合。</p>
             <blockquote class="openness-pull" data-i18n="open.pull">「在任意环节，你都可以随时用更称手的工具替代官方插件；同时，我们也由衷欢迎更多开发者与实践者加入，共同建设 Hikoo。」</blockquote>
-            <p data-i18n="open.p2">真正经得起日常检验的工作流，从来都源自一线实践者的持续共创。无论是贡献新适配器、打磨场景方案，还是提出建设性反馈，八仓源码始终向你敞开。</p>
+            <p data-i18n="open.p2">真正经得起日常检验的工作流，从来都源自一线实践者的持续共创。从 Electron 45.8.2 基座与全 8 仓依赖安全告警归零，到 macOS Seatbelt / Linux Bubblewrap 写边界沙箱，八仓源码始终向你敞开，欢迎贡献适配器、打磨场景方案或提出反馈。</p>
           </div>
 
           <aside class="openness-margin" aria-label="Openness principles">
@@ -867,7 +867,7 @@
             <div class="open-note">
               <span data-i18n="open.m3Kicker">CO-BUILDING TOGETHER</span>
               <strong data-i18n="open.m3Title">透明许可与八仓共创</strong>
-              <p data-i18n="open.m3Body">底层契约与组件 Apache-2.0 / CC-BY-4.0、桌面运行时 AGPL-3.0-only，欢迎共建。</p>
+              <p data-i18n="open.m3Body">底层契约与组件 Apache-2.0 / CC-BY-4.0、桌面运行时 AGPL-3.0-only；基于 Electron 45.8.2，全 8 仓 0 依赖告警并内置 Seatbelt / Bubblewrap 写边界沙箱。</p>
             </div>
           </aside>
         </article>

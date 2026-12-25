@@ -329,7 +329,7 @@
 
     .seat-pill.is-active {
       border-color: var(--seal-border);
-      background: var(--seal-soft);
+      background: var(--bg-surface);
       color: var(--seal);
     }
 
@@ -610,7 +610,7 @@
                 架构 AI 写完方案要手动贴给后端，后端改完再贴给审校；去开个会、离桌十分钟，长任务就没人接茬直接停摆。
               </p>
               <p class="verso-copy" data-i18n="cover.copy">
-                把五件独立工具收进一间安静的桌面工作室吧：专长不同的 AI 坐进项目组直接群聊接力、写编号文档；专属秘书替你盯办收口，关键动作先递提案卡请你点头，出门用微信、Telegram、飞书、WhatsApp 或 LINE 也能随时指挥。
+                把五件独立工具、Herdr 风格自由分屏 CLI 组与内置知识库「忆庭」收进一间安静的桌面工作室吧：专长不同的 AI 坐进项目组直接群聊接力、写编号文档，按 macOS Seatbelt / Linux Bubblewrap 写边界沙箱安全运行并在额度告急时自动替补；开启本地外部 MCP（7 个标准工具）还能直接承接 Claude Desktop / Claude Code CLI 派活并在「外部派发」分区旁观审批，出门用微信、飞书、Telegram 等 9 个外部渠道也能随时指挥。
               </p>
               <div class="cover-actions">
                 <a class="ink-action" href="#workbench" data-i18n="cover.ctaPrimary">试玩群聊与秘书审批</a>
@@ -621,15 +621,15 @@
             <dl class="verso-anchors">
               <div>
                 <dt data-i18n="cover.a1n">壹 · 同桌协作</dt>
-                <dd data-i18n="cover.a1t">多 AI 项目组群聊接力、共享进展栏与编号文档，随时插话纠偏，不当人肉传话筒</dd>
+                <dd data-i18n="cover.a1t">多 AI 项目组群聊接力、Seatbelt / Bubblewrap 写边界沙箱与额度自动替补，共享进展栏、编号文档与知识库「忆庭」</dd>
               </div>
               <div>
                 <dt data-i18n="cover.a2n">贰 · 秘书审批</dt>
-                <dd data-i18n="cover.a2t">有记忆的个人秘书替你盯办长任务，关键发群先出可改字提案卡，经你点头才执行</dd>
+                <dd data-i18n="cover.a2t">首席秘书替你盯办长任务，关键动作与外部客户端 MCP（7 工具）派活皆可在桌面端透明旁观与拍板</dd>
               </div>
               <div>
-                <dt data-i18n="cover.a3n">叁 · 五合一与渠道</dt>
-                <dd data-i18n="cover.a3t">五件独立能力原厂合体，外接微信 / Telegram / 飞书 / WhatsApp / LINE，离桌不断联</dd>
+                <dt data-i18n="cover.a3n">叁 · 五合一与 9 渠道</dt>
+                <dd data-i18n="cover.a3t">五件独立能力与 Herdr 风格分屏 CLI 组（混排终端与 AI CLI、留格不塌、单格 Worktree）原厂合体，外接 9 外部渠道</dd>
               </div>
             </dl>
           </div>
@@ -983,10 +983,10 @@
           </div>
           <div class="act-title-col">
             <h2 class="section-display" id="eco-heading" data-i18n-html="act3.heading">
-              五件本事原厂合体，<br>9 个外部渠道直连，蓝图一键流通。
+              五件本事与知识库「忆庭」合体，<br>9 个外部渠道直连，执行权限与额度替补护航。
             </h2>
             <p class="act-lead" data-i18n="act3.lead">
-              「如AI所书」不只是多开一个聊天框——插件包、模型容灾、身份隔离、工作区与历史回响全在幕后打通，还配上9 个外部渠道与可复用的组模板、秘书模板市场。
+              「如AI所书」不只是多开一个聊天框——五大插件、Herdr 风格自由分屏 CLI 组（普通终端与 AI CLI 混排、留格不塌、单格独立 Worktree）、本地 opt-in 外部客户端 MCP（7 工具派活与「外部派发」透明审批）、macOS Seatbelt / Linux Bubblewrap 写边界沙箱与知识库「忆庭」全在幕后打通，再配上 9 个外部消息渠道与模板市场。
             </p>
           </div>
         </div>
@@ -1141,7 +1141,7 @@
             </h2>
           </div>
           <p class="showcase-lead" data-i18n="showcase.lead">
-            左侧切秘书与项目组，中间看多 AI 同桌群聊与共享进展，右侧随时查成员状态、编号文档与竖排书签页——点开图幅就能放大细看真实画面。
+            左侧是五分区可排序三层侧栏与后台实时剩余额度，中间看多 AI 同桌群聊与共享进展，右侧随时展开「成员 / 文档 / 文件 / 预览」面板与全系功能入口——点开图幅就能放大细看真实画面。
           </p>
         </div>
 
@@ -1172,8 +1172,8 @@
               <li class="is-active" data-callout="1">
                 <span class="callout-num">①</span>
                 <div>
-                  <h3 data-i18n="showcase.c1Title">左侧 · 秘书私聊与项目组列表</h3>
-                  <p data-i18n="showcase.c1Body">专属秘书 1 对 1 对话框与各个多 AI 项目组并排收在左栏，日常杂事交代秘书、专项交付切进项目组，一眼分清。</p>
+                  <h3 data-i18n="showcase.c1Title">左侧 · 五分区可排序三层侧栏与实时剩余额度</h3>
+                  <p data-i18n="showcase.c1Body">置顶与已归档上下固定，中段「秘书 / 项目组 / 多身份工作台 / CLI 组 / 外部派发」五大分区支持自由排序，并由守护进程在后台统一轮询展示实时剩余额度。</p>
                 </div>
               </li>
               <li data-callout="2">
@@ -1186,8 +1186,8 @@
               <li data-callout="3">
                 <span class="callout-num">③</span>
                 <div>
-                  <h3 data-i18n="showcase.c3Title">右侧 · 成员 / 文档栏与竖排书签页</h3>
-                  <p data-i18n="showcase.c3Body">画幅右翼展开「成员 / 文档」栏查看实时状态与编号定稿；外缘竖排书签直通如AI所书、秘书、项目组、友AI之馆、组模板、AI的回响、万径通、命途与AI之手。</p>
+                  <h3 data-i18n="showcase.c3Title">右侧 · 成员 / 文档 / 文件 / 预览与全系入口</h3>
+                  <p data-i18n="showcase.c3Body">画幅右翼随时展开「成员 / 文档 / 文件 / 预览」检查席位运行态、编号定稿与本地预览；外缘书签直通秘书、项目组、友AI之馆、组模板、AI的回响、万径通、命途与AI之手。</p>
                 </div>
               </li>
             </ol>
@@ -1305,7 +1305,7 @@
         <img src="../assets/showcase/hikoo-main-day.webp" data-i18n-alt="showcase.imgAlt" alt="如AI所书主应用书卷风格窗口高清实景放大视图" width="1280" height="820">
       </div>
       <p class="lightbox-caption" data-i18n="showcase.lbCap">
-        ① 左侧：秘书私聊与项目组列表　·　② 中间：多 AI 群聊实况与共享进展栏　·　③ 右侧：成员 / 文档栏与竖排全系书签页
+        ① 左侧：五分区可排序三层侧栏（秘书 / 项目组 / 多身份工作台 / CLI 组 / 外部派发）与实时剩余额度　·　② 中间：多 AI 群聊实况与共享进展栏　·　③ 右侧：成员 / 文档 / 文件 / 预览与全系功能书签
       </p>
     </div>
   </div>

@@ -578,13 +578,24 @@
 /* ── Tables with Horizontal Overflow Guard ────────────────────── */
 
 .doc-table-wrap {
+  position: relative;
   margin: 1.4em 0;
   width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule-mid) transparent;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-subtle);
+  background:
+    linear-gradient(90deg, var(--bg-surface) 30%, transparent),
+    linear-gradient(90deg, transparent, var(--bg-surface) 70%) 100% 0,
+    radial-gradient(farthest-side at 0 50%, var(--border-strong), transparent),
+    radial-gradient(farthest-side at 100% 50%, var(--border-strong), transparent) 100% 0;
+  background-repeat: no-repeat;
   background-color: var(--bg-surface);
+  background-size: 28px 100%, 28px 100%, 14px 100%, 14px 100%;
+  background-attachment: local, local, scroll, scroll;
 }
 
 .doc-table {
@@ -595,9 +606,13 @@
   text-align: left;
 }
 
+.doc-table:has(th:nth-child(4)) {
+  font-size: 0.84375rem;
+}
+
 .doc-table th,
 .doc-table td {
-  padding: 10px 13px;
+  padding: 9px 9px;
   border-bottom: 1px solid var(--border-subtle);
   vertical-align: top;
 }
@@ -609,12 +624,32 @@
   white-space: nowrap;
 }
 
+.doc-table:has(th:nth-child(4)) thead th:nth-child(n+3) {
+  white-space: normal;
+}
+
 .doc-table tbody tr:last-child td {
   border-bottom: 0;
 }
 
 .doc-table tbody td {
   color: var(--ink-secondary);
+}
+
+.doc-table td:first-child {
+  min-width: 8.25rem;
+}
+
+.doc-table:has(th:nth-child(4)) td:nth-child(2) {
+  min-width: 5.75rem;
+}
+
+.doc-table code {
+  font-size: 0.78em;
+  padding: 0.08em 0.28em;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
 }
 
 /* ── Callouts (NOTE / TIP / IMPORTANT / WARNING) ──────────────── */
@@ -1331,6 +1366,18 @@
   .post-card--has-cover {
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
+  }
+
+  .doc-table {
+    min-width: 520px;
+  }
+
+  .doc-table:has(th:nth-child(4)) {
+    min-width: 660px;
+  }
+
+  .doc-table:has(th:nth-child(4)) td:nth-child(2) {
+    min-width: 7.5rem;
   }
 }
 
