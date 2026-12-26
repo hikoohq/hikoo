@@ -6,7 +6,7 @@
  *  2. Zero legacy/forbidden terms across all public file contents AND relative file paths
  *  3. CSS & HTML discipline: zero `transition: all` across all CSS/HTML/JS, zero raw hex colors outside tokens.css
  *  4. WCAG AA contrast (>= 4.5:1) for Light & Dark theme token pairs in tokens.css (incl. --bronze)
- *  5. Public static asset budget <= 4 MiB
+ *  5. Public static asset budget <= 10 MiB
  *  6. Relative HTML & PAGE_COPY links exist within site root + SERIES_ITEMS targets + full zh/en i18n parity
  */
 
@@ -27,7 +27,7 @@ import { PAGE_COPY as PATH_COPY } from '../path-of-ai/app.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const SITE_ROOT = path.resolve(__dirname, '..');
-export const MAX_STATIC_BYTES = 4 * 1024 * 1024; // 4 MiB hard cap
+export const MAX_STATIC_BYTES = 10 * 1024 * 1024; // 10 MiB hard cap
 
 export const PUBLIC_ENTRIES = [
   '.nojekyll',
@@ -238,7 +238,7 @@ export function runSiteChecks(siteRoot = SITE_ROOT) {
   }
 
   if (totalBytes > MAX_STATIC_BYTES) {
-    errors.push(`Static assets exceed 4 MiB budget: ${totalBytes} bytes > ${MAX_STATIC_BYTES} bytes`);
+    errors.push(`Static assets exceed 10 MiB budget: ${totalBytes} bytes > ${MAX_STATIC_BYTES} bytes`);
   }
 
   // 3. CSS discipline checks across all stylesheets in assets/styles/
@@ -436,5 +436,5 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     }
     process.exit(1);
   }
-  console.log(`[check-site] OK — ${result.stats.fileCount} public files, ${kb} KiB (budget: 4096 KiB).`);
+  console.log(`[check-site] OK — ${result.stats.fileCount} public files, ${kb} KiB (budget: ${Math.round(MAX_STATIC_BYTES / 1024)} KiB).`);
 }

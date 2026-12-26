@@ -211,7 +211,7 @@ test('generated site/docs and site/posts are strictly in sync with site/content 
   const result = renderContent({ checkOnly: true });
   assert.equal(result.ok, true, `Content drift detected:\n${result.diffs.join('\n')}`);
   assert.equal(result.docCount, 7);
-  assert.equal(result.postCount, 4);
+  assert.equal(result.postCount, 5);
 });
 
 test('all bilingual docs and posts maintain identical heading anchors across zh and en (with synthetic drift counterexample)', () => {
@@ -226,7 +226,7 @@ test('all bilingual docs and posts maintain identical heading anchors across zh 
   const postFiles = fs.readdirSync(postsDir).filter((f) => f.endsWith('.md')).sort();
 
   assert.equal(docFiles.length, 7);
-  assert.equal(postFiles.length, 4);
+  assert.equal(postFiles.length, 5);
 
   for (const [dir, files] of [[docsDir, docFiles], [postsDir, postFiles]]) {
     for (const file of files) {

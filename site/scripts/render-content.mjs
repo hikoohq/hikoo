@@ -26,6 +26,7 @@ export const DOC_GROUPS = [
 export const POST_CATEGORIES = {
   release: { id: 'release', zh: '产品发布', en: 'Product Release' },
   engineering: { id: 'engineering', zh: '工程手记', en: 'Engineering Notes' },
+  social: { id: 'social', zh: '社交媒体', en: 'Social Media' },
   studio: { id: 'studio', zh: '工作室动态', en: 'Studio Updates' },
 };
 
@@ -935,6 +936,7 @@ ${renderHeader({ relRoot, activeHubTab: 'posts', showChapterDrawerBtn: false })}
           <button class="posts-filter-btn is-active" type="button" data-filter-cat="all" aria-pressed="true" data-i18n="posts_filter_all">全部</button>
           <button class="posts-filter-btn" type="button" data-filter-cat="release" aria-pressed="false" data-i18n="posts_cat_release">产品发布</button>
           <button class="posts-filter-btn" type="button" data-filter-cat="engineering" aria-pressed="false" data-i18n="posts_cat_engineering">工程手记</button>
+          <button class="posts-filter-btn" type="button" data-filter-cat="social" aria-pressed="false" data-i18n="posts_cat_social">社交媒体</button>
           <button class="posts-filter-btn" type="button" data-filter-cat="studio" aria-pressed="false" data-i18n="posts_cat_studio">工作室动态</button>
         </div>
       </div>
