@@ -81,3 +81,60 @@ test("release workflow gate catches a secret added to the Windows toolchain step
   assert.notEqual(invalid, workflow);
   assert.throws(() => validateReleaseWorkflow(invalid), /The Windows toolchain step must not receive secrets/);
 });
+
+const githubNsisMirror = "https://github.com/tauri-apps/binary-releases/releases/download/nsis-3.11/nsis-3.11.zip";
+const sourceForgeNsisMirror = "https://downloads.sourceforge.net/project/nsis/NSIS%203/3.11/nsis-3.11.zip";
+
+function validateNsisMirrorFallback(source) {
+  const jobsStart = source.indexOf("\njobs:\n");
+  assert.ok(jobsStart >= 0, "Missing release jobs");
+  const body = source.slice(jobsStart + "\njobs:\n".length);
+  const definitions = [...body.matchAll(/^  ([\w-]+):[ \t]*$/gm)];
+  const jobs = new Map(definitions.map((job, i) => [job[1], body.slice(job.index, definitions[i + 1]?.index)]));
+  const tools = (jobs.get("sign") ?? "").split(/^      - /m).find(step => step.startsWith("name: Locate the Windows installer toolchain\n"));
+  assert.ok(tools, "Missing Windows installer toolchain step");
+
+  const expand = tools.indexOf("Expand-Archive");
+  assert.ok(expand > 0, "Missing NSIS Expand-Archive step");
+
+  const preExpand = tools.slice(0, expand);
+  const githubIndex = preExpand.indexOf(githubNsisMirror);
+  const sourceForgeIndex = preExpand.indexOf(sourceForgeNsisMirror);
+  assert.ok(githubIndex >= 0 && sourceForgeIndex > githubIndex, "Prioritize GitHub mirror before SourceForge for NSIS download");
+
+  const mirrorsMatch = /\$mirrors\s*=\s*@\(([\s\S]*?)\)/.exec(preExpand);
+  assert.ok(mirrorsMatch, "Define NSIS mirror list before extraction");
+  assert.ok(
+    mirrorsMatch[1].indexOf(githubNsisMirror) >= 0 &&
+    mirrorsMatch[1].indexOf(sourceForgeNsisMirror) > mirrorsMatch[1].indexOf(githubNsisMirror),
+    "Order GitHub mirror before SourceForge in the NSIS mirror list",
+  );
+
+  const loopStart = preExpand.indexOf("foreach ($mirror in $mirrors)");
+  const finalCheck = /\$actualSha256 = \(Get-FileHash -LiteralPath \$zip -Algorithm SHA256\)\.Hash\.ToLowerInvariant\(\)\s+if \(\$actualSha256 -cne \$expectedSha256\) \{\s+throw\b/.exec(preExpand);
+  assert.ok(loopStart >= 0 && loopStart > mirrorsMatch.index && finalCheck && loopStart < finalCheck.index, "Verify mirrors in a loop before final SHA-256 gate and extraction");
+
+  const betweenLoopAndFinal = preExpand.slice(loopStart, finalCheck.index);
+  assert.match(betweenLoopAndFinal, /Invoke-WebRequest\s+-Uri\s+\$mirror\s+-OutFile\s+\$zip\b[\s\S]*?-ErrorAction\s+Stop/, "Download each NSIS mirror with terminating errors");
+  assert.match(betweenLoopAndFinal, /Get-FileHash\s+-LiteralPath\s+\$zip\s+-Algorithm\s+SHA256[\s\S]*?-ceq\s+\$expectedSha256[\s\S]*?\bbreak\b[\s\S]*?Write-Warning\b/, "Verify SHA-256 per mirror and warn before falling back on mismatch");
+  assert.match(betweenLoopAndFinal, /\bcatch\s*\{[\s\S]*?Write-Warning\b[\s\S]*?Remove-Item\s+-LiteralPath\s+\$zip\s+-Force/, "Catch NSIS mirror download failures with a warning and clean up residual archive");
+  assert.match(betweenLoopAndFinal, /Test-Path\s+-LiteralPath\s+\$zip\s+-PathType\s+Leaf[\s\S]*?\bthrow\b/, "Require a verified NSIS archive to exist before extraction");
+}
+
+test("NSIS download prioritizes GitHub mirror and verifies SHA-256 with fallback before extraction", () => {
+  validateReleaseWorkflow(workflow);
+  validateNsisMirrorFallback(workflow);
+});
+
+test("NSIS mirror gate catches SourceForge-first ordering and missing in-loop hash fallback", () => {
+  const reversedMirrors = workflow
+    .replace(githubNsisMirror, "__TMP_MIRROR__")
+    .replace(sourceForgeNsisMirror, githubNsisMirror)
+    .replace("__TMP_MIRROR__", sourceForgeNsisMirror);
+  assert.notEqual(reversedMirrors, workflow);
+  assert.throws(() => validateNsisMirrorFallback(reversedMirrors), /Prioritize GitHub mirror before SourceForge/);
+
+  const withoutLoopHash = workflow.replace(/^.*\$mirrorSha256 = .*Get-FileHash.*\n/m, "");
+  assert.notEqual(withoutLoopHash, workflow);
+  assert.throws(() => validateNsisMirrorFallback(withoutLoopHash), /Verify SHA-256 per mirror/);
+});

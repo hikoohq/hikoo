@@ -312,10 +312,28 @@ jobs:
             $dest = Join-Path $env:RUNNER_TEMP "release-nsis"
             $expectedSha256 = 'c7d27f780ddb6cffb4730138cd1591e841f4b7edb155856901cdf5f214394fa1'
             try {
-              try {
-                Invoke-WebRequest -Uri 'https://downloads.sourceforge.net/project/nsis/NSIS%203/3.11/nsis-3.11.zip' -OutFile $zip -TimeoutSec 45 -ErrorAction Stop
-              } catch {
-                Invoke-WebRequest -Uri 'https://github.com/tauri-apps/binary-releases/releases/download/nsis-3.11/nsis-3.11.zip' -OutFile $zip -TimeoutSec 45 -ErrorAction Stop
+              $mirrors = @(
+                'https://github.com/tauri-apps/binary-releases/releases/download/nsis-3.11/nsis-3.11.zip',
+                'https://downloads.sourceforge.net/project/nsis/NSIS%203/3.11/nsis-3.11.zip'
+              )
+              $downloaded = $false
+              foreach ($mirror in $mirrors) {
+                if (Test-Path -LiteralPath $zip) { Remove-Item -LiteralPath $zip -Force }
+                try {
+                  Invoke-WebRequest -Uri $mirror -OutFile $zip -TimeoutSec 45 -ErrorAction Stop
+                  $mirrorSha256 = (Get-FileHash -LiteralPath $zip -Algorithm SHA256 -ErrorAction Stop).Hash.ToLowerInvariant()
+                  if ($mirrorSha256 -ceq $expectedSha256) {
+                    $downloaded = $true
+                    break
+                  }
+                  Write-Warning "NSIS 3.11 download from $mirror failed SHA-256 verification (got $mirrorSha256)."
+                } catch {
+                  Write-Warning "NSIS 3.11 download from $mirror failed: $($_.Exception.Message)"
+                }
+                if (Test-Path -LiteralPath $zip) { Remove-Item -LiteralPath $zip -Force }
+              }
+              if (-not $downloaded -or -not (Test-Path -LiteralPath $zip -PathType Leaf)) {
+                throw "Failed to download a verified NSIS 3.11 portable archive."
               }
               $actualSha256 = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant()
               if ($actualSha256 -cne $expectedSha256) {
