@@ -27,7 +27,7 @@ import { PAGE_COPY as PATH_COPY } from '../path-of-ai/app.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const SITE_ROOT = path.resolve(__dirname, '..');
-export const MAX_STATIC_BYTES = 50 * 1024 * 1024; // 50 MiB cap (supports crisp Retina 2x bilingual post galleries)
+export const MAX_STATIC_BYTES = 100 * 1024 * 1024; // 100 MiB cap (supports lossless Retina 2x PNG bilingual post galleries)
 
 export const PUBLIC_ENTRIES = [
   '.nojekyll',
@@ -238,7 +238,7 @@ export function runSiteChecks(siteRoot = SITE_ROOT) {
   }
 
   if (totalBytes > MAX_STATIC_BYTES) {
-    errors.push(`Static assets exceed 50 MiB budget: ${totalBytes} bytes > ${MAX_STATIC_BYTES} bytes`);
+    errors.push(`Static assets exceed 100 MiB budget: ${totalBytes} bytes > ${MAX_STATIC_BYTES} bytes`);
   }
 
   // 3. CSS discipline checks across all stylesheets in assets/styles/
