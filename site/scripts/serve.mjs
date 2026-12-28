@@ -23,6 +23,8 @@ const MIME_TYPES = {
   '.webp': 'image/webp',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
+  '.mp4': 'video/mp4',
+  '.webm': 'video/webm',
   '.ico': 'image/x-icon',
   '.txt': 'text/plain; charset=utf-8',
   '.xml': 'application/rss+xml; charset=utf-8',
@@ -139,8 +141,28 @@ const server = http.createServer((req, res) => {
   }
 
   const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+  const fileSize = fs.statSync(filePath).size;
+  const rangeHeader = req.headers.range;
+  if (rangeHeader && /^bytes=\d*-\d*$/.test(rangeHeader)) {
+    const [startStr, endStr] = rangeHeader.replace(/^bytes=/, '').split('-');
+    const start = startStr ? Number.parseInt(startStr, 10) : 0;
+    const end = endStr ? Math.min(Number.parseInt(endStr, 10), fileSize - 1) : fileSize - 1;
+    if (start >= 0 && start <= end && end < fileSize) {
+      res.writeHead(206, {
+        'Content-Type': contentType,
+        'Content-Range': `bytes ${start}-${end}/${fileSize}`,
+        'Accept-Ranges': 'bytes',
+        'Content-Length': String(end - start + 1),
+        'Cache-Control': 'no-store',
+      });
+      fs.createReadStream(filePath, { start, end }).pipe(res);
+      return;
+    }
+  }
   res.writeHead(200, {
     'Content-Type': contentType,
+    'Content-Length': String(fileSize),
+    'Accept-Ranges': 'bytes',
     'Cache-Control': 'no-store',
   });
   fs.createReadStream(filePath).pipe(res);

@@ -24,11 +24,42 @@ export const DOC_GROUPS = [
 ];
 
 export const POST_CATEGORIES = {
-  release: { id: 'release', zh: '产品发布', en: 'Product Release' },
-  engineering: { id: 'engineering', zh: '工程手记', en: 'Engineering Notes' },
-  social: { id: 'social', zh: '社交媒体', en: 'Social Media' },
-  studio: { id: 'studio', zh: '工作室动态', en: 'Studio Updates' },
+  social: { id: 'social', zh: '深度长文', en: 'Longform' },
+  moment: { id: 'moment', zh: '趣味切片', en: 'Moments' },
+  release: { id: 'release', zh: '产品发布', en: 'Release' },
+  engineering: { id: 'engineering', zh: '工程手记', en: 'Engineering' },
+  studio: { id: 'studio', zh: '工作室动态', en: 'Studio' },
 };
+
+export const POST_KINDS = new Set(['article', 'moment']);
+
+const WEEKDAYS_ZH = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+const WEEKDAYS_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+export function formatCalendarMeta(dateStr) {
+  const m = String(dateStr || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) {
+    return { year: '', month: '', day: '', mdLabel: String(dateStr || ''), weekdayZh: '', weekdayEn: '', shortZh: String(dateStr || ''), shortEn: String(dateStr || '') };
+  }
+  const year = m[1];
+  const month = m[2];
+  const day = m[3];
+  const monthNum = Number.parseInt(month, 10);
+  const dayNum = Number.parseInt(day, 10);
+  const dt = new Date(Date.UTC(Number.parseInt(year, 10), monthNum - 1, dayNum));
+  const dow = dt.getUTCDay();
+  return {
+    year,
+    month,
+    day,
+    mdLabel: `${month} / ${day}`,
+    weekdayZh: WEEKDAYS_ZH[dow] || '',
+    weekdayEn: WEEKDAYS_EN[dow] || '',
+    shortZh: `${monthNum}月${dayNum}日`,
+    shortEn: `${MONTHS_EN[monthNum - 1] || month} ${dayNum}`,
+  };
+}
 
 const CALLOUT_LABELS = {
   NOTE: { cls: 'note', zh: 'NOTE · 说明', en: 'NOTE' },
@@ -56,15 +87,31 @@ export function parseFrontmatter(raw, sourceLabel = 'markdown') {
     throw new Error(`Missing YAML frontmatter in ${sourceLabel}`);
   }
   const meta = {};
+  let activeListKey = null;
   for (const rawLine of match[1].split('\n')) {
     const line = rawLine.trim();
     if (!line || line.startsWith('#')) continue;
+    const listMatch = rawLine.match(/^\s+-\s+(.*)$/);
+    if (listMatch && activeListKey) {
+      let item = listMatch[1].trim();
+      if ((item.startsWith('"') && item.endsWith('"')) || (item.startsWith("'") && item.endsWith("'"))) {
+        item = item.slice(1, -1);
+      }
+      if (item) meta[activeListKey].push(item);
+      continue;
+    }
+    activeListKey = null;
     const colonIdx = line.indexOf(':');
     if (colonIdx === -1) {
       throw new Error(`Invalid frontmatter line "${line}" in ${sourceLabel}`);
     }
     const key = line.slice(0, colonIdx).trim();
     let val = line.slice(colonIdx + 1).trim();
+    if (val === '') {
+      meta[key] = [];
+      activeListKey = key;
+      continue;
+    }
     if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
       val = val.slice(1, -1);
     }
@@ -543,13 +590,8 @@ function estimateReadingMinutes(zhBody, enBody) {
   return Math.max(2, Math.round(Math.max(cjk / 380, words / 220)));
 }
 
-function renderBrandSvg() {
-  return `<svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <rect width="32" height="32" rx="7" fill="var(--ink-primary)"/>
-          <rect x="3.5" y="3.5" width="25" height="25" rx="4.5" stroke="var(--ink-inverse)" stroke-opacity="0.24" stroke-width="1"/>
-          <path d="M9.5 8.5V23.5M22.5 8.5V23.5M9.5 16H22.5" stroke="var(--ink-inverse)" stroke-width="2.2" stroke-linecap="round"/>
-          <circle cx="22.5" cy="9.5" r="2.2" fill="var(--accent)"/>
-        </svg>`;
+function renderBrandSvg(relRoot = './') {
+  return `<img class="brand-mark" src="${relRoot}assets/brand-hikoo.webp" alt="Hikoo" width="28" height="28">`;
 }
 
 function renderHeader({ relRoot, activeHubTab, showChapterDrawerBtn }) {
@@ -573,7 +615,7 @@ function renderHeader({ relRoot, activeHubTab, showChapterDrawerBtn }) {
   return `  <header class="site-header" id="top">
     <div class="container header-inner">
       <a class="brand-link" href="${relRoot}" aria-label="Hikoo">
-        ${renderBrandSvg()}
+        ${renderBrandSvg(relRoot)}
         <span class="brand-name">Hikoo</span>
       </a>
 
@@ -664,7 +706,7 @@ function renderFooter(relRoot) {
       <div class="footer-grid">
         <div>
           <a class="brand-link" href="${relRoot}" aria-label="Hikoo">
-            ${renderBrandSvg()}
+            ${renderBrandSvg(relRoot)}
             <span class="brand-name">Hikoo</span>
           </a>
           <p class="footer-tagline" data-i18n="footer_tagline">本地优先的多 Agent 协作桌面工作台。开放格式 ~/.hikoo，开源透明。</p>
@@ -850,50 +892,264 @@ ${renderFooter(relRoot)}
 `;
 }
 
-export function renderPostsIndexPage(posts, siteRoot = DEFAULT_SITE_ROOT) {
-  const relRoot = '../';
-  const titleZh = '官方推送与工程手记 — Hikoo';
-  const titleEn = 'Official Posts & Engineering Notes — Hikoo';
-  const descZh = 'Hikoo 桌面工作台的版本发布说明、多 Agent 本地协作架构手记与工作室动态，支持 RSS 订阅。';
-  const descEn = 'Release announcements, local-first multi-agent architecture notes, and studio updates from Hikoo, with RSS feed support.';
+function normalizeScalarMeta(val) {
+  return typeof val === 'string' ? val.trim() : '';
+}
 
-  const cardsHtml = posts
-    .map((post) => {
-      const cat = POST_CATEGORIES[post.category];
-      const readZh = `约 ${post.reading_min} 分钟阅读`;
-      const readEn = `${post.reading_min} min read`;
-      const coverSrc = post.cover ? resolveImageSrc(post.cover, relRoot) : '';
-      const coverEnSrc = (post.cover && post.cover_en) ? resolveImageSrc(post.cover_en, relRoot) : '';
-      const coverSrcAttrs = coverEnSrc
-        ? ` data-src-zh="${escapeHtml(coverSrc)}" data-src-en="${escapeHtml(coverEnSrc)}"`
-        : '';
-      const coverDims = post.cover ? formatImgDimAttrs(post.cover, siteRoot) : '';
-      const coverAltZh = post.cover_alt_zh || post.title_zh;
-      const coverAltEn = post.cover_alt_en || post.title_en;
-      const coverHtml = coverSrc
-        ? `<div class="post-card-cover">
-              <img src="${escapeHtml(coverSrc)}"${coverSrcAttrs} alt="${escapeHtml(coverAltZh)}" data-alt-zh="${escapeHtml(coverAltZh)}" data-alt-en="${escapeHtml(coverAltEn)}"${coverDims} loading="lazy" decoding="async">
+export function parsePlatformEntries(raw) {
+  const items = Array.isArray(raw)
+    ? raw
+    : (typeof raw === 'string' && raw.trim() ? raw.split(';').map((s) => s.trim()) : []);
+  const out = [];
+  for (const entry of items) {
+    if (typeof entry !== 'string') continue;
+    const trimmed = entry.trim();
+    if (!trimmed) continue;
+    const pipeIdx = trimmed.indexOf('|');
+    const label = (pipeIdx === -1 ? trimmed : trimmed.slice(0, pipeIdx)).trim();
+    const rawUrl = pipeIdx === -1 ? '' : trimmed.slice(pipeIdx + 1).trim();
+    if (!label) continue;
+    let safeUrl = '';
+    if (rawUrl && /^https?:\/\//i.test(rawUrl)) {
+      try {
+        const parsed = new URL(rawUrl);
+        if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+          safeUrl = parsed.toString();
+        }
+      } catch {
+        safeUrl = '';
+      }
+    }
+    out.push({ label, url: safeUrl });
+  }
+  return out;
+}
+
+export function parseGalleryEntries(raw) {
+  const items = Array.isArray(raw)
+    ? raw
+    : (typeof raw === 'string' && raw.trim() ? raw.split(';').map((s) => s.trim()) : []);
+  const out = [];
+  for (const entry of items) {
+    if (typeof entry !== 'string') continue;
+    const trimmed = entry.trim();
+    if (!trimmed) continue;
+    const pipeIdx = trimmed.indexOf('|');
+    const src = (pipeIdx === -1 ? trimmed : trimmed.slice(0, pipeIdx)).trim();
+    const caption = pipeIdx === -1 ? '' : trimmed.slice(pipeIdx + 1).trim();
+    if (!src || !resolveImageSrc(src, '../')) continue;
+    out.push({ src, caption });
+  }
+  return out;
+}
+
+function renderPlatformPills(platforms, lang) {
+  if (!platforms || !platforms.length) return '';
+  const labelText = lang === 'en' ? 'Published on' : '发布平台';
+  const chips = platforms
+    .map((p) => (p.url
+      ? `<a class="post-platform-chip post-platform-chip--link" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer"><span>${escapeHtml(p.label)}</span><span class="post-platform-ext" aria-hidden="true">↗</span></a>`
+      : `<span class="post-platform-chip">${escapeHtml(p.label)}</span>`))
+    .join('');
+  return `<div class="post-platforms-row" data-lang-only="${escapeHtml(lang)}">`
+    + `<span class="post-platforms-label">${escapeHtml(labelText)}</span>`
+    + `<div class="post-platforms-list">${chips}</div>`
+    + `</div>`;
+}
+
+function renderBilingualPlatforms(post) {
+  const zhList = Array.isArray(post.platforms_zh) ? post.platforms_zh : [];
+  const enList = Array.isArray(post.platforms_en) && post.platforms_en.length ? post.platforms_en : zhList;
+  if (!zhList.length && !enList.length) return '';
+  return `${renderPlatformPills(zhList, 'zh')}${renderPlatformPills(enList, 'en')}`;
+}
+
+function renderMomentGallery(entries, lang, relRoot, siteRoot) {
+  if (!entries || !entries.length) return '';
+  const items = entries.slice(0, 4);
+  const countClass = `post-moment-gallery--n${items.length}`;
+  const figs = items
+    .map((item) => {
+      const resolved = resolveImageSrc(item.src, relRoot);
+      if (!resolved) return '';
+      const dims = formatImgDimAttrs(item.src, siteRoot);
+      const cap = item.caption || '';
+      const zoomAria = lang === 'en'
+        ? `Enlarge image${cap ? `: ${cap}` : ''}`
+        : `点击放大查看图片${cap ? `：${cap}` : ''}`;
+      return `<figure class="post-moment-fig">`
+        + `<button class="doc-figure-trigger post-moment-trigger" type="button" data-lightbox-trigger aria-label="${escapeHtml(zoomAria)}">`
+        + `<img class="post-moment-img" src="${escapeHtml(resolved)}" alt="${escapeHtml(cap)}"${dims} decoding="async" data-lightbox-img>`
+        + `</button>`
+        + (cap ? `<figcaption class="post-moment-cap">${escapeHtml(cap)}</figcaption>` : '')
+        + `</figure>`;
+    })
+    .filter(Boolean)
+    .join('');
+  if (!figs) return '';
+  return `<div class="post-moment-gallery ${countClass}" data-lang-only="${escapeHtml(lang)}">${figs}</div>`;
+}
+
+function renderTimelineCard(post, coverIndex, relRoot, siteRoot) {
+  const cat = POST_CATEGORIES[post.category] || POST_CATEGORIES.social;
+  const kind = post.kind === 'moment' ? 'moment' : 'article';
+  const readZh = `约 ${post.reading_min} 分钟阅读`;
+  const readEn = `${post.reading_min} min read`;
+  const platformsHtml = renderBilingualPlatforms(post);
+
+  if (kind === 'moment') {
+    const galleryZh = Array.isArray(post.gallery) ? post.gallery : [];
+    const galleryEn = Array.isArray(post.gallery_en) && post.gallery_en.length ? post.gallery_en : galleryZh;
+    const galleryHtml = (galleryZh.length || galleryEn.length)
+      ? `${renderMomentGallery(galleryZh, 'zh', relRoot, siteRoot)}${renderMomentGallery(galleryEn, 'en', relRoot, siteRoot)}`
+      : '';
+    const mediaBadgeHtml = post.media_type === 'video'
+      ? `<span class="post-media-pill" data-zh="▶ 视频" data-en="▶ Video">▶ 视频</span>`
+      : '';
+    return `<article class="post-card post-card--moment" data-post-card data-post-kind="moment" data-post-cat="${escapeHtml(post.category)}">
+            <div class="post-card-body">
+              <div class="post-meta-row">
+                <span class="post-cat-badge post-cat-badge--${escapeHtml(cat.id)}" data-zh="${escapeHtml(cat.zh)}" data-en="${escapeHtml(cat.en)}">${escapeHtml(cat.zh)}</span>
+                ${mediaBadgeHtml}
+                <time class="post-date post-date--inline" datetime="${escapeHtml(post.date)}">${escapeHtml(post.date)}</time>
+              </div>
+              <h2 class="post-card-title post-card-title--moment">
+                <a href="./${escapeHtml(post.slug)}/" data-zh="${escapeHtml(post.title_zh)}" data-en="${escapeHtml(post.title_en)}">${escapeHtml(post.title_zh)}</a>
+              </h2>
+              <p class="post-card-summary" data-zh="${escapeHtml(post.summary_zh)}" data-en="${escapeHtml(post.summary_en)}">${escapeHtml(post.summary_zh)}</p>
+              ${galleryHtml}
+              ${platformsHtml}
+              <div class="post-card-foot">
+                <span class="post-read-more" data-i18n="posts_view_detail">查看详情 →</span>
+              </div>
+            </div>
+          </article>`;
+  }
+
+  const coverSrc = post.cover ? resolveImageSrc(post.cover, relRoot) : '';
+  const coverEnSrc = (post.cover && post.cover_en) ? resolveImageSrc(post.cover_en, relRoot) : '';
+  const coverSrcAttrs = coverEnSrc
+    ? ` data-src-zh="${escapeHtml(coverSrc)}" data-src-en="${escapeHtml(coverEnSrc)}"`
+    : '';
+  const coverDims = post.cover ? formatImgDimAttrs(post.cover, siteRoot) : '';
+  const coverAltZh = post.cover_alt_zh || post.title_zh;
+  const coverAltEn = post.cover_alt_en || post.title_en;
+  const lazyAttr = coverIndex >= 3 ? ' loading="lazy"' : '';
+  const coverHtml = coverSrc
+    ? `<div class="post-card-cover">
+              <img src="${escapeHtml(coverSrc)}"${coverSrcAttrs} alt="${escapeHtml(coverAltZh)}" data-alt-zh="${escapeHtml(coverAltZh)}" data-alt-en="${escapeHtml(coverAltEn)}"${coverDims}${lazyAttr} decoding="async">
             </div>`
-        : '';
-      return `<article class="post-card${coverSrc ? ' post-card--has-cover' : ''}" data-post-card data-post-cat="${escapeHtml(post.category)}">
+    : '';
+  return `<article class="post-card${coverSrc ? ' post-card--has-cover' : ''}" data-post-card data-post-kind="article" data-post-cat="${escapeHtml(post.category)}">
             ${coverHtml}
             <div class="post-card-body">
               <div class="post-meta-row">
-                <time class="post-date" datetime="${escapeHtml(post.date)}">${escapeHtml(post.date)}</time>
                 <span class="post-cat-badge post-cat-badge--${escapeHtml(cat.id)}" data-zh="${escapeHtml(cat.zh)}" data-en="${escapeHtml(cat.en)}">${escapeHtml(cat.zh)}</span>
                 <span class="post-reading-time" data-zh="${escapeHtml(readZh)}" data-en="${escapeHtml(readEn)}">${escapeHtml(readZh)}</span>
+                <time class="post-date post-date--inline" datetime="${escapeHtml(post.date)}">${escapeHtml(post.date)}</time>
               </div>
               <h2 class="post-card-title">
                 <a href="./${escapeHtml(post.slug)}/" data-zh="${escapeHtml(post.title_zh)}" data-en="${escapeHtml(post.title_en)}">${escapeHtml(post.title_zh)}</a>
               </h2>
               <p class="post-card-summary" data-zh="${escapeHtml(post.summary_zh)}" data-en="${escapeHtml(post.summary_en)}">${escapeHtml(post.summary_zh)}</p>
+              ${platformsHtml}
               <div class="post-card-foot">
                 <span class="post-read-more" data-i18n="posts_read_more">阅读全文 →</span>
               </div>
             </div>
           </article>`;
+}
+
+export function renderPostsIndexPage(posts, siteRoot = DEFAULT_SITE_ROOT) {
+  const relRoot = '../';
+  const titleZh = '官方推送与社媒作品集 — Hikoo';
+  const titleEn = 'Official Posts & Social Archive — Hikoo';
+  const descZh = '按时间线收录希可工作室在各平台发布的深度长文、产品动态与多 AI 趣味实录，中英双语同步归档，支持 RSS 订阅。';
+  const descEn = 'A chronological archive of Hikoo Studio’s longform articles, product updates, and multi-AI moments across platforms, in Chinese and English with RSS support.';
+
+  // Group posts by date while preserving input order
+  const dayGroups = [];
+  const dayMap = new Map();
+  for (const post of posts) {
+    let group = dayMap.get(post.date);
+    if (!group) {
+      group = { date: post.date, items: [] };
+      dayMap.set(post.date, group);
+      dayGroups.push(group);
+    }
+    group.items.push(post);
+  }
+
+  let coverCounter = 0;
+  const timelineHtml = dayGroups
+    .map((group) => {
+      const cal = formatCalendarMeta(group.date);
+      const articles = group.items.filter((p) => p.kind !== 'moment');
+      const moments = group.items.filter((p) => p.kind === 'moment');
+      const countZh = moments.length ? `${group.items.length} 条` : `${group.items.length} 篇`;
+      const countEn = `${group.items.length} ${group.items.length === 1 ? 'post' : 'posts'}`;
+      const yearWeekZh = cal.weekdayZh ? `${cal.year} · ${cal.weekdayZh}` : cal.year;
+      const yearWeekEn = cal.weekdayEn ? `${cal.year} · ${cal.weekdayEn}` : cal.year;
+      const struckDates = [];
+      for (const item of group.items) {
+        if (item.date_struck && !struckDates.includes(item.date_struck)) {
+          struckDates.push(item.date_struck);
+        }
+      }
+      const struckHtml = struckDates
+        .map((rawStruck) => {
+          const sCal = formatCalendarMeta(rawStruck);
+          return `<del class="timeline-struck-date" datetime="${escapeHtml(rawStruck)}">${escapeHtml(sCal.mdLabel)}</del>`;
+        })
+        .join('');
+      const articleCardsHtml = articles
+        .map((post) => {
+          const idx = post.cover ? coverCounter++ : -1;
+          return renderTimelineCard(post, idx, relRoot, siteRoot);
+        })
+        .join('\n          ');
+      const momentsGridHtml = moments.length
+        ? `<div class="timeline-moments-grid${moments.length === 1 ? ' timeline-moments-grid--single' : ''}" data-timeline-moments>
+            ${moments.map((post) => renderTimelineCard(post, -1, relRoot, siteRoot)).join('\n            ')}
+          </div>`
+        : '';
+      const dayBodyHtml = [articleCardsHtml, momentsGridHtml].filter(Boolean).join('\n          ');
+      return `<section class="timeline-day" data-timeline-day="${escapeHtml(group.date)}" aria-label="${escapeHtml(group.date)}">
+          <div class="timeline-date-col">
+            <div class="timeline-date-sticky">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <div class="timeline-date-text">
+                <time class="timeline-md" datetime="${escapeHtml(group.date)}">${escapeHtml(cal.mdLabel)}</time>
+                ${struckHtml}
+                <span class="timeline-year-row">
+                  <span class="timeline-year" data-zh="${escapeHtml(yearWeekZh)}" data-en="${escapeHtml(yearWeekEn)}">${escapeHtml(yearWeekZh)}</span>
+                  <span class="timeline-day-count" data-zh="${escapeHtml(countZh)}" data-en="${escapeHtml(countEn)}">${escapeHtml(countZh)}</span>
+                </span>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-day-cards">
+            ${dayBodyHtml}
+          </div>
+        </section>`;
     })
-    .join('\n          ');
+    .join('\n        ');
+
+  // Dynamic category filters: render only categories that have posts, and hide bar when <= 1 category exists
+  const presentCats = Object.keys(POST_CATEGORIES).filter((id) => posts.some((p) => p.category === id));
+  const filterHtml = presentCats.length >= 2
+    ? `      <div class="posts-toolbar">
+        <div id="posts-filter-bar" class="posts-filter-bar" role="group" data-i18n-aria="posts_filter_aria" aria-label="按类型筛选官方推送与作品">
+          <button class="posts-filter-btn is-active" type="button" data-filter-cat="all" aria-pressed="true" data-i18n="posts_filter_all">全部</button>
+          ${presentCats.map((id) => `<button class="posts-filter-btn" type="button" data-filter-cat="${escapeHtml(id)}" aria-pressed="false" data-i18n="posts_cat_${escapeHtml(id)}">${escapeHtml(POST_CATEGORIES[id].zh)}</button>`).join('\n          ')}
+        </div>
+      </div>
+
+`
+    : '';
+
+  const totalCountZh = `共 ${posts.length} 篇作品 · ${dayGroups.length} 个发布日`;
+  const totalCountEn = `${posts.length} ${posts.length === 1 ? 'post' : 'posts'} · ${dayGroups.length} ${dayGroups.length === 1 ? 'date' : 'dates'}`;
 
   return `<!DOCTYPE html>
 <html lang="zh-CN" data-theme="light" data-lang="zh">
@@ -921,34 +1177,27 @@ ${renderHeader({ relRoot, activeHubTab: 'posts', showChapterDrawerBtn: false })}
     <div class="container">
       <header class="posts-masthead">
         <div class="posts-masthead-copy">
-          <p class="section-kicker" data-i18n="posts_kicker">OFFICIAL POSTS · 官方推送</p>
-          <h1 class="posts-title" data-i18n="posts_title">官方推送与工程手记</h1>
-          <p class="section-sub" data-i18n="posts_sub">记录 Hikoo 桌面工作台的版本发布、架构取舍与多 Agent 本地协作的一线工程实践。</p>
+          <p class="section-kicker" data-i18n="posts_kicker">OFFICIAL ARCHIVE · 官方推送与作品集</p>
+          <h1 class="posts-title" data-i18n="posts_title">官方推送与社媒作品集</h1>
+          <p class="section-sub" data-i18n="posts_sub">按时间线收录希可工作室在各平台发布的深度长文、产品动态与多 AI 趣味实录，中英双语同步归档。</p>
         </div>
-        <a class="btn btn-secondary btn-sm" href="./feed.xml">
-          <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 15.5A1 1 0 1 0 4.5 13.5A1 1 0 0 0 4.5 15.5Z" fill="currentColor"/><path d="M4 9.5A6.5 6.5 0 0 1 10.5 16M4 4.5A11.5 11.5 0 0 1 15.5 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-          <span data-i18n="posts_rss_subscribe">订阅 RSS</span>
-        </a>
+        <div class="posts-masthead-actions">
+          <span class="posts-archive-stat" data-zh="${escapeHtml(totalCountZh)}" data-en="${escapeHtml(totalCountEn)}">${escapeHtml(totalCountZh)}</span>
+          <a class="btn btn-secondary btn-sm" href="./feed.xml">
+            <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 15.5A1 1 0 1 0 4.5 13.5A1 1 0 0 0 4.5 15.5Z" fill="currentColor"/><path d="M4 9.5A6.5 6.5 0 0 1 10.5 16M4 4.5A11.5 11.5 0 0 1 15.5 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span data-i18n="posts_rss_subscribe">订阅 RSS</span>
+          </a>
+        </div>
       </header>
 
-      <div class="posts-toolbar">
-        <div id="posts-filter-bar" class="posts-filter-bar" role="group" data-i18n-aria="posts_filter_aria" aria-label="按分类筛选官方推送">
-          <button class="posts-filter-btn is-active" type="button" data-filter-cat="all" aria-pressed="true" data-i18n="posts_filter_all">全部</button>
-          <button class="posts-filter-btn" type="button" data-filter-cat="release" aria-pressed="false" data-i18n="posts_cat_release">产品发布</button>
-          <button class="posts-filter-btn" type="button" data-filter-cat="engineering" aria-pressed="false" data-i18n="posts_cat_engineering">工程手记</button>
-          <button class="posts-filter-btn" type="button" data-filter-cat="social" aria-pressed="false" data-i18n="posts_cat_social">社交媒体</button>
-          <button class="posts-filter-btn" type="button" data-filter-cat="studio" aria-pressed="false" data-i18n="posts_cat_studio">工作室动态</button>
-        </div>
-      </div>
-
-      <section class="posts-list" aria-label="Official posts">
-        ${cardsHtml}
+${filterHtml}      <section class="posts-timeline" aria-label="Official posts timeline">
+        ${timelineHtml}
       </section>
 
       <section id="posts-empty-state" class="posts-empty-card" hidden>
-        <h2 class="posts-empty-title" data-i18n="posts_empty_title">该分类暂未发布文章</h2>
-        <p class="posts-empty-desc" data-i18n="posts_empty_desc">可以先浏览全部官方推送，或通过 RSS 订阅后续更新。</p>
-        <button id="posts-empty-reset" class="btn btn-secondary btn-sm" type="button" data-i18n="posts_empty_reset">查看全部文章</button>
+        <h2 class="posts-empty-title" data-i18n="posts_empty_title">该分类暂未发布作品</h2>
+        <p class="posts-empty-desc" data-i18n="posts_empty_desc">可以先浏览全部时间线内容，或通过 RSS 订阅后续更新。</p>
+        <button id="posts-empty-reset" class="btn btn-secondary btn-sm" type="button" data-i18n="posts_empty_reset">查看全部作品</button>
       </section>
     </div>
   </main>
@@ -971,7 +1220,7 @@ export function renderPostDetailPage(post, posts, index, siteRoot = DEFAULT_SITE
   const newerPost = index > 0 ? posts[index - 1] : null;
   const olderPost = index < posts.length - 1 ? posts[index + 1] : null;
   const canonicalUrl = `${SITE_ORIGIN}/posts/${post.slug}/`;
-  const ogImage = resolveAbsoluteAssetUrl(post.cover, SITE_ORIGIN);
+  const ogImage = resolveAbsoluteAssetUrl(post.cover || post.gallery?.[0]?.src || '', SITE_ORIGIN);
   const titleZh = `${post.title_zh} — Hikoo 官方推送`;
   const titleEn = `${post.title_en} — Hikoo Official Posts`;
   const readZh = `约 ${post.reading_min} 分钟阅读`;
@@ -984,6 +1233,12 @@ export function renderPostDetailPage(post, posts, index, siteRoot = DEFAULT_SITE
   const coverDims = post.cover ? formatImgDimAttrs(post.cover, siteRoot) : '';
   const coverAltZh = post.cover_alt_zh || post.title_zh;
   const coverAltEn = post.cover_alt_en || post.title_en;
+  const cal = formatCalendarMeta(post.date);
+  const detailDateZh = cal.weekdayZh ? `${post.date} ${cal.weekdayZh}` : post.date;
+  const detailDateEn = cal.weekdayEn ? `${post.date} ${cal.weekdayEn}` : post.date;
+  const detailStruckHtml = post.date_struck
+    ? `<del class="timeline-struck-date timeline-struck-date--inline" datetime="${escapeHtml(post.date_struck)}">${escapeHtml(post.date_struck)}</del>`
+    : '';
   const coverFigureHtml = coverSrc
     ? `<figure class="post-cover-figure">
               <button class="doc-figure-trigger" type="button" data-lightbox-trigger data-i18n-aria="docs_lightbox_zoom" aria-label="点击放大查看图片">
@@ -991,6 +1246,36 @@ export function renderPostDetailPage(post, posts, index, siteRoot = DEFAULT_SITE
               </button>
               <figcaption class="doc-figcaption" data-zh="${escapeHtml(coverAltZh)}" data-en="${escapeHtml(coverAltEn)}">${escapeHtml(coverAltZh)}</figcaption>
             </figure>`
+    : '';
+  const detailPlatformsHtml = renderBilingualPlatforms(post);
+  const detailGalleryZh = post.kind === 'moment' && Array.isArray(post.gallery) ? post.gallery : [];
+  const detailGalleryEn = post.kind === 'moment'
+    ? (Array.isArray(post.gallery_en) && post.gallery_en.length ? post.gallery_en : detailGalleryZh)
+    : [];
+  const detailGalleryHtml = (detailGalleryZh.length || detailGalleryEn.length)
+    ? `${renderMomentGallery(detailGalleryZh, 'zh', relRoot, siteRoot)}${renderMomentGallery(detailGalleryEn, 'en', relRoot, siteRoot)}`
+    : '';
+  const videoZhSrc = post.video ? resolveImageSrc(post.video, relRoot) : '';
+  const videoEnSrc = post.video_en ? resolveImageSrc(post.video_en, relRoot) : videoZhSrc;
+  const videoPosterSrc = post.video_poster ? resolveImageSrc(post.video_poster, relRoot) : '';
+  const posterAttr = videoPosterSrc ? ` poster="${escapeHtml(videoPosterSrc)}"` : '';
+  const videoCapZh = post.video_caption_zh || '';
+  const videoCapEn = post.video_caption_en || videoCapZh;
+  const detailVideoHtml = (videoZhSrc || videoEnSrc)
+    ? [
+        videoZhSrc
+          ? `<figure class="post-video-figure" data-lang-only="zh">
+              <video class="post-video-player" controls playsinline preload="metadata"${posterAttr} src="${escapeHtml(videoZhSrc)}"></video>
+              ${videoCapZh ? `<figcaption class="doc-figcaption">${escapeHtml(videoCapZh)}</figcaption>` : ''}
+            </figure>`
+          : '',
+        videoEnSrc
+          ? `<figure class="post-video-figure" data-lang-only="en">
+              <video class="post-video-player" controls playsinline preload="metadata"${posterAttr} src="${escapeHtml(videoEnSrc)}"></video>
+              ${videoCapEn ? `<figcaption class="doc-figcaption">${escapeHtml(videoCapEn)}</figcaption>` : ''}
+            </figure>`
+          : '',
+      ].filter(Boolean).join('\n            ')
     : '';
 
   const pagerHtml = (newerPost || olderPost)
@@ -1048,15 +1333,19 @@ ${renderHeader({ relRoot, activeHubTab: 'posts', showChapterDrawerBtn: false })}
 
             <header class="doc-header">
               <div class="post-meta-row">
-                <time class="post-date" datetime="${escapeHtml(post.date)}">${escapeHtml(post.date)}</time>
+                <time class="post-date" datetime="${escapeHtml(post.date)}" data-zh="${escapeHtml(detailDateZh)}" data-en="${escapeHtml(detailDateEn)}">${escapeHtml(detailDateZh)}</time>
+                ${detailStruckHtml}
                 <span class="post-cat-badge post-cat-badge--${escapeHtml(cat.id)}" data-zh="${escapeHtml(cat.zh)}" data-en="${escapeHtml(cat.en)}">${escapeHtml(cat.zh)}</span>
                 <span class="post-reading-time" data-zh="${escapeHtml(readZh)}" data-en="${escapeHtml(readEn)}">${escapeHtml(readZh)}</span>
               </div>
               <h1 class="doc-title" data-zh="${escapeHtml(post.title_zh)}" data-en="${escapeHtml(post.title_en)}">${escapeHtml(post.title_zh)}</h1>
               <p class="doc-summary" data-zh="${escapeHtml(post.summary_zh)}" data-en="${escapeHtml(post.summary_en)}">${escapeHtml(post.summary_zh)}</p>
+              ${detailPlatformsHtml}
             </header>
 
             ${coverFigureHtml}
+            ${detailVideoHtml}
+            ${detailGalleryHtml}
 
             <div id="doc-prose" class="doc-prose">
 ${zhRendered.html}
@@ -1187,6 +1476,11 @@ function loadDocs(siteRoot) {
   return docs;
 }
 
+function parseBooleanMeta(val) {
+  const normalized = normalizeScalarMeta(val).toLowerCase();
+  return normalized === 'true' || normalized === 'yes' || normalized === '1';
+}
+
 function loadPosts(siteRoot) {
   const dir = path.join(siteRoot, 'content', 'posts');
   if (!fs.existsSync(dir)) return [];
@@ -1199,50 +1493,82 @@ function loadPosts(siteRoot) {
     const { meta, body } = parseFrontmatter(fs.readFileSync(full, 'utf8'), `content/posts/${filename}`);
     const { zh, en } = splitBilingualBody(body, `content/posts/${filename}`);
     for (const reqKey of ['slug', 'date', 'category', 'title_zh', 'title_en', 'summary_zh', 'summary_en']) {
-      if (!meta[reqKey]) {
+      if (!normalizeScalarMeta(meta[reqKey])) {
         throw new Error(`Missing required frontmatter "${reqKey}" in content/posts/${filename}`);
       }
     }
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(meta.date)) {
-      throw new Error(`Invalid post date "${meta.date}" in content/posts/${filename} (expected YYYY-MM-DD)`);
+    const slug = normalizeScalarMeta(meta.slug);
+    const date = normalizeScalarMeta(meta.date);
+    const dateStruck = normalizeScalarMeta(meta.date_struck);
+    const category = normalizeScalarMeta(meta.category);
+    const kind = normalizeScalarMeta(meta.kind) || 'article';
+    const hidden = parseBooleanMeta(meta.hidden);
+    const cover = normalizeScalarMeta(meta.cover);
+    const coverEn = normalizeScalarMeta(meta.cover_en);
+
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+      throw new Error(`Invalid post date "${date}" in content/posts/${filename} (expected YYYY-MM-DD)`);
     }
-    if (!Object.prototype.hasOwnProperty.call(POST_CATEGORIES, meta.category)) {
-      throw new Error(`Invalid post category "${meta.category}" in content/posts/${filename}`);
+    if (dateStruck && !/^\d{4}-\d{2}-\d{2}$/.test(dateStruck)) {
+      throw new Error(`Invalid post date_struck "${dateStruck}" in content/posts/${filename} (expected YYYY-MM-DD)`);
     }
-    if (seenSlugs.has(meta.slug)) {
-      throw new Error(`Duplicate post slug "${meta.slug}" in content/posts/${filename}`);
+    if (!Object.prototype.hasOwnProperty.call(POST_CATEGORIES, category)) {
+      throw new Error(`Invalid post category "${category}" in content/posts/${filename}`);
     }
-    seenSlugs.add(meta.slug);
-    if (meta.cover && !resolveImageSrc(meta.cover, '../')) {
-      throw new Error(`Invalid cover URL "${meta.cover}" in content/posts/${filename}`);
+    if (!POST_KINDS.has(kind)) {
+      throw new Error(`Invalid post kind "${kind}" in content/posts/${filename} (expected article or moment)`);
     }
-    if (meta.cover_en && !resolveImageSrc(meta.cover_en, '../')) {
-      throw new Error(`Invalid cover_en URL "${meta.cover_en}" in content/posts/${filename}`);
+    if (seenSlugs.has(slug)) {
+      throw new Error(`Duplicate post slug "${slug}" in content/posts/${filename}`);
     }
-    const parsedMin = Number.parseInt(meta.reading_min || '', 10);
+    seenSlugs.add(slug);
+    if (cover && !resolveImageSrc(cover, '../')) {
+      throw new Error(`Invalid cover URL "${cover}" in content/posts/${filename}`);
+    }
+    if (coverEn && !resolveImageSrc(coverEn, '../')) {
+      throw new Error(`Invalid cover_en URL "${coverEn}" in content/posts/${filename}`);
+    }
+    const parsedMin = Number.parseInt(normalizeScalarMeta(meta.reading_min), 10);
+    const parsedOrder = Number.parseInt(normalizeScalarMeta(meta.order), 10);
     posts.push({
       filename,
-      slug: meta.slug,
-      date: meta.date,
-      category: meta.category,
+      slug,
+      date,
+      date_struck: dateStruck,
+      order: Number.isFinite(parsedOrder) ? parsedOrder : 0,
+      hidden,
+      kind,
+      media_type: normalizeScalarMeta(meta.media_type),
+      category,
       reading_min: Number.isFinite(parsedMin) && parsedMin > 0 ? parsedMin : estimateReadingMinutes(zh, en),
-      cover: meta.cover || '',
-      cover_en: meta.cover_en || '',
-      cover_alt_zh: meta.cover_alt_zh || '',
-      cover_alt_en: meta.cover_alt_en || '',
-      title_zh: meta.title_zh,
-      title_en: meta.title_en,
-      summary_zh: meta.summary_zh,
-      summary_en: meta.summary_en,
+      cover,
+      cover_en: coverEn,
+      cover_alt_zh: normalizeScalarMeta(meta.cover_alt_zh),
+      cover_alt_en: normalizeScalarMeta(meta.cover_alt_en),
+      video: normalizeScalarMeta(meta.video),
+      video_en: normalizeScalarMeta(meta.video_en),
+      video_poster: normalizeScalarMeta(meta.video_poster),
+      video_caption_zh: normalizeScalarMeta(meta.video_caption_zh),
+      video_caption_en: normalizeScalarMeta(meta.video_caption_en),
+      platforms_zh: parsePlatformEntries(meta.platforms_zh),
+      platforms_en: parsePlatformEntries(meta.platforms_en),
+      gallery: parseGalleryEntries(meta.gallery),
+      gallery_en: parseGalleryEntries(meta.gallery_en),
+      title_zh: normalizeScalarMeta(meta.title_zh),
+      title_en: normalizeScalarMeta(meta.title_en),
+      summary_zh: normalizeScalarMeta(meta.summary_zh),
+      summary_en: normalizeScalarMeta(meta.summary_en),
       body_zh: zh,
       body_en: en,
     });
   }
 
-  // Reverse chronological by date, then reverse filename
+  // Reverse chronological by date, then descending same-day order, then reverse filename
   posts.sort((a, b) => {
     const dDiff = b.date.localeCompare(a.date);
     if (dDiff !== 0) return dDiff;
+    const oDiff = (b.order ?? 0) - (a.order ?? 0);
+    if (oDiff !== 0) return oDiff;
     return b.filename.localeCompare(a.filename);
   });
 
@@ -1267,6 +1593,7 @@ function collectDiskFiles(rootDir, baseRel, out = new Set()) {
 export function renderContent({ siteRoot = DEFAULT_SITE_ROOT, checkOnly = false } = {}) {
   const docs = loadDocs(siteRoot);
   const posts = loadPosts(siteRoot);
+  const visiblePosts = posts.filter((p) => !p.hidden);
   const expected = new Map();
 
   for (let i = 0; i < docs.length; i += 1) {
@@ -1275,12 +1602,12 @@ export function renderContent({ siteRoot = DEFAULT_SITE_ROOT, checkOnly = false 
     expected.set(relOut, renderDocPage(doc, docs, i, siteRoot));
   }
 
-  expected.set('posts/index.html', renderPostsIndexPage(posts, siteRoot));
-  for (let i = 0; i < posts.length; i += 1) {
-    const post = posts[i];
-    expected.set(`posts/${post.slug}/index.html`, renderPostDetailPage(post, posts, i, siteRoot));
+  expected.set('posts/index.html', renderPostsIndexPage(visiblePosts, siteRoot));
+  for (let i = 0; i < visiblePosts.length; i += 1) {
+    const post = visiblePosts[i];
+    expected.set(`posts/${post.slug}/index.html`, renderPostDetailPage(post, visiblePosts, i, siteRoot));
   }
-  expected.set('posts/feed.xml', buildRssFeed(posts));
+  expected.set('posts/feed.xml', buildRssFeed(visiblePosts));
 
   if (checkOnly) {
     const diffs = [];
@@ -1304,7 +1631,9 @@ export function renderContent({ siteRoot = DEFAULT_SITE_ROOT, checkOnly = false 
       ok: diffs.length === 0,
       diffs,
       docCount: docs.length,
-      postCount: posts.length,
+      postCount: visiblePosts.length,
+      totalPostCount: posts.length,
+      hiddenPostCount: posts.length - visiblePosts.length,
       fileCount: expected.size,
     };
   }
@@ -1322,7 +1651,9 @@ export function renderContent({ siteRoot = DEFAULT_SITE_ROOT, checkOnly = false 
     ok: true,
     diffs: [],
     docCount: docs.length,
-    postCount: posts.length,
+    postCount: visiblePosts.length,
+    totalPostCount: posts.length,
+    hiddenPostCount: posts.length - visiblePosts.length,
     fileCount: expected.size,
     files: Array.from(expected.keys()),
   };
@@ -1339,5 +1670,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     process.exit(1);
   }
   const verb = checkOnly ? 'OK (in sync)' : 'Generated';
-  console.log(`[render-content] ${verb} — ${res.docCount} docs, ${res.postCount} posts + feed.xml (${res.fileCount} files).`);
+  const hiddenSuffix = res.hiddenPostCount > 0 ? ` (${res.totalPostCount} total, ${res.hiddenPostCount} hidden)` : '';
+  console.log(`[render-content] ${verb} — ${res.docCount} docs, ${res.postCount} visible posts${hiddenSuffix} + feed.xml (${res.fileCount} files).`);
 }

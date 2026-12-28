@@ -1,6 +1,8 @@
 ---
-slug: as-ai-has-written-01-ten-agent-dev-group
-date: 2026-12-21
+slug: 1
+date: 2026-12-23
+date_struck: 2026-12-21
+kind: article
 category: social
 reading_min: 8
 cover: /assets/posts/as-ai-has-written-01/cover.webp

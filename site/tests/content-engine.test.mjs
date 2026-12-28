@@ -6,8 +6,11 @@ import test from 'node:test';
 import {
   DEFAULT_SITE_ROOT,
   buildRssFeed,
+  formatCalendarMeta,
   parseFrontmatter,
+  parseGalleryEntries,
   parseImageDimensionsFromBuffer,
+  parsePlatformEntries,
   readImageDimensions,
   renderContent,
   renderInline,
@@ -178,9 +181,16 @@ test('post cover frontmatter renders 16:9 thumbnail, detail cover, and og:image 
 
   const listHtml = renderPostsIndexPage([withCover, withoutCover]);
   assert.match(listHtml, /class="post-card post-card--has-cover"/);
-  assert.match(listHtml, /class="post-card-cover"[\s\S]*src="\.\.\/assets\/showcase\/path-standalone-day\.webp"[\s\S]*data-alt-en="English cover caption" width="\d+" height="\d+" loading="lazy" decoding="async"/);
+  // First 3 cover cards decode eagerly (no loading="lazy") to avoid above-the-fold blank flashes
+  assert.match(listHtml, /class="post-card-cover"[\s\S]*src="\.\.\/assets\/showcase\/path-standalone-day\.webp"[\s\S]*data-alt-en="English cover caption" width="\d+" height="\d+" decoding="async"/);
+  assert.doesNotMatch(listHtml, /class="post-card-cover"[\s\S]*loading="lazy"/);
   // No-cover post keeps pure typographic card without empty cover box
-  assert.match(listHtml, /class="post-card" data-post-card data-post-cat="studio"/);
+  assert.match(listHtml, /class="post-card" data-post-card data-post-kind="article" data-post-cat="studio"/);
+
+  // 4th cover card opts into loading="lazy"
+  const fourCovers = [0, 1, 2, 3].map((i) => ({ ...withCover, slug: `cover-${i}`, date: `2026-12-2${i}` }));
+  const lazyListHtml = renderPostsIndexPage(fourCovers);
+  assert.equal((lazyListHtml.match(/loading="lazy"/g) || []).length, 1);
 
   const detailWith = renderPostDetailPage(withCover, [withCover, withoutCover], 0);
   assert.match(detailWith, /property="og:image" content="https:\/\/asai\.ink\/assets\/showcase\/path-standalone-day\.webp"/);
@@ -207,11 +217,211 @@ test('post cover frontmatter renders 16:9 thumbnail, detail cover, and og:image 
   assert.match(biDetailHtml, /src="\.\.\/\.\.\/assets\/showcase\/path-standalone-day\.webp" data-src-zh="\.\.\/\.\.\/assets\/showcase\/path-standalone-day\.webp" data-src-en="\.\.\/\.\.\/assets\/showcase\/hikoo-main-day\.webp"/);
 });
 
+test('timeline groups by date, supports kind=moment galleries & safe platform links, and hides empty filter bars', () => {
+  const sample = `---
+slug: ai-debate
+date: 2026-12-25
+order: 20
+kind: moment
+category: moment
+title_zh: 群里吵起来了
+title_en: The AI Group Debate
+summary_zh: 大龙女和猫猫在群里互怼实录
+summary_en: Dragon and Hachimi debating in the group chat
+platforms_zh:
+  - 小红书 | https://www.xiaohongshu.com/explore/demo
+  - 微信公众号
+  - 恶意平台 | javascript:alert(1)
+platforms_en:
+  - Reddit | https://www.reddit.com/r/LocalLLaMA/
+gallery:
+  - /assets/showcase/hikoo-main-day.webp | 现场截图
+---
+
+中文切片
+
+<!-- lang:en -->
+
+English moment
+`;
+  const { meta } = parseFrontmatter(sample, 'moment.md');
+  assert.deepEqual(meta.platforms_zh, [
+    '小红书 | https://www.xiaohongshu.com/explore/demo',
+    '微信公众号',
+    '恶意平台 | javascript:alert(1)',
+  ]);
+
+  const parsedPlatforms = parsePlatformEntries(meta.platforms_zh);
+  assert.deepEqual(parsedPlatforms, [
+    { label: '小红书', url: 'https://www.xiaohongshu.com/explore/demo' },
+    { label: '微信公众号', url: '' },
+    { label: '恶意平台', url: '' },
+  ]);
+
+  const parsedGallery = parseGalleryEntries(meta.gallery);
+  assert.deepEqual(parsedGallery, [{ src: '/assets/showcase/hikoo-main-day.webp', caption: '现场截图' }]);
+
+  const momentPost = {
+    slug: 'ai-debate',
+    date: '2026-12-25',
+    order: 20,
+    kind: 'moment',
+    category: 'moment',
+    reading_min: 2,
+    cover: '',
+    cover_en: '',
+    cover_alt_zh: '',
+    cover_alt_en: '',
+    platforms_zh: parsedPlatforms,
+    platforms_en: parsePlatformEntries(meta.platforms_en),
+    gallery: parsedGallery,
+    gallery_en: [],
+    title_zh: '群里吵起来了',
+    title_en: 'The AI Group Debate',
+    summary_zh: '大龙女和猫猫在群里互怼实录',
+    summary_en: 'Dragon and Hachimi debating in the group chat',
+    body_zh: '中文切片',
+    body_en: 'English moment',
+  };
+  const articleSameDay = {
+    slug: 'same-day-article',
+    date: '2026-12-25',
+    order: 10,
+    kind: 'article',
+    category: 'social',
+    reading_min: 6,
+    cover: '/assets/showcase/path-standalone-day.webp',
+    cover_en: '',
+    cover_alt_zh: '',
+    cover_alt_en: '',
+    platforms_zh: [],
+    platforms_en: [],
+    gallery: [],
+    gallery_en: [],
+    title_zh: '同日长文',
+    title_en: 'Same Day Longform',
+    summary_zh: '长文摘要',
+    summary_en: 'Longform summary',
+    body_zh: '正文',
+    body_en: 'Body',
+  };
+
+  // Single category hides redundant filter bar
+  const singleCatHtml = renderPostsIndexPage([articleSameDay]);
+  assert.doesNotMatch(singleCatHtml, /id="posts-filter-bar"/);
+
+  // Two posts on same date collapse into 1 timeline-day group: article full-width above, moments grouped below
+  const secondMoment = { ...momentPost, slug: 'm2', media_type: 'video', order: 15 };
+  const timelineHtml = renderPostsIndexPage([momentPost, secondMoment, articleSameDay]);
+  assert.equal((timelineHtml.match(/data-timeline-day="2026-12-25"/g) || []).length, 1);
+  assert.match(timelineHtml, /data-zh="3 条" data-en="3 posts"/);
+  assert.match(timelineHtml, /class="timeline-moments-grid" data-timeline-moments/);
+  assert.match(timelineHtml, /class="post-media-pill"/);
+  assert.match(timelineHtml, /data-filter-cat="social"/);
+  assert.match(timelineHtml, /data-filter-cat="moment"/);
+  assert.doesNotMatch(timelineHtml, /data-filter-cat="studio"/);
+  assert.match(timelineHtml, /class="post-card post-card--moment"/);
+  assert.match(timelineHtml, /class="post-moment-gallery post-moment-gallery--n1"/);
+  assert.match(timelineHtml, /href="https:\/\/www\.xiaohongshu\.com\/explore\/demo"/);
+  assert.match(timelineHtml, /href="https:\/\/www\.reddit\.com\/r\/LocalLLaMA\/"/);
+  assert.doesNotMatch(timelineHtml, /javascript:alert/);
+
+  // Moment detail falls back og:image to gallery[0] when cover is omitted
+  const momentDetail = renderPostDetailPage(momentPost, [momentPost, articleSameDay], 0);
+  assert.match(momentDetail, /property="og:image" content="https:\/\/asai\.ink\/assets\/showcase\/hikoo-main-day\.webp"/);
+
+  // Calendar weekday & optional struck date formatting (UTC deterministic)
+  const mon = formatCalendarMeta('2026-12-28');
+  assert.equal(mon.weekdayZh, '周一');
+  assert.equal(mon.weekdayEn, 'Mon');
+  const wed = formatCalendarMeta('2026-12-23');
+  assert.equal(wed.weekdayZh, '周三');
+  assert.equal(wed.weekdayEn, 'Wed');
+  const struckHtml = renderPostsIndexPage([{ ...articleSameDay, date: '2026-12-23', date_struck: '2026-12-21' }]);
+  assert.match(struckHtml, /data-zh="2026 · 周三" data-en="2026 · Wed"/);
+  assert.match(struckHtml, /<time class="timeline-md" datetime="2026-12-23">12 \/ 23<\/time>\s*<del class="timeline-struck-date" datetime="2026-12-21">12 \/ 21<\/del>/);
+});
+
 test('generated site/docs and site/posts are strictly in sync with site/content sources', () => {
   const result = renderContent({ checkOnly: true });
   assert.equal(result.ok, true, `Content drift detected:\n${result.diffs.join('\n')}`);
   assert.equal(result.docCount, 7);
-  assert.equal(result.postCount, 5);
+  assert.equal(result.postCount, 2);
+  assert.equal(result.totalPostCount, 26);
+  assert.equal(result.hiddenPostCount, 24);
+});
+
+test('hidden: true excludes posts from index, detail pages, prev/next pager, and feed while still validating source metadata and slugs', () => {
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'hikoo-content-hidden-'));
+  try {
+    const postsDir = path.join(tmpRoot, 'content', 'posts');
+    fs.mkdirSync(postsDir, { recursive: true });
+    const makePost = ({ slug, date, hidden = '' }) => `---
+slug: ${slug}
+date: ${date}
+${hidden ? `hidden: ${hidden}\n` : ''}category: social
+title_zh: 标题 ${slug}
+title_en: Title ${slug}
+summary_zh: 摘要 ${slug}
+summary_en: Summary ${slug}
+---
+
+## 章节 {#sec}
+
+中文正文 ${slug}
+
+<!-- lang:en -->
+
+## Section {#sec}
+
+English body ${slug}
+`;
+    fs.writeFileSync(path.join(postsDir, '2026-12-23-01.md'), makePost({ slug: '1', date: '2026-12-23' }), 'utf8');
+    fs.writeFileSync(path.join(postsDir, '2026-12-28-02.md'), makePost({ slug: '2', date: '2026-12-28' }), 'utf8');
+    fs.writeFileSync(path.join(postsDir, '2026-12-28-m1.md'), makePost({ slug: 'm1', date: '2026-12-28', hidden: 'true' }), 'utf8');
+    fs.writeFileSync(path.join(postsDir, '2026-12-29-03.md'), makePost({ slug: '3', date: '2026-12-29', hidden: 'yes' }), 'utf8');
+    fs.writeFileSync(path.join(postsDir, '2026-12-30-04.md'), makePost({ slug: '4', date: '2026-12-30', hidden: '1' }), 'utf8');
+
+    // Seed stale rendered hidden post directory to verify cleanup
+    const staleDir = path.join(tmpRoot, 'posts', 'm1');
+    fs.mkdirSync(staleDir, { recursive: true });
+    fs.writeFileSync(path.join(staleDir, 'index.html'), 'stale', 'utf8');
+
+    const rendered = renderContent({ siteRoot: tmpRoot });
+    assert.equal(rendered.ok, true);
+    assert.equal(rendered.postCount, 2);
+    assert.equal(rendered.totalPostCount, 5);
+    assert.equal(rendered.hiddenPostCount, 3);
+
+    // Only index.html, feed.xml, 1/index.html, and 2/index.html exist under posts/
+    assert.equal(fs.existsSync(path.join(tmpRoot, 'posts', '1', 'index.html')), true);
+    assert.equal(fs.existsSync(path.join(tmpRoot, 'posts', '2', 'index.html')), true);
+    assert.equal(fs.existsSync(path.join(tmpRoot, 'posts', 'm1')), false);
+    assert.equal(fs.existsSync(path.join(tmpRoot, 'posts', '3')), false);
+    assert.equal(fs.existsSync(path.join(tmpRoot, 'posts', '4')), false);
+
+    const indexHtml = fs.readFileSync(path.join(tmpRoot, 'posts', 'index.html'), 'utf8');
+    const detail2Html = fs.readFileSync(path.join(tmpRoot, 'posts', '2', 'index.html'), 'utf8');
+    const feedXml = fs.readFileSync(path.join(tmpRoot, 'posts', 'feed.xml'), 'utf8');
+
+    assert.match(indexHtml, /href="\.\/2\/"/);
+    assert.match(indexHtml, /href="\.\/1\/"/);
+    assert.doesNotMatch(indexHtml, /href="\.\/(?:m1|3|4)\/"/);
+    assert.doesNotMatch(feedXml, /\/posts\/(?:m1|3|4)\//);
+
+    // Prev/next pagination links only visible posts (post 2 has next -> post 1 and no hidden newer post)
+    assert.match(detail2Html, /href="\.\.\/1\/"/);
+    assert.doesNotMatch(detail2Html, /href="\.\.\/(?:m1|3|4)\/"/);
+
+    // Duplicate slug colliding with a hidden post still throws deterministically
+    fs.writeFileSync(path.join(postsDir, '2026-12-31-dup.md'), makePost({ slug: 'm1', date: '2026-12-31' }), 'utf8');
+    assert.throws(
+      () => renderContent({ siteRoot: tmpRoot, checkOnly: true }),
+      /Duplicate post slug "m1"/,
+    );
+  } finally {
+    fs.rmSync(tmpRoot, { recursive: true, force: true });
+  }
 });
 
 test('all bilingual docs and posts maintain identical heading anchors across zh and en (with synthetic drift counterexample)', () => {
@@ -226,7 +436,7 @@ test('all bilingual docs and posts maintain identical heading anchors across zh 
   const postFiles = fs.readdirSync(postsDir).filter((f) => f.endsWith('.md')).sort();
 
   assert.equal(docFiles.length, 7);
-  assert.equal(postFiles.length, 5);
+  assert.equal(postFiles.length, 26);
 
   for (const [dir, files] of [[docsDir, docFiles], [postsDir, postFiles]]) {
     for (const file of files) {

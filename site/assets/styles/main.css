@@ -141,7 +141,11 @@ pre,
 .brand-mark {
   width: 28px;
   height: 28px;
+  border-radius: 7px;
+  object-fit: cover;
+  display: block;
   flex-shrink: 0;
+  border: 1px solid var(--border-subtle);
 }
 
 .brand-name {

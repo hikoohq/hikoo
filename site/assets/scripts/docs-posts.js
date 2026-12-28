@@ -168,6 +168,8 @@ function initDocsChapterDrawer() {
 function initPostsFilter() {
   const filterBar = document.getElementById('posts-filter-bar');
   const cards = Array.from(document.querySelectorAll('[data-post-card]'));
+  const momentGrids = Array.from(document.querySelectorAll('[data-timeline-moments]'));
+  const dayGroups = Array.from(document.querySelectorAll('[data-timeline-day]'));
   const emptyCard = document.getElementById('posts-empty-state');
   const resetBtn = document.getElementById('posts-empty-reset');
   if (!filterBar || !cards.length) return;
@@ -181,6 +183,13 @@ function initPostsFilter() {
       const show = category === 'all' || cat === category;
       card.hidden = !show;
       if (show) visibleCount += 1;
+    }
+    for (const grid of momentGrids) {
+      grid.hidden = !grid.querySelector('[data-post-card]:not([hidden])');
+    }
+    for (const day of dayGroups) {
+      const hasVisible = Boolean(day.querySelector('[data-post-card]:not([hidden])'));
+      day.hidden = !hasVisible;
     }
     for (const btn of buttons) {
       const active = btn.getAttribute('data-filter-cat') === category;

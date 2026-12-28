@@ -1,10 +1,22 @@
 # Hikoo 文档与官方推送源目录
 
 - 新增说明书章节：在 `site/content/docs/` 放入 `NN-slug.md`（frontmatter 含 `slug / group / order / title_zh / title_en / summary_zh / summary_en`）。
-- 新增官方推送：在 `site/content/posts/` 放入 `YYYY-MM-DD-slug.md`（frontmatter 含 `slug / date / category / reading_min / title_zh / title_en / summary_zh / summary_en`，可选 `cover / cover_en / cover_alt_zh / cover_alt_en`）。
-- `category` 可选：`release`（产品发布）｜ `engineering`（工程手记）｜ `studio`（工作室动态）。
-- 封面与正文配图：推荐 WebP 放入 `site/assets/posts/<slug>/`（或复用 `site/assets/showcase/`），正文独立行写 `![图注](/assets/posts/<slug>/fig.webp)`（支持 `"标题"` 与点击灯箱放大）；不填 `cover` 时卡片与详情页纯排版降级且 `og:image` 自动回落默认图。
-- 单文件双语：正文默认写简体中文，使用单独一行 `<!-- lang:en -->` 切入英文正文；双语章节标题请共用相同 `{#anchor}`。
+- 新增官方推送 / 社媒作品：在 `site/content/posts/` 放入 `YYYY-MM-DD-NN-slug.md`，页面按 `date` 自动聚合成公开时间线（只对外展示发布日期，不展示内部运营钟点与时区；同日混排时，深度长文占整行大卡，非深度切片自动在下方收拢为紧凑双列小卡）。
+  - 必填 frontmatter：`slug / date / category / title_zh / title_en / summary_zh / summary_en`
+    - **URL 序号规范（方案 A）**：深度长文统一用纯序号 `1`、`2`、`3`…（生成 `/posts/1/`、`/posts/2/`）；非深度切片/动态统一用 `m1`、`m2`、`m3`…（生成 `/posts/m1/`、`/posts/m2/`），互不冲乱序号
+  - 可选 frontmatter：
+    - `hidden`：`true`（支持 `true` / `yes` / `1`，默认 `false`）——官网不可见开关；保留双语源稿并照常校验 frontmatter、防重 `slug` 与双语章节锚点一致性，但不生成公开列表、详情页与 `feed.xml`，也不参与公开翻页
+    - `kind`：`article`（默认，深度长文）｜ `moment`（轻量社媒切片/趣味实录，时间线直接展示短正文与图组灯箱，并保留独立永久链接）
+    - `media_type`：`video`（可选，为带外链视频的轻量切片展示 `▶ 视频 / ▶ Video` 角标）
+    - `date_struck`：`YYYY-MM-DD`，可选原定日期（页面下方以小号灰色斜线划掉展示，适合记录延期自嘲）
+    - `order`：整数，同日多条作品时的排序权重（越大越靠前，默认 `0`）
+    - `reading_min`：阅读时长（分钟；不填则自动估算）
+    - `cover / cover_en / cover_alt_zh / cover_alt_en`：中英双语封面图与图注
+    - `platforms_zh / platforms_en`：多平台发布列表（YAML `- 平台名` 或 `- 平台名 | https://...`，切中英文自动切换对应语言平台徽章）
+    - `gallery / gallery_en`：轻量切片图组（YAML `- /assets/posts/<slug>/fig.webp | 图注`，最多展示 4 张，点击可灯箱放大）
+- `category` 可选：`social`（深度长文）｜ `moment`（趣味切片）｜ `release`（产品发布）｜ `engineering`（工程手记）｜ `studio`（工作室动态）。列表页筛选栏自动仅展示当前有内容的分类，避免空分类按钮。
+- 封面与正文配图：推荐 WebP 放入 `site/assets/posts/<slug>/`（或复用 `site/assets/showcase/`），正文独立行写 `![图注](/assets/posts/<slug>/fig.webp)`（支持 `"标题"` 与点击灯箱放大）；短视频请勿直接提交 `.mp4` 入仓，使用 WebP 封面 + 平台外链直跳。不填 `cover` 时卡片与详情页纯排版降级且 `og:image` 自动回落默认图。
+- 单文件双语：正文默认写简体中文，使用单独一行 `<!-- lang:en -->` 切入英文正文；双语章节标题请共用相同 `{#anchor}`，全量支持站内中英文一键切换。
 - 站内路径统一以 `/` 开头（如 `/download/`、`/assets/showcase/...`），构建时自动转为相对路径；`https://hikoohq.com/...` 自动当前页跨站同步主题与语言。
 - 写完执行 `node site/scripts/render-content.mjs` 生成 `site/docs/`、`site/posts/` 与 `site/posts/feed.xml`。
-- 提交前运行 `node --test site/tests/*.test.mjs && node site/scripts/check-site.mjs` 确保零漂移、零断链且总产物 ≤ 10 MiB。
+- 提交前运行 `node --test site/tests/*.test.mjs && node site/scripts/build.mjs && node site/scripts/check-site.mjs` 确保零漂移、零断链且总产物 ≤ 10 MiB。
