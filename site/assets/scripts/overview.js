@@ -14,161 +14,201 @@ import {
 
 export const PAGE_COPY = {
   zh: {
-    _title: 'Hikoo — 本地优先的多 Agent 协作桌面工作台 · 开源我们内部的研发流程',
-    _description: 'Hikoo 开源了我们团队日常使用的多 Agent 协作桌面工作台与六大官方应用：首席秘书、项目组接力、Herdr 风格分屏 CLI 组、外部客户端 MCP 派发、多身份隔离、本机模型网关与开放目录 ~/.hikoo。',
+    _title: 'Hikoo：多个 AI，在一个软件里分工干活',
+    _description: 'Hikoo 是开源的多 Agent 桌面工作台。负责人拆任务，Claude、GPT、Gemini、DeepSeek 分头开发和审查；额度用完有替补接着干，离开电脑也能在微信、飞书里问进度。数据默认存在自己电脑。',
     nav: {
-      observations: '三个真问题',
-      openness: '开放与共建',
-      suite: '全系分册',
-      eval: '情景评测',
+      features: '能做什么',
+      more: '还有这些',
+      trust: '数据和账号',
+      suite: '六个应用',
     },
     cover: {
-      pill: '本地优先 · 多 AGENT 协作桌面工作台 · OPEN SOURCE',
-      badgePending: '开源工作台 · 桌面端六大官方应用',
-      badgeLive: '稳定版 {version} 已发布 · 全平台签名公证',
-      line1: '把多 Agent 协作放回本地桌面，',
-      line2: '开源我们自己的内部研发流程。',
-      deck: 'Hikoo 以开放目录 ~/.hikoo 为基石，把首席秘书统筹、多 Agent 项目组接力、多身份隔离、Herdr 风格自由分屏 CLI 组、外部客户端本地 MCP 派发与本机模型容灾网关收拢进一座可审计的桌面工作台。它生长于每天的真实工程实践——由一线研发里的三个真问题塑形，也因此走向可自由替换的开源插件与情景评测。',
-      ctaDownloadFallback: '下载 Hikoo 桌面端',
+      pill: '开源 · 数据默认存在自己电脑',
+      badgePending: 'macOS · Windows · Linux',
+      badgeLive: '{version} 已发布',
+      line1: '多个 AI，',
+      line2: '在一个软件里分工干活。',
+      deck: 'Hikoo 是开源的多 Agent 桌面工作台。你说要做什么，负责人把它拆成任务，Claude、GPT、Gemini、DeepSeek 各管一摊：有的写代码，有的审查，有问题当场改。',
+      ctaDownloadFallback: '下载 Hikoo',
       ctaDownloadOs: '下载 Hikoo {version} · {platform}',
-      ctaAllPlatforms: '查看 6 应用与全平台 →',
-      ctaStory: '从三个真问题读起 ↓',
-      osHintDefault: '支持 macOS（Apple Silicon / Intel，签名与公证）、Windows x64、Linux x64 · 默认稳定版自动校验更新与 SHA256 指纹',
+      ctaAllPlatforms: '其他系统和安装包',
+      osHintDefault: 'macOS（Apple 芯片、Intel）、Windows x64、Linux x64',
       osHintDetected: '已为当前系统匹配：{platform} · {size} · {filename}',
-      stat1Val: '6 款应用',
-      stat1Lbl: '主工作台 + 5 独立插件窗口',
-      stat2Val: '38 · 9 · 48',
-      stat2Lbl: '引擎适配器 · 外部渠道 · 供应商预设',
-      stat3Val: '~/.hikoo',
-      stat3Lbl: '纯本地开放目录 · 零云端锁定',
+      need: 'Hikoo 不自带模型，电脑上要先装好至少一个它能接的 AI 工具，比如 Claude Code 或 Codex。',
     },
-    obs: {
-      kicker: 'THE QUESTIONS BEHIND IT · 缘起与追问',
-      heading: '在一线研发与协作中，这三个问题塑造了 Hikoo 的选择。',
-      lead: '当 AI 成为团队日常研发的一部分，面对编程、排障、文档沉淀与跨职能协作等多元场景，我们开始重新审视几个最根本的问题。',
-      q1Tag: 'QUESTION 01 · 跑分与协作体感',
-      q1Title: '「跑分越高的模型，协作体验就一定越出色吗？」',
-      q1P1: '在长期的工程与项目交付中，我们观察到一个与直觉相悖的现象：基准榜单名列前茅的模型，未必总是最契合当下任务的搭档。',
-      q1P2: '真实工作看重的不只是单次解题能力，更包括上下文理解、修改边界感与沟通默契。架构推演、局部修复、日志排障、文档沉淀与日常协同各具特点，单一模型很难在所有场景下都保持最佳体感。',
-      q2Tag: 'QUESTION 02 · 成本平衡与演进节奏',
-      q2Title: '「是否必须始终选用最昂贵的模型，或第一时间追逐每一次发版？」',
-      q2P1: '并非每一类任务都需要动用最高规格的旗舰档位，频繁追逐新版本也往往伴随着重新磨合风格与边界的隐性成本，反而打断原本顺畅的交付节奏。',
-      q2P2: '比起将所有工作押注在单一高价或最新模型上，更务实的做法是按场景灵活配置——在速度、稳健度与综合成本之间找到平衡，让合适的模型各展所长。',
-      q3Tag: 'QUESTION 03 · 开放接入而非重造底层',
-      q3Title: '「为什么选择『接入与编排』，而非从零自研底层引擎？」',
-      q3P1: '基础大模型与一线 AI 编程终端正处于高速演进期，汇聚了行业最顶尖的算力与研发投入。与其在底层能力上重复建设，我们更认同清晰的分工——尊重一线基础设施的持续突破，将精力聚焦在真正贴近业务现场的协作与组织层。',
-      q3P2: '通过开放接入 38 个一线 Harness 引擎与 48 家模型供应商预设，我们在主工作台内提供普通终端与 AI CLI 自由分屏混排（单格独立 Worktree），对外也支持 Claude Desktop / Claude Code CLI 通过本地 stdio MCP（7 个标准工具）向 Hikoo 身份派活，并在「外部派发」分区全程旁观审批。底层能力每前进一步，整套本地编排便随之自然进化。',
+    film: {
+      still: '真实界面，演示数据',
+      playing: '演示数据 · 过程已加速',
     },
-    open: {
-      kicker: 'OPEN BY DESIGN · 开放理念',
-      heading: '彻底开放、自由替换，与社区共同演进。',
-      lead: '工作场景本就千差万别，AI 工具生态更在日新月异。我们不相信封闭的「全家桶」能给出唯一答案。',
-      p1: '这正是我们将整套流程拆解为 1 座主工作台 + 5 款独立插件的初衷——每一件工具边界清晰、职责纯粹，全部落盘于可读的 ~/.hikoo 开放目录，让你能够按需取用、自由组合。',
-      pull: '「在任意环节，你都可以随时用更称手的工具替代官方插件；同时，我们也由衷欢迎更多开发者与实践者加入，共同建设 Hikoo。」',
-      p2: '真正经得起日常检验的工作流，从来都源自一线实践者的持续共创。从 Electron 45.8.2 基座与全 8 仓依赖安全告警归零，到 macOS Seatbelt / Linux Bubblewrap 写边界沙箱，八仓源码始终向你敞开，欢迎贡献适配器、打磨场景方案或提出反馈。',
-      m1Kicker: 'MODULAR BY NATURE',
-      m1Title: '拆分为多插件的初衷',
-      m1Body: '主工作台集成全能力，五大专业工具也可作为独立窗口单装单用，零强绑负担。',
-      m2Kicker: 'FREEDOM TO REPLACE',
-      m2Title: '官方能力随时可替代',
-      m2Body: '基于公开契约与 ~/.hikoo 目录格式，任何环节皆可平滑替换为更契合你的方案。',
-      m3Kicker: 'CO-BUILDING TOGETHER',
-      m3Title: '透明许可与八仓共创',
-      m3Body: '底层契约与组件 Apache-2.0 / CC-BY-4.0、桌面运行时 AGPL-3.0-only；基于 Electron 45.8.2，全 8 仓 0 依赖告警并内置 Seatbelt / Bubblewrap 写边界沙箱。',
+    features: {
+      heading: '从派活到验收，都在一个软件里。',
+      teamTitle: '一支 AI 团队',
+      teamBody: '建一个项目组，定好谁负责、谁开发、谁审查。你在群里说一句要做什么，负责人拆成任务派下去；开发的交活，审查的挑问题，挑出来当场改。',
+      teamNote: '谁在干什么、做到第几步，都在群聊里，随时可以插话。',
+      mixTitle: '各家模型混着用',
+      mixBody: 'Claude、GPT、Gemini、DeepSeek 可以待在同一个项目组里，每个岗位用哪家的模型由你定。难的活给强的，简单的活给便宜的。',
+      allTitle: '一个软件全包',
+      allBody: '分工协作、模型配置、账号、Skill 和 MCP、用量统计都在 Hikoo 里，不用为每件事再装一个工具。',
+      allNote: '能接 38 种 AI 工具、48 个模型服务，在自己电脑上跑的模型也能接。',
+      standinTitle: '干到一半不断',
+      standinBody: '给岗位排好替补，前一个额度用完，下一个接着干，群里会写明换了谁。是自动换还是先问你，由你设。',
+      standinNote: 'API 账号被限流，自动换下一个。对话太长，自动开一个新会话，把进度带过去。',
+      awayTitle: '离开电脑也能管',
+      awayBody: '把秘书接到微信或飞书，在外面发条消息，就能问进度、交代事情。',
+      awayPhone: '手机装上 Hikoo，扫码配对，就能打开完整的工作台：看进度、回消息、批准操作。',
+      awayNote: '电脑要开着，Hikoo 要在运行。在聊天里交代的事，需要批准的，回到 Hikoo 里确认。',
+      computersTitle: '几台电脑当一台用',
+      computersBody: '另一台电脑也装上 Hikoo，项目组的成员就可以放在上面干活。也可以只借它编译、跑真机，那边不用配 AI 账号。',
+      outsideTitle: '在常用的 AI 里指挥 Hikoo',
+      outsideBody: '把接入指令发给 Claude Code、Codex、Cursor 或 Antigravity，它就能当你的秘书：给项目组派活，干完把结果拿回来。',
+    },
+    more: {
+      heading: '平时用得上的，也都在里面。',
+      secretaryTitle: '私人秘书',
+      secretaryBody: '有自己的性格和记忆，能按时去各个项目组看一圈，没有异常就不花额度。',
+      switchTitle: '换个 AI 接着聊',
+      switchBody: '同一段对话里换一个 AI，前面聊过的自动带过去。',
+      copiesTitle: '同时改代码不打架',
+      copiesBody: '每个 AI 可以有自己的一份代码副本。在 macOS 和 Linux 上，还能限制它只写工作区。',
+      searchTitle: '历史对话一起搜',
+      searchBody: '在不同 AI 工具里聊过的，都能在一处搜到，接着往下聊。',
+      toolsTitle: '工具装一次',
+      toolsBody: 'Skill 和 MCP 装好一份，各个 AI 都能用。',
+      usageTitle: '用量一本账',
+      usageBody: '各个 AI 用了多少都在一处看，能查到额度的还会显示剩多少。',
+      termsTitle: '终端分屏',
+      termsBody: '一屏最多开 8 个 AI 终端（macOS、Linux）。Windows 上用系统自带的终端打开。',
+      templatesTitle: '模板拿来就用',
+      templatesBody: '项目组、秘书和 Skill 都有现成的，挑一个就能开始。',
+      pluginsTitle: '插件扩展',
+      pluginsBody: '功能都是插件，聊天渠道和 AI 适配器可以自己写。',
+    },
+    trust: {
+      heading: '代码是公开的，数据默认在自己电脑里。',
+      openTitle: '开源，不用注册',
+      openBody: '代码全部公开，不用注册 Hikoo 账号就能用。软件里没有行为统计，检查更新和匿名安装计数都能关。',
+      filesTitle: '资料随时能搬走',
+      filesBody: '身份、工作区、Skill 和 MCP 默认放在 ~/.hikoo，格式公开，可以直接查看、备份和迁移。模型密钥加密存在本机。',
+      accountsTitle: '账号各用各的',
+      accountsBody: '从 Claude Code 这类外部 AI 给 Hikoo 派活时，它照常用自己的登录，发过来的只有任务内容，没有账号和密钥。',
+      remoteTitle: '别的设备默认连不进来',
+      remoteBody: '要从别的设备连 Hikoo，得先打开开关，再用 3 分钟内有效的一次性配对码配对。连接是加密的。',
     },
     suite: {
-      kicker: 'THE SUITE · 全系六大官方应用',
-      heading: '顺着这些思考，我们沉淀出了六座分工明确的工作台。',
-      lead: '这里用一句话说清每一件的定位；点击任意卡片进入对应分册查看真实界面与交互演示，或直接前往下载。',
-      hint: '每一件均可独立安装与使用，也随时支持用你更偏好的工具替换其中任意一环。',
+      heading: '一个主应用，五个可以单独用的小工具。',
+      lead: '装主应用就有全部功能。只想用其中一样，也可以单独下载。',
     },
-    nextEval: {
-      kicker: 'NEXT CHAPTER · 由此走向情景评测',
-      title: '既然跑分不代表顺手、贵与新也未必最合适——那到底怎么挑？所以我们做了「情景评测」。',
-      body: '当模型、插件和协作方式都可以自由组合与替换，一个绕不开的问题自然出现：面对具体的工作场景，到底哪套搭配合作起来最稳、最省心、综合成本最划算？顺着最初的追问，我们推出了公开透明的「情景评测」，用真实任务代替纸面跑分，并直连开源配置市场与大众评审席。',
-      cta: '阅读情景评测理念 →',
-      linkMarket: '前往平台市场',
-      linkEval: '前往情景评测大厅',
+    start: {
+      heading: '第一次用，照着手册做一遍。',
+      lead: '第一篇从下载安装讲到连上电脑里的 AI 工具。',
+      ctaDocs: '打开使用手册',
     },
   },
   en: {
-    _title: 'Hikoo — Local-First Multi-Agent Desktop Workbench · Our Open-Sourced Workflow',
-    _description: 'Hikoo open-sources the local-first multi-agent desktop workbench and six official apps we use every day: chief secretary, project groups, Herdr-style split CLI groups, local external MCP dispatch, isolated identities, local gateway, and open ~/.hikoo formats.',
+    _title: 'Hikoo: a team of AIs, working together in one app',
+    _description: 'Hikoo is an open-source desktop workbench for running several AI agents on the same job. A lead splits the work, Claude, GPT, Gemini and DeepSeek build and review, and stand-ins take over when quota runs out. Your data is stored on your own computer by default.',
     nav: {
-      observations: 'Three Questions',
-      openness: 'Open & Co-Built',
-      suite: 'The Suite',
-      eval: 'Scenario Eval',
+      features: 'What it does',
+      more: 'Also included',
+      trust: 'Data & accounts',
+      suite: 'Six apps',
     },
     cover: {
-      pill: 'LOCAL-FIRST · MULTI-AGENT DESKTOP WORKBENCH · OPEN SOURCE',
-      badgePending: 'Open Source · Six Official Desktop Apps',
-      badgeLive: 'Stable {version} Live · Signed & Notarized',
-      line1: 'Multi-agent collaboration on your desktop—',
-      line2: 'we open-sourced our internal workflow.',
-      deck: 'Grounded in the open ~/.hikoo directory, Hikoo brings a chief secretary, multi-agent project groups, isolated identities, Herdr-style split CLI groups, local opt-in external MCP dispatch, and a local failover model gateway into one auditable workbench. Born from daily engineering practice and three recurring real-work questions, every module stays open, replaceable, and verifiable.',
-      ctaDownloadFallback: 'Download Hikoo Desktop',
+      pill: 'Open source · Data stored on your computer by default',
+      badgePending: 'macOS · Windows · Linux',
+      badgeLive: '{version} is out',
+      line1: 'A team of AIs,',
+      line2: 'working together in one app.',
+      deck: 'Hikoo is an open-source desktop workbench for running several AI agents on the same job. Say what you need. A lead splits it into tasks, and Claude, GPT, Gemini and DeepSeek each take a seat: some write code, some review it, and problems get fixed on the spot.',
+      ctaDownloadFallback: 'Download Hikoo',
       ctaDownloadOs: 'Download Hikoo {version} · {platform}',
-      ctaAllPlatforms: 'All 6 Apps & Platforms →',
-      ctaStory: 'Read the three questions ↓',
-      osHintDefault: 'macOS (Apple Silicon & Intel, signed & notarized), Windows x64, Linux x64 · Stable auto-updates & SHA256 verified',
+      ctaAllPlatforms: 'Other systems and installers',
+      osHintDefault: 'macOS (Apple silicon, Intel), Windows x64, Linux x64',
       osHintDetected: 'Matched for your system: {platform} · {size} · {filename}',
-      stat1Val: '6 Apps',
-      stat1Lbl: 'Main Workbench + 5 Standalone Apps',
-      stat2Val: '38 · 9 · 48',
-      stat2Lbl: 'Harnesses · Channels · Provider Presets',
-      stat3Val: '~/.hikoo',
-      stat3Lbl: 'Open Local Directory · Zero Lock-in',
+      need: 'Hikoo does not include a model. Install at least one AI tool it can connect to first, such as Claude Code or Codex.',
     },
-    obs: {
-      kicker: 'THE QUESTIONS BEHIND IT · WHY WE BUILT IT THIS WAY',
-      heading: 'Three practical questions from our daily engineering desk shaped Hikoo.',
-      lead: 'Not a roadmap invented in a conference room—these questions grew straight out of real coding, debugging, docs, and team collaboration.',
-      q1Tag: 'QUESTION 01 · SCORES VS. REAL COLLABORATION',
-      q1Title: '“Does a higher benchmark score always make an AI nicer to work with?”',
-      q1P1: 'After working alongside AI across daily engineering and project delivery, we noticed something surprising: the top-ranked model on a leaderboard is not always the smoothest partner in practice.',
-      q1P2: 'Day-to-day collaboration depends on understanding context, respecting boundaries, and knowing when to pause and ask. Architecture, bug fixes, log triage, documentation, and operations each need different strengths.',
-      q2Tag: 'QUESTION 02 · COST & CHASING RELEASES',
-      q2Title: '“Do we always have to use the priciest model—or jump on every new release?”',
-      q2P1: 'Not every task needs the heaviest flagship tier, and rushing onto every fresh release often means re-learning quirks right when your workflow had finally hit a steady rhythm.',
-      q2P2: 'Rather than betting everything on the latest or priciest name, matching each work scenario with the combination of models and tools that fits best keeps delivery steady and sustainable.',
-      q3Tag: 'QUESTION 03 · INTEGRATING INSTEAD OF REBUILDING',
-      q3Title: '“Why integrate existing top-tier tools instead of building everything from scratch?”',
-      q3P1: 'Foundation models and tier-1 AI coding harnesses represent massive ongoing R&D from industry-leading labs. We prefer a clean division of labor: focus on real team orchestration instead of reinventing engines.',
-      q3P2: 'By openly integrating 38 coding harness adapters and 48 provider presets, Hikoo orchestrates mixed plain shells and AI CLIs in split panes with per-pane Git worktrees—and lets Claude Desktop or Claude Code CLI dispatch work back into Hikoo identities via a local opt-in stdio MCP bridge (7 standard tools) with live approval in External Dispatch. Every leap from frontier labs immediately becomes your team leverage.',
+    film: {
+      still: 'Real interface, demo data',
+      playing: 'Demo data · sped up',
     },
-    open: {
-      kicker: 'OPEN BY DESIGN · OUR STANCE',
-      heading: 'Radically open, freely swappable, and built with the community.',
-      lead: 'Because everyone’s work looks different and AI tooling evolves rapidly, the last thing we want is a closed box.',
-      p1: 'That is why we split our stack into 1 main desktop workbench + 5 standalone plugin apps—each focused on one job and stored transparently under ~/.hikoo so you can mix only what fits your desk.',
-      pull: '“At any step, swap out any official plugin for a tool you prefer—and we warmly welcome practitioners and developers to co-build Hikoo with us.”',
-      p2: 'Durable workflows grow out of real practitioners refining tools together. Backed by Electron 45.8.2, zero dependency security alerts across all 8 repositories, and macOS Seatbelt / Linux Bubblewrap workspace write sandboxes, every repo stays open for inspection and co-building.',
-      m1Kicker: 'MODULAR BY NATURE',
-      m1Title: 'Modular for real variety',
-      m1Body: 'Use the complete main studio or launch any of the five specialist tools standalone.',
-      m2Kicker: 'FREEDOM TO REPLACE',
-      m2Title: 'Swap any official plugin',
-      m2Body: 'Open contracts and plain ~/.hikoo folders let you replace any layer cleanly.',
-      m3Kicker: 'CO-BUILDING TOGETHER',
-      m3Title: 'Clear licensing across 8 repos',
-      m3Body: 'Apache-2.0 / CC-BY-4.0 core specs & UI kits, AGPL-3.0-only desktop runtime; Electron 45.8.2, zero dependency alerts across 8 repos, plus Seatbelt / Bubblewrap write sandboxes.',
+    features: {
+      heading: 'From handing out the work to checking it, all in one app.',
+      teamTitle: 'A team of AIs',
+      teamBody: 'Set up a project group and decide who leads, who builds and who reviews. Say what you want in the chat and the lead hands out the tasks. Builders deliver, reviewers point out problems, and they get fixed right there.',
+      teamNote: 'You can see who is doing what and which step they are on, and step in at any time.',
+      mixTitle: 'Mix models from different companies',
+      mixBody: 'Claude, GPT, Gemini and DeepSeek can sit in the same project group, and you choose which model fills each seat. Give the hard work to a strong model and the simple work to a cheap one.',
+      allTitle: 'One app for all of it',
+      allBody: 'Teamwork, model setup, accounts, Skills and MCP, and usage are all built into Hikoo, so you don’t need a separate tool for each.',
+      allNote: 'It connects to 38 AI tools and 48 model providers, plus models running on your own computer.',
+      standinTitle: 'Work that doesn’t stop halfway',
+      standinBody: 'Line up stand-ins for a seat. When one runs out of quota, the next carries on and the chat says who stepped in. You choose whether it switches on its own or asks you first.',
+      standinNote: 'When an API account hits its rate limit, Hikoo moves to the next one. When a conversation gets too long, it starts a new session and carries the progress over.',
+      awayTitle: 'Check in when you’re away',
+      awayBody: 'Connect your secretary to WeChat or Lark, then message it from anywhere to ask how things are going or hand over something new.',
+      awayPhone: 'Install Hikoo on your phone and pair it with a code to open the full workbench: check progress, reply to messages and approve actions.',
+      awayNote: 'Your computer has to be on with Hikoo running. If something you asked for in the chat needs approval, you confirm it in Hikoo.',
+      computersTitle: 'Several computers, one workbench',
+      computersBody: 'Install Hikoo on the other computer too, and members of a project group can work there. Or just borrow it to build or test on a real device. It doesn’t need an AI account of its own.',
+      outsideTitle: 'Run Hikoo from the AI you already use',
+      outsideBody: 'Send the setup message to Claude Code, Codex, Cursor or Antigravity and it can act as your secretary: it hands work to your project groups and brings the results back.',
+    },
+    more: {
+      heading: 'The everyday things are in here too.',
+      secretaryTitle: 'A personal secretary',
+      secretaryBody: 'It has its own personality and memory, and can look in on your project groups on a schedule. If nothing is wrong, the check uses no quota.',
+      switchTitle: 'Switch AIs mid-conversation',
+      switchBody: 'Bring in a different AI in the same thread, and it picks up what was said before.',
+      copiesTitle: 'No clashes over code',
+      copiesBody: 'Each AI can work in its own copy of the code. On macOS and Linux you can also limit it to writing inside the workspace.',
+      searchTitle: 'Search every past chat',
+      searchBody: 'Find conversations from different AI tools in one place and carry on from there.',
+      toolsTitle: 'Install tools once',
+      toolsBody: 'One set of Skills and MCP servers, shared by every AI.',
+      usageTitle: 'One usage ledger',
+      usageBody: 'See what each AI has used in one place, plus what is left where the quota can be read.',
+      termsTitle: 'Split terminals',
+      termsBody: 'Up to 8 AI terminals on one screen (macOS and Linux). On Windows they open in the system terminal.',
+      templatesTitle: 'Ready-made templates',
+      templatesBody: 'Pick one for a project group, a secretary or a Skill and start from there.',
+      pluginsTitle: 'Plugins',
+      pluginsBody: 'Every feature is a plugin, and you can write your own chat channels and AI adapters.',
+    },
+    trust: {
+      heading: 'The code is public, and your data is on your computer by default.',
+      openTitle: 'Open source, no sign-up',
+      openBody: 'All the code is public and you don’t need a Hikoo account to use it. There is no analytics or tracking, and you can turn off the update check and the anonymous install count.',
+      filesTitle: 'Files you can take with you',
+      filesBody: 'Identities, workspaces, Skills and MCP resources live in ~/.hikoo by default, in open formats you can read, back up and move. Model keys are encrypted and kept on your computer.',
+      accountsTitle: 'Accounts stay separate',
+      accountsBody: 'When an outside AI such as Claude Code hands work to Hikoo, it keeps its own login. What it sends over is the task, not its account or keys.',
+      remoteTitle: 'Closed to other devices by default',
+      remoteBody: 'To connect from another device, you first turn access on, then pair it with a one-time code that expires in 3 minutes. The connection is encrypted.',
     },
     suite: {
-      kicker: 'THE SUITE · SIX OFFICIAL DESKTOP APPS',
-      heading: 'Out of those observations grew six focused desktop apps.',
-      lead: 'One plain sentence each—open any volume for interactive demos and screenshots, or jump straight to its installer.',
-      hint: 'Use any tool standalone, or swap any official module for one you prefer.',
+      heading: 'One main app, and five tools you can use on their own.',
+      lead: 'The main app has everything. If you only want one part, download it separately.',
     },
-    nextEval: {
-      kicker: 'NEXT CHAPTER · WHY WE BUILT SCENARIO EVAL',
-      title: 'If scores do not equal fit, and pricey or brand-new is not always best—how do you choose? We built Scenario Evaluation.',
-      body: 'Once models, plugins, and workflows can all be mixed freely, one question naturally follows: for a concrete work scenario, which pairing actually ships smoothly at the best true cost? Scenario Evaluation tests real setups on realistic jobs in the open, linking straight to the Marketplace and Public Jury.',
-      cta: 'Read Scenario Eval Philosophy →',
-      linkMarket: 'Open Market Portal',
-      linkEval: 'Open Eval Portal',
+    start: {
+      heading: 'First time? Follow the manual.',
+      lead: 'The first chapter goes from installing Hikoo to connecting the AI tools on your computer.',
+      ctaDocs: 'Open the manual',
     },
   },
+};
+
+/**
+ * Places kept for the promo films. A place shows its picture, or nothing, until a film is set.
+ * To fill one: put the file in site/assets/films/ and write './assets/films/<name>.mp4' here, per language.
+ */
+const FILMS = {
+  hero: { zh: '', en: '' }, // 1 · first screen, 20 s
+  standin: { zh: '', en: '' }, // 2 · a stand-in takes over, 20 s
+  phone: { zh: '', en: '' }, // 3 · on a phone, 20 s, needs the phone app
+  computers: { zh: '', en: '' }, // 4 · several computers, 30 s, needs v0.1.13
+  outside: { zh: '', en: '' }, // 5 · run Hikoo from another AI, 30 s, needs v0.1.13
+  models: { zh: '', en: '' }, // 6 · setting up models, 20 s
+  start: { zh: '', en: '' }, // 7 · first steps, 90 s, needs v0.1.13
 };
 
 const SUITE_ITEMS = {
@@ -177,124 +217,124 @@ const SUITE_ITEMS = {
       badge: '主应用',
       en: 'As AI Has Written',
       title: '如AI所书',
-      desc: '五分区可排序三层侧栏（秘书 / 项目组 / 多身份工作台 / CLI 组 / 外部派发）与后台实时剩余额度，融合 Herdr 风格分屏 CLI 组、外部 MCP 派发、9 外部渠道与知识库「忆庭」。',
+      desc: '项目组、秘书、多 AI 对话和终端分屏都在这里，也装着下面五个工具。',
       href: './as-ai-has-written/',
       dlHref: './download/#desktop-main',
-      cta: '查看分册 →',
+      cta: '看介绍',
       dlCta: '下载',
       main: true,
     },
     {
-      badge: '独立插件 · 工作区',
+      badge: '可单独用',
       en: 'Library of AI',
       title: '友AI之馆',
-      desc: '开放工作区、Git worktree 并行分支、APFS CoW 零拷贝隔离与多仓批量管理。',
+      desc: '管工作区和代码分支。一个项目开几份副本，各改各的。',
       href: './library-of-ai/',
       dlHref: './download/#sub-workspace',
-      cta: '查看分册 →',
+      cta: '看介绍',
       dlCta: '下载',
     },
     {
-      badge: '独立插件 · 历史会话',
+      badge: '可单独用',
       en: 'Echoes of AI',
       title: 'AI的回响',
-      desc: '后台自动增量索引、跨引擎毫秒级全文检索与交接，配合「知识库 · 忆庭」持续沉淀结论。',
+      desc: '搜历史对话。在各个 AI 工具里聊过的，都能找到、接着聊。',
       href: './echoes-of-ai/',
       dlHref: './download/#sub-session',
-      cta: '查看分册 →',
+      cta: '看介绍',
       dlCta: '下载',
     },
     {
-      badge: '独立插件 · 网关',
+      badge: '可单独用',
       en: 'Gate of AI',
       title: '万径通',
-      desc: '48 供应商预设、多协议转发容灾、SOCKS5h 远程 DNS 代理与本机 Vault 密钥零上传。',
+      desc: '管模型。48 个模型服务都有现成配置，一个出错自动换下一个，密钥存在本机。',
       href: './gate-of-ai/',
       dlHref: './download/#sub-gateway',
-      cta: '查看分册 →',
+      cta: '看介绍',
       dlCta: '下载',
     },
     {
-      badge: '独立插件 · 身份',
+      badge: '可单独用',
       en: 'Path of AI',
       title: '命途',
-      desc: '38 引擎适配器、多账号与本机原生账号统一顺序池、额度统一监控与纯人物解耦。',
+      desc: '管身份。38 种 AI 工具的账号、额度和人设都在这里设置。',
       href: './path-of-ai/',
       dlHref: './download/#sub-identity',
-      cta: '查看分册 →',
+      cta: '看介绍',
       dlCta: '下载',
     },
     {
-      badge: '独立插件 · 工具',
+      badge: '可单独用',
       en: 'Hand of AI',
       title: 'AI之手',
-      desc: '按场景编排 Skill、MCP 与工具组合，并支持在身份页就地拉出工具配置抽屉。',
+      desc: '管工具。Skill 和 MCP 装好一份，分给不同的 AI 用。',
       href: './hand-of-ai/',
       dlHref: './download/#sub-skill-mcp',
-      cta: '查看分册 →',
+      cta: '看介绍',
       dlCta: '下载',
     },
   ],
   en: [
     {
-      badge: 'Main App',
+      badge: 'Main app',
       en: '如AI所书',
       title: 'As AI Has Written',
-      desc: 'Five-section sortable three-tier sidebar (Secretaries / Project Groups / Relay Workbench / CLI Groups / External Dispatch) with background live quota polling, Herdr-style split CLI groups, external MCP dispatch, 9 external channels, and Knowledge Base (Yiting).',
+      desc: 'Project groups, secretaries, multi-AI chats and split terminals, with the five tools below built in.',
       href: './as-ai-has-written/',
       dlHref: './download/#desktop-main',
-      cta: 'Explore volume →',
+      cta: 'Learn more',
       dlCta: 'Download',
       main: true,
     },
     {
-      badge: 'Standalone · Workspaces',
+      badge: 'Works on its own',
       en: '友AI之馆',
       title: 'Library of AI',
-      desc: 'Open workspaces, Git worktree branches, APFS CoW zero-copy isolation, and batch operations.',
+      desc: 'Workspaces and code branches. Open several copies of one project and change each on its own.',
       href: './library-of-ai/',
       dlHref: './download/#sub-workspace',
-      cta: 'Explore volume →',
+      cta: 'Learn more',
       dlCta: 'Download',
     },
     {
-      badge: 'Standalone · Sessions',
+      badge: 'Works on its own',
       en: 'AI的回响',
       title: 'Echoes of AI',
-      desc: 'Background incremental indexing, cross-engine full-text search & handoff, and Knowledge Base (Yiting) distillation.',
+      desc: 'Past chats. Find conversations from any of your AI tools and carry on from there.',
       href: './echoes-of-ai/',
       dlHref: './download/#sub-session',
-      cta: 'Explore volume →',
+      cta: 'Learn more',
       dlCta: 'Download',
     },
     {
-      badge: 'Standalone · Gateway',
+      badge: 'Works on its own',
       en: '万径通',
       title: 'Gate of AI',
-      desc: '48 provider presets, multi-protocol failover routing, SOCKS5h remote DNS proxy, and local Vault zero-upload secrets.',
+      desc: 'Models. Ready-made setups for 48 providers, automatic failover, and keys kept on your computer.',
       href: './gate-of-ai/',
       dlHref: './download/#sub-gateway',
-      cta: 'Explore volume →',
+      cta: 'Learn more',
       dlCta: 'Download',
     },
     {
-      badge: 'Standalone · Identities',
+      badge: 'Works on its own',
       en: '命途',
       title: 'Path of AI',
-      desc: '38 harness adapters, unified sequential pool for managed & native accounts, quota monitoring, and clean persona separation.',
+      desc: 'Identities. Accounts, quotas and personas for 38 AI tools, set up in one place.',
       href: './path-of-ai/',
       dlHref: './download/#sub-identity',
-      cta: 'Explore volume →',
+      cta: 'Learn more',
       dlCta: 'Download',
     },
     {
-      badge: 'Standalone · Tools',
+      badge: 'Works on its own',
       en: 'AI之手',
       title: 'Hand of AI',
-      desc: 'Compose Skills, MCP servers, and scenario packs with an inline tool configuration drawer inside Identities.',
+      desc: 'Tools. Install Skills and MCP servers once and share them between your AIs.',
       href: './hand-of-ai/',
       dlHref: './download/#sub-skill-mcp',
-      cta: 'Explore volume →',
+      cta: 'Learn more',
       dlCta: 'Download',
     },
   ],
@@ -420,11 +460,43 @@ if (typeof document !== 'undefined') {
     }
   }
 
+  function renderFilms(lang) {
+    const copy = getCopy(lang).film;
+    for (const figure of document.querySelectorAll('[data-film]')) {
+      const src = FILMS[figure.dataset.film]?.[lang];
+      const caption = figure.querySelector('figcaption');
+      figure.querySelector('video')?.remove();
+      figure.classList.toggle('has-film', Boolean(src));
+      if (caption) caption.textContent = src ? copy.playing : copy.still;
+      if (!src) continue;
+      const video = document.createElement('video');
+      video.src = src;
+      video.controls = true;
+      video.playsInline = true;
+      const still = figure.querySelector(`img[data-lang-only="${lang}"]`);
+      // Without a still for the cover, load just enough to show the first frame.
+      video.preload = still ? 'none' : 'metadata';
+      if (still) {
+        video.poster = still.src;
+        video.setAttribute('aria-label', still.alt);
+      }
+      figure.prepend(video);
+    }
+  }
+
+  /** Shows the parts of the page that need a version once that version is the released one. */
+  function revealReleased(version) {
+    for (const el of document.querySelectorAll('[data-since]')) {
+      el.hidden = version.localeCompare(el.dataset.since, 'en', { numeric: true }) < 0;
+    }
+  }
+
   async function hydrateOverview() {
     registerPageCopy(PAGE_COPY);
     const lang = getCurrentLang();
     renderSuiteDirectory(lang);
     renderHeroDownload(lang);
+    renderFilms(lang);
 
     try {
       const res = await loadReleaseData({
@@ -435,6 +507,7 @@ if (typeof document !== 'undefined') {
       if (res?.manifest?.hasArtifacts) {
         runtimeState.manifest = res.manifest;
         renderHeroDownload(getCurrentLang());
+        revealReleased(res.manifest.version);
       }
     } catch (_) {
       // Fall back quietly to ./download/ CTA
@@ -466,6 +539,7 @@ if (typeof document !== 'undefined') {
     const nextLang = ev?.detail?.lang || getCurrentLang();
     renderSuiteDirectory(nextLang);
     renderHeroDownload(nextLang);
+    renderFilms(nextLang);
   });
 
   if (document.readyState === 'loading') {

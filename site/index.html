@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hikoo — 本地优先的多 Agent 协作桌面工作台 · 开源我们内部的研发流程</title>
-  <meta name="description" content="Hikoo 开源了我们团队日常使用的多 Agent 协作桌面工作台与六大官方应用：首席秘书、项目组接力、Herdr 风格分屏 CLI 组、外部客户端 MCP 派发、多身份隔离、本机模型网关与开放目录 ~/.hikoo。">
+  <title>Hikoo：多个 AI，在一个软件里分工干活</title>
+  <meta name="description" content="Hikoo 是开源的多 Agent 桌面工作台。负责人拆任务，Claude、GPT、Gemini、DeepSeek 分头开发和审查；额度用完有替补接着干，离开电脑也能在微信、飞书里问进度。数据默认存在自己电脑。">
   <link rel="icon" type="image/png" sizes="64x64" href="./assets/favicon.png">
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
@@ -83,28 +83,8 @@
       color: var(--seal);
     }
 
-    .origin-ornament {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      margin: 24px auto 20px;
-      max-width: 240px;
-      color: var(--bronze);
-      font-size: 11px;
-      opacity: 0.85;
-    }
-
-    .origin-ornament::before,
-    .origin-ornament::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--rule-mid), transparent);
-    }
-
     .origin-cover-deck {
-      margin: 0 auto;
+      margin: 18px auto 0;
       max-width: 700px;
       font-size: clamp(15.5px, 1.35vw, 17px);
       line-height: 1.86;
@@ -175,33 +155,53 @@
       color: var(--ink-3);
     }
 
-    .origin-stats {
-      margin: 28px auto 0;
-      max-width: 780px;
-      padding: 16px 20px;
+    .origin-need {
+      margin: 8px auto 0;
+      max-width: 620px;
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--ink-3);
+      text-wrap: pretty;
+    }
+
+    /* A place for a picture or a film. Without either it takes no room. */
+    .film {
+      margin: 0;
+      min-width: 0;
+    }
+
+    .film:not(:has(img, video)) {
+      display: none;
+    }
+
+    .film img,
+    .film video {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
       border-radius: var(--radius-md);
       border: 1px solid var(--rule);
-      background: var(--surface-card);
-      box-shadow: var(--shadow-card);
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-      text-align: left;
+      background: var(--surface-card-flat);
+      box-shadow: var(--shadow-window);
     }
 
-    .origin-stat dt {
-      font-family: var(--font-mono);
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--ink);
-      font-variant-numeric: tabular-nums;
+    html[data-lang="zh"] [data-lang-only="en"],
+    html[data-lang="en"] [data-lang-only="zh"],
+    .film.has-film img {
+      display: none;
     }
 
-    .origin-stat dd {
-      margin-top: 3px;
+    .film figcaption {
+      margin-top: 10px;
       font-size: 12.5px;
+      text-align: center;
       color: var(--ink-3);
-      line-height: 1.5;
+    }
+
+    .film--hero {
+      max-width: 1040px;
+      margin: 36px auto 0;
     }
 
     .story-band {
@@ -242,160 +242,81 @@
       color: var(--ink-2);
     }
 
-    .qa-stack {
+    .feature-list {
       display: grid;
-      gap: 20px;
+      gap: clamp(44px, 6vw, 84px);
     }
 
-    .qa-plate {
-      position: relative;
-      padding: clamp(24px, 3.2vw, 34px) clamp(24px, 3.6vw, 38px);
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--rule);
-      border-left: 3.5px solid var(--seal);
-      background: var(--surface-card);
-      box-shadow: var(--vellum-shadow);
+    .feature {
       display: grid;
-      grid-template-columns: minmax(240px, 0.92fr) minmax(0, 1.38fr);
-      gap: 20px 36px;
-      align-items: start;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: clamp(28px, 4.4vw, 60px);
+      align-items: center;
     }
 
-    .qa-plate--jade {
-      border-left-color: var(--jade);
+    .feature[hidden] {
+      display: none;
     }
 
-    .qa-plate--bronze {
-      border-left-color: var(--bronze);
-    }
-
-    .qa-q-col {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .qa-tag {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--bronze);
-    }
-
-    .qa-plate h3 {
-      margin: 0;
+    .feature-copy h3 {
+      margin: 0 0 12px;
       font-family: var(--font-serif);
-      font-size: clamp(19px, 1.9vw, 23px);
+      font-size: clamp(1.4rem, 2.3vw, 1.85rem);
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    .feature-copy p {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.85;
+      color: var(--ink-2);
+      text-wrap: pretty;
+    }
+
+    .feature-copy p + p {
+      margin-top: 10px;
+    }
+
+    .point-grid {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+      gap: 30px 40px;
+    }
+
+    #more .point-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .point-grid li {
+      padding-top: 16px;
+      border-top: 1px solid var(--rule-mid);
+    }
+
+    .point-grid li[hidden] {
+      display: none;
+    }
+
+    .point-grid h3 {
+      margin: 0 0 6px;
+      font-family: var(--font-serif);
+      font-size: 17.5px;
       font-weight: 600;
       line-height: 1.4;
       color: var(--ink);
     }
 
-    .qa-a-col {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      padding-left: 26px;
-      border-left: 1px dashed var(--rule-mid);
-    }
-
-    .qa-a-col p {
+    .point-grid p {
       margin: 0;
-      font-size: 15px;
-      line-height: 1.86;
+      font-size: 14.5px;
+      line-height: 1.8;
       color: var(--ink-2);
-    }
-
-    .openness-sheet {
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--rule);
-      border-top: 2.5px solid transparent;
-      background:
-        var(--surface-card) padding-box,
-        var(--accent-thread) border-box;
-      box-shadow: var(--vellum-shadow);
-      padding: clamp(26px, 4vw, 48px);
-      display: grid;
-      grid-template-columns: minmax(0, 1.45fr) minmax(240px, 0.85fr);
-      gap: clamp(26px, 4vw, 50px);
-      align-items: start;
-    }
-
-    .openness-prose {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .openness-lead {
-      margin: 0;
-      font-family: var(--font-serif);
-      font-size: clamp(18.5px, 1.9vw, 22px);
-      font-weight: 600;
-      line-height: 1.56;
-      color: var(--ink);
-    }
-
-    .openness-prose p {
-      margin: 0;
-      font-size: 15px;
-      line-height: 1.9;
-      color: var(--ink-2);
-    }
-
-    .openness-pull {
-      margin: 6px 0;
-      padding: 16px 22px;
-      border-left: 3px solid var(--seal);
-      background: var(--seal-soft);
-      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-      font-family: var(--font-serif);
-      font-size: 16.5px;
-      line-height: 1.75;
-      color: var(--ink);
-    }
-
-    .openness-margin {
-      padding-left: 26px;
-      border-left: 1px solid var(--rule);
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .open-note {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      padding-bottom: 16px;
-      border-bottom: 1px dashed var(--rule-mid);
-    }
-
-    .open-note:last-child {
-      padding-bottom: 0;
-      border-bottom: 0;
-    }
-
-    .open-note span {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--bronze);
-    }
-
-    .open-note strong {
-      font-family: var(--font-serif);
-      font-size: 16px;
-      color: var(--ink);
-    }
-
-    .open-note p {
-      margin: 0;
-      font-size: 13.5px;
-      line-height: 1.72;
-      color: var(--ink-2);
+      text-wrap: pretty;
     }
 
     .suite-directory {
@@ -512,116 +433,30 @@
       }
     }
 
-    .suite-hint {
-      margin: 20px auto 0;
-      text-align: center;
-      font-size: 13px;
-      color: var(--ink-3);
-    }
-
-    .eval-next-card {
-      padding: clamp(28px, 4.2vw, 48px);
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--rule-mid);
-      border-top: 3px solid transparent;
-      background:
-        var(--surface-card) padding-box,
-        var(--accent-thread) border-box;
-      box-shadow: var(--vellum-shadow);
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) auto;
-      gap: 28px 40px;
-      align-items: center;
-    }
-
-    .eval-next-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--seal);
-      margin: 0 0 12px;
-    }
-
-    .eval-next-card h2 {
-      margin: 0;
-      font-family: var(--font-serif);
-      font-size: clamp(1.45rem, 2.6vw, 2.05rem);
-      font-weight: 600;
-      line-height: 1.34;
-      color: var(--ink);
-    }
-
-    .eval-next-card p {
-      margin: 14px 0 0;
-      font-size: 15px;
-      line-height: 1.84;
-      color: var(--ink-2);
-    }
-
-    .eval-next-actions {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 12px;
-    }
-
-    .eval-quick-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .eval-quick-chip {
-      font-size: 12.5px;
-      font-weight: 500;
-      padding: 6px 12px;
-      border-radius: var(--radius-pill);
-      color: var(--ink-2);
-      background: var(--surface-pill);
-      border: 1px solid var(--rule-mid);
-      transition: border-color var(--duration-quick) var(--ease-smooth-out),
-        color var(--duration-quick) var(--ease-smooth-out);
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .eval-quick-chip:hover {
-        border-color: var(--seal);
-        color: var(--seal);
-      }
-    }
-
     @media (max-width: 1024px) {
-      .qa-plate,
-      .openness-sheet,
       .suite-directory,
-      .eval-next-card {
+      #more .point-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 860px) {
+      .feature {
         grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
       }
+    }
 
-      .qa-a-col {
-        padding-left: 0;
-        padding-top: 16px;
-        border-left: 0;
-        border-top: 1px dashed var(--rule-mid);
-      }
-
-      .openness-margin {
-        padding-left: 0;
-        padding-top: 20px;
-        border-left: 0;
-        border-top: 1px solid var(--rule);
+    /* On a phone the whole picture would be too small to read, so it shows the left part, larger. */
+    @media (max-width: 560px) {
+      .feature .film:not([data-film="phone"]) img {
+        aspect-ratio: 1;
+        object-fit: cover;
+        object-position: left top;
       }
     }
 
     @media (max-width: 680px) {
-      .origin-stats {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
       .origin-actions {
         width: 100%;
       }
@@ -630,9 +465,16 @@
         width: 100%;
       }
 
-      .qa-plate,
-      .suite-tile,
-      .eval-next-card {
+      .suite-directory,
+      #more .point-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .point-grid {
+        gap: 22px;
+      }
+
+      .suite-tile {
         padding: 20px;
       }
     }
@@ -722,188 +564,205 @@
       <div class="container chapter-strip-inner">
         <span class="chapter-strip-kicker" data-i18n="chapter_kicker">本页章节</span>
         <div class="chapter-strip-links">
-        <a class="chapter-strip-link" href="#observations" data-i18n="nav.observations">三个真问题</a>
-        <a class="chapter-strip-link" href="#openness" data-i18n="nav.openness">开放与共建</a>
-        <a class="chapter-strip-link" href="#suite" data-i18n="nav.suite">全系分册</a>
-        <a class="chapter-strip-link" href="#next-eval" data-i18n="nav.eval">情景评测</a>
+        <a class="chapter-strip-link" href="#features" data-i18n="nav.features">能做什么</a>
+        <a class="chapter-strip-link" href="#more" data-i18n="nav.more">还有这些</a>
+        <a class="chapter-strip-link" href="#trust" data-i18n="nav.trust">数据和账号</a>
+        <a class="chapter-strip-link" href="#suite" data-i18n="nav.suite">六个应用</a>
         </div>
       </div>
     </nav>
-    <!-- Band 1 · 3-Second Icebreaker Cover + OS-Aware Primary Download -->
+
+    <!-- 1 · First screen -->
     <section class="origin-cover" aria-labelledby="cover-title">
       <div class="sheet">
         <div class="origin-cover-inner">
           <div class="origin-meta-row">
-            <span class="origin-edition-pill" data-i18n="cover.pill">本地优先 · 多 AGENT 协作桌面工作台 · OPEN SOURCE</span>
-            <span id="hero-release-badge" class="badge badge-accent" data-i18n="cover.badgePending">开源工作台 · 桌面端六大官方应用</span>
+            <span class="origin-edition-pill" data-i18n="cover.pill">开源 · 数据默认存在自己电脑</span>
+            <span id="hero-release-badge" class="badge badge-accent" data-i18n="cover.badgePending">macOS · Windows · Linux</span>
           </div>
 
           <h1 class="origin-cover-title" id="cover-title">
-            <span data-i18n="cover.line1">把多 Agent 协作放回本地桌面，</span>
-            <span class="accent-line" data-i18n="cover.line2">开源我们自己的内部研发流程。</span>
+            <span data-i18n="cover.line1">多个 AI，</span>
+            <span class="accent-line" data-i18n="cover.line2">在一个软件里分工干活。</span>
           </h1>
 
-          <div class="origin-ornament" aria-hidden="true">◆</div>
-
-          <p class="origin-cover-deck" data-i18n="cover.deck">
-            Hikoo 以开放目录 ~/.hikoo 为基石，把首席秘书统筹、多 Agent 项目组接力、多身份隔离、Herdr 风格自由分屏 CLI 组、外部客户端本地 MCP 派发与本机模型容灾网关收拢进一座可审计的桌面工作台。它生长于每天的真实工程实践——由一线研发里的三个真问题塑形，也因此走向可自由替换的开源插件与情景评测。
-          </p>
+          <p class="origin-cover-deck" data-i18n="cover.deck">Hikoo 是开源的多 Agent 桌面工作台。你说要做什么，负责人把它拆成任务，Claude、GPT、Gemini、DeepSeek 各管一摊：有的写代码，有的审查，有问题当场改。</p>
 
           <div class="origin-actions">
             <a id="hero-primary-download" class="origin-btn origin-btn--ink" href="./download/">
               <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                 <path d="M10 3.5V12.5M10 12.5L6.5 9M10 12.5L13.5 9M4 15.5H16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
-              <span id="hero-primary-download-label" data-i18n="cover.ctaDownloadFallback">下载 Hikoo 桌面端</span>
+              <span id="hero-primary-download-label" data-i18n="cover.ctaDownloadFallback">下载 Hikoo</span>
             </a>
-            <a class="origin-btn origin-btn--ghost" href="./download/" data-i18n="cover.ctaAllPlatforms">查看 6 应用与全平台 →</a>
-            <a class="origin-btn origin-btn--ghost" href="#observations" data-i18n="cover.ctaStory">从三个真问题读起 ↓</a>
+            <a class="origin-btn origin-btn--ghost" href="./download/" data-i18n="cover.ctaAllPlatforms">其他系统和安装包</a>
           </div>
 
-          <p id="hero-os-hint" class="origin-os-hint" data-i18n="cover.osHintDefault">支持 macOS（Apple Silicon / Intel，签名与公证）、Windows x64、Linux x64 · 默认稳定版自动校验更新与 SHA256 指纹</p>
+          <p id="hero-os-hint" class="origin-os-hint" data-i18n="cover.osHintDefault">macOS（Apple 芯片、Intel）、Windows x64、Linux x64</p>
+          <p class="origin-need" data-i18n="cover.need">Hikoo 不自带模型，电脑上要先装好至少一个它能接的 AI 工具，比如 Claude Code 或 Codex。</p>
+        </div>
 
-          <dl class="origin-stats">
-            <div class="origin-stat">
-              <dt data-i18n="cover.stat1Val">6 款应用</dt>
-              <dd data-i18n="cover.stat1Lbl">主工作台 + 5 独立插件窗口</dd>
+        <!-- Film 1 -->
+        <figure class="film film--hero" data-film="hero">
+          <img data-lang-only="zh" src="./assets/showcase/home-hero-zh.webp" width="1600" height="900" alt="Hikoo 的项目组群聊：几个 AI 分工做完一个月度账单页，右边直接打开成果" decoding="async" fetchpriority="high">
+          <img data-lang-only="en" src="./assets/showcase/home-hero-en.webp" width="1600" height="900" alt="A Hikoo project group: several AIs finish a monthly bill page together, with the result open on the right" decoding="async" loading="lazy">
+          <figcaption data-i18n="film.still">真实界面，演示数据</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2 · What it does. Rows with data-since stay hidden until that version is the released one. -->
+    <section class="story-band" id="features" aria-labelledby="features-heading">
+      <div class="sheet">
+        <header class="story-head">
+          <h2 class="story-title" id="features-heading" data-i18n="features.heading">从派活到验收，都在一个软件里。</h2>
+        </header>
+
+        <div class="feature-list">
+          <article class="feature">
+            <div class="feature-copy">
+              <h3 data-i18n="features.teamTitle">一支 AI 团队</h3>
+              <p data-i18n="features.teamBody">建一个项目组，定好谁负责、谁开发、谁审查。你在群里说一句要做什么，负责人拆成任务派下去；开发的交活，审查的挑问题，挑出来当场改。</p>
+              <p data-i18n="features.teamNote">谁在干什么、做到第几步，都在群聊里，随时可以插话。</p>
             </div>
-            <div class="origin-stat">
-              <dt data-i18n="cover.stat2Val">38 · 9 · 48</dt>
-              <dd data-i18n="cover.stat2Lbl">引擎适配器 · 外部渠道 · 供应商预设</dd>
+            <figure class="film">
+              <img data-lang-only="zh" src="./assets/showcase/home-team-zh.webp" width="1280" height="720" alt="项目组群聊：负责人把需求拆成三份，前端、后端、审查各领一份" decoding="async" loading="lazy">
+              <img data-lang-only="en" src="./assets/showcase/home-team-en.webp" width="1280" height="720" alt="Project group chat: the lead splits the request into three parts for frontend, backend and review" decoding="async" loading="lazy">
+            </figure>
+          </article>
+
+          <article class="feature">
+            <div class="feature-copy">
+              <h3 data-i18n="features.mixTitle">各家模型混着用</h3>
+              <p data-i18n="features.mixBody">Claude、GPT、Gemini、DeepSeek 可以待在同一个项目组里，每个岗位用哪家的模型由你定。难的活给强的，简单的活给便宜的。</p>
             </div>
-            <div class="origin-stat">
-              <dt data-i18n="cover.stat3Val">~/.hikoo</dt>
-              <dd data-i18n="cover.stat3Lbl">纯本地开放目录 · 零云端锁定</dd>
+            <figure class="film">
+              <img data-lang-only="zh" src="./assets/showcase/home-mix-zh.webp" width="1280" height="720" alt="成员列表：负责人、前端、后端、审查各用一家的模型" decoding="async" loading="lazy">
+              <img data-lang-only="en" src="./assets/showcase/home-mix-en.webp" width="1280" height="720" alt="Member list: lead, frontend, backend and reviewer each use a model from a different company" decoding="async" loading="lazy">
+            </figure>
+          </article>
+
+          <article class="feature">
+            <div class="feature-copy">
+              <h3 data-i18n="features.allTitle">一个软件全包</h3>
+              <p data-i18n="features.allBody">分工协作、模型配置、账号、Skill 和 MCP、用量统计都在 Hikoo 里，不用为每件事再装一个工具。</p>
+              <p data-i18n="features.allNote">能接 38 种 AI 工具、48 个模型服务，在自己电脑上跑的模型也能接。</p>
             </div>
-          </dl>
+            <!-- Film 6 -->
+            <figure class="film" data-film="models">
+              <img data-lang-only="zh" src="./assets/showcase/home-models-zh.webp" width="1280" height="720" alt="添加模型服务：48 个现成的配置，挑一个填上密钥" decoding="async" loading="lazy">
+              <img data-lang-only="en" src="./assets/showcase/home-models-en.webp" width="1280" height="720" alt="Adding a model provider: 48 ready-made setups, pick one and enter your key" decoding="async" loading="lazy">
+            </figure>
+          </article>
+
+          <article class="feature">
+            <div class="feature-copy">
+              <h3 data-i18n="features.standinTitle">干到一半不断</h3>
+              <p data-i18n="features.standinBody">给岗位排好替补，前一个额度用完，下一个接着干，群里会写明换了谁。是自动换还是先问你，由你设。</p>
+              <p data-i18n="features.standinNote">API 账号被限流，自动换下一个。对话太长，自动开一个新会话，把进度带过去。</p>
+            </div>
+            <!-- Film 2 -->
+            <figure class="film" data-film="standin">
+              <img data-lang-only="zh" src="./assets/showcase/home-standin-zh.webp" width="1280" height="720" alt="群聊里的一条提示：前端的额度用完，建议换成 Gemini 接着干，点一下就切换" decoding="async" loading="lazy">
+              <img data-lang-only="en" src="./assets/showcase/home-standin-en.webp" width="1280" height="720" alt="A notice in the group chat: the frontend seat is out of quota, with a button to switch to Gemini and carry on" decoding="async" loading="lazy">
+            </figure>
+          </article>
+
+          <article class="feature">
+            <div class="feature-copy">
+              <h3 data-i18n="features.awayTitle">离开电脑也能管</h3>
+              <p data-i18n="features.awayBody">把秘书接到微信或飞书，在外面发条消息，就能问进度、交代事情。</p>
+              <p data-i18n="features.awayPhone" hidden>手机装上 Hikoo，扫码配对，就能打开完整的工作台：看进度、回消息、批准操作。</p>
+              <p data-i18n="features.awayNote">电脑要开着，Hikoo 要在运行。在聊天里交代的事，需要批准的，回到 Hikoo 里确认。</p>
+            </div>
+            <!-- Film 3. This film and the hidden line above wait until people can install the phone app. -->
+            <figure class="film" data-film="phone">
+              <img data-lang-only="zh" src="./assets/showcase/home-away-zh.webp" width="1280" height="720" alt="和秘书的对话：从微信发消息问进度，秘书回答做到哪一步" decoding="async" loading="lazy">
+              <img data-lang-only="en" src="./assets/showcase/home-away-en.webp" width="1280" height="720" alt="A chat with the secretary: a question sent from WeChat, answered with the current progress" decoding="async" loading="lazy">
+            </figure>
+          </article>
+
+          <article class="feature" data-since="0.1.13" hidden>
+            <div class="feature-copy">
+              <h3 data-i18n="features.computersTitle">几台电脑当一台用</h3>
+              <p data-i18n="features.computersBody">另一台电脑也装上 Hikoo，项目组的成员就可以放在上面干活。也可以只借它编译、跑真机，那边不用配 AI 账号。</p>
+            </div>
+            <!-- Film 4, needs v0.1.13 -->
+            <figure class="film" data-film="computers"></figure>
+          </article>
+
+          <article class="feature" data-since="0.1.13" hidden>
+            <div class="feature-copy">
+              <h3 data-i18n="features.outsideTitle">在常用的 AI 里指挥 Hikoo</h3>
+              <p data-i18n="features.outsideBody">把接入指令发给 Claude Code、Codex、Cursor 或 Antigravity，它就能当你的秘书：给项目组派活，干完把结果拿回来。</p>
+            </div>
+            <!-- Film 5, needs v0.1.13 -->
+            <figure class="film" data-film="outside"></figure>
+          </article>
         </div>
       </div>
     </section>
 
-    <div class="chapter-divider" aria-hidden="true"><span class="chapter-divider-fleuron">❧</span></div>
-
-    <!-- Band 2 · Three Real Questions -->
-    <section class="story-band" id="observations" aria-labelledby="obs-heading">
+    <!-- 3 · Also included -->
+    <section class="story-band" id="more" aria-labelledby="more-heading">
       <div class="sheet">
         <header class="story-head">
-          <p class="story-kicker" data-i18n="obs.kicker">THE QUESTIONS BEHIND IT · 缘起与追问</p>
-          <h2 class="story-title" id="obs-heading" data-i18n="obs.heading">在一线研发与协作中，这三个问题塑造了 Hikoo 的选择。</h2>
-          <p class="story-lead" data-i18n="obs.lead">
-            当 AI 成为团队日常研发的一部分，面对编程、排障、文档沉淀与跨职能协作等多元场景，我们开始重新审视几个最根本的问题。
-          </p>
+          <h2 class="story-title" id="more-heading" data-i18n="more.heading">平时用得上的，也都在里面。</h2>
         </header>
-
-        <div class="qa-stack">
-          <article class="qa-plate">
-            <div class="qa-q-col">
-              <span class="qa-tag" data-i18n="obs.q1Tag">QUESTION 01 · 跑分与协作体感</span>
-              <h3 data-i18n="obs.q1Title">「跑分越高的模型，协作体验就一定越出色吗？」</h3>
-            </div>
-            <div class="qa-a-col">
-              <p data-i18n="obs.q1P1">在长期的工程与项目交付中，我们观察到一个与直觉相悖的现象：基准榜单名列前茅的模型，未必总是最契合当下任务的搭档。</p>
-              <p data-i18n="obs.q1P2">真实工作看重的不只是单次解题能力，更包括上下文理解、修改边界感与沟通默契。架构推演、局部修复、日志排障、文档沉淀与日常协同各具特点，单一模型很难在所有场景下都保持最佳体感。</p>
-            </div>
-          </article>
-
-          <article class="qa-plate qa-plate--bronze">
-            <div class="qa-q-col">
-              <span class="qa-tag" data-i18n="obs.q2Tag">QUESTION 02 · 成本平衡与演进节奏</span>
-              <h3 data-i18n="obs.q2Title">「是否必须始终选用最昂贵的模型，或第一时间追逐每一次发版？」</h3>
-            </div>
-            <div class="qa-a-col">
-              <p data-i18n="obs.q2P1">并非每一类任务都需要动用最高规格的旗舰档位，频繁追逐新版本也往往伴随着重新磨合风格与边界的隐性成本，反而打断原本顺畅的交付节奏。</p>
-              <p data-i18n="obs.q2P2">比起将所有工作押注在单一高价或最新模型上，更务实的做法是按场景灵活配置——在速度、稳健度与综合成本之间找到平衡，让合适的模型各展所长。</p>
-            </div>
-          </article>
-
-          <article class="qa-plate qa-plate--jade">
-            <div class="qa-q-col">
-              <span class="qa-tag" data-i18n="obs.q3Tag">QUESTION 03 · 开放接入而非重造底层</span>
-              <h3 data-i18n="obs.q3Title">「为什么选择『接入与编排』，而非从零自研底层引擎？」</h3>
-            </div>
-            <div class="qa-a-col">
-              <p data-i18n="obs.q3P1">基础大模型与一线 AI 编程终端正处于高速演进期，汇聚了行业最顶尖的算力与研发投入。与其在底层能力上重复建设，我们更认同清晰的分工——尊重一线基础设施的持续突破，将精力聚焦在真正贴近业务现场的协作与组织层。</p>
-              <p data-i18n="obs.q3P2">通过开放接入 38 个一线 Harness 引擎与 48 家模型供应商预设，我们在主工作台内提供普通终端与 AI CLI 自由分屏混排（单格独立 Worktree），对外也支持 Claude Desktop / Claude Code CLI 通过本地 stdio MCP（7 个标准工具）向 Hikoo 身份派活，并在「外部派发」分区全程旁观审批。底层能力每前进一步，整套本地编排便随之自然进化。</p>
-            </div>
-          </article>
-        </div>
+        <ul class="point-grid">
+          <li><h3 data-i18n="more.secretaryTitle">私人秘书</h3><p data-i18n="more.secretaryBody">有自己的性格和记忆，能按时去各个项目组看一圈，没有异常就不花额度。</p></li>
+          <li><h3 data-i18n="more.switchTitle">换个 AI 接着聊</h3><p data-i18n="more.switchBody">同一段对话里换一个 AI，前面聊过的自动带过去。</p></li>
+          <li><h3 data-i18n="more.copiesTitle">同时改代码不打架</h3><p data-i18n="more.copiesBody">每个 AI 可以有自己的一份代码副本。在 macOS 和 Linux 上，还能限制它只写工作区。</p></li>
+          <li><h3 data-i18n="more.searchTitle">历史对话一起搜</h3><p data-i18n="more.searchBody">在不同 AI 工具里聊过的，都能在一处搜到，接着往下聊。</p></li>
+          <li><h3 data-i18n="more.toolsTitle">工具装一次</h3><p data-i18n="more.toolsBody">Skill 和 MCP 装好一份，各个 AI 都能用。</p></li>
+          <li><h3 data-i18n="more.usageTitle">用量一本账</h3><p data-i18n="more.usageBody">各个 AI 用了多少都在一处看，能查到额度的还会显示剩多少。</p></li>
+          <li><h3 data-i18n="more.termsTitle">终端分屏</h3><p data-i18n="more.termsBody">一屏最多开 8 个 AI 终端（macOS、Linux）。Windows 上用系统自带的终端打开。</p></li>
+          <li><h3 data-i18n="more.templatesTitle">模板拿来就用</h3><p data-i18n="more.templatesBody">项目组、秘书和 Skill 都有现成的，挑一个就能开始。</p></li>
+          <li><h3 data-i18n="more.pluginsTitle">插件扩展</h3><p data-i18n="more.pluginsBody">功能都是插件，聊天渠道和 AI 适配器可以自己写。</p></li>
+        </ul>
       </div>
     </section>
 
-    <div class="chapter-divider" aria-hidden="true"><span class="chapter-divider-fleuron">❧</span></div>
-
-    <!-- Band 3 · Open By Design -->
-    <section class="story-band" id="openness" aria-labelledby="open-heading">
+    <!-- 4 · Data and accounts -->
+    <section class="story-band" id="trust" aria-labelledby="trust-heading">
       <div class="sheet">
         <header class="story-head">
-          <p class="story-kicker" data-i18n="open.kicker">OPEN BY DESIGN · 开放理念</p>
-          <h2 class="story-title" id="open-heading" data-i18n="open.heading">彻底开放、自由替换，与社区共同演进。</h2>
+          <h2 class="story-title" id="trust-heading" data-i18n="trust.heading">代码是公开的，数据默认在自己电脑里。</h2>
         </header>
-
-        <article class="openness-sheet">
-          <div class="openness-prose">
-            <p class="openness-lead" data-i18n="open.lead">工作场景本就千差万别，AI 工具生态更在日新月异。我们不相信封闭的「全家桶」能给出唯一答案。</p>
-            <p data-i18n="open.p1">这正是我们将整套流程拆解为 1 座主工作台 + 5 款独立插件的初衷——每一件工具边界清晰、职责纯粹，全部落盘于可读的 ~/.hikoo 开放目录，让你能够按需取用、自由组合。</p>
-            <blockquote class="openness-pull" data-i18n="open.pull">「在任意环节，你都可以随时用更称手的工具替代官方插件；同时，我们也由衷欢迎更多开发者与实践者加入，共同建设 Hikoo。」</blockquote>
-            <p data-i18n="open.p2">真正经得起日常检验的工作流，从来都源自一线实践者的持续共创。从 Electron 45.8.2 基座与全 8 仓依赖安全告警归零，到 macOS Seatbelt / Linux Bubblewrap 写边界沙箱，八仓源码始终向你敞开，欢迎贡献适配器、打磨场景方案或提出反馈。</p>
-          </div>
-
-          <aside class="openness-margin" aria-label="Openness principles">
-            <div class="open-note">
-              <span data-i18n="open.m1Kicker">MODULAR BY NATURE</span>
-              <strong data-i18n="open.m1Title">拆分为多插件的初衷</strong>
-              <p data-i18n="open.m1Body">主工作台集成全能力，五大专业工具也可作为独立窗口单装单用，零强绑负担。</p>
-            </div>
-            <div class="open-note">
-              <span data-i18n="open.m2Kicker">FREEDOM TO REPLACE</span>
-              <strong data-i18n="open.m2Title">官方能力随时可替代</strong>
-              <p data-i18n="open.m2Body">基于公开契约与 ~/.hikoo 目录格式，任何环节皆可平滑替换为更契合你的方案。</p>
-            </div>
-            <div class="open-note">
-              <span data-i18n="open.m3Kicker">CO-BUILDING TOGETHER</span>
-              <strong data-i18n="open.m3Title">透明许可与八仓共创</strong>
-              <p data-i18n="open.m3Body">底层契约与组件 Apache-2.0 / CC-BY-4.0、桌面运行时 AGPL-3.0-only；基于 Electron 45.8.2，全 8 仓 0 依赖告警并内置 Seatbelt / Bubblewrap 写边界沙箱。</p>
-            </div>
-          </aside>
-        </article>
+        <ul class="point-grid">
+          <li><h3 data-i18n="trust.openTitle">开源，不用注册</h3><p data-i18n="trust.openBody">代码全部公开，不用注册 Hikoo 账号就能用。软件里没有行为统计，检查更新和匿名安装计数都能关。</p></li>
+          <li><h3 data-i18n="trust.filesTitle">资料随时能搬走</h3><p data-i18n="trust.filesBody">身份、工作区、Skill 和 MCP 默认放在 ~/.hikoo，格式公开，可以直接查看、备份和迁移。模型密钥加密存在本机。</p></li>
+          <li><h3 data-i18n="trust.accountsTitle">账号各用各的</h3><p data-i18n="trust.accountsBody">从 Claude Code 这类外部 AI 给 Hikoo 派活时，它照常用自己的登录，发过来的只有任务内容，没有账号和密钥。</p></li>
+          <li data-since="0.1.13" hidden><h3 data-i18n="trust.remoteTitle">别的设备默认连不进来</h3><p data-i18n="trust.remoteBody">要从别的设备连 Hikoo，得先打开开关，再用 3 分钟内有效的一次性配对码配对。连接是加密的。</p></li>
+        </ul>
       </div>
     </section>
 
-    <div class="chapter-divider" aria-hidden="true"><span class="chapter-divider-fleuron">❧</span></div>
-
-    <!-- Band 4 · Lightweight Directory of the Six Volumes -->
+    <!-- 5 · The six apps -->
     <section class="story-band" id="suite" aria-labelledby="suite-heading">
       <div class="sheet">
         <header class="story-head">
-          <p class="story-kicker" data-i18n="suite.kicker">THE SUITE · 全系六大官方应用</p>
-          <h2 class="story-title" id="suite-heading" data-i18n="suite.heading">顺着这些思考，我们沉淀出了六座分工明确的工作台。</h2>
-          <p class="story-lead" data-i18n="suite.lead">这里用一句话说清每一件的定位；点击任意卡片进入对应分册查看真实界面与交互演示，或直接前往下载。</p>
+          <h2 class="story-title" id="suite-heading" data-i18n="suite.heading">一个主应用，五个可以单独用的小工具。</h2>
+          <p class="story-lead" data-i18n="suite.lead">装主应用就有全部功能。只想用其中一样，也可以单独下载。</p>
         </header>
 
         <div class="suite-directory" id="suite-directory"></div>
-        <p class="suite-hint" data-i18n="suite.hint">每一件均可独立安装与使用，也随时支持用你更偏好的工具替换其中任意一环。</p>
       </div>
     </section>
 
-    <div class="chapter-divider" aria-hidden="true"><span class="chapter-divider-fleuron">❧</span></div>
-
-    <!-- Band 5 · Natural Bridge to Scenario Evaluation -->
-    <section class="story-band" id="next-eval" aria-labelledby="eval-heading">
+    <!-- 6 · First time -->
+    <section class="story-band start-band" id="start" aria-labelledby="start-heading">
       <div class="sheet">
-        <article class="eval-next-card">
-          <div>
-            <p class="eval-next-kicker" data-i18n="nextEval.kicker">NEXT CHAPTER · 由此走向情景评测</p>
-            <h2 id="eval-heading" data-i18n="nextEval.title">既然跑分不代表顺手、贵与新也未必最合适——那到底怎么挑？所以我们做了「情景评测」。</h2>
-            <p data-i18n="nextEval.body">当模型、插件和协作方式都可以自由组合与替换，一个绕不开的问题自然出现：面对具体的工作场景，到底哪套搭配合作起来最稳、最省心、综合成本最划算？顺着最初的追问，我们推出了公开透明的「情景评测」，用真实任务代替纸面跑分，并直连开源配置市场与大众评审席。</p>
-          </div>
-          <div class="eval-next-actions">
-            <a class="origin-btn origin-btn--ink" href="./eval/" data-i18n="nextEval.cta">阅读情景评测理念 →</a>
-            <div class="eval-quick-links">
-              <a class="eval-quick-chip" href="https://hikoohq.com/market" data-i18n="nextEval.linkMarket">前往平台市场 (Market)</a>
-              <a class="eval-quick-chip" href="https://hikoohq.com/eval" data-i18n="nextEval.linkEval">前往情景评测大厅 (Eval)</a>
-            </div>
-          </div>
-        </article>
+        <header class="story-head">
+          <h2 class="story-title" id="start-heading" data-i18n="start.heading">第一次用，照着手册做一遍。</h2>
+          <p class="story-lead" data-i18n="start.lead">第一篇从下载安装讲到连上电脑里的 AI 工具。</p>
+        </header>
+        <!-- Film 7, needs v0.1.13 -->
+        <figure class="film film--hero" data-film="start"></figure>
+        <div class="origin-actions">
+          <a class="origin-btn origin-btn--ink" href="./docs/" data-i18n="start.ctaDocs">打开使用手册</a>
+          <a class="origin-btn origin-btn--ghost" href="./download/" data-i18n="cover.ctaDownloadFallback">下载 Hikoo</a>
+        </div>
       </div>
     </section>
   </main>
