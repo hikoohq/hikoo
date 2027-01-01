@@ -16,7 +16,7 @@ summary_en: Master the 5-section sortable 3-tier sidebar, Chief Secretary editab
 
 私人首席秘书位于左侧栏 **「秘书」** 分区，处在你与各个项目组之间，承担日常沟通、长任务盯办与收口汇报职责，但**绝不越权代替你拍板**：
 
-- **1 对 1 私人上下文**：日常杂事、跨项目提醒与外部手机渠道来信，严格只进入你与秘书的 1 对 1 私聊，绝不向研发群聊灌水。
+- **1 对 1 私人上下文**：日常杂事、跨项目提醒，以及从微信、飞书发来的消息，都只进入你与秘书的 1 对 1 私聊，绝不向研发群聊灌水。
 - **可编辑审批提案卡（Editable Proposal Cards）**：当秘书拟定要创建新项目组、向某个项目组下发关键指令或修改交付计划时，系统会先弹出**可改字的提案卡**——你可以直接修改正文中的细节，再决定「批准执行」或「退回重写」。
 - **长任务后台盯办**：即使你离桌开会或通勤，秘书仍会持续关注各项目组进展栏；仅在真正需要人工拍板、遭遇阻塞或全量收官交付时主动通知你。
 
@@ -55,9 +55,9 @@ summary_en: Master the 5-section sortable 3-tier sidebar, Chief Secretary editab
 3. **实时剩余额度与运行态可观测**：项目组右侧「成员」面板与左侧栏会同步展示每个席位的当前引擎、后台轮询到的实时剩余额度、运行态（待命 / 工作中 / 阻塞）与切换记录，绝不静默丢消息。
 
 > [!TIP]
-> 想知道不同模型与角色在真实多步任务里的合作默契与成本表现？可以结合 [情景评测理念](/eval/) 与 [Hikoo 评测大厅](https://hikoohq.com/eval) 参考真实任务表现，为每个席位挑出最稳、最省心的组合。
+> 想知道哪种模型更适合哪个席位？我们在做一套用真实任务来比较的「情景评测」，即将开放，思路写在[这一页](/eval/)。
 
-下一章将介绍 [多身份接力工作台、权限切换与 9 大外部渠道](/docs/relay-and-channels/)，带你掌握跨引擎续跑、系统级写沙箱与手机远程指挥。
+下一章介绍 [多身份接力工作台、权限切换与微信/飞书接入](/docs/relay-and-channels/)，讲怎么换引擎接着干、怎么限制写入范围，以及怎么在微信或飞书里找秘书。
 
 <!-- lang:en -->
 
@@ -69,7 +69,7 @@ The left sidebar uses three tiers: **Pinned** stays anchored at the top and **Ar
 
 Living inside the **Secretaries** section, your Chief Secretary sits between you and your project groups—handling daily follow-ups, watching long-running work, and summarizing outcomes—while **never taking high-stakes decisions without your sign-off**:
 
-- **Strict 1-to-1 Context**: Everyday requests, cross-project reminders, and external mobile messages stay inside your private Secretary DM and never flood engineering group chats.
+- **Strict 1-to-1 Context**: Everyday requests, cross-project reminders, and messages from WeChat or Lark stay inside your private Secretary DM and never flood engineering group chats.
 - **Editable Proposal Cards**: Whenever your secretary proposes creating a group, dispatching key directives, or changing a delivery plan, Hikoo presents an **editable approval card**. Tweak any line directly before clicking Approve or Send Back.
 - **Quiet Background Watch**: Step into a meeting or commute without stalling long runs; your secretary tracks shared progress bars and surfaces concise notifications only when a real decision, blocker, or final handoff arrives.
 
@@ -108,6 +108,6 @@ Long multi-agent sessions routinely hit `429` rate limits or quota ceilings. Hik
 3. **Live Quota & Runtime Visibility**: The sidebar and the right-hand **Members** rail display each seat's active engine, daemon-polled remaining quota, live state (working, waiting, blocked), and fallback switches so nothing fails silently.
 
 > [!TIP]
-> Want real-world evidence on which models collaborate most reliably per seat? Check our [Scenario Eval Philosophy](/eval/) and live [Eval Portal](https://hikoohq.com/eval) to compare real task outcomes rather than synthetic benchmarks.
+> Wondering which model suits which seat? We're building Scenario Evaluation, which compares setups on real tasks. It's coming soon, and the thinking behind it is on [this page](/eval/).
 
-Next, explore [Multi-Identity Relay, Permission Tiers & 9 External Channels](/docs/relay-and-channels/) for cross-engine handoffs, OS write sandboxes, and mobile command.
+Next, explore [Multi-Identity Relay, Permission Tiers & WeChat/Lark](/docs/relay-and-channels/) for cross-engine handoffs, OS write sandboxes, and messaging your secretary from WeChat or Lark.

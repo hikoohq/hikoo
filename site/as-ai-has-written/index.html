@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>如AI所书 · As AI Has Written — 让多个 AI 坐到同一张桌前，自己接力、等你拍板</title>
-  <meta name="description" content="Hikoo 旗舰主应用如AI所书（As AI Has Written）：合体五大独立能力，首席秘书统筹、多身份项目组接力、执行权限与额度自动替补、内置知识库「忆庭」，支持微信、飞书、Telegram、Discord、Slack、钉钉、企业微信、WhatsApp 与 LINE 共 9 个外部渠道随时指挥。">
+  <meta name="description" content="Hikoo 旗舰主应用如AI所书（As AI Has Written）：合体五大独立能力，首席秘书统筹、多身份项目组接力、执行权限与额度自动替补，还能把秘书接到微信或飞书，在外面也能问进度、交代事情。">
   <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
@@ -605,7 +605,7 @@
                 架构 AI 写完方案要手动贴给后端，后端改完再贴给审校；去开个会、离桌十分钟，长任务就没人接茬直接停摆。
               </p>
               <p class="verso-copy" data-i18n="cover.copy">
-                把五件独立工具、Herdr 风格自由分屏 CLI 组与内置知识库「忆庭」收进一间安静的桌面工作室吧：专长不同的 AI 坐进项目组直接群聊接力、写编号文档，按 macOS Seatbelt / Linux Bubblewrap 写边界沙箱安全运行并在额度告急时自动替补；开启本地外部 MCP（7 个标准工具）还能直接承接 Claude Desktop / Claude Code CLI 派活并在「外部派发」分区旁观审批，出门用微信、飞书、Telegram 等 9 个外部渠道也能随时指挥。
+                把五件独立工具和自由分屏 CLI 组收进一间安静的桌面工作室吧：专长不同的 AI 坐进项目组直接群聊接力、写编号文档，按 macOS Seatbelt / Linux Bubblewrap 写边界沙箱安全运行并在额度告急时自动替补；开启本地外部 MCP（7 个标准工具）还能直接承接 Claude Desktop / Claude Code CLI 派活并在「外部派发」分区旁观审批。人在外面时，用微信或飞书就能找秘书问进度、交代事情。
               </p>
               <div class="cover-actions">
                 <a class="ink-action" href="#workbench" data-i18n="cover.ctaPrimary">试玩群聊与秘书审批</a>
@@ -616,15 +616,15 @@
             <dl class="verso-anchors">
               <div>
                 <dt data-i18n="cover.a1n">壹 · 同桌协作</dt>
-                <dd data-i18n="cover.a1t">多 AI 项目组群聊接力、Seatbelt / Bubblewrap 写边界沙箱与额度自动替补，共享进展栏、编号文档与知识库「忆庭」</dd>
+                <dd data-i18n="cover.a1t">多 AI 项目组群聊接力、Seatbelt / Bubblewrap 写边界沙箱与额度自动替补，共享进展栏和编号文档</dd>
               </div>
               <div>
                 <dt data-i18n="cover.a2n">贰 · 秘书审批</dt>
                 <dd data-i18n="cover.a2t">首席秘书替你盯办长任务，关键动作与外部客户端 MCP（7 工具）派活皆可在桌面端透明旁观与拍板</dd>
               </div>
               <div>
-                <dt data-i18n="cover.a3n">叁 · 五合一与 9 渠道</dt>
-                <dd data-i18n="cover.a3t">五件独立能力与 Herdr 风格分屏 CLI 组（混排终端与 AI CLI、留格不塌、单格 Worktree）原厂合体，外接 9 外部渠道</dd>
+                <dt data-i18n="cover.a3n">叁 · 五合一与微信、飞书</dt>
+                <dd data-i18n="cover.a3t">五件独立能力与分屏 CLI 组（混排终端与 AI CLI、留格不塌、单格 Worktree）原厂合体，秘书还能接到微信或飞书</dd>
               </div>
             </dl>
           </div>
@@ -663,7 +663,7 @@
 
                 <div class="plate-foot">
                   <span id="cover-kit-summary"></span>
-                  <span class="plate-engines" data-i18n="cover.channelsShort">微信 · Telegram · 飞书 · WhatsApp · LINE</span>
+                  <span class="plate-engines" data-i18n="cover.channelsShort">微信 · 飞书</span>
                 </div>
               </div>
             </div>
@@ -742,8 +742,8 @@
             <button type="button" class="lookbook-tab" role="tab" aria-selected="false" data-lookbook="solo">
               <span class="tab-roman">Ⅲ</span>
               <span class="tab-label">
-                <strong data-i18n="setups.solo.lbTabTitle">一人助理工作室（专属秘书 + 手机渠道）</strong>
-                <span data-i18n="setups.solo.lbTabSub">日常盯办、记忆沉淀与远程收口</span>
+                <strong data-i18n="setups.solo.lbTabTitle">一人助理工作室（专属秘书 + 微信/飞书）</strong>
+                <span data-i18n="setups.solo.lbTabSub">日常盯办、长期记忆，出门也能问进度</span>
               </span>
             </button>
           </div>
@@ -776,7 +776,7 @@
     <div class="chapter-divider" aria-hidden="true"><span class="chapter-divider-fleuron">❧</span></div>
 
     <!-- ==================================================================
-         ACT II · 差异点二：双窗互动实演（群聊接力纠偏 + 秘书审批与9 个外部渠道）
+         ACT II · 差异点二：双窗互动实演（群聊接力纠偏 + 秘书审批与微信/飞书来信）
          ================================================================== -->
     <section class="spread-engines" id="workbench" aria-labelledby="workbench-heading">
       <div class="sheet">
@@ -787,10 +787,10 @@
           </div>
           <div class="act-title-col">
             <h2 class="section-display" id="workbench-heading" data-i18n-html="act2.heading">
-              亲手试一试：群聊里随时纠偏，<br>出门用手机也能替秘书把关。
+              亲手试一试：群聊里随时纠偏，<br>在微信、飞书里也能找到秘书。
             </h2>
             <p class="act-lead" data-i18n="act2.lead">
-              左侧切「群聊接力与纠偏」或「秘书审批 + 9 个外部渠道」：点发送指令，或者在提案卡里改两字再点批准，立刻看右侧群聊、进展栏与编号文档怎么联动起来。
+              左侧切「群聊接力与纠偏」或「秘书审批 + 微信/飞书」：点发送指令，或者在提案卡里改两字再点批准，立刻看右侧群聊、进展栏与编号文档怎么联动起来。消息从微信、飞书来，批准在 Hikoo 里点。
             </p>
           </div>
         </div>
@@ -808,7 +808,7 @@
 
             <div class="mock-scene-bar mock-scene-bar--two" data-slide-tabs role="tablist" data-i18n-aria="act2.modeTabsAria" aria-label="切换群聊接力或秘书审批模式">
               <button type="button" class="mock-scene-tab is-active" role="tab" aria-selected="true" data-wb-mode="group" data-i18n="act2.modeGroup">群聊接力与纠偏</button>
-              <button type="button" class="mock-scene-tab" role="tab" aria-selected="false" data-wb-mode="secretary" data-i18n="act2.modeSecretary">秘书审批 + 9 个外部渠道</button>
+              <button type="button" class="mock-scene-tab" role="tab" aria-selected="false" data-wb-mode="secretary" data-i18n="act2.modeSecretary">秘书审批 + 微信/飞书</button>
             </div>
 
             <!-- MODE 1: Group Handoff & Steering -->
@@ -835,15 +835,15 @@
               </div>
             </div>
 
-            <!-- MODE 2: Secretary Approval + 5 Mobile Channels -->
+            <!-- MODE 2: Secretary Approval + WeChat / Lark -->
             <div class="mock-mode-panel" id="panel-mode-secretary" role="tabpanel" hidden>
               <div class="mock-hand-body">
                 <div class="mock-list-head">
-                  <span data-i18n="act2.secListHead">切换手机来信渠道（严格 1 对 1 进秘书私聊）</span>
+                  <span data-i18n="act2.secListHead">选择来信的聊天软件（微信或飞书，严格 1 对 1 进秘书私聊）</span>
                   <button type="button" class="mock-reset-btn" id="btn-reset-demo-sec" hidden data-i18n="act2.resetBtn">重置演练</button>
                 </div>
 
-                <div class="channel-pills" data-slide-pill role="tablist" id="channel-pills" data-i18n-aria="act2.channelTabsAria" aria-label="选择 9 个外部消息渠道"></div>
+                <div class="channel-pills" data-slide-pill role="tablist" id="channel-pills" data-i18n-aria="act2.channelTabsAria" aria-label="选择外部消息渠道示例"></div>
 
                 <div class="incoming-bubble">
                   <div class="incoming-meta">
@@ -855,7 +855,7 @@
 
                 <div class="proposal-card">
                   <div class="proposal-head">
-                    <strong data-i18n="act2.proposalTitle">发群消息提案 · 批准前可直接改字</strong>
+                    <strong data-i18n="act2.proposalTitle">Hikoo 里的提案卡 · 批准前可直接改字</strong>
                     <span id="proposal-target-meta"></span>
                   </div>
                   <textarea class="proposal-editor" id="proposal-editor" rows="3" data-i18n-aria="act2.proposalAria" aria-label="编辑秘书拟发送给项目组的消息内容"></textarea>
@@ -952,7 +952,7 @@
             <div class="mock-statusbar mock-statusbar--client">
               <span class="mock-sync-foot">
                 <i class="live-dot" aria-hidden="true"></i>
-                <span data-i18n="act2.rightFoot">外部手机渠道严格 1 对 1 进秘书私聊，绝不向多 AI 项目组灌入杂乱消息</span>
+                <span data-i18n="act2.rightFoot">微信、飞书来信严格 1 对 1 进秘书私聊，绝不向多 AI 项目组灌入杂乱消息</span>
               </span>
             </div>
           </div>
@@ -967,7 +967,7 @@
     <div class="chapter-divider" aria-hidden="true"><span class="chapter-divider-fleuron">❧</span></div>
 
     <!-- ==================================================================
-         ACT III · 差异点三：五合一能力整合 + 五大渠道绑定 + 公开模板市场
+         ACT III · 差异点三：五合一能力整合 + 微信/飞书绑定 + 公开模板市场
          ================================================================== -->
     <section class="spread-library" id="ecosystem" aria-labelledby="eco-heading">
       <div class="sheet">
@@ -978,10 +978,10 @@
           </div>
           <div class="act-title-col">
             <h2 class="section-display" id="eco-heading" data-i18n-html="act3.heading">
-              五件本事与知识库「忆庭」合体，<br>9 个外部渠道直连，执行权限与额度替补护航。
+              五件本事合在一个窗口，<br>秘书能接微信、飞书，执行权限与额度替补护航。
             </h2>
             <p class="act-lead" data-i18n="act3.lead">
-              「如AI所书」不只是多开一个聊天框——五大插件、Herdr 风格自由分屏 CLI 组（普通终端与 AI CLI 混排、留格不塌、单格独立 Worktree）、本地 opt-in 外部客户端 MCP（7 工具派活与「外部派发」透明审批）、macOS Seatbelt / Linux Bubblewrap 写边界沙箱与知识库「忆庭」全在幕后打通，再配上 9 个外部消息渠道与模板市场。
+              「如AI所书」不只是多开一个聊天框——五大插件、自由分屏 CLI 组（普通终端与 AI CLI 混排、留格不塌、单格独立 Worktree）、本地 opt-in 外部客户端 MCP（7 工具派活与「外部派发」透明审批）和 macOS Seatbelt / Linux Bubblewrap 写边界沙箱全在幕后打通，再配上微信、飞书接入与模板市场。
             </p>
           </div>
         </div>
@@ -992,7 +992,7 @@
             <div class="library-narrative">
               <span class="row-num">01</span>
               <h3 data-i18n="act3.r1Title">五件独立能力原厂合体，一整套全打通</h3>
-              <p data-i18n="act3.r1Body">你在Hikoo 全系里看到的五件轻量工具，全都是「如AI所书」的内建筋骨：点开右侧书签就能细调，也能点进每一卷了解独立用法或按需单装。</p>
+              <p data-i18n="act3.r1Body">你在 Hikoo 全系里看到的五件轻量工具，全都是「如AI所书」的内建筋骨：点开右侧书签就能细调，也能点进每一卷了解独立用法或按需单装。</p>
             </div>
 
             <div class="library-specimen">
@@ -1005,20 +1005,20 @@
             </div>
           </li>
 
-          <!-- 02: 9 External Channels with Strict N:1 Secretary Binding -->
+          <!-- 02: WeChat / Lark with Strict N:1 Secretary Binding -->
           <li class="library-row">
             <div class="library-narrative">
               <span class="row-num">02</span>
-              <h3 data-i18n="act3.r2Title">微信 · 飞书 · Telegram · Discord · Slack · 钉钉 · 企微 · WhatsApp · LINE 共 9 渠道直连秘书</h3>
-              <p data-i18n="act3.r2Body">采用清晰的多对一专属绑定：同一个外部聊天账号最多只绑一位秘书，绝不串台或重复抢答；一位秘书也能同时照看你 9 个外部平台上的多个账号，所有消息只进你们 1 对 1 的秘书私聊。</p>
+              <h3 data-i18n="act3.r2Title">把秘书接到微信或飞书</h3>
+              <p data-i18n="act3.r2Body">在外面发条消息就能问进度、交代事情。电脑要开着，Hikoo 要在运行；需要你批准的操作，回到 Hikoo 里确认。同一个聊天账号最多只绑一位秘书，不会串台或重复抢答；一位秘书可以同时照看微信和飞书上的多个账号，所有消息只进你们 1 对 1 的秘书私聊。</p>
             </div>
 
             <div class="library-specimen">
               <div class="specimen-bar">
-                <span data-i18n="act3.r2Bar">9 个外部渠道 · 多账号对一秘书绑定示例</span>
+                <span data-i18n="act3.r2Bar">微信、飞书 · 多账号对一秘书绑定示例</span>
                 <span class="specimen-hint" data-i18n="act3.r2Hint">单账号独占一秘书 · 零串台</span>
               </div>
-              <div class="habit-filters" data-slide-tabs role="tablist" id="sec-bind-tabs" data-i18n-aria="act3.secBindAria" aria-label="切换查看两位秘书名下的手机账号绑定"></div>
+              <div class="habit-filters" data-slide-tabs role="tablist" id="sec-bind-tabs" data-i18n-aria="act3.secBindAria" aria-label="切换查看两位秘书名下的微信、飞书账号"></div>
               <ul class="binding-ledger" id="binding-ledger"></ul>
             </div>
           </li>
@@ -1118,7 +1118,7 @@
           <p data-i18n="interlude.line1">不必在好几个 AI 窗口间来回传话，也不必一离开电脑就提心吊胆。</p>
           <p data-i18n="interlude.line2">让项目组同桌接力，让秘书替你盯办把关，关键处由你轻轻拍板。</p>
         </blockquote>
-        <p class="interlude-note">FIVE-IN-ONE DESKTOP STUDIO · MULTI-AI GROUPS · PERSONAL SECRETARY · 9 EXTERNAL CHANNELS</p>
+        <p class="interlude-note">FIVE-IN-ONE DESKTOP STUDIO · MULTI-AI GROUPS · PERSONAL SECRETARY · WECHAT &amp; LARK</p>
         <span class="interlude-wax-seal" aria-hidden="true">书</span>
       </div>
     </section>
@@ -1228,23 +1228,23 @@
           <li>
             <span class="step-num">02</span>
             <h3 data-i18n="finale.s2Title">挑套模板开组，再领位专属秘书</h3>
-            <p data-i18n="finale.s2Body">从内置或公开市场选套「软件交付组」「研究与编辑组」蓝图指派目录入座；再挑一位合拍秘书，把微信、Telegram、飞书、WhatsApp 或 LINE 1 对 1 绑给它。</p>
+            <p data-i18n="finale.s2Body">从内置或公开市场选套「软件交付组」「研究与编辑组」蓝图指派目录入座；再挑一位合拍秘书，把你的微信或飞书账号绑给它。</p>
             <figure class="step-figure">
               
-              <div class="step-shot-slot" role="img" data-i18n-aria="finale.s2ShotAria" aria-label="操作示意：挑选项目组模板与绑定9 个外部渠道">
+              <div class="step-shot-slot" role="img" data-i18n-aria="finale.s2ShotAria" aria-label="操作示意：挑选项目组模板，再把微信或飞书绑给秘书">
                 <div class="step-shot-bar">
                   <span class="step-shot-dots" aria-hidden="true"><i></i><i></i><i></i></span>
                   <span class="step-shot-badge" data-i18n="finale.shotBadge2">步骤 · 02</span>
                 </div>
-                <div class="step-shot-flow" data-i18n="finale.s2ShotFlow">选组模板开桌 → 领专属秘书 → 1 对 1 绑定手机渠道</div>
-                <p class="step-shot-desc" data-i18n="finale.s2ShotDesc">示意界面：项目组模板列表与秘书渠道绑定面板，支持微信 / Telegram / 飞书 / WhatsApp / LINE 零串台直连。</p>
+                <div class="step-shot-flow" data-i18n="finale.s2ShotFlow">选组模板开桌 → 领首席秘书 → 绑定微信或飞书</div>
+                <p class="step-shot-desc" data-i18n="finale.s2ShotDesc">流程说明：项目组模板列表与秘书渠道绑定面板，微信、飞书账号各归各的秘书，并可按席位设定执行权限与额度替补链。</p>
               </div>
             </figure>
           </li>
           <li>
             <span class="step-num">03</span>
             <h3 data-i18n="finale.s3Title">派活、纠偏，关键处由你拍板</h3>
-            <p data-i18n="finale.s3Body">长任务交给团队群聊接力与秘书盯办，方向有偏差随时进群 @ 纠偏；遇到关键发群或变更提案，改两字点批准，稳稳收下编号定稿。</p>
+            <p data-i18n="finale.s3Body">长任务交给团队群聊接力与秘书盯办，额度告急自动替补不掉线，方向有偏差随时进群 @ 纠偏；遇到关键提案改两字点批准，定稿都写进编号文档。</p>
             <figure class="step-figure">
               
               <div class="step-shot-slot" role="img" data-i18n-aria="finale.s3ShotAria" aria-label="操作示意：项目组实时接力与秘书可改字审批提案卡">
@@ -1252,8 +1252,8 @@
                   <span class="step-shot-dots" aria-hidden="true"><i></i><i></i><i></i></span>
                   <span class="step-shot-badge" data-i18n="finale.shotBadge3">步骤 · 03</span>
                 </div>
-                <div class="step-shot-flow" data-i18n="finale.s3ShotFlow">群聊接力推进 → 秘书弹出提案卡 → 你改字点头后放行收口</div>
-                <p class="step-shot-desc" data-i18n="finale.s3ShotDesc">示意界面：项目组共享进展栏实时推进，秘书在关键节点弹出可编辑审批提案卡，放行后自动归档编号文档。</p>
+                <div class="step-shot-flow" data-i18n="finale.s3ShotFlow">群聊接力推进 → 权限提案卡拍板 → 定稿写进编号文档</div>
+                <p class="step-shot-desc" data-i18n="finale.s3ShotDesc">流程说明：项目组共享进展栏实时推进，秘书在关键节点弹出可编辑审批提案卡，放行后自动归档编号文档。</p>
               </div>
             </figure>
           </li>
@@ -1264,7 +1264,7 @@
             <span class="seal-mark seal-mark--lg" aria-hidden="true">书</span>
             <div>
               <strong class="colophon-title" data-i18n="finale.brand">如AI所书 · As AI Has Written</strong>
-              <p class="colophon-tagline" data-i18n="finale.tagline">告别多窗口人肉传话，让多 AI 同桌协作、秘书把关审批、9 个外部渠道随时指挥。</p>
+              <p class="colophon-tagline" data-i18n="finale.tagline">告别多窗口人肉传话，让多 AI 同桌协作、执行权限与额度替补护航，出门在外也能用微信、飞书找到秘书。</p>
             </div>
           </div>
 

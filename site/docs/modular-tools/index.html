@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>网关、Skill/MCP、零拷贝工作区与忆庭 — Hikoo 说明书</title>
-  <meta name="description" content="深入了解万径通 48 预设与 SOCKS5h 代理、AI之手双向 MCP 分工与就地抽屉、友AI之馆 APFS CoW 零拷贝工作区及 CLI 组单格 Worktree 协同，以及 AI的回响与忆庭。">
+  <title>网关、Skill/MCP、零拷贝工作区与历史检索 — Hikoo 说明书</title>
+  <meta name="description" content="深入了解万径通 48 预设与 SOCKS5h 代理、AI之手双向 MCP 分工与就地抽屉、友AI之馆 APFS CoW 零拷贝工作区及 CLI 组单格 Worktree 协同，以及 AI的回响跨引擎检索历史对话。">
   <link rel="canonical" href="https://asai.ink/docs/modular-tools/">
   <link rel="alternate" type="application/rss+xml" title="Hikoo Official Posts" href="../../posts/feed.xml">
   <link rel="icon" type="image/png" sizes="64x64" href="../../assets/favicon.png">
@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="../../assets/styles/main.css">
   <link rel="stylesheet" href="../../assets/styles/docs-posts.css">
 </head>
-<body data-page="doc" data-title-zh="网关、Skill/MCP、零拷贝工作区与忆庭 — Hikoo 说明书" data-title-en="Gateway, Skill/MCP, Zero-Copy Workspaces &amp; Yiting — Hikoo User Guide" data-desc-zh="深入了解万径通 48 预设与 SOCKS5h 代理、AI之手双向 MCP 分工与就地抽屉、友AI之馆 APFS CoW 零拷贝工作区及 CLI 组单格 Worktree 协同，以及 AI的回响与忆庭。" data-desc-en="Deep dive into Gate of AI (48 presets &amp; SOCKS5h), Hand of AI bidirectional MCP boundaries &amp; inline drawer, Library of AI APFS CoW worktrees paired with CLI Groups, and Echoes of AI &amp; Yiting.">
+<body data-page="doc" data-title-zh="网关、Skill/MCP、零拷贝工作区与历史检索 — Hikoo 说明书" data-title-en="Gateway, Skill/MCP, Zero-Copy Workspaces &amp; History Search — Hikoo User Guide" data-desc-zh="深入了解万径通 48 预设与 SOCKS5h 代理、AI之手双向 MCP 分工与就地抽屉、友AI之馆 APFS CoW 零拷贝工作区及 CLI 组单格 Worktree 协同，以及 AI的回响跨引擎检索历史对话。" data-desc-en="Deep dive into Gate of AI (48 presets &amp; SOCKS5h), Hand of AI bidirectional MCP boundaries &amp; inline drawer, Library of AI APFS CoW worktrees paired with CLI Groups, and Echoes of AI cross-engine history search.">
   <a class="skip-link" href="#main-content" data-i18n="nav_skip">跳至正文内容</a>
 
   <header class="site-header" id="top">
@@ -130,13 +130,13 @@
         <p class="docs-nav-group-title" data-zh="核心协作" data-en="Core Collaboration">核心协作</p>
         <ul class="docs-nav-list">
           <li><a class="docs-nav-link" href="../../docs/secretary-and-groups/" data-zh="私人秘书统筹审批与多 AI 项目组群聊" data-en="Secretary Approval &amp; Multi-AI Project Groups">私人秘书统筹审批与多 AI 项目组群聊</a></li>
-          <li><a class="docs-nav-link" href="../../docs/relay-and-channels/" data-zh="多身份接力工作台、权限切换与 9 大外部渠道" data-en="Multi-Identity Relay, Permission Tiers &amp; 9 External Channels">多身份接力工作台、权限切换与 9 大外部渠道</a></li>
+          <li><a class="docs-nav-link" href="../../docs/relay-and-channels/" data-zh="多身份接力工作台、权限切换与微信/飞书接入" data-en="Multi-Identity Relay, Permission Tiers &amp; WeChat/Lark">多身份接力工作台、权限切换与微信/飞书接入</a></li>
         </ul>
       </div>
       <div class="docs-nav-group">
         <p class="docs-nav-group-title" data-zh="进阶与安全" data-en="Advanced &amp; Security">进阶与安全</p>
         <ul class="docs-nav-list">
-          <li><a class="docs-nav-link is-current" aria-current="page" href="../../docs/modular-tools/" data-zh="网关、Skill/MCP、零拷贝工作区与忆庭" data-en="Gateway, Skill/MCP, Zero-Copy Workspaces &amp; Yiting">网关、Skill/MCP、零拷贝工作区与忆庭</a></li>
+          <li><a class="docs-nav-link is-current" aria-current="page" href="../../docs/modular-tools/" data-zh="网关、Skill/MCP、零拷贝工作区与历史检索" data-en="Gateway, Skill/MCP, Zero-Copy Workspaces &amp; History Search">网关、Skill/MCP、零拷贝工作区与历史检索</a></li>
           <li><a class="docs-nav-link" href="../../docs/open-directory-and-security/" data-zh="开放目录 ~/.hikoo 与隐私安全边界" data-en="Open Directory ~/.hikoo &amp; Security Boundaries">开放目录 ~/.hikoo 与隐私安全边界</a></li>
           <li><a class="docs-nav-link" href="../../docs/external-mcp-and-cli-groups/" data-zh="外部客户端 MCP 接入与 Herdr 风格 CLI 组实战" data-en="External Client MCP &amp; Herdr-Style CLI Groups in Practice">外部客户端 MCP 接入与 Herdr 风格 CLI 组实战</a></li>
         </ul>
@@ -159,13 +159,13 @@
         <p class="docs-nav-group-title" data-zh="核心协作" data-en="Core Collaboration">核心协作</p>
         <ul class="docs-nav-list">
           <li><a class="docs-nav-link" href="../../docs/secretary-and-groups/" data-zh="私人秘书统筹审批与多 AI 项目组群聊" data-en="Secretary Approval &amp; Multi-AI Project Groups">私人秘书统筹审批与多 AI 项目组群聊</a></li>
-          <li><a class="docs-nav-link" href="../../docs/relay-and-channels/" data-zh="多身份接力工作台、权限切换与 9 大外部渠道" data-en="Multi-Identity Relay, Permission Tiers &amp; 9 External Channels">多身份接力工作台、权限切换与 9 大外部渠道</a></li>
+          <li><a class="docs-nav-link" href="../../docs/relay-and-channels/" data-zh="多身份接力工作台、权限切换与微信/飞书接入" data-en="Multi-Identity Relay, Permission Tiers &amp; WeChat/Lark">多身份接力工作台、权限切换与微信/飞书接入</a></li>
         </ul>
       </div>
       <div class="docs-nav-group">
         <p class="docs-nav-group-title" data-zh="进阶与安全" data-en="Advanced &amp; Security">进阶与安全</p>
         <ul class="docs-nav-list">
-          <li><a class="docs-nav-link is-current" aria-current="page" href="../../docs/modular-tools/" data-zh="网关、Skill/MCP、零拷贝工作区与忆庭" data-en="Gateway, Skill/MCP, Zero-Copy Workspaces &amp; Yiting">网关、Skill/MCP、零拷贝工作区与忆庭</a></li>
+          <li><a class="docs-nav-link is-current" aria-current="page" href="../../docs/modular-tools/" data-zh="网关、Skill/MCP、零拷贝工作区与历史检索" data-en="Gateway, Skill/MCP, Zero-Copy Workspaces &amp; History Search">网关、Skill/MCP、零拷贝工作区与历史检索</a></li>
           <li><a class="docs-nav-link" href="../../docs/open-directory-and-security/" data-zh="开放目录 ~/.hikoo 与隐私安全边界" data-en="Open Directory ~/.hikoo &amp; Security Boundaries">开放目录 ~/.hikoo 与隐私安全边界</a></li>
           <li><a class="docs-nav-link" href="../../docs/external-mcp-and-cli-groups/" data-zh="外部客户端 MCP 接入与 Herdr 风格 CLI 组实战" data-en="External Client MCP &amp; Herdr-Style CLI Groups in Practice">外部客户端 MCP 接入与 Herdr 风格 CLI 组实战</a></li>
         </ul>
@@ -180,8 +180,8 @@
                 <span class="doc-breadcrumb-sep" aria-hidden="true">/</span>
                 <span data-zh="进阶与安全" data-en="Advanced &amp; Security">进阶与安全</span>
               </div>
-              <h1 class="doc-title" data-zh="网关、Skill/MCP、零拷贝工作区与忆庭" data-en="Gateway, Skill/MCP, Zero-Copy Workspaces &amp; Yiting">网关、Skill/MCP、零拷贝工作区与忆庭</h1>
-              <p class="doc-summary" data-zh="深入了解万径通 48 预设与 SOCKS5h 代理、AI之手双向 MCP 分工与就地抽屉、友AI之馆 APFS CoW 零拷贝工作区及 CLI 组单格 Worktree 协同，以及 AI的回响与忆庭。" data-en="Deep dive into Gate of AI (48 presets &amp; SOCKS5h), Hand of AI bidirectional MCP boundaries &amp; inline drawer, Library of AI APFS CoW worktrees paired with CLI Groups, and Echoes of AI &amp; Yiting.">深入了解万径通 48 预设与 SOCKS5h 代理、AI之手双向 MCP 分工与就地抽屉、友AI之馆 APFS CoW 零拷贝工作区及 CLI 组单格 Worktree 协同，以及 AI的回响与忆庭。</p>
+              <h1 class="doc-title" data-zh="网关、Skill/MCP、零拷贝工作区与历史检索" data-en="Gateway, Skill/MCP, Zero-Copy Workspaces &amp; History Search">网关、Skill/MCP、零拷贝工作区与历史检索</h1>
+              <p class="doc-summary" data-zh="深入了解万径通 48 预设与 SOCKS5h 代理、AI之手双向 MCP 分工与就地抽屉、友AI之馆 APFS CoW 零拷贝工作区及 CLI 组单格 Worktree 协同，以及 AI的回响跨引擎检索历史对话。" data-en="Deep dive into Gate of AI (48 presets &amp; SOCKS5h), Hand of AI bidirectional MCP boundaries &amp; inline drawer, Library of AI APFS CoW worktrees paired with CLI Groups, and Echoes of AI cross-engine history search.">深入了解万径通 48 预设与 SOCKS5h 代理、AI之手双向 MCP 分工与就地抽屉、友AI之馆 APFS CoW 零拷贝工作区及 CLI 组单格 Worktree 协同，以及 AI的回响跨引擎检索历史对话。</p>
             </header>
 
             <div id="doc-prose" class="doc-prose">
@@ -200,15 +200,15 @@
 <p>友AI之馆的 Worktree 能力也与主工作台的 <strong>Herdr 风格 CLI 组</strong> 直接协同：在分屏 CLI 组中，你可以为任意单个 AI CLI 窗格勾选<strong>单独新建 Git Worktree</strong>，让多个终端并行改动同一仓库时彼此物理隔离、互不覆盖（详见 <a href="../../docs/external-mcp-and-cli-groups/#cli-groups-worktrees">CLI 组单格 Worktree 实战</a>）。</p>
 <div class="doc-code-block"><div class="doc-code-head"><span class="doc-code-lang">bash</span><button class="doc-copy-btn" type="button" data-copy-code>复制</button></div><pre><code># 查看友AI之馆工作区结构（原有 Git 仓库保持原位，不改动原目录）
 ls -la ~/.hikoo/workspaces/</code></pre></div>
-<h2 id="echoes-of-ai">AI的回响（Echoes of AI）：后台增量索引与知识库「忆庭」<a class="doc-heading-anchor" href="#echoes-of-ai" aria-label="定位到章节：AI的回响（Echoes of AI）：后台增量索引与知识库「忆庭」">#</a></h2>
+<h2 id="echoes-of-ai">AI的回响（Echoes of AI）：后台增量索引与跨引擎检索<a class="doc-heading-anchor" href="#echoes-of-ai" aria-label="定位到章节：AI的回响（Echoes of AI）：后台增量索引与跨引擎检索">#</a></h2>
 <p><a href="../../echoes-of-ai/">AI的回响（Echoes of AI）</a> 将散落在不同 AI 客户端里的排查思路与定案结论收进一座 <strong>100% 单向只读</strong> 的本地档案馆：</p>
-<ul><li><strong>后台自动增量索引</strong>：自动发现并增量索引本机已授权的 Claude Code、Codex、OpenCode、Antigravity 等原生对话记录，<strong>绝不修改或移动任何原历史文件</strong>；支持按来源随时启停扫描。</li><li><strong>跨引擎毫秒级全文检索</strong>：记不清上次是在哪个客户端敲定的口径？输入关键词、私人标签或备注即可跨引擎瞬间定位原句，并一键发起原会话续聊或跨引擎预览交接。</li><li><strong>内置知识库「忆庭」与三层开放 Markdown</strong>：支持一次勾选 <code>1–20</code> 条跨引擎排查记录（或在主应用项目组中直读群聊与编号文档），由<strong>忆庭</strong>提炼为结构化草稿，经你审阅点头后落盘为纯本地 <code>.md</code> 文件（涵盖<strong>工作区纪要</strong>、<strong>仓库文档</strong>与<strong>全局知识库</strong>三层）。即使临时 Worktree 副本被清理回收，沉淀下来的避坑经验与架构结论仍永久保留在你本机硬盘中。</li></ul>
+<ul><li><strong>后台自动增量索引</strong>：自动发现并增量索引本机已授权的 Claude Code、Codex、OpenCode、Antigravity 等原生对话记录，<strong>绝不修改或移动任何原历史文件</strong>；支持按来源随时启停扫描。</li><li><strong>跨引擎毫秒级全文检索</strong>：记不清上次是在哪个客户端敲定的口径？输入关键词、私人标签或备注即可跨引擎瞬间定位原句，并一键发起原会话续聊或跨引擎预览交接。</li><li><strong>知识库「忆庭」（即将开放）</strong>：以后可以把选中的会话或项目组记录整理成笔记，你审过之后存成本机的 Markdown 文件。现在的版本还用不了。</li></ul>
 <div class="doc-callout doc-callout--note" role="note"><p class="doc-callout-title">NOTE · 说明</p><div class="doc-callout-body"><p>以上五款独立工具共享 <code>~/.hikoo</code> 开放规范；想了解完整目录边界、Vault 与系统级写沙箱设计，请继续阅读 <a href="../../docs/open-directory-and-security/">开放目录 <code>~/.hikoo</code> 与隐私安全边界</a>。</p></div></div>
             </div>
           </article>
 
           <nav class="doc-pager" aria-label="Chapter pagination">
-            <a class="doc-pager-card" href="../../docs/relay-and-channels/"><span class="doc-pager-dir">← <span data-i18n="docs_prev_label">上一篇</span></span><span class="doc-pager-title" data-zh="多身份接力工作台、权限切换与 9 大外部渠道" data-en="Multi-Identity Relay, Permission Tiers &amp; 9 External Channels">多身份接力工作台、权限切换与 9 大外部渠道</span></a>
+            <a class="doc-pager-card" href="../../docs/relay-and-channels/"><span class="doc-pager-dir">← <span data-i18n="docs_prev_label">上一篇</span></span><span class="doc-pager-title" data-zh="多身份接力工作台、权限切换与微信/飞书接入" data-en="Multi-Identity Relay, Permission Tiers &amp; WeChat/Lark">多身份接力工作台、权限切换与微信/飞书接入</span></a>
             <a class="doc-pager-card doc-pager-card--next" href="../../docs/open-directory-and-security/"><span class="doc-pager-dir"><span data-i18n="docs_next_label">下一篇</span> →</span><span class="doc-pager-title" data-zh="开放目录 ~/.hikoo 与隐私安全边界" data-en="Open Directory ~/.hikoo &amp; Security Boundaries">开放目录 ~/.hikoo 与隐私安全边界</span></a>
           </nav>
         </div>
@@ -216,7 +216,7 @@ ls -la ~/.hikoo/workspaces/</code></pre></div>
         <aside class="doc-toc-aside" data-i18n-aria="docs_toc_aria" aria-label="本页大纲目录">
           <p class="doc-toc-heading" data-i18n="docs_toc_heading">本页目录</p>
           <nav id="doc-toc-nav" data-i18n-aria="docs_toc_aria" aria-label="本页大纲目录">
-            <ul class="doc-toc-list"><li><a class="doc-toc-link" href="#gate-of-ai">万径通（Gate of AI）：48 供应商预设与 SOCKS5h 代理</a></li><li><a class="doc-toc-link" href="#hand-of-ai">AI之手（Hand of AI）：Skill/MCP 编包与身份页就地配置</a></li><li><a class="doc-toc-link" href="#library-of-ai">友AI之馆（Library of AI）：Git Worktree 与 APFS CoW 零拷贝</a></li><li><a class="doc-toc-link" href="#echoes-of-ai">AI的回响（Echoes of AI）：后台增量索引与知识库「忆庭」</a></li></ul>
+            <ul class="doc-toc-list"><li><a class="doc-toc-link" href="#gate-of-ai">万径通（Gate of AI）：48 供应商预设与 SOCKS5h 代理</a></li><li><a class="doc-toc-link" href="#hand-of-ai">AI之手（Hand of AI）：Skill/MCP 编包与身份页就地配置</a></li><li><a class="doc-toc-link" href="#library-of-ai">友AI之馆（Library of AI）：Git Worktree 与 APFS CoW 零拷贝</a></li><li><a class="doc-toc-link" href="#echoes-of-ai">AI的回响（Echoes of AI）：后台增量索引与跨引擎检索</a></li></ul>
           </nav>
         </aside>
       </div>
@@ -237,11 +237,11 @@ ls -la ~/.hikoo/workspaces/</code></pre></div>
 <p>Library of AI's worktree primitives also pair seamlessly with <strong>Herdr-style CLI Groups</strong> inside the main workbench: toggle a dedicated Git worktree for any individual pane so concurrent AI CLIs in the same split grid never overwrite each other's files (see <a href="../../docs/external-mcp-and-cli-groups/#cli-groups-worktrees">Per-Pane Worktrees in CLI Groups</a>).</p>
 <div class="doc-code-block"><div class="doc-code-head"><span class="doc-code-lang">bash</span><button class="doc-copy-btn" type="button" data-copy-code>Copy</button></div><pre><code># Inspect open Library of AI workspaces (original Git repos remain untouched in place)
 ls -la ~/.hikoo/workspaces/</code></pre></div>
-<h2 id="echoes-of-ai">Echoes of AI: Background Incremental Index &amp; Yiting<a class="doc-heading-anchor" href="#echoes-of-ai" aria-label="Link to section: Echoes of AI: Background Incremental Index &amp; Yiting">#</a></h2>
+<h2 id="echoes-of-ai">Echoes of AI: Background Incremental Index &amp; Cross-Engine Search<a class="doc-heading-anchor" href="#echoes-of-ai" aria-label="Link to section: Echoes of AI: Background Incremental Index &amp; Cross-Engine Search">#</a></h2>
 <p><a href="../../echoes-of-ai/">Echoes of AI</a> turns scattered conversations across local AI clients into a <strong>100% one-way read-only</strong> searchable archive:</p>
-<ul><li><strong>Background Automatic Incremental Indexing</strong>: Continuously indexes authorized native histories (Claude Code, Codex, OpenCode, Antigravity, and more) <strong>without ever editing or moving original files</strong>, with per-source pause toggles.</li><li><strong>Millisecond Cross-Engine Full-Text Search</strong>: Locate verbatim decisions by keyword, private tag, or note across engines, then resume natively or launch an editable cross-engine handoff.</li><li><strong>Knowledge Base (Yiting) &amp; 3-Layer Open Markdown</strong>: Select <code>1–20</code> archived threads (or group chats plus numbered docs inside the main app) for <strong>Yiting</strong> to synthesize into a structured draft. After your review, notes save as plain local <code>.md</code> files across <strong>Workspace Notes</strong>, <strong>Repository Docs</strong>, and <strong>Global Knowledge</strong>—outliving temporary worktrees forever.</li></ul>
+<ul><li><strong>Background Automatic Incremental Indexing</strong>: Continuously indexes authorized native histories (Claude Code, Codex, OpenCode, Antigravity, and more) <strong>without ever editing or moving original files</strong>, with per-source pause toggles.</li><li><strong>Millisecond Cross-Engine Full-Text Search</strong>: Locate verbatim decisions by keyword, private tag, or note across engines, then resume natively or launch an editable cross-engine handoff.</li><li><strong>Knowledge Base (Yiting), coming soon</strong>: It will turn selected sessions or project group records into notes, saved as local Markdown files once you've reviewed them. It isn't available in the current version.</li></ul>
 <div class="doc-callout doc-callout--note" role="note"><p class="doc-callout-title">NOTE</p><div class="doc-callout-body"><p>All five tools share the open <code>~/.hikoo</code> specification. Continue to <a href="../../docs/open-directory-and-security/">Open Directory ~/.hikoo &amp; Security Boundaries</a> for full directory structure, Vault isolation, OS write sandboxes, and licensing details.</p></div></div></template>
-    <template id="tpl-en-toc"><ul class="doc-toc-list"><li><a class="doc-toc-link" href="#gate-of-ai">Gate of AI: 48 Provider Presets &amp; SOCKS5h Proxy</a></li><li><a class="doc-toc-link" href="#hand-of-ai">Hand of AI: Skill/MCP Packs &amp; Inline Identity Drawer</a></li><li><a class="doc-toc-link" href="#library-of-ai">Library of AI: Git Worktrees &amp; APFS CoW Zero-Copy</a></li><li><a class="doc-toc-link" href="#echoes-of-ai">Echoes of AI: Background Incremental Index &amp; Yiting</a></li></ul></template>
+    <template id="tpl-en-toc"><ul class="doc-toc-list"><li><a class="doc-toc-link" href="#gate-of-ai">Gate of AI: 48 Provider Presets &amp; SOCKS5h Proxy</a></li><li><a class="doc-toc-link" href="#hand-of-ai">Hand of AI: Skill/MCP Packs &amp; Inline Identity Drawer</a></li><li><a class="doc-toc-link" href="#library-of-ai">Library of AI: Git Worktrees &amp; APFS CoW Zero-Copy</a></li><li><a class="doc-toc-link" href="#echoes-of-ai">Echoes of AI: Background Incremental Index &amp; Cross-Engine Search</a></li></ul></template>
   </main>
   <script src="../../assets/scripts/content-lang-init.js"></script>
 

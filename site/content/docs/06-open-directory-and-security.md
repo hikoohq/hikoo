@@ -12,7 +12,7 @@ Hikoo 从立项第一天起就遵循两条底线：**你的数据只属于你本
 
 ## 开放本地目录 `~/.hikoo` {#hikoo-dir}
 
-所有核心状态——身份定义、工作区登记、Skill 与 MCP 工具库、网关配置、本地外部 MCP 启动器、项目组编号文档以及忆庭 Markdown 知识库——默认以开放可读的文件规范落盘在用户主目录下的 `~/.hikoo`：
+所有核心状态——身份定义、工作区登记、Skill 与 MCP 工具库、网关配置、本地外部 MCP 启动器以及项目组编号文档——默认以开放可读的文件规范落盘在用户主目录下的 `~/.hikoo`：
 
 ```text
 ~/.hikoo/
@@ -22,13 +22,12 @@ Hikoo 从立项第一天起就遵循两条底线：**你的数据只属于你本
 ├── mcps/            # MCP 服务器声明与组合配置
 ├── gateway/         # 万径通供应商路由表与模型组定义（不含明文上传）
 ├── workspaces/      # 友AI之馆工作区登记、并行 Worktree 与共享文档
-├── knowledge/       # 知识库「忆庭」三层纯本地 Markdown 沉淀
 └── groups/          # 多 AI 项目组持久记录、编号文档与进展状态
 ```
 
 ### 备份、迁移与自由替换原则 {#portability}
 
-- **零云端锁定**：无需登录任何官方账号即可完整使用桌面工作台与五款独立插件；需要更换电脑时，常规文件备份（排除本机凭据库与临时缓存）即可带走你的规则、模板与知识库。
+- **零云端锁定**：无需登录任何官方账号即可完整使用桌面工作台与五款独立插件；需要更换电脑时，常规文件备份（排除本机凭据库与临时缓存）即可带走你的规则、模板与项目文档。
 - **任意环节可替换**：公开格式规范 `SPEC.md` 采用 `CC-BY-4.0` 发布。无论你只想借用万径通做本机容灾网关、只用 AI之手整理 Skill，还是用自研工具替换其中任意一环，开放目录契约均保持透明兼容。
 - **不侵入第三方原生目录**：AI的回响对各家原生聊天历史保持 100% 单向只读；友AI之馆对原有 Git 仓库保持原位不动。
 
@@ -64,7 +63,7 @@ Hikoo 的主应用、桌面运行时、六款官方插件与资源目录在 GitH
 | [path-of-ai](https://github.com/hikoohq/path-of-ai) | 身份解耦、本机引擎适配与账号供能池 | `AGPL-3.0-only` |
 | [library-of-ai](https://github.com/hikoohq/library-of-ai) | 开放工作区、Git Worktree 与零拷贝管理 | `AGPL-3.0-only` |
 | [echoes-of-ai](https://github.com/hikoohq/echoes-of-ai) | 只读会话归档、跨引擎检索与交接 | `AGPL-3.0-only` |
-| [market-of-ai](https://github.com/hikoohq/market-of-ai) | 市场资源目录、38 引擎适配器与 9 外部消息渠道 | 默认 `Apache-2.0`（WhatsApp 渠道插件为 `GPL-3.0-only`） |
+| [market-of-ai](https://github.com/hikoohq/market-of-ai) | 市场资源目录、38 引擎适配器与消息渠道插件源码 | 默认 `Apache-2.0`（WhatsApp 渠道插件为 `GPL-3.0-only`） |
 
 > [!NOTE]
 > `Hikoo` 名称与标识属于品牌商标，不适用上述开源代码许可。如需了解贡献流程、问题反馈或亚太前置部署工程（FDE）合作，可前往 [希可工作室主页（hikoohq.com）](https://hikoohq.com/) 或 [官方推送](/posts/) 获取最新动态。
@@ -77,7 +76,7 @@ Hikoo was designed around two non-negotiable guarantees from day one: **your dat
 
 ## Open Local Directory `~/.hikoo` {#hikoo-dir}
 
-Core state—identity definitions, workspace registrations, Skills and MCP libraries, gateway routes, local external MCP launcher scripts, numbered project docs, and Yiting Markdown notes—lives under `~/.hikoo` in open, readable files:
+Core state—identity definitions, workspace registrations, Skills and MCP libraries, gateway routes, local external MCP launcher scripts, and numbered project docs—lives under `~/.hikoo` in open, readable files:
 
 ```text
 ~/.hikoo/
@@ -87,13 +86,12 @@ Core state—identity definitions, workspace registrations, Skills and MCP libra
 ├── mcps/            # MCP server declarations & composable bundles
 ├── gateway/         # Gate of AI provider routes & failover model group configs
 ├── workspaces/      # Library of AI registrations, parallel worktrees & docs
-├── knowledge/       # Three-layer local Markdown distilled by Yiting
 └── groups/          # Multi-AI project group logs, numbered docs & progress
 ```
 
 ### Backup, Portability & Freedom to Replace {#portability}
 
-- **Zero Cloud Lock-In**: Every desktop app runs completely offline/locally without requiring a Hikoo account. Standard file backups (excluding local vault secrets and caches) carry your rules, blueprints, and Markdown knowledge to a new machine cleanly.
+- **Zero Cloud Lock-In**: Every desktop app runs completely offline/locally without requiring a Hikoo account. Standard file backups (excluding local vault secrets and caches) carry your rules, blueprints, and project docs to a new machine cleanly.
 - **Modular Replacement**: The open resource specification `SPEC.md` is published under `CC-BY-4.0`. Use only Gate of AI, only Hand of AI, or swap any module with your own tooling against the documented directory contract.
 - **Non-Intrusive by Default**: Echoes of AI treats native client histories as strictly read-only, and Library of AI never relocates your original Git repositories.
 
@@ -129,7 +127,7 @@ Hikoo's main workbench, desktop shell, plugins, and catalog are split cleanly un
 | [path-of-ai](https://github.com/hikoohq/path-of-ai) | Persona-decoupled identities, harnesses & account pools | `AGPL-3.0-only` |
 | [library-of-ai](https://github.com/hikoohq/library-of-ai) | Open workspaces, Git worktrees & zero-copy isolation | `AGPL-3.0-only` |
 | [echoes-of-ai](https://github.com/hikoohq/echoes-of-ai) | Read-only chat archiving, search & handoffs | `AGPL-3.0-only` |
-| [market-of-ai](https://github.com/hikoohq/market-of-ai) | Resource catalog, 38 harness adapters & 9 messaging channels | `Apache-2.0` by default (WhatsApp channel plugin `GPL-3.0-only`) |
+| [market-of-ai](https://github.com/hikoohq/market-of-ai) | Resource catalog, 38 harness adapters & messaging channel plugin source | `Apache-2.0` by default (WhatsApp channel plugin `GPL-3.0-only`) |
 
 > [!NOTE]
 > The Hikoo name and logo are trademarks not covered by open-source code licenses. For contribution guidelines, engineering updates, or APAC FDE collaboration, visit the [Hikoo Studio Homepage](https://hikoohq.com/) or browse [Official Posts](/posts/).

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>多身份接力工作台、权限切换与 9 大外部渠道 — Hikoo 说明书</title>
-  <meta name="description" content="在五分区侧栏的「多身份工作台」无损跨引擎接力，按席位启用基于 macOS Seatbelt / Linux Bubblewrap 的写边界沙箱，并对接 9 大外部消息渠道远程指挥。">
+  <title>多身份接力工作台、权限切换与微信/飞书接入 — Hikoo 说明书</title>
+  <meta name="description" content="在五分区侧栏的「多身份工作台」无损跨引擎接力，按席位启用基于 macOS Seatbelt / Linux Bubblewrap 的写边界沙箱，并把秘书接到微信或飞书，在外面也能问进度、交代事情。">
   <link rel="canonical" href="https://asai.ink/docs/relay-and-channels/">
   <link rel="alternate" type="application/rss+xml" title="Hikoo Official Posts" href="../../posts/feed.xml">
   <link rel="icon" type="image/png" sizes="64x64" href="../../assets/favicon.png">
@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="../../assets/styles/main.css">
   <link rel="stylesheet" href="../../assets/styles/docs-posts.css">
 </head>
-<body data-page="doc" data-title-zh="多身份接力工作台、权限切换与 9 大外部渠道 — Hikoo 说明书" data-title-en="Multi-Identity Relay, Permission Tiers &amp; 9 External Channels — Hikoo User Guide" data-desc-zh="在五分区侧栏的「多身份工作台」无损跨引擎接力，按席位启用基于 macOS Seatbelt / Linux Bubblewrap 的写边界沙箱，并对接 9 大外部消息渠道远程指挥。" data-desc-en="Hand off task context across engines inside the Relay Workbench sidebar section, enforce macOS Seatbelt / Linux Bubblewrap workspace write sandboxes, and command your Chief Secretary across 9 external channels.">
+<body data-page="doc" data-title-zh="多身份接力工作台、权限切换与微信/飞书接入 — Hikoo 说明书" data-title-en="Multi-Identity Relay, Permission Tiers &amp; WeChat/Lark — Hikoo User Guide" data-desc-zh="在五分区侧栏的「多身份工作台」无损跨引擎接力，按席位启用基于 macOS Seatbelt / Linux Bubblewrap 的写边界沙箱，并把秘书接到微信或飞书，在外面也能问进度、交代事情。" data-desc-en="Hand off task context across engines inside the Relay Workbench sidebar section, enforce macOS Seatbelt / Linux Bubblewrap workspace write sandboxes, and reach your Chief Secretary from WeChat or Lark.">
   <a class="skip-link" href="#main-content" data-i18n="nav_skip">跳至正文内容</a>
 
   <header class="site-header" id="top">
@@ -130,13 +130,13 @@
         <p class="docs-nav-group-title" data-zh="核心协作" data-en="Core Collaboration">核心协作</p>
         <ul class="docs-nav-list">
           <li><a class="docs-nav-link" href="../../docs/secretary-and-groups/" data-zh="私人秘书统筹审批与多 AI 项目组群聊" data-en="Secretary Approval &amp; Multi-AI Project Groups">私人秘书统筹审批与多 AI 项目组群聊</a></li>
-          <li><a class="docs-nav-link is-current" aria-current="page" href="../../docs/relay-and-channels/" data-zh="多身份接力工作台、权限切换与 9 大外部渠道" data-en="Multi-Identity Relay, Permission Tiers &amp; 9 External Channels">多身份接力工作台、权限切换与 9 大外部渠道</a></li>
+          <li><a class="docs-nav-link is-current" aria-current="page" href="../../docs/relay-and-channels/" data-zh="多身份接力工作台、权限切换与微信/飞书接入" data-en="Multi-Identity Relay, Permission Tiers &amp; WeChat/Lark">多身份接力工作台、权限切换与微信/飞书接入</a></li>
         </ul>
       </div>
       <div class="docs-nav-group">
         <p class="docs-nav-group-title" data-zh="进阶与安全" data-en="Advanced &amp; Security">进阶与安全</p>
         <ul class="docs-nav-list">
-          <li><a class="docs-nav-link" href="../../docs/modular-tools/" data-zh="网关、Skill/MCP、零拷贝工作区与忆庭" data-en="Gateway, Skill/MCP, Zero-Copy Workspaces &amp; Yiting">网关、Skill/MCP、零拷贝工作区与忆庭</a></li>
+          <li><a class="docs-nav-link" href="../../docs/modular-tools/" data-zh="网关、Skill/MCP、零拷贝工作区与历史检索" data-en="Gateway, Skill/MCP, Zero-Copy Workspaces &amp; History Search">网关、Skill/MCP、零拷贝工作区与历史检索</a></li>
           <li><a class="docs-nav-link" href="../../docs/open-directory-and-security/" data-zh="开放目录 ~/.hikoo 与隐私安全边界" data-en="Open Directory ~/.hikoo &amp; Security Boundaries">开放目录 ~/.hikoo 与隐私安全边界</a></li>
           <li><a class="docs-nav-link" href="../../docs/external-mcp-and-cli-groups/" data-zh="外部客户端 MCP 接入与 Herdr 风格 CLI 组实战" data-en="External Client MCP &amp; Herdr-Style CLI Groups in Practice">外部客户端 MCP 接入与 Herdr 风格 CLI 组实战</a></li>
         </ul>
@@ -159,13 +159,13 @@
         <p class="docs-nav-group-title" data-zh="核心协作" data-en="Core Collaboration">核心协作</p>
         <ul class="docs-nav-list">
           <li><a class="docs-nav-link" href="../../docs/secretary-and-groups/" data-zh="私人秘书统筹审批与多 AI 项目组群聊" data-en="Secretary Approval &amp; Multi-AI Project Groups">私人秘书统筹审批与多 AI 项目组群聊</a></li>
-          <li><a class="docs-nav-link is-current" aria-current="page" href="../../docs/relay-and-channels/" data-zh="多身份接力工作台、权限切换与 9 大外部渠道" data-en="Multi-Identity Relay, Permission Tiers &amp; 9 External Channels">多身份接力工作台、权限切换与 9 大外部渠道</a></li>
+          <li><a class="docs-nav-link is-current" aria-current="page" href="../../docs/relay-and-channels/" data-zh="多身份接力工作台、权限切换与微信/飞书接入" data-en="Multi-Identity Relay, Permission Tiers &amp; WeChat/Lark">多身份接力工作台、权限切换与微信/飞书接入</a></li>
         </ul>
       </div>
       <div class="docs-nav-group">
         <p class="docs-nav-group-title" data-zh="进阶与安全" data-en="Advanced &amp; Security">进阶与安全</p>
         <ul class="docs-nav-list">
-          <li><a class="docs-nav-link" href="../../docs/modular-tools/" data-zh="网关、Skill/MCP、零拷贝工作区与忆庭" data-en="Gateway, Skill/MCP, Zero-Copy Workspaces &amp; Yiting">网关、Skill/MCP、零拷贝工作区与忆庭</a></li>
+          <li><a class="docs-nav-link" href="../../docs/modular-tools/" data-zh="网关、Skill/MCP、零拷贝工作区与历史检索" data-en="Gateway, Skill/MCP, Zero-Copy Workspaces &amp; History Search">网关、Skill/MCP、零拷贝工作区与历史检索</a></li>
           <li><a class="docs-nav-link" href="../../docs/open-directory-and-security/" data-zh="开放目录 ~/.hikoo 与隐私安全边界" data-en="Open Directory ~/.hikoo &amp; Security Boundaries">开放目录 ~/.hikoo 与隐私安全边界</a></li>
           <li><a class="docs-nav-link" href="../../docs/external-mcp-and-cli-groups/" data-zh="外部客户端 MCP 接入与 Herdr 风格 CLI 组实战" data-en="External Client MCP &amp; Herdr-Style CLI Groups in Practice">外部客户端 MCP 接入与 Herdr 风格 CLI 组实战</a></li>
         </ul>
@@ -180,12 +180,12 @@
                 <span class="doc-breadcrumb-sep" aria-hidden="true">/</span>
                 <span data-zh="核心协作" data-en="Core Collaboration">核心协作</span>
               </div>
-              <h1 class="doc-title" data-zh="多身份接力工作台、权限切换与 9 大外部渠道" data-en="Multi-Identity Relay, Permission Tiers &amp; 9 External Channels">多身份接力工作台、权限切换与 9 大外部渠道</h1>
-              <p class="doc-summary" data-zh="在五分区侧栏的「多身份工作台」无损跨引擎接力，按席位启用基于 macOS Seatbelt / Linux Bubblewrap 的写边界沙箱，并对接 9 大外部消息渠道远程指挥。" data-en="Hand off task context across engines inside the Relay Workbench sidebar section, enforce macOS Seatbelt / Linux Bubblewrap workspace write sandboxes, and command your Chief Secretary across 9 external channels.">在五分区侧栏的「多身份工作台」无损跨引擎接力，按席位启用基于 macOS Seatbelt / Linux Bubblewrap 的写边界沙箱，并对接 9 大外部消息渠道远程指挥。</p>
+              <h1 class="doc-title" data-zh="多身份接力工作台、权限切换与微信/飞书接入" data-en="Multi-Identity Relay, Permission Tiers &amp; WeChat/Lark">多身份接力工作台、权限切换与微信/飞书接入</h1>
+              <p class="doc-summary" data-zh="在五分区侧栏的「多身份工作台」无损跨引擎接力，按席位启用基于 macOS Seatbelt / Linux Bubblewrap 的写边界沙箱，并把秘书接到微信或飞书，在外面也能问进度、交代事情。" data-en="Hand off task context across engines inside the Relay Workbench sidebar section, enforce macOS Seatbelt / Linux Bubblewrap workspace write sandboxes, and reach your Chief Secretary from WeChat or Lark.">在五分区侧栏的「多身份工作台」无损跨引擎接力，按席位启用基于 macOS Seatbelt / Linux Bubblewrap 的写边界沙箱，并把秘书接到微信或飞书，在外面也能问进度、交代事情。</p>
             </header>
 
             <div id="doc-prose" class="doc-prose">
-<p>真实项目很少从头到尾只用同一个模型或同一种权限级别。Hikoo 将 <strong>「多身份工作台」（<code>Relay Workbench</code>）</strong>、<strong>系统级执行权限分层</strong>与 <strong>9 大外部消息渠道</strong> 收拢进五分区三层侧栏，让你既能灵活换棒，又能随时掌控风险与节奏。</p>
+<p>真实项目很少从头到尾只用同一个模型或同一种权限级别。Hikoo 把 <strong>「多身份工作台」（<code>Relay Workbench</code>）</strong>、<strong>系统级执行权限分层</strong>和<strong>微信、飞书接入</strong>都放进了主工作台，让你既能灵活换棒，又能随时掌控风险与节奏。</p>
 <h2 id="cross-engine-relay">多身份跨引擎接力工作台<a class="doc-heading-anchor" href="#cross-engine-relay" aria-label="定位到章节：多身份跨引擎接力工作台">#</a></h2>
 <p>在左侧栏的 <strong>「多身份工作台」（<code>Relay Workbench</code>）</strong> 分区中，你可以按独立工作区组织日常 1 对 1 接力线程。当你在某款引擎上完成架构梳理、代码排查或长文初稿，希望换用另一款更擅长实现或审校的引擎继续推进时，不必手动翻屏复制几十轮对话：</p>
 <ol><li><strong>发起跨身份接力（Handoff）</strong>：在多身份工作台或 <a href="../../echoes-of-ai/">AI的回响（Echoes of AI）</a> 中选中当前或历史会话，点击「跨身份交接」。</li><li><strong>自选轮次与工具摘要</strong>：截取最近 <code>1–50</code> 轮关键上下文，按需勾选是否附带前序工具调用与验证摘要，滤除早期试错噪音。</li><li><strong>发前人工可编辑</strong>：系统先生成结构化交接单供你预览——你可以直接删改约束条件，或补写一句精确的下一步指令。</li><li><strong>干净开启目标引擎新会话</strong>：确认后直接拉起目标身份（如从 Claude Code 交接给 Codex，或交接给 Gemini CLI / OpenCode），源历史记录保持 100% 只读不动。</li></ol>
@@ -195,33 +195,34 @@
 <p>并非每个 AI 席位都需要相同的系统写入与联网权限。在项目组与工作台内，你可以按席位职责清晰划分三档执行边界，并在任务推进过程中按需切换：</p>
 <div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>权限档位</th><th>允许边界</th><th>典型适用角色</th></tr></thead><tbody><tr><td><strong>只读调研（Read-Only）</strong></td><td>读取工作区代码、检索文档与历史会话；禁止写文件与破坏性命令</td><td>调研员、架构初审、只读黑盒审计</td></tr><tr><td><strong>工作区沙箱（Workspace Scoped）</strong></td><td>在 macOS 基于 <strong>Seatbelt</strong>、在 Linux 基于 <strong>Bubblewrap (<code>bwrap</code>)</strong> 实施操作系统级写边界隔离，仅允许在绑定工作区或独立 Git Worktree 副本内读写文件、执行构建与单测</td><td>后端/前端实现、自动化测试席位</td></tr><tr><td><strong>受控完整执行（Elevated / Approval-Gated）</strong></td><td>涉及跨目录操作、部署或外部动作时触发人工审批确认</td><td>发布把关、收口合流与高风险排障</td></tr></tbody></table></div>
 <div class="doc-callout doc-callout--tip" role="note"><p class="doc-callout-title">TIP · 提示</p><div class="doc-callout-body"><p>将「写代码席位」限制在 <a href="../../docs/modular-tools/#library-of-ai">友AI之馆（Library of AI）</a> 生成的独立 Git Worktree 与 <strong>Seatbelt / Bubblewrap 写沙箱</strong> 内，再配合只读审查席位独立核验，可以在不打断主分支的前提下实现最稳健的并发交付。</p></div></div>
-<h2 id="external-channels">连接 9 个外部消息渠道远程指挥<a class="doc-heading-anchor" href="#external-channels" aria-label="定位到章节：连接 9 个外部消息渠道远程指挥">#</a></h2>
-<p>出门开会、通勤或离开桌面时，你可以将日常使用的聊天工具接入 Hikoo，通过手机直接向私人首席秘书下达指令、查阅项目组汇报并批复关键提案。</p>
-<p>Hikoo（通过 <a href="https://github.com/hikoohq/market-of-ai" target="_blank" rel="noopener noreferrer">market-of-ai</a> 渠道插件）原生支持以下 <strong>9 个外部消息渠道</strong>：</p>
-<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>区域与生态</th><th>已支持渠道</th><th>接入说明</th></tr></thead><tbody><tr><td><strong>国内与亚太办公</strong></td><td><strong>微信（WeChat）</strong>、<strong>飞书（Lark）</strong>、<strong>钉钉（DingTalk）</strong>、<strong>企业微信（WeCom）</strong></td><td>支持个人或团队办公号 1 对 1 路由至绑定秘书</td></tr><tr><td><strong>国际协作与社群</strong></td><td><strong>Telegram</strong>、<strong>Discord</strong>、<strong>Slack</strong></td><td>通过官方 Bot Token 或应用凭据安全接入</td></tr><tr><td><strong>移动即时通讯</strong></td><td><strong>LINE</strong>、<strong>WhatsApp</strong></td><td>覆盖亚太与全球日常移动联络（注：WhatsApp 为非官方接入，对应插件采用 <code>GPL-3.0-only</code> 许可）</td></tr></tbody></table></div>
+<h2 id="external-channels">把秘书接到微信或飞书<a class="doc-heading-anchor" href="#external-channels" aria-label="定位到章节：把秘书接到微信或飞书">#</a></h2>
+<p>出门开会或者在路上，也可以在微信或飞书里给秘书发消息，问问进度、交代新的事情。电脑要开着，Hikoo 要在运行。</p>
+<p>遇到需要你批准的操作，秘书会在聊天里提醒你，批准要回到 Hikoo 里点。</p>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>聊天软件</th><th>现在能用吗</th><th>怎么接</th></tr></thead><tbody><tr><td><strong>微信（WeChat）</strong></td><td>能，随主应用提供</td><td>在「秘书」页打开「外部渠道」，用微信扫码登录</td></tr><tr><td><strong>飞书（Lark）</strong></td><td>能，随主应用提供</td><td>在「外部渠道」里填飞书应用的 App ID 和 App Secret</td></tr><tr><td>钉钉、企业微信、Telegram、Discord、Slack、LINE、WhatsApp</td><td>还不能</td><td>插件有源码，在 <a href="https://github.com/hikoohq/market-of-ai" target="_blank" rel="noopener noreferrer">market-of-ai</a> 里，还没有放进安装包（WhatsApp 是非官方接入，插件采用 <code>GPL-3.0-only</code> 许可）</td></tr></tbody></table></div>
+<p>账号接好以后，再选它归哪位秘书管。</p>
 <h3 id="channel-binding">严格 N 对 1 专属绑定防串台<a class="doc-heading-anchor" href="#channel-binding" aria-label="定位到章节：严格 N 对 1 专属绑定防串台">#</a></h3>
-<p>为了保证手机端远程指挥清晰可控、绝不向多 AI 群聊灌入杂音，Hikoo 坚持三条绑定原则：</p>
-<ol><li><strong>单外部账号最多绑一位秘书</strong>：同一个聊天账号绝不同时触发两位秘书抢答。</li><li><strong>一位秘书可照看多个渠道账号</strong>：你可以把微信、飞书与 Telegram 同时绑给同一位首席秘书，随时随地延续同一份记忆与待办。</li><li><strong>仅进 1 对 1 秘书私聊</strong>：所有外部来信只进入秘书私聊；若需转达给多 AI 项目组，由秘书拟出可编辑提案卡，经你回复确认后才转发执行。</li></ol>
-<p>下一章将深入五款可独立运行的专精工具：<a href="../../docs/modular-tools/">网关、Skill/MCP、零拷贝工作区与忆庭</a>。</p>
+<p>为了不让外面的消息串到别处，也不往多 AI 群聊里灌杂音，Hikoo 有三条绑定规则：</p>
+<ol><li><strong>单外部账号最多绑一位秘书</strong>：同一个聊天账号绝不同时触发两位秘书抢答。</li><li><strong>一位秘书可照看多个渠道账号</strong>：你可以把微信和飞书都绑给同一位首席秘书，两边延续同一份记忆与待办。</li><li><strong>仅进 1 对 1 秘书私聊</strong>：所有外部来信只进入秘书私聊；要转给多 AI 项目组时，秘书先拟一张可编辑的提案卡，默认等你回到 Hikoo 里批准，才会发出去。</li></ol>
+<p>下一章将深入五款可独立运行的专精工具：<a href="../../docs/modular-tools/">网关、Skill/MCP、零拷贝工作区与历史检索</a>。</p>
             </div>
           </article>
 
           <nav class="doc-pager" aria-label="Chapter pagination">
             <a class="doc-pager-card" href="../../docs/secretary-and-groups/"><span class="doc-pager-dir">← <span data-i18n="docs_prev_label">上一篇</span></span><span class="doc-pager-title" data-zh="私人秘书统筹审批与多 AI 项目组群聊" data-en="Secretary Approval &amp; Multi-AI Project Groups">私人秘书统筹审批与多 AI 项目组群聊</span></a>
-            <a class="doc-pager-card doc-pager-card--next" href="../../docs/modular-tools/"><span class="doc-pager-dir"><span data-i18n="docs_next_label">下一篇</span> →</span><span class="doc-pager-title" data-zh="网关、Skill/MCP、零拷贝工作区与忆庭" data-en="Gateway, Skill/MCP, Zero-Copy Workspaces &amp; Yiting">网关、Skill/MCP、零拷贝工作区与忆庭</span></a>
+            <a class="doc-pager-card doc-pager-card--next" href="../../docs/modular-tools/"><span class="doc-pager-dir"><span data-i18n="docs_next_label">下一篇</span> →</span><span class="doc-pager-title" data-zh="网关、Skill/MCP、零拷贝工作区与历史检索" data-en="Gateway, Skill/MCP, Zero-Copy Workspaces &amp; History Search">网关、Skill/MCP、零拷贝工作区与历史检索</span></a>
           </nav>
         </div>
 
         <aside class="doc-toc-aside" data-i18n-aria="docs_toc_aria" aria-label="本页大纲目录">
           <p class="doc-toc-heading" data-i18n="docs_toc_heading">本页目录</p>
           <nav id="doc-toc-nav" data-i18n-aria="docs_toc_aria" aria-label="本页大纲目录">
-            <ul class="doc-toc-list"><li><a class="doc-toc-link" href="#cross-engine-relay">多身份跨引擎接力工作台</a></li><li><a class="doc-toc-link" href="#permission-tiers">执行权限分层与动态切换</a></li><li><a class="doc-toc-link" href="#external-channels">连接 9 个外部消息渠道远程指挥</a></li><li><a class="doc-toc-link doc-toc-link--h3" href="#channel-binding">严格 N 对 1 专属绑定防串台</a></li></ul>
+            <ul class="doc-toc-list"><li><a class="doc-toc-link" href="#cross-engine-relay">多身份跨引擎接力工作台</a></li><li><a class="doc-toc-link" href="#permission-tiers">执行权限分层与动态切换</a></li><li><a class="doc-toc-link" href="#external-channels">把秘书接到微信或飞书</a></li><li><a class="doc-toc-link doc-toc-link--h3" href="#channel-binding">严格 N 对 1 专属绑定防串台</a></li></ul>
           </nav>
         </aside>
       </div>
     </div>
 
-    <template id="tpl-en-prose"><p>Real projects rarely rely on one model or one permission level from start to finish. Hikoo brings the <strong>Relay Workbench</strong>, <strong>OS-enforced permission tiers</strong>, and <strong>9 external messaging channels</strong> into its five-section three-tier sidebar so you can switch engines cleanly without sacrificing safety.</p>
+    <template id="tpl-en-prose"><p>Real projects rarely rely on one model or one permission level from start to finish. Hikoo brings the <strong>Relay Workbench</strong>, <strong>OS-enforced permission tiers</strong>, and <strong>WeChat and Lark access</strong> into the main workbench so you can switch engines cleanly without sacrificing safety.</p>
 <h2 id="cross-engine-relay">Multi-Identity Cross-Engine Relay<a class="doc-heading-anchor" href="#cross-engine-relay" aria-label="Link to section: Multi-Identity Cross-Engine Relay">#</a></h2>
 <p>Inside the <strong>Relay Workbench</strong> sidebar section, you organize standalone-workspace threads across local engines. When one engine finishes an architecture spec or root-cause analysis and you want another engine to implement or audit the next step, skip scrolling through dozens of screens to copy-paste context:</p>
 <ol><li><strong>Start a Handoff</strong>: Select an active or archived thread in Relay Workbench or <a href="../../echoes-of-ai/">Echoes of AI</a> and choose Cross-Identity Handoff.</li><li><strong>Select Turns &amp; Tool Summaries</strong>: Pick the most relevant <code>1–50</code> recent turns and optionally include condensed tool and test summaries to drop early trial-and-error noise.</li><li><strong>Preview &amp; Edit Before Launch</strong>: Review the generated handoff brief directly—tighten constraints or append a focused instruction for the receiving seat.</li><li><strong>Launch Clean on Target Engine</strong>: Start a fresh session on the target identity (for example, Claude Code to Codex, or Gemini CLI to OpenCode) while leaving the source history 100% read-only.</li></ol>
@@ -231,15 +232,16 @@
 <p>Different seats deserve different guardrails. Configure execution boundaries per seat and adjust them as work progresses:</p>
 <div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>Permission Tier</th><th>Allowed Scope</th><th>Typical Seats</th></tr></thead><tbody><tr><td><strong>Read-Only</strong></td><td>Inspect workspace files, docs, and archived chats; no writes or destructive commands</td><td>Researchers, architecture reviewers, black-box auditors</td></tr><tr><td><strong>Workspace Scoped</strong></td><td>Enforces OS-level write-boundary isolation via <strong>macOS Seatbelt</strong> and <strong>Linux Bubblewrap (<code>bwrap</code>)</strong>, restricting file writes, builds, and tests strictly to the bound workspace or isolated Git worktree</td><td>Implementation leads, automated test engineers</td></tr><tr><td><strong>Approval-Gated Elevated</strong></td><td>Prompts for explicit human confirmation before sensitive external or cross-directory operations</td><td>Release sign-off, integration, and high-risk diagnostics</td></tr></tbody></table></div>
 <div class="doc-callout doc-callout--tip" role="note"><p class="doc-callout-title">TIP</p><div class="doc-callout-body"><p>Pairing workspace-scoped coding seats with isolated worktrees in <a href="../../docs/modular-tools/#library-of-ai">Library of AI</a>, <strong>Seatbelt / Bubblewrap write sandboxes</strong>, and a separate read-only reviewer seat gives you parallel delivery without risking your main branch.</p></div></div>
-<h2 id="external-channels">Remote Command Across 9 External Channels<a class="doc-heading-anchor" href="#external-channels" aria-label="Link to section: Remote Command Across 9 External Channels">#</a></h2>
-<p>Away from your desk? Connect your everyday chat apps to Hikoo so you can check project status, send directives, and approve secretary proposals right from your phone.</p>
-<p>Through <a href="https://github.com/hikoohq/market-of-ai" target="_blank" rel="noopener noreferrer">market-of-ai</a> channel plugins, Hikoo supports <strong>9 external messaging channels</strong>:</p>
-<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>Ecosystem</th><th>Supported Channels</th><th>Notes</th></tr></thead><tbody><tr><td><strong>Asia-Pacific &amp; Enterprise</strong></td><td><strong>WeChat</strong>, <strong>Lark</strong>, <strong>DingTalk</strong>, <strong>WeCom</strong></td><td>Routes direct messages 1-to-1 to your assigned secretary</td></tr><tr><td><strong>Developer &amp; Team Chat</strong></td><td><strong>Telegram</strong>, <strong>Discord</strong>, <strong>Slack</strong></td><td>Connects cleanly via official bot or app credentials</td></tr><tr><td><strong>Mobile Messaging</strong></td><td><strong>LINE</strong>, <strong>WhatsApp</strong></td><td>Daily mobile reach across regions (WhatsApp is an unofficial integration licensed under <code>GPL-3.0-only</code>)</td></tr></tbody></table></div>
+<h2 id="external-channels">Connect Your Secretary to WeChat or Lark<a class="doc-heading-anchor" href="#external-channels" aria-label="Link to section: Connect Your Secretary to WeChat or Lark">#</a></h2>
+<p>In a meeting or on the road? Message your secretary from WeChat or Lark to ask how things are going or hand over something new. Your computer has to be on with Hikoo running.</p>
+<p>When something needs your approval, the secretary tells you in the chat, and you approve it in Hikoo.</p>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>Chat app</th><th>Available now?</th><th>How to connect</th></tr></thead><tbody><tr><td><strong>WeChat</strong></td><td>Yes, included with the main app</td><td>On the Secretary page, open <strong>External Channels</strong> and scan the QR code with WeChat</td></tr><tr><td><strong>Lark</strong></td><td>Yes, included with the main app</td><td>In <strong>External Channels</strong>, enter your Lark app's App ID and App Secret</td></tr><tr><td>DingTalk, WeCom, Telegram, Discord, Slack, LINE, WhatsApp</td><td>Not yet</td><td>The plugins exist as source code in <a href="https://github.com/hikoohq/market-of-ai" target="_blank" rel="noopener noreferrer">market-of-ai</a> but are not in the installer yet (WhatsApp is an unofficial integration licensed under <code>GPL-3.0-only</code>)</td></tr></tbody></table></div>
+<p>Once an account is connected, choose which secretary looks after it.</p>
 <h3 id="channel-binding">Strict N-to-1 Binding Rules<a class="doc-heading-anchor" href="#channel-binding" aria-label="Link to section: Strict N-to-1 Binding Rules">#</a></h3>
-<p>To keep remote control predictable and keep noise out of engineering group chats, Hikoo enforces three channel rules:</p>
-<ol><li><strong>One External Account → At Most One Secretary</strong>: A chat account never triggers duplicate replies from multiple secretaries.</li><li><strong>One Secretary Across Multiple Channels</strong>: Link WeChat, Lark, and Telegram to the same Chief Secretary to keep one continuous memory and task list.</li><li><strong>1-to-1 Secretary DM Only</strong>: External messages land strictly in your private Secretary DM; forwarding directives to a multi-AI project group always passes through your approval.</li></ol>
-<p>Next, dive into the five modular tools in <a href="../../docs/modular-tools/">Gateway, Skill/MCP, Zero-Copy Workspaces &amp; Yiting</a>.</p></template>
-    <template id="tpl-en-toc"><ul class="doc-toc-list"><li><a class="doc-toc-link" href="#cross-engine-relay">Multi-Identity Cross-Engine Relay</a></li><li><a class="doc-toc-link" href="#permission-tiers">Tiered Execution Permissions</a></li><li><a class="doc-toc-link" href="#external-channels">Remote Command Across 9 External Channels</a></li><li><a class="doc-toc-link doc-toc-link--h3" href="#channel-binding">Strict N-to-1 Binding Rules</a></li></ul></template>
+<p>To keep outside messages where they belong and noise out of multi-AI group chats, Hikoo follows three binding rules:</p>
+<ol><li><strong>One External Account → At Most One Secretary</strong>: A chat account never triggers duplicate replies from multiple secretaries.</li><li><strong>One Secretary Across Multiple Channels</strong>: Link both WeChat and Lark to the same Chief Secretary to keep one continuous memory and task list.</li><li><strong>1-to-1 Secretary DM Only</strong>: External messages land strictly in your private Secretary DM. To pass something on to a multi-AI project group, the secretary drafts an editable proposal card, and by default nothing is sent until you approve it in Hikoo.</li></ol>
+<p>Next, dive into the five modular tools in <a href="../../docs/modular-tools/">Gateway, Skill/MCP, Zero-Copy Workspaces &amp; History Search</a>.</p></template>
+    <template id="tpl-en-toc"><ul class="doc-toc-list"><li><a class="doc-toc-link" href="#cross-engine-relay">Multi-Identity Cross-Engine Relay</a></li><li><a class="doc-toc-link" href="#permission-tiers">Tiered Execution Permissions</a></li><li><a class="doc-toc-link" href="#external-channels">Connect Your Secretary to WeChat or Lark</a></li><li><a class="doc-toc-link doc-toc-link--h3" href="#channel-binding">Strict N-to-1 Binding Rules</a></li></ul></template>
   </main>
   <script src="../../assets/scripts/content-lang-init.js"></script>
 

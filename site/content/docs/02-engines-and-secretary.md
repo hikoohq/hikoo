@@ -27,13 +27,13 @@ Hikoo 在开源市场仓 [market-of-ai](https://github.com/hikoohq/market-of-ai)
 | 供能模式 | 工作机制 | 适用场景 |
 | --- | --- | --- |
 | **默认身份（Native Default）** | 沿用电脑上该 Harness 原有的原生登录目录（只读兜底），零重新授权 | 刚上手 Hikoo、希望 100% 沿用现有习惯 |
-| **托管账号与统一顺序池（Sequential Pool）** | 将多个托管官方账号与本机原生账号编入同一顺序池；首号触及限流或配额阈值时，按顺位无缝接棒 | 长时间后台任务、多席项目组并行不断流 |
+| **托管账号与统一顺序池（Sequential Pool）** | 把这个身份能用的账号排好先后，前一个限流或额度用完，就接着用后一个。账号怎么用，以服务商的条款为准 | 长时间后台任务、多席项目组并行 |
 | **绑定模型网关（Gate of AI）** | 将身份指向 [万径通（Gate of AI）](/docs/modular-tools/#gate-of-ai) 模型组，跨供应商与跨协议自动容灾 | 需要按成本/延迟混用多家模型 API 或本机 Ollama |
 
 自 `v0.1.7` 起，Hikoo 由**常驻守护进程在后台统一执行实时剩余额度轮询**，自动去重汇总原生登录、托管顺序池与网关的配额水位，并将当前剩余额度直接呈现在主工作台左侧栏与项目组成员卡上，避免多窗口重复探测或临时撞墙。
 
 > [!WARNING]
-> 在**单个自定义身份内部**，绑定本机模型网关与使用本地 CLI 订阅登录彼此互斥，不会悄悄静默回退到另一侧扣费；但**不同身份之间**可以自由混跑（例如「架构师」走工作订阅号，「审校员」走模型组）。
+> 一个身份能用哪些供给源，由你在它的供给设置里勾选。如果官方账号和模型网关都勾上了，前一个用不了时（比如额度用完）会自动换到后一个，**可能因此产生 API 费用**。不想混用，就切到「仅用已勾选（锁定）」，只留一种。不同身份可以各用各的，比如「架构师」用官方账号，「审校员」用模型组。
 
 ### 独立隔离目录与配套浏览器 {#isolated-profiles}
 
@@ -76,13 +76,13 @@ Native clients typically expose only one global login directory, making concurre
 | Supply Mode | How It Works | Best For |
 | --- | --- | --- |
 | **Native Default Identity** | Reuses the harness's existing local login directory (read-only fallback) with zero re-authentication | Immediate onboarding while preserving current workflows |
-| **Unified Sequential Pool** | Combines Hikoo-managed official accounts and native local logins into one ordered pool; automatically rolls over when limits hit | Long-running background runs and multi-seat project groups |
+| **Unified Sequential Pool** | Puts the accounts an identity may use in order. When one is rate-limited or out of quota, the next takes over. Each provider's terms still apply | Long-running background runs and multi-seat project groups |
 | **Model Gateway Binding** | Connects an identity to a [Gate of AI](/docs/modular-tools/#gate-of-ai) model group for cross-provider, cross-protocol failover | Mixing APIs, balancing cost vs. latency, or routing to local Ollama |
 
 Starting in `v0.1.7`, Hikoo's resident daemon runs **unified background live remaining-quota polling**, automatically deduplicating native logins, managed sequential pools, and gateway levels and displaying live remaining quota directly in the main workbench sidebar and project member cards—preventing duplicate polling races and surprise stalls.
 
 > [!WARNING]
-> Within a **single custom identity**, binding a model gateway and using native CLI subscription auth are mutually exclusive—Hikoo will never silently fall back to an unexpected billing path. Across **different identities**, you can freely mix modes side by side.
+> You choose which supply sources each identity can use. If both an official account and a model gateway are checked, Hikoo moves on to the next one by itself when the first stops working (when its quota runs out, for example), **which can lead to API charges**. To keep them apart, switch the identity to **Selected Only (Locked)** and leave just one kind checked. Different identities can each use their own: an official account for the Architect, say, and a model group for the Reviewer.
 
 ### Isolated Directories & Companion Browser Profiles {#isolated-profiles}
 

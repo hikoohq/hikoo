@@ -2,13 +2,13 @@
 slug: relay-and-channels
 group: core-collaboration
 order: 40
-title_zh: 多身份接力工作台、权限切换与 9 大外部渠道
-title_en: Multi-Identity Relay, Permission Tiers & 9 External Channels
-summary_zh: 在五分区侧栏的「多身份工作台」无损跨引擎接力，按席位启用基于 macOS Seatbelt / Linux Bubblewrap 的写边界沙箱，并对接 9 大外部消息渠道远程指挥。
-summary_en: Hand off task context across engines inside the Relay Workbench sidebar section, enforce macOS Seatbelt / Linux Bubblewrap workspace write sandboxes, and command your Chief Secretary across 9 external channels.
+title_zh: 多身份接力工作台、权限切换与微信/飞书接入
+title_en: Multi-Identity Relay, Permission Tiers & WeChat/Lark
+summary_zh: 在五分区侧栏的「多身份工作台」无损跨引擎接力，按席位启用基于 macOS Seatbelt / Linux Bubblewrap 的写边界沙箱，并把秘书接到微信或飞书，在外面也能问进度、交代事情。
+summary_en: Hand off task context across engines inside the Relay Workbench sidebar section, enforce macOS Seatbelt / Linux Bubblewrap workspace write sandboxes, and reach your Chief Secretary from WeChat or Lark.
 ---
 
-真实项目很少从头到尾只用同一个模型或同一种权限级别。Hikoo 将 **「多身份工作台」（`Relay Workbench`）**、**系统级执行权限分层**与 **9 大外部消息渠道** 收拢进五分区三层侧栏，让你既能灵活换棒，又能随时掌控风险与节奏。
+真实项目很少从头到尾只用同一个模型或同一种权限级别。Hikoo 把 **「多身份工作台」（`Relay Workbench`）**、**系统级执行权限分层**和**微信、飞书接入**都放进了主工作台，让你既能灵活换棒，又能随时掌控风险与节奏。
 
 ## 多身份跨引擎接力工作台 {#cross-engine-relay}
 
@@ -37,31 +37,33 @@ summary_en: Hand off task context across engines inside the Relay Workbench side
 > [!TIP]
 > 将「写代码席位」限制在 [友AI之馆（Library of AI）](/docs/modular-tools/#library-of-ai) 生成的独立 Git Worktree 与 **Seatbelt / Bubblewrap 写沙箱** 内，再配合只读审查席位独立核验，可以在不打断主分支的前提下实现最稳健的并发交付。
 
-## 连接 9 个外部消息渠道远程指挥 {#external-channels}
+## 把秘书接到微信或飞书 {#external-channels}
 
-出门开会、通勤或离开桌面时，你可以将日常使用的聊天工具接入 Hikoo，通过手机直接向私人首席秘书下达指令、查阅项目组汇报并批复关键提案。
+出门开会或者在路上，也可以在微信或飞书里给秘书发消息，问问进度、交代新的事情。电脑要开着，Hikoo 要在运行。
 
-Hikoo（通过 [market-of-ai](https://github.com/hikoohq/market-of-ai) 渠道插件）原生支持以下 **9 个外部消息渠道**：
+遇到需要你批准的操作，秘书会在聊天里提醒你，批准要回到 Hikoo 里点。
 
-| 区域与生态 | 已支持渠道 | 接入说明 |
+| 聊天软件 | 现在能用吗 | 怎么接 |
 | --- | --- | --- |
-| **国内与亚太办公** | **微信（WeChat）**、**飞书（Lark）**、**钉钉（DingTalk）**、**企业微信（WeCom）** | 支持个人或团队办公号 1 对 1 路由至绑定秘书 |
-| **国际协作与社群** | **Telegram**、**Discord**、**Slack** | 通过官方 Bot Token 或应用凭据安全接入 |
-| **移动即时通讯** | **LINE**、**WhatsApp** | 覆盖亚太与全球日常移动联络（注：WhatsApp 为非官方接入，对应插件采用 `GPL-3.0-only` 许可） |
+| **微信（WeChat）** | 能，随主应用提供 | 在「秘书」页打开「外部渠道」，用微信扫码登录 |
+| **飞书（Lark）** | 能，随主应用提供 | 在「外部渠道」里填飞书应用的 App ID 和 App Secret |
+| 钉钉、企业微信、Telegram、Discord、Slack、LINE、WhatsApp | 还不能 | 插件有源码，在 [market-of-ai](https://github.com/hikoohq/market-of-ai) 里，还没有放进安装包（WhatsApp 是非官方接入，插件采用 `GPL-3.0-only` 许可） |
+
+账号接好以后，再选它归哪位秘书管。
 
 ### 严格 N 对 1 专属绑定防串台 {#channel-binding}
 
-为了保证手机端远程指挥清晰可控、绝不向多 AI 群聊灌入杂音，Hikoo 坚持三条绑定原则：
+为了不让外面的消息串到别处，也不往多 AI 群聊里灌杂音，Hikoo 有三条绑定规则：
 
 1. **单外部账号最多绑一位秘书**：同一个聊天账号绝不同时触发两位秘书抢答。
-2. **一位秘书可照看多个渠道账号**：你可以把微信、飞书与 Telegram 同时绑给同一位首席秘书，随时随地延续同一份记忆与待办。
-3. **仅进 1 对 1 秘书私聊**：所有外部来信只进入秘书私聊；若需转达给多 AI 项目组，由秘书拟出可编辑提案卡，经你回复确认后才转发执行。
+2. **一位秘书可照看多个渠道账号**：你可以把微信和飞书都绑给同一位首席秘书，两边延续同一份记忆与待办。
+3. **仅进 1 对 1 秘书私聊**：所有外部来信只进入秘书私聊；要转给多 AI 项目组时，秘书先拟一张可编辑的提案卡，默认等你回到 Hikoo 里批准，才会发出去。
 
-下一章将深入五款可独立运行的专精工具：[网关、Skill/MCP、零拷贝工作区与忆庭](/docs/modular-tools/)。
+下一章将深入五款可独立运行的专精工具：[网关、Skill/MCP、零拷贝工作区与历史检索](/docs/modular-tools/)。
 
 <!-- lang:en -->
 
-Real projects rarely rely on one model or one permission level from start to finish. Hikoo brings the **Relay Workbench**, **OS-enforced permission tiers**, and **9 external messaging channels** into its five-section three-tier sidebar so you can switch engines cleanly without sacrificing safety.
+Real projects rarely rely on one model or one permission level from start to finish. Hikoo brings the **Relay Workbench**, **OS-enforced permission tiers**, and **WeChat and Lark access** into the main workbench so you can switch engines cleanly without sacrificing safety.
 
 ## Multi-Identity Cross-Engine Relay {#cross-engine-relay}
 
@@ -90,24 +92,26 @@ Different seats deserve different guardrails. Configure execution boundaries per
 > [!TIP]
 > Pairing workspace-scoped coding seats with isolated worktrees in [Library of AI](/docs/modular-tools/#library-of-ai), **Seatbelt / Bubblewrap write sandboxes**, and a separate read-only reviewer seat gives you parallel delivery without risking your main branch.
 
-## Remote Command Across 9 External Channels {#external-channels}
+## Connect Your Secretary to WeChat or Lark {#external-channels}
 
-Away from your desk? Connect your everyday chat apps to Hikoo so you can check project status, send directives, and approve secretary proposals right from your phone.
+In a meeting or on the road? Message your secretary from WeChat or Lark to ask how things are going or hand over something new. Your computer has to be on with Hikoo running.
 
-Through [market-of-ai](https://github.com/hikoohq/market-of-ai) channel plugins, Hikoo supports **9 external messaging channels**:
+When something needs your approval, the secretary tells you in the chat, and you approve it in Hikoo.
 
-| Ecosystem | Supported Channels | Notes |
+| Chat app | Available now? | How to connect |
 | --- | --- | --- |
-| **Asia-Pacific & Enterprise** | **WeChat**, **Lark**, **DingTalk**, **WeCom** | Routes direct messages 1-to-1 to your assigned secretary |
-| **Developer & Team Chat** | **Telegram**, **Discord**, **Slack** | Connects cleanly via official bot or app credentials |
-| **Mobile Messaging** | **LINE**, **WhatsApp** | Daily mobile reach across regions (WhatsApp is an unofficial integration licensed under `GPL-3.0-only`) |
+| **WeChat** | Yes, included with the main app | On the Secretary page, open **External Channels** and scan the QR code with WeChat |
+| **Lark** | Yes, included with the main app | In **External Channels**, enter your Lark app's App ID and App Secret |
+| DingTalk, WeCom, Telegram, Discord, Slack, LINE, WhatsApp | Not yet | The plugins exist as source code in [market-of-ai](https://github.com/hikoohq/market-of-ai) but are not in the installer yet (WhatsApp is an unofficial integration licensed under `GPL-3.0-only`) |
+
+Once an account is connected, choose which secretary looks after it.
 
 ### Strict N-to-1 Binding Rules {#channel-binding}
 
-To keep remote control predictable and keep noise out of engineering group chats, Hikoo enforces three channel rules:
+To keep outside messages where they belong and noise out of multi-AI group chats, Hikoo follows three binding rules:
 
 1. **One External Account → At Most One Secretary**: A chat account never triggers duplicate replies from multiple secretaries.
-2. **One Secretary Across Multiple Channels**: Link WeChat, Lark, and Telegram to the same Chief Secretary to keep one continuous memory and task list.
-3. **1-to-1 Secretary DM Only**: External messages land strictly in your private Secretary DM; forwarding directives to a multi-AI project group always passes through your approval.
+2. **One Secretary Across Multiple Channels**: Link both WeChat and Lark to the same Chief Secretary to keep one continuous memory and task list.
+3. **1-to-1 Secretary DM Only**: External messages land strictly in your private Secretary DM. To pass something on to a multi-AI project group, the secretary drafts an editable proposal card, and by default nothing is sent until you approve it in Hikoo.
 
-Next, dive into the five modular tools in [Gateway, Skill/MCP, Zero-Copy Workspaces & Yiting](/docs/modular-tools/).
+Next, dive into the five modular tools in [Gateway, Skill/MCP, Zero-Copy Workspaces & History Search](/docs/modular-tools/).

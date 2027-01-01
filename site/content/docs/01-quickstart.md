@@ -8,7 +8,7 @@ summary_zh: 下载并校验 Hikoo 六大桌面应用，了解五分区三层侧�
 summary_en: Download and verify the six Hikoo desktop apps, explore the 5-section 3-tier sidebar, Herdr-style CLI Groups, opt-in External MCP, and ~/.hikoo, or build from source.
 ---
 
-欢迎来到 Hikoo 使用手册。Hikoo 是一座**本地优先**的多 Agent 协作桌面工作台：所有身份、工作区、Skill、MCP 与知识沉淀默认以开放可读的文件格式保存在本机 `~/.hikoo` 目录中，不绑定任何云端黑盒。
+欢迎来到 Hikoo 使用手册。Hikoo 是一座**本地优先**的多 Agent 协作桌面工作台：所有身份、工作区、Skill 与 MCP 默认以开放可读的文件格式保存在本机 `~/.hikoo` 目录中，不绑定任何云端黑盒。
 
 > [!TIP]
 > 你可以直接安装完整主应用 **Hikoo（如AI所书）** 一次拥有全部能力，也可以只下载五款独立插件中的任意一件轻装起步——两者读写同一份 `~/.hikoo` 数据目录，随时平滑升级、零迁移成本。
@@ -31,12 +31,12 @@ Hikoo 桌面生态由 1 座集成主工作台与 5 款可独立窗口运行的�
 
 | 应用 | 定位 | 独立运行方式 |
 | --- | --- | --- |
-| **Hikoo（如AI所书）** | 旗舰主工作台：五分区可排序三层侧栏与后台实时剩余额度、首席秘书、多 AI 项目组、Herdr 风格分屏 CLI 组、本地外部客户端 MCP 派发、知识库「忆庭」并原生合体下方全部五件工具 | [下载主应用](/download/) · [功能分册](/as-ai-has-written/) |
+| **Hikoo（如AI所书）** | 旗舰主工作台：五分区可排序三层侧栏与后台实时剩余额度、首席秘书、多 AI 项目组、分屏 CLI 组、本地外部客户端 MCP 派发，并原生合体下方全部五件工具 | [下载主应用](/download/) · [功能分册](/as-ai-has-written/) |
 | **万径通 · Gate of AI** | 本机多供应商模型网关：48 供应商预设、跨协议自动换路、`SOCKS5h` 代理与本机 Vault | [功能分册](/gate-of-ai/) |
 | **AI之手 · Hand of AI** | Skill、MCP 与场景工具组合统一收纳，链接跨引擎共用与身份页就地抽屉 | [功能分册](/hand-of-ai/) |
-| **命途 · Path of AI** | 38 引擎适配器、纯人物与账号解耦、多账号与本机原生账号统一顺序池与实时剩余额度 | [功能分册](/path-of-ai/) |
+| **命途 · Path of AI** | 38 引擎适配器，一款 AI 工具拆成几个身份，人设和账号分开管，还能看实时剩余额度 | [功能分册](/path-of-ai/) |
 | **友AI之馆 · Library of AI** | 开放工作区、原位 Git 仓库、Git Worktree 与 APFS CoW 零拷贝隔离 | [功能分册](/library-of-ai/) |
-| **AI的回响 · Echoes of AI** | 后台自动增量索引、100% 只读跨引擎会话检索、预览交接与忆庭沉淀 | [功能分册](/echoes-of-ai/) |
+| **AI的回响 · Echoes of AI** | 后台自动增量索引、100% 只读跨引擎会话检索与预览交接 | [功能分册](/echoes-of-ai/) |
 
 ## SHA256 完整性校验 {#verify-sha256}
 
@@ -94,7 +94,7 @@ pnpm desktop:dev --open gate-of-ai
 
 <!-- lang:en -->
 
-Welcome to the Hikoo User Guide. Hikoo is a **local-first** desktop workbench for multi-agent collaboration: identities, workspaces, Skills, MCP servers, and distilled notes live in open, human-readable files under `~/.hikoo` with zero cloud lock-in.
+Welcome to the Hikoo User Guide. Hikoo is a **local-first** desktop workbench for multi-agent collaboration: identities, workspaces, Skills, and MCP servers live in open, human-readable files under `~/.hikoo` with zero cloud lock-in.
 
 > [!TIP]
 > Install the flagship **Hikoo (As AI Has Written)** desktop workbench to get every capability in one window, or start lightweight with any of the five standalone plugin apps. Both read and write the same `~/.hikoo` directory, so stepping up later requires zero migration.
@@ -117,12 +117,12 @@ The Hikoo desktop suite combines one unified main workbench with five focused to
 
 | Application | Role | More Info |
 | --- | --- | --- |
-| **Hikoo (As AI Has Written)** | Flagship workbench: five-section sortable three-tier sidebar with background live quota polling, Chief Secretary, multi-AI project groups, Herdr-style split CLI Groups, opt-in External Client MCP dispatch, Knowledge Base (Yiting), and all five tools integrated natively | [Download](/download/) · [Overview](/as-ai-has-written/) |
+| **Hikoo (As AI Has Written)** | Flagship workbench: five-section sortable three-tier sidebar with background live quota polling, Chief Secretary, multi-AI project groups, split CLI Groups, opt-in External Client MCP dispatch, and all five tools integrated natively | [Download](/download/) · [Overview](/as-ai-has-written/) |
 | **Gate of AI** | Local multi-provider model gateway: 48 vendor presets, cross-protocol failover, `SOCKS5h` proxy exits, and local Vault | [Overview](/gate-of-ai/) |
 | **Hand of AI** | Unified library for Skills, MCP servers, and composable tool packs, linked across engines plus an inline Identity tool drawer | [Overview](/hand-of-ai/) |
-| **Path of AI** | 38 harness adapters, persona-decoupled identities, unified sequential account pools, and live remaining quota tracking | [Overview](/path-of-ai/) |
+| **Path of AI** | 38 harness adapters, several identities on one AI tool, personas kept apart from accounts, and live remaining quota tracking | [Overview](/path-of-ai/) |
 | **Library of AI** | Open workspaces, in-place Git repos, Git worktrees, and APFS CoW / reflink zero-copy isolation | [Overview](/library-of-ai/) |
-| **Echoes of AI** | Background automatic incremental indexing, 100% read-only cross-engine search, editable handoffs, and Yiting recaps | [Overview](/echoes-of-ai/) |
+| **Echoes of AI** | Background automatic incremental indexing, 100% read-only cross-engine search, and editable handoffs | [Overview](/echoes-of-ai/) |
 
 ## Verify SHA256 Checksums {#verify-sha256}
 

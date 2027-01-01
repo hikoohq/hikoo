@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>友AI之馆 · Library of AI — 原仓库不动零拷贝分身，多分支并行不爆盘</title>
-  <meta name="description" content="独立轻量工具 友AI之馆：原有 Git 仓库保持原位不动，平行 Worktree 系统级零拷贝秒开不占额外硬盘；一键拉起终端或桌面端开工，内置安全导出过滤、未提交改动硬拦停清理，并自带忆庭与三层开放本地 Markdown 知识库。">
+  <meta name="description" content="独立轻量工具 友AI之馆：原来的 Git 仓库不搬动，平行 Worktree 用 APFS 写时复制秒开，几乎不占额外硬盘；几个仓库可以一起管，导出自动排掉杂物，清理前会拦住没提交的改动。">
   <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
@@ -16,7 +16,7 @@
 
     /* =====================================================================
        Library of AI · Page-Specific Parchment Craft
-       Disk/Order Contrast Plate + Guardrail Workbench + Companion Mode + Yiting Diff
+       Disk/Order Contrast Plate + Guardrail Workbench + Companion Mode
        ===================================================================== */
     .ws-plate {
       width: 100%;
@@ -505,81 +505,12 @@
       gap: 14px;
     }
 
-    /* Act III · Solo Yiting vs Flagship Yiting Diff */
-    .historian-diff {
-      margin-top: 24px;
-      border-radius: 14px;
-      overflow: hidden;
-      background: var(--paper-vellum);
-      border: 1px solid var(--rule-mid);
-      box-shadow: var(--vellum-shadow);
-    }
-
-    .historian-diff-head {
-      padding: 13px 22px;
-      background: linear-gradient(90deg, var(--surface-track) 0%, var(--surface-track) 100%);
-      border-bottom: 1px solid var(--gold-soft);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px 16px;
-    }
-
-    .historian-diff-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .historian-diff-col {
-      padding: 20px 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .historian-diff-col--solo {
-      border-right: 1px solid var(--gold-soft);
-      background: var(--surface-tint);
-    }
-
-    .historian-diff-tag {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      color: var(--jade);
-    }
-
-    .historian-diff-tag--flagship { color: var(--seal); }
-
-    .historian-diff-col h3 {
-      margin: 0;
-      font-family: var(--font-serif);
-      font-size: 17px;
-      color: var(--ink);
-    }
-
-    .historian-diff-col ul {
-      margin: 0;
-      padding-left: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      font-size: 13px;
-      line-height: 1.65;
-      color: var(--ink-2);
-    }
-
-    .historian-diff-col li strong { color: var(--ink); }
-
     #kb-ledger .habit-domain { white-space: nowrap; }
 
     @media (max-width: 960px) {
       .ws-folder-list,
       .contrast-strip,
-      .companion-grid,
-      .historian-diff-grid {
+      .companion-grid {
         grid-template-columns: minmax(0, 1fr);
       }
 
@@ -588,8 +519,7 @@
         padding: 20px 18px;
       }
 
-      .companion-col--left,
-      .historian-diff-col--solo {
+      .companion-col--left {
         border-right: 0;
         border-bottom: 1px solid var(--gold-soft);
       }
@@ -683,7 +613,7 @@
         <div class="chapter-strip-links">
         <a class="chapter-strip-link" href="#workbench" data-i18n="nav.workbench">壹 · 零拷贝隔离</a>
         <a class="chapter-strip-link" href="#multi-open" data-i18n="nav.multiOpen">贰 · 多开协同</a>
-        <a class="chapter-strip-link" href="#knowledge" data-i18n="nav.knowledge">叁 · 知识库·忆庭</a>
+        <a class="chapter-strip-link" href="#knowledge" data-i18n="nav.knowledge">叁 · 忆庭（即将开放）</a>
         <a class="chapter-strip-link" href="#showcase" data-i18n="nav.showcase">真实小窗</a>
         <a class="chapter-strip-link" href="#start" data-i18n="nav.start">三步上手</a>
         </div>
@@ -739,7 +669,7 @@
 
           <div class="cover-rubric">
             <span class="rubric-text" data-i18n="cover.rubric">卷肆 · 友AI之馆 · LIBRARY OF AI</span>
-            <span class="rubric-aside" data-i18n="cover.aside">轻量独立小窗 · 零拷贝平行副本与本地忆庭</span>
+            <span class="rubric-aside" data-i18n="cover.aside">轻量独立小窗 · 零拷贝副本与安全导出</span>
           </div>
 
           <h1 class="cover-title" id="cover-title">
@@ -764,7 +694,7 @@
                 并行改几个需求就满电脑拷项目，依赖一多白占几十 GB；交付怕带出脏文件，清理又怕手抖删掉没提交的代码，真让人提心吊胆呀。
               </p>
               <p class="verso-copy" data-i18n="cover.copy">
-                把仓库原位登进友AI之馆就好啦——系统级零拷贝秒开平行 Worktree、选身份一键拉起开工，导出排杂物、清理硬拦未提交，还自带忆庭把经验留成本地 Markdown。
+                把仓库原位登进友AI之馆就好啦。要并行改几个需求，就用 Git worktree 加 APFS 写时复制秒开几份副本，几乎不占额外空间；几个仓库可以一起管，导出自动排掉杂物，清理前先拦住没提交的改动。
               </p>
               <div class="cover-actions">
                 <a class="ink-action" href="#workbench" data-i18n="cover.ctaPrimary">试试工作区保护台 →</a>
@@ -779,11 +709,11 @@
               </div>
               <div>
                 <dt data-i18n="cover.a2n">贰 · 多开协同</dt>
-                <dd data-i18n="cover.a2t">副本建好直接拉起开工，按需搭命路隔离多账号。</dd>
+                <dd data-i18n="cover.a2t">副本建好直接开工；想给每份配不同的模型，再搭命途。</dd>
               </div>
               <div>
-                <dt data-i18n="cover.a3n">叁 · 知识库·忆庭</dt>
-                <dd data-i18n="cover.a3t">自带忆庭与三层开放 Markdown，收尾后经验长留。</dd>
+                <dt data-i18n="cover.a3n">叁 · 忆庭（即将开放）</dt>
+                <dd data-i18n="cover.a3t">还在做：以后帮你把踩过的坑写成本地 Markdown。</dd>
               </div>
             </dl>
           </div>
@@ -987,7 +917,7 @@
     <div class="chapter-divider" aria-hidden="true"><span class="chapter-divider-fleuron">❧</span></div>
 
     <!-- ==================================================================
-         ACT II · 贰：想同款 AI 多账号并跑？再搭命路
+         ACT II · 贰：想给每份副本配个专属 AI？再搭命途
          ================================================================== -->
     <section class="spread-scene" id="multi-open" aria-labelledby="multi-open-heading">
       <div class="sheet">
@@ -998,10 +928,10 @@
           </div>
           <div class="act-title-col">
             <h2 class="section-display" id="multi-open-heading" data-i18n-html="ch2.heading">
-              想同款 AI 多账号并跑？再搭命路。
+              想给每份副本配个专属 AI？再搭命途。
             </h2>
             <p class="act-lead" data-i18n-html="ch2.lead">
-              单装时每个 Worktree 都能直接选本机默认身份一键拉起开工啦；如果还想同一款 AI 登两个不同账号分别改不同分支，顺手搭上 <a class="app-jump" href="../path-of-ai/">命途 ↗</a> 就把目录和账号一起隔开哦。
+              单装时，每个 Worktree 都能直接用本机默认身份开工啦；如果想让几份副本各用各的模型和提示词，比如一份交给 Claude 写，一份交给 DeepSeek 挑毛病，顺手搭上 <a class="app-jump" href="../path-of-ai/">命途 ↗</a> 就好哦。
             </p>
           </div>
         </div>
@@ -1023,21 +953,21 @@
     <div class="chapter-divider" aria-hidden="true"><span class="chapter-divider-fleuron">❧</span></div>
 
     <!-- ==================================================================
-         ACT III · 叁：自带忆庭，把经验留成本地文档
+         ACT III · 叁：忆庭（即将开放，只放效果演示）
          ================================================================== -->
     <section class="spread-library" id="knowledge" aria-labelledby="knowledge-heading">
       <div class="sheet">
         <div class="act-header">
           <div class="act-num-col">
-            <p class="folio-label" data-i18n="ch3.folio">第三章 · HISTORIAN &amp; THREE-LAYER MARKDOWN</p>
+            <p class="folio-label" data-i18n="ch3.folio">第三章 · 即将开放 · YITING KNOWLEDGE BASE</p>
             <p class="act-numeral" aria-hidden="true" data-i18n="ch3.num">叁</p>
           </div>
           <div class="act-title-col">
             <h2 class="section-display" id="knowledge-heading" data-i18n-html="ch3.heading">
-              自带忆庭，把经验留成本地文档。
+              即将开放：让忆庭把经验写成本地文档。
             </h2>
             <p class="act-lead" data-i18n="ch3.lead">
-              项目收尾副本清掉了，踩过的坑可舍不得忘呀——友AI之馆自带工作区知识库 · 忆庭与三层纯本地 Markdown，先拟草稿给你过目再落盘，经验永远留在自己电脑里。
+              项目收尾，副本清掉了，踩过的坑可舍不得忘呀。知识库「忆庭」还在做，现在的版本里用不了，这一章先给你看看效果演示：它会先拟一份草稿给你过目，你点头了才存到自己电脑里。
             </p>
           </div>
         </div>
@@ -1047,17 +977,17 @@
           <li class="library-row">
             <div class="library-narrative">
               <span class="row-num">01</span>
-              <h3 data-i18n="ch3.r1Title">三层开放本地 Markdown，不锁格式</h3>
-              <p data-i18n="ch3.r1Body">分成「工作区纪要」「仓库文档」「全局知识库」三层纯 .md 文件，任何编辑器都能直接改；回收临时副本后知识完好保留。</p>
+              <h3 data-i18n="ch3.r1Title">笔记分三层，都是普通的 Markdown 文件</h3>
+              <p data-i18n="ch3.r1Body">以后笔记会分成「工作区纪要」「仓库文档」「全局知识库」三层，都是 .md 文件，用什么编辑器都能改；清掉临时副本，笔记还在。</p>
               <div class="channel-status-list">
-                <span class="channel-tag channel-tag--ready" data-i18n="ch3.chLocal">本机三层开放知识库 · 已就绪</span>
+                <span class="channel-tag channel-tag--dev" data-i18n="ch3.chLocal">本机三层知识库 · 即将开放</span>
                 <span class="channel-tag channel-tag--dev" data-i18n="ch3.chTeam">团队共享知识库 · 筹备中</span>
               </div>
             </div>
 
             <div class="library-specimen">
               <div class="specimen-bar">
-                <span data-i18n="ch3.r1Bar">切换层级，看看本地开放 Markdown 条目</span>
+                <span data-i18n="ch3.r1Bar">效果演示 · 切换层级，看看会存些什么</span>
                 <span class="specimen-hint" id="kb-layer-hint"></span>
               </div>
               <div class="habit-filters" data-slide-tabs role="tablist" data-i18n-aria="ch3.kbAria" aria-label="切换三层本地知识库">
@@ -1077,12 +1007,12 @@
             <div class="library-narrative">
               <span class="row-num">02</span>
               <h3 data-i18n="ch3.r2Title">忆庭先拟草稿，你点头再落盘</h3>
-              <p data-i18n-html="ch3.r2Body">懒得翻几十份文档写复盘？单装就能唤出内置忆庭把工作区编号文档理成结构化草稿（也可搭 <a class="app-jump" href="../path-of-ai/">命途 ↗</a> 选专属忆庭身份），审完点头才落盘哦。</p>
+              <p data-i18n-html="ch3.r2Body">懒得翻几十份文档写复盘？到时候让忆庭把工作区里的编号文档理成一份草稿，你改好、点了确认，才会写进本地文件。</p>
             </div>
 
             <div class="library-specimen">
               <div class="specimen-bar">
-                <span data-i18n="ch3.r2Bar">忆庭三步审阅 · 落盘权始终在你手里</span>
+                <span data-i18n="ch3.r2Bar">效果演示 · 忆庭三步审阅</span>
                 <span class="specimen-hint" data-i18n="ch3.r2Hint">只读梳理 → 拟定草稿 → 审阅落盘</span>
               </div>
               <ul class="usage-ledger" id="historian-ledger"></ul>
@@ -1094,25 +1024,6 @@
           </li>
         </ol>
 
-        <!-- Solo vs Flagship Yiting Diff -->
-        <div class="historian-diff">
-          <div class="historian-diff-head">
-            <span class="folio-label" data-i18n="ch3.diffKicker">单装里的忆庭 vs 主应用「如AI所书」里的忆庭</span>
-            <span class="specimen-hint" data-i18n="ch3.diffHint">同一套本地开放知识库，自动化程度不同</span>
-          </div>
-          <div class="historian-diff-grid">
-            <div class="historian-diff-col historian-diff-col--solo">
-              <span class="historian-diff-tag" data-i18n="ch3.diffSoloTag">单装「友AI之馆」· 工作区知识库 · 忆庭</span>
-              <h3 data-i18n="ch3.diffSoloTitle">读工作区编号文档，阶段收尾手动唤出</h3>
-              <ul id="historian-diff-solo"></ul>
-            </div>
-            <div class="historian-diff-col">
-              <span class="historian-diff-tag historian-diff-tag--flagship" data-i18n="ch3.diffMainTag">主应用「如AI所书」· 多 AI 项目组忆庭</span>
-              <h3 data-i18n="ch3.diffMainTitle">直读群聊全过程 + 文档，支持定时自动沉淀</h3>
-              <ul id="historian-diff-main"></ul>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -1140,9 +1051,9 @@
           <span class="interlude-wax-seal" aria-hidden="true">馆</span>
           <blockquote class="interlude-quote">
             <p data-i18n="interlude.line1">「原仓库安安静静待在原地，分身轻装开工呀。」</p>
-            <p data-i18n="interlude.line2">零拷贝省下几十 G，导出干净、清理不误删、复盘长留本地开放文档。</p>
+            <p data-i18n="interlude.line2">零拷贝省下几十 G，导出干净，清理也不怕误删。</p>
           </blockquote>
-          <p class="interlude-note">❧ IN-PLACE GIT REPOS · OS COPY-ON-WRITE · ONE-CLICK LAUNCH · OPEN MARKDOWN ❧</p>
+          <p class="interlude-note">❧ IN-PLACE GIT REPOS · OS COPY-ON-WRITE · ONE-CLICK LAUNCH · SAFE EXPORT ❧</p>
         </div>
       </div>
     </section>
@@ -1160,7 +1071,7 @@
             </h2>
           </div>
           <p class="showcase-lead" data-i18n="showcase.lead">
-            单装这一个小窗就行，不搬动原仓库也不改写 AI 历史路径。右边三枚书签正好对应前三章，点图可以放大细看哦。
+            单装这一个小窗就行，不搬动原仓库，也不改写 AI 的历史记录。图上三枚书签对应第一、二章，点图可以放大细看哦。
           </p>
         </div>
 
@@ -1171,13 +1082,13 @@
                 <button type="button" class="showcase-zoom-trigger" id="showcase-zoom-trigger" data-i18n-aria="showcase.zoomAria" aria-label="点击放大查看 友AI之馆 独立窗口高清实景">
                   <img src="../assets/showcase/library-standalone-day.webp" data-i18n-alt="showcase.imgAlt" alt="友AI之馆 日间羊皮纸独立窗口真实界面" width="1280" height="820">
                 </button>
-                <button type="button" class="hotspot-pin is-active" data-hotspot="1" style="left: 14%; top: 20%;" data-i18n-aria="showcase.pin1Aria" aria-label="位置 1">①</button>
-                <button type="button" class="hotspot-pin" data-hotspot="2" style="left: 58%; top: 38%;" data-i18n-aria="showcase.pin2Aria" aria-label="位置 2">②</button>
-                <button type="button" class="hotspot-pin" data-hotspot="3" style="left: 77%; top: 66%;" data-i18n-aria="showcase.pin3Aria" aria-label="位置 3">③</button>
+                <button type="button" class="hotspot-pin is-active" data-hotspot="1" style="left: 56%; top: 35.8%;" data-i18n-aria="showcase.pin1Aria" aria-label="位置 1">①</button>
+                <button type="button" class="hotspot-pin" data-hotspot="2" style="left: 46.5%; top: 50.2%;" data-i18n-aria="showcase.pin2Aria" aria-label="位置 2">②</button>
+                <button type="button" class="hotspot-pin" data-hotspot="3" style="left: 76.5%; top: 65.9%;" data-i18n-aria="showcase.pin3Aria" aria-label="位置 3">③</button>
               </div>
             </div>
             <figcaption class="showcase-caption">
-              <span data-i18n="showcase.caption">友AI之馆独立窗口实景 · 当前选中「独立多仓研发工作区」</span>
+              <span data-i18n="showcase.caption">友AI之馆独立窗口实景（演示数据）· 一个仓库，三份分支副本</span>
               <button type="button" class="rule-btn" id="showcase-zoom-btn" data-i18n="showcase.zoomBtn">放大细看</button>
             </figcaption>
           </figure>
@@ -1191,22 +1102,22 @@
               <li class="is-active" data-callout="1">
                 <span class="callout-num">①</span>
                 <div>
-                  <h3 data-i18n="showcase.c1Title">顶栏四大分区与工作区列表（第三章）</h3>
-                  <p data-i18n="showcase.c1Body">清晰切分工作区、分支副本、导出清理与知识库·忆庭，单装直接收纳多仓。</p>
+                  <h3 data-i18n="showcase.c1Title">原仓库留在原地（第一章）</h3>
+                  <p data-i18n="showcase.c1Body">登记进来的 Git 仓库还在原来的文件夹里，不用搬，也不用另拷一份。</p>
                 </div>
               </li>
               <li data-callout="2">
                 <span class="callout-num">②</span>
                 <div>
-                  <h3 data-i18n="showcase.c2Title">自动零拷贝与安全导出过滤（第一章）</h3>
-                  <p data-i18n="showcase.c2Body">默认走系统级写时复制省盘，导出自动剥离私密目录与外部软链。</p>
+                  <h3 data-i18n="showcase.c2Title">分支副本都列在这里（第一章）</h3>
+                  <p data-i18n="showcase.c2Body">一份副本一条分支，默认走系统级写时复制，省硬盘；有没提交的改动会直接标出来。</p>
                 </div>
               </li>
               <li data-callout="3">
                 <span class="callout-num">③</span>
                 <div>
-                  <h3 data-i18n="showcase.c3Title">原位仓库与一键拉起开工（第一、二章）</h3>
-                  <p data-i18n-html="showcase.c3Body">原仓不动、一键拉出 Worktree 并拉起默认身份；想多账号并跑随时搭 <a class="app-jump" href="../path-of-ai/">命途 ↗</a>。</p>
+                  <h3 data-i18n="showcase.c3Title">选个 AI，直接开工（第二章）</h3>
+                  <p data-i18n-html="showcase.c3Body">点副本右边的「启动…」，用本机默认身份就能进去干活；想给每份配不同的模型，再搭 <a class="app-jump" href="../path-of-ai/">命途 ↗</a>。</p>
                 </div>
               </li>
             </ol>
@@ -1228,15 +1139,15 @@
             </div>
             <h3 class="omt-title" data-i18n="ch3.omtTitle">多 AI 组队直连工作区？直接上「如AI所书」。</h3>
             <p class="omt-body" data-i18n="ch3.omtBody">
-              想让多 AI 团队住进工作区、各自守一条分支讨论协作，连群聊过程都由忆庭定时自动沉淀？翻开五合一主应用「如AI所书」，还有专属秘书在 9 个外部渠道随时回报哦。
+              想让几个 AI 住进同一个工作区，各守一条分支，边讨论边干活？翻开五合一主应用「如AI所书」就行，还有首席秘书帮你盯进度，人在外面也能在微信或飞书里问它哦。
             </p>
           </div>
 
           <div class="omt-side">
             <ul class="omt-points">
               <li data-i18n="ch3.omtP1">工作区直连多 AI 项目组，成员各占分支零踩踏</li>
-              <li data-i18n="ch3.omtP2">忆庭自动沉淀群聊 + 编号文档，不用手工整理</li>
-              <li data-i18n="ch3.omtP3">专属个人秘书 + 9 个外部渠道随时直连</li>
+              <li data-i18n="ch3.omtP2">多 AI 同桌分工协作，定稿都写进编号文档</li>
+              <li data-i18n="ch3.omtP3">首席秘书可以接到微信或飞书</li>
             </ul>
             <div class="omt-actions">
               <a class="ink-action" href="../as-ai-has-written/" data-i18n="ch3.omtCta">前往 如AI所书（主应用）→</a>
@@ -1267,7 +1178,7 @@
             <h2 class="section-display" id="start-heading" data-i18n="finale.heading">渐进式上手，三步就好。</h2>
           </div>
           <p class="start-head-note" data-i18n-html="finale.note">
-            原仓库分毫不动——先登记进工作区、需要并行时再零拷贝分身。多账号并跑搭 <a class="app-jump" href="../path-of-ai/">命途 ↗</a>，多 AI 组队看 <a class="app-jump" href="../as-ai-has-written/">如AI所书 ↗</a>。
+            原仓库分毫不动：先登记进工作区，需要并行时再零拷贝拉副本。想给副本配不同的身份搭 <a class="app-jump" href="../path-of-ai/">命途 ↗</a>，想让几个 AI 组队看 <a class="app-jump" href="../as-ai-has-written/">如AI所书 ↗</a>。
           </p>
         </div>
 
@@ -1306,8 +1217,8 @@
           </li>
           <li>
             <span class="step-num">03</span>
-            <h3 data-i18n="finale.s3Title">干净导出、忆庭沉淀，核查再清理</h3>
-            <p data-i18n="finale.s3Body">收尾一键导出无杂物成品，让忆庭把复盘落盘到本地 Markdown；清理前自动核查零未提交改动，放心腾空间。</p>
+            <h3 data-i18n="finale.s3Title">干净导出，核查过再清理</h3>
+            <p data-i18n="finale.s3Body">收尾时一键导出没有杂物的成品；清理前会自动查一遍没提交的改动，查过了再放心腾空间。</p>
             <figure class="step-figure">
               
               <div class="step-shot-slot">
@@ -1315,8 +1226,8 @@
                   <span class="step-shot-dots" aria-hidden="true"><i></i><i></i><i></i></span>
                   <span class="step-shot-badge" data-i18n="finale.shotBadge">操作流程 · STEP</span>
                 </div>
-                <div class="step-shot-flow" data-i18n="finale.s3Flow">安全导出成品 → 忆庭沉淀 Markdown → 体检通过后回收副本</div>
-                <figcaption class="step-shot-desc" data-i18n="finale.s3Shot">界面指引：「导出与清理」和「知识库 · 忆庭」页完成排杂导出、草稿审阅落盘与安全清理体检。</figcaption>
+                <div class="step-shot-flow" data-i18n="finale.s3Flow">安全导出成品 → 核查未提交改动 → 回收副本</div>
+                <figcaption class="step-shot-desc" data-i18n="finale.s3Shot">界面指引：在工作区的「概览与清理」里导出成品、盘点能回收的空间，没提交的改动会被拦下来。</figcaption>
               </div>
             </figure>
           </li>
@@ -1343,7 +1254,7 @@
 
         <div class="launch-tip" id="launch-tip" hidden>
           <p data-i18n-html="finale.tip">
-            <strong>渐进式接入，单装即用哦：</strong>直接原位纳管本地 Git 仓库，绝不改写任何 AI 原生聊天历史；需要不同订阅号多开并行再搭 <a class="app-jump" href="../path-of-ai/">命途 ↗</a>，想多 AI 团队协作看 <a class="app-jump" href="../as-ai-has-written/">如AI所书 ↗</a> 就好啦。
+            <strong>渐进式接入，单装即用哦：</strong>直接原位纳管本地 Git 仓库，绝不改写任何 AI 原生聊天历史；想给每份副本配不同的模型和提示词，再搭 <a class="app-jump" href="../path-of-ai/">命途 ↗</a>，想多 AI 团队协作看 <a class="app-jump" href="../as-ai-has-written/">如AI所书 ↗</a> 就好啦。
           </p>
           <button type="button" class="rule-btn" id="btn-close-tip" data-i18n="finale.close">收起</button>
         </div>
@@ -1364,7 +1275,7 @@
         <img src="../assets/showcase/library-standalone-day.webp" data-i18n-alt="showcase.imgAlt" alt="友AI之馆 日间独立窗口高清实景放大视图" width="1280" height="820">
       </div>
       <p class="lightbox-caption" data-i18n="showcase.lbCap">
-        ① 顶栏四大分区与工作区列表　·　② 自动零拷贝与安全导出排除规则　·　③ 原位 Git 仓库与一键建副本
+        ① 原仓库留在原地　·　② 分支副本列表，没提交的改动会标出来　·　③ 点「启动…」直接开工
       </p>
     </div>
   </div>

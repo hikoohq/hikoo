@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI的回响 · Echoes of AI — 各家 AI 旧对话一处秒搜，换家接棒免复制</title>
-  <meta name="description" content="独立轻量工具 AI的回响：自带 Harness 管理，100% 只读归档并全文秒搜本机各类 AI 客户端（如 Claude Code、Codex、OpenCode、Antigravity 等）历史对话；同家续聊或跨 AI 预览交接单无缝接力，还能批量请忆庭提炼复盘笔记。">
+  <meta name="description" content="独立轻量工具 AI的回响：后台自动增量索引、100% 只读归档并跨引擎毫秒级全文检索本机各类 AI 历史对话；同家直接续聊，换家先预览、改好交接单再接棒。">
   <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
@@ -51,7 +51,7 @@
 
     .echo-plate-tabs {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 6px;
       padding: 8px 12px;
       border-bottom: 1px solid var(--gold-soft);
@@ -648,7 +648,7 @@
         <span class="chapter-strip-kicker" data-i18n="chapter_kicker">本页章节</span>
         <div class="chapter-strip-links">
         <a class="chapter-strip-link" href="#handoff" data-i18n="nav.handoff">壹 · 跨 AI 交接</a>
-        <a class="chapter-strip-link" href="#knowledge" data-i18n="nav.knowledge">贰 · 秒搜复盘</a>
+        <a class="chapter-strip-link" href="#knowledge" data-i18n="nav.knowledge">贰 · 秒搜原话</a>
         <a class="chapter-strip-link" href="#boundaries" data-i18n="nav.boundaries">叁 · 只读与轻搭</a>
         <a class="chapter-strip-link" href="#showcase" data-i18n="nav.showcase">真实小窗</a>
         <a class="chapter-strip-link" href="#start" data-i18n="nav.start">三步上手</a>
@@ -705,7 +705,7 @@
 
           <div class="cover-rubric">
             <span class="rubric-text" data-i18n="cover.rubric">卷伍 · AI的回响 · ECHOES OF AI</span>
-            <span class="rubric-aside" data-i18n="cover.aside">轻量独立小窗 · 跨端对话秒搜、交接与复盘</span>
+            <span class="rubric-aside" data-i18n="cover.aside">轻量独立小窗 · 后台增量索引、跨引擎秒搜与预览交接</span>
           </div>
 
           <h1 class="cover-title" id="cover-title">
@@ -730,7 +730,7 @@
                 昨天敲定的细节、上周排通的报错全散在不同 AI 窗口里；关了找不到，换家接着聊还得往上翻几十屏当人肉复制机，真磨人呀。
               </p>
               <p class="verso-copy" data-i18n="cover.copy">
-                单装 AI的回响 就省心啦——100% 只读归档各类本地 AI（如 Claude Code、Codex、OpenCode、Antigravity 等）历史记录，原话秒搜、预览交接单跨家接棒，还能批量请忆庭提炼复盘哦。
+                单装 AI的回响 就省心啦——后台自动增量索引并 100% 只读归档各类本地 AI（Claude Code、Codex、OpenCode、Antigravity 等）历史记录，跨引擎全文秒搜，换家接棒前还能先预览、改好交接单。
               </p>
               <div class="cover-actions">
                 <a class="ink-action" href="#handoff" data-i18n="cover.ctaPrimary">试试跨 AI 交接台 →</a>
@@ -744,8 +744,8 @@
                 <dd data-i18n="cover.a1t">同家续聊，换家则预览编辑交接单无缝接棒。</dd>
               </div>
               <div>
-                <dt data-i18n="cover.a2n">贰 · 秒搜复盘</dt>
-                <dd data-i18n="cover.a2t">跨端秒搜原话，一次勾选多条对话请忆庭炼成笔记。</dd>
+                <dt data-i18n="cover.a2n">贰 · 增量索引与秒搜</dt>
+                <dd data-i18n="cover.a2t">后台自动增量索引，跨端秒搜原话；顺手贴个私人小签，几周后照样一搜就着。</dd>
               </div>
               <div>
                 <dt data-i18n="cover.a3n">叁 · 只读与轻搭</dt>
@@ -754,18 +754,17 @@
             </dl>
           </div>
 
-          <!-- Right Recto: Bespoke 3-Workflow Live Archive Plate -->
+          <!-- Right Recto: Bespoke 2-Workflow Live Archive Plate -->
           <div class="spread-recto">
-            <div class="echo-plate" id="echo-live-plate" data-i18n-aria="cover.plateAria" aria-label="AI的回响 跨端只读秒搜、跨AI预览交接与忆庭批量复盘交互图版">
+            <div class="echo-plate" id="echo-live-plate" data-i18n-aria="cover.plateAria" aria-label="AI的回响 跨端只读秒搜与跨 AI 预览交接交互图版">
               <div class="echo-plate-head">
                 <span class="plate-kicker" data-i18n="cover.plateKicker">LIVE ARCHIVE · 跨端对话统一只读档案馆</span>
-                <span class="specimen-hint" data-i18n="cover.plateMeta">切换三类高频动作，看旧对话立刻派上用场</span>
+                <span class="specimen-hint" data-i18n="cover.plateMeta">切换两类高频动作，看旧对话立刻派上用场</span>
               </div>
 
               <div class="echo-plate-tabs" role="tablist" data-i18n-aria="cover.tabsAria" aria-label="切换回响核心场景">
                 <button type="button" class="echo-plate-tab is-active" role="tab" aria-selected="true" data-echo-tab="search" data-i18n="cover.tabSearch">跨家原话秒搜</button>
                 <button type="button" class="echo-plate-tab" role="tab" aria-selected="false" data-echo-tab="handoff" data-i18n="cover.tabHandoff">跨 AI 预览交接</button>
-                <button type="button" class="echo-plate-tab" role="tab" aria-selected="false" data-echo-tab="recap" data-i18n="cover.tabRecap">忆庭批量复盘</button>
               </div>
 
               <div class="echo-plate-stage" id="echo-plate-stage" aria-live="polite"></div>
@@ -968,21 +967,21 @@
     <div class="chapter-divider" aria-hidden="true"><span class="chapter-divider-fleuron">❧</span></div>
 
     <!-- ==================================================================
-         ACT II · 贰：跨家秒搜原话，还能批量复盘
+         ACT II · 贰：后台增量索引，跨家秒搜原话
          ================================================================== -->
     <section class="spread-library" id="knowledge" aria-labelledby="knowledge-heading">
       <div class="sheet">
         <div class="act-header">
           <div class="act-num-col">
-            <p class="folio-label" data-i18n="ch2.folio">第二章 · SEARCH, SOURCES &amp; HISTORIAN</p>
+            <p class="folio-label" data-i18n="ch2.folio">第二章 · INCREMENTAL INDEX &amp; SEARCH</p>
             <p class="act-numeral" aria-hidden="true" data-i18n="ch2.num">贰</p>
           </div>
           <div class="act-title-col">
             <h2 class="section-display" id="knowledge-heading" data-i18n-html="ch2.heading">
-              跨家秒搜原话，还能批量复盘。
+              后台增量索引，秒搜各家原话。
             </h2>
             <p class="act-lead" data-i18n="ch2.lead">
-              记不清哪家聊过没关系呀——输几个关键词立刻命中原话，还能随时控开关，把散落各处的十几段排查一次炼成清爽复盘笔记。
+              后台静默自动增量索引，记不清哪家聊过也没关系——输几个关键词毫秒命中原话；哪些 AI 要收录、哪些先停一停，也能逐项开关。
             </p>
           </div>
         </div>
@@ -1037,18 +1036,18 @@
             </div>
           </li>
 
-          <!-- 03: Batch Yiting Distillation -->
+          <!-- 03: Knowledge base (Yiting), coming soon: preview only -->
           <li class="library-row library-row--historian">
             <div class="library-narrative historian-row-head">
               <div class="historian-row-head-copy">
                 <span class="row-num">03</span>
-                <h3 data-i18n="ch2.r3Title">勾选 1–20 条对话，忆庭批量复盘</h3>
+                <h3 data-i18n="ch2.r3Title">即将开放：忆庭帮你把旧对话整理成笔记</h3>
                 <p data-i18n-html="ch2.r3Body">
-                  把散落在不同 AI 里的 <strong>1–20 条对话</strong> 一次勾给内置<strong>忆庭</strong>，提炼出定案结论与避坑清单，你过目后再存进本地沉淀库哦。
+                  以后可以一次勾选 <strong>1–20 条对话</strong>，交给知识库<strong>「忆庭」</strong>整理出定案结论和避坑清单，你看过之后再存到本机。这个功能还在做，现在的版本里用不了，下面先看看效果演示。
                 </p>
               </div>
               <div class="channel-status-list">
-                <span class="channel-tag channel-tag--ready" data-i18n="ch2.chLocal">本机历史归档与知识沉淀 · 已就绪</span>
+                <span class="channel-tag channel-tag--dev" data-i18n="ch2.chLocal">知识库「忆庭」· 即将开放</span>
                 <span class="channel-tag channel-tag--dev" data-i18n="ch2.chTeam">团队共享复盘库 · 筹备中</span>
               </div>
             </div>
@@ -1062,9 +1061,9 @@
                     这些原话是不是光看着就血压升高？不把踩过的坑炼成铁律留下来，下次开新窗照样听它再念一遍。
                   </p>
                 </div>
-                <span class="pain-cloud-hint" data-i18n="ch2.cloudHint">点任意一句，看忆庭怎么治</span>
+                <span class="pain-cloud-hint" data-i18n="ch2.cloudHint">点任意一句，看忆庭打算怎么治</span>
               </div>
-              <div class="pain-cloud-stage" id="pain-cloud-stage" role="group" data-i18n-aria="ch2.cloudStageAria" aria-label="点击原话查看忆庭复盘解法"></div>
+              <div class="pain-cloud-stage" id="pain-cloud-stage" role="group" data-i18n-aria="ch2.cloudStageAria" aria-label="点击原话，查看忆庭打算怎么整理"></div>
               <div class="pain-cloud-cure" aria-live="polite">
                 <span class="pain-cloud-cure-tag" id="pain-cloud-cure-tag"></span>
                 <p class="pain-cloud-cure-text" id="pain-cloud-cure-text"></p>
@@ -1073,7 +1072,7 @@
 
             <div class="library-specimen">
               <div class="specimen-bar">
-                <span data-i18n="ch2.r3Bar">忆庭批量复盘 · 勾几条旧对话点提炼试试</span>
+                <span data-i18n="ch2.r3Bar">忆庭效果演示 · 勾几条旧对话点提炼试试</span>
                 <span class="specimen-hint" id="historian-sel-hint"></span>
               </div>
 
@@ -1091,7 +1090,7 @@
               <div class="upload-channels">
                 <div class="upload-channel">
                   <div>
-                    <strong data-i18n="ch2.saveLocalTitle">本机知识沉淀库</strong>
+                    <strong data-i18n="ch2.saveLocalTitle">本机知识库</strong>
                     <span data-i18n="ch2.saveLocalSub">存成清爽的结构化复盘笔记，随时检索</span>
                   </div>
                   <button type="button" class="market-act-btn" id="btn-save-recap"></button>
@@ -1127,7 +1126,7 @@
               只读不改原件，按需轻搭全系。
             </h2>
             <p class="act-lead" data-i18n="ch3.lead">
-              单装就能把本机各类外部对话搜清、接顺、复盘好，绝不绑架任何额外组件；日后想精确指定多开身份再顺手轻搭就好啦。
+              单装就能把本机各类外部对话搜清、接顺，绝不绑架任何额外组件；日后想精确指定多开身份再顺手轻搭就好啦。
             </p>
           </div>
         </div>
@@ -1171,7 +1170,7 @@
           <span class="interlude-wax-seal" aria-hidden="true">响</span>
           <blockquote class="interlude-quote">
             <p data-i18n="interlude.line1">「每一段聊透的好对话，都该有回响呀。」</p>
-            <p data-i18n="interlude.line2">跨家秒搜、带交接单续跑、批量复盘沉淀——再也不用手动画屏复制粘贴啦。</p>
+            <p data-i18n="interlude.line2">跨家秒搜、带交接单续跑——再也不用手动翻屏复制粘贴啦。</p>
           </blockquote>
           <p class="interlude-note">❧ READ-ONLY ARCHIVE · CLAUDE CODE · CODEX · OPENCODE · ANTIGRAVITY &amp; MORE ❧</p>
         </div>
@@ -1191,7 +1190,7 @@
             </h2>
           </div>
           <p class="showcase-lead" data-i18n="showcase.lead">
-            单装这一个小窗就行，自带「Harness 管理」。右边三枚书签正好对应前三章，点图可以放大细看哦。
+            只装这一个小窗也能用，本机的 AI 工具在「身份」里管理。图上三枚书签对应前三章，点图可以放大细看哦。
           </p>
         </div>
 
@@ -1203,12 +1202,12 @@
                   <img src="../assets/showcase/echoes-standalone-day.webp" data-i18n-alt="showcase.imgAlt" alt="AI的回响 日间羊皮纸独立窗口真实界面" width="1280" height="820">
                 </button>
                 <button type="button" class="hotspot-pin is-active" data-hotspot="1" style="left: 18%; top: 53%;" data-i18n-aria="showcase.pin1Aria" aria-label="位置 1">①</button>
-                <button type="button" class="hotspot-pin" data-hotspot="2" style="left: 66%; top: 10%;" data-i18n-aria="showcase.pin2Aria" aria-label="位置 2">②</button>
-                <button type="button" class="hotspot-pin" data-hotspot="3" style="left: 81%; top: 4.5%;" data-i18n-aria="showcase.pin3Aria" aria-label="位置 3">③</button>
+                <button type="button" class="hotspot-pin" data-hotspot="2" style="left: 85.5%; top: 10.2%;" data-i18n-aria="showcase.pin2Aria" aria-label="位置 2">②</button>
+                <button type="button" class="hotspot-pin" data-hotspot="3" style="left: 16.5%; top: 4.2%;" data-i18n-aria="showcase.pin3Aria" aria-label="位置 3">③</button>
               </div>
             </div>
             <figcaption class="showcase-caption">
-              <span data-i18n="showcase.caption">AI的回响独立窗口实景 · 查阅已归档会话与交接入口</span>
+              <span data-i18n="showcase.caption">AI的回响独立窗口实景（演示数据）· 左边找会话，右边看原文、接着聊</span>
               <button type="button" class="rule-btn" id="showcase-zoom-btn" data-i18n="showcase.zoomBtn">放大细看</button>
             </figcaption>
           </figure>
@@ -1222,22 +1221,22 @@
               <li class="is-active" data-callout="1">
                 <span class="callout-num">①</span>
                 <div>
-                  <h3 data-i18n="showcase.c1Title">左侧 · 跨来源秒搜与批量勾选（第二章）</h3>
-                  <p data-i18n="showcase.c1Body">输关键词秒搜各家原话，左侧勾选多条即可送交忆庭提炼复盘。</p>
+                  <h3 data-i18n="showcase.c1Title">左侧 · 跨来源搜索与筛选（第二章）</h3>
+                  <p data-i18n="showcase.c1Body">输关键词搜各家原话，也能按来源、工具和标签筛选。</p>
                 </div>
               </li>
               <li data-callout="2">
                 <span class="callout-num">②</span>
                 <div>
-                  <h3 data-i18n="showcase.c2Title">右侧 · 标签备注与顶部操作三键（第一章）</h3>
-                  <p data-i18n-html="showcase.c2Body">随手贴私人小签，「忆庭提炼」「延续会话」「跨身份交接」一键直达；搭 <a class="app-jump" href="../path-of-ai/">命途 ↗</a> 还能指定多开身份。</p>
+                  <h3 data-i18n="showcase.c2Title">右侧 · 接着聊，或者换一家接手（第一章）</h3>
+                  <p data-i18n-html="showcase.c2Body">点「延续会话」回原来的 AI 接着聊，旁边的「⋯」里可以交给别的身份，「信息与备注」里能贴私人小签；搭 <a class="app-jump" href="../path-of-ai/">命途 ↗</a> 还能指定多开身份。</p>
                 </div>
               </li>
               <li data-callout="3">
                 <span class="callout-num">③</span>
                 <div>
-                  <h3 data-i18n="showcase.c3Title">顶栏「来源管理 / 知识沉淀 / Harness 管理」（第三章）</h3>
-                  <p data-i18n="showcase.c3Body">独立开关扫描范围、翻看沉淀笔记，底栏常驻只读保护提示。</p>
+                  <h3 data-i18n="showcase.c3Title">顶栏 · 来源管理（第三章）</h3>
+                  <p data-i18n="showcase.c3Body">每个来源都能单独开关，不想收录的关掉就行；原来的记录文件只读，不会被改动。</p>
                 </div>
               </li>
             </ol>
@@ -1259,15 +1258,15 @@
             </div>
             <h3 class="omt-title" data-i18n="ch3.omtTitle">想连多 AI 群聊也一并贯通？直接上「如AI所书」。</h3>
             <p class="omt-body" data-i18n="ch3.omtBody">
-              单装回响管项目组外的零散记录；翻开五合一主应用「如AI所书」，项目组群聊讨论与各家外部对话就在同一处可搜、可交接、可自动沉淀，还有个人秘书在手机端随时同步哦。
+              单装回响管项目组外的零散记录；翻开五合一主应用「如AI所书」，项目组群聊讨论与各家外部对话就在同一处可搜、可交接。人在外面时，还能在微信或飞书里找秘书问进度哦。
             </p>
           </div>
 
           <div class="omt-side">
             <ul class="omt-points">
               <li data-i18n="ch3.omtP1">五项能力原生合体，组内群聊与外部对话一处贯通</li>
-              <li data-i18n="ch3.omtP2">多 AI 同桌分工协作，忆庭自动沉淀讨论与文档</li>
-              <li data-i18n="ch3.omtP3">专属个人秘书 + 9 个外部渠道随时直连</li>
+              <li data-i18n="ch3.omtP2">多 AI 同桌分工协作，定稿都写进编号文档</li>
+              <li data-i18n="ch3.omtP3">首席秘书可以接到微信或飞书</li>
             </ul>
             <div class="omt-actions">
               <a class="ink-action" href="../as-ai-has-written/" data-i18n="ch3.omtCta">前往 如AI所书（主应用）→</a>
@@ -1337,8 +1336,8 @@
           </li>
           <li>
             <span class="step-num">03</span>
-            <h3 data-i18n="finale.s3Title">原会话续聊，或跨 AI 交接复盘</h3>
-            <p data-i18n="finale.s3Body">回同家点「延续会话」接着聊；要换家接棒就点「跨身份交接」预览编辑交接单后启动，重要对话还能批量请忆庭复盘。</p>
+            <h3 data-i18n="finale.s3Title">原会话续聊，或跨 AI 交接</h3>
+            <p data-i18n="finale.s3Body">回同家点「延续会话」接着聊；要换家接棒就点「跨身份交接」，预览、改好交接单再启动，原记录一直都在。</p>
             <figure class="step-figure">
               
               <div class="step-shot-slot">
@@ -1346,7 +1345,7 @@
                   <span class="step-shot-dots" aria-hidden="true"><i></i><i></i><i></i></span>
                   <span class="step-shot-badge" data-i18n="finale.shotBadge">操作流程 · STEP</span>
                 </div>
-                <div class="step-shot-flow" data-i18n="finale.s3Flow">选轮次预览交接单 → 一键换 AI 续跑 / 勾选多条忆庭复盘</div>
+                <div class="step-shot-flow" data-i18n="finale.s3Flow">选轮次预览交接单 → 一键换 AI 续跑</div>
                 <figcaption class="step-shot-desc" data-i18n="finale.s3Shot">界面指引：跨 AI 交接预览弹窗可自选 1–50 轮并编辑正文，确认后直接拉起目标 AI 续跑。</figcaption>
               </div>
             </figure>
@@ -1395,7 +1394,7 @@
         <img src="../assets/showcase/echoes-standalone-day.webp" data-i18n-alt="showcase.imgAlt" alt="AI的回响 日间独立窗口高清实景放大视图" width="1280" height="820">
       </div>
       <p class="lightbox-caption" data-i18n="showcase.lbCap">
-        ① 左侧：跨来源秒搜与批量勾选　·　② 右侧：标签备注与顶部三键　·　③ 顶栏「来源管理 / 知识沉淀 / Harness 管理」
+        ① 左侧：跨来源搜索与筛选　·　② 右侧：延续会话，或者换一家接手　·　③ 顶栏：来源管理
       </p>
     </div>
   </div>

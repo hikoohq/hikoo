@@ -2,10 +2,10 @@
 slug: modular-tools
 group: advanced-security
 order: 50
-title_zh: 网关、Skill/MCP、零拷贝工作区与忆庭
-title_en: Gateway, Skill/MCP, Zero-Copy Workspaces & Yiting
-summary_zh: 深入了解万径通 48 预设与 SOCKS5h 代理、AI之手双向 MCP 分工与就地抽屉、友AI之馆 APFS CoW 零拷贝工作区及 CLI 组单格 Worktree 协同，以及 AI的回响与忆庭。
-summary_en: Deep dive into Gate of AI (48 presets & SOCKS5h), Hand of AI bidirectional MCP boundaries & inline drawer, Library of AI APFS CoW worktrees paired with CLI Groups, and Echoes of AI & Yiting.
+title_zh: 网关、Skill/MCP、零拷贝工作区与历史检索
+title_en: Gateway, Skill/MCP, Zero-Copy Workspaces & History Search
+summary_zh: 深入了解万径通 48 预设与 SOCKS5h 代理、AI之手双向 MCP 分工与就地抽屉、友AI之馆 APFS CoW 零拷贝工作区及 CLI 组单格 Worktree 协同，以及 AI的回响跨引擎检索历史对话。
+summary_en: Deep dive into Gate of AI (48 presets & SOCKS5h), Hand of AI bidirectional MCP boundaries & inline drawer, Library of AI APFS CoW worktrees paired with CLI Groups, and Echoes of AI cross-engine history search.
 ---
 
 Hikoo 将桌面工作台拆解为边界清晰的五大专业能力模块。它们既原生内置在旗舰主应用 **如AI所书（As AI Has Written）** 中协同运转，也全部可以作为独立轻量桌面应用单装单用。
@@ -52,13 +52,13 @@ Hikoo 将桌面工作台拆解为边界清晰的五大专业能力模块。它�
 ls -la ~/.hikoo/workspaces/
 ```
 
-## AI的回响（Echoes of AI）：后台增量索引与知识库「忆庭」 {#echoes-of-ai}
+## AI的回响（Echoes of AI）：后台增量索引与跨引擎检索 {#echoes-of-ai}
 
 [AI的回响（Echoes of AI）](/echoes-of-ai/) 将散落在不同 AI 客户端里的排查思路与定案结论收进一座 **100% 单向只读** 的本地档案馆：
 
 - **后台自动增量索引**：自动发现并增量索引本机已授权的 Claude Code、Codex、OpenCode、Antigravity 等原生对话记录，**绝不修改或移动任何原历史文件**；支持按来源随时启停扫描。
 - **跨引擎毫秒级全文检索**：记不清上次是在哪个客户端敲定的口径？输入关键词、私人标签或备注即可跨引擎瞬间定位原句，并一键发起原会话续聊或跨引擎预览交接。
-- **内置知识库「忆庭」与三层开放 Markdown**：支持一次勾选 `1–20` 条跨引擎排查记录（或在主应用项目组中直读群聊与编号文档），由**忆庭**提炼为结构化草稿，经你审阅点头后落盘为纯本地 `.md` 文件（涵盖**工作区纪要**、**仓库文档**与**全局知识库**三层）。即使临时 Worktree 副本被清理回收，沉淀下来的避坑经验与架构结论仍永久保留在你本机硬盘中。
+- **知识库「忆庭」（即将开放）**：以后可以把选中的会话或项目组记录整理成笔记，你审过之后存成本机的 Markdown 文件。现在的版本还用不了。
 
 > [!NOTE]
 > 以上五款独立工具共享 `~/.hikoo` 开放规范；想了解完整目录边界、Vault 与系统级写沙箱设计，请继续阅读 [开放目录 `~/.hikoo` 与隐私安全边界](/docs/open-directory-and-security/)。
@@ -109,13 +109,13 @@ Library of AI's worktree primitives also pair seamlessly with **Herdr-style CLI 
 ls -la ~/.hikoo/workspaces/
 ```
 
-## Echoes of AI: Background Incremental Index & Yiting {#echoes-of-ai}
+## Echoes of AI: Background Incremental Index & Cross-Engine Search {#echoes-of-ai}
 
 [Echoes of AI](/echoes-of-ai/) turns scattered conversations across local AI clients into a **100% one-way read-only** searchable archive:
 
 - **Background Automatic Incremental Indexing**: Continuously indexes authorized native histories (Claude Code, Codex, OpenCode, Antigravity, and more) **without ever editing or moving original files**, with per-source pause toggles.
 - **Millisecond Cross-Engine Full-Text Search**: Locate verbatim decisions by keyword, private tag, or note across engines, then resume natively or launch an editable cross-engine handoff.
-- **Knowledge Base (Yiting) & 3-Layer Open Markdown**: Select `1–20` archived threads (or group chats plus numbered docs inside the main app) for **Yiting** to synthesize into a structured draft. After your review, notes save as plain local `.md` files across **Workspace Notes**, **Repository Docs**, and **Global Knowledge**—outliving temporary worktrees forever.
+- **Knowledge Base (Yiting), coming soon**: It will turn selected sessions or project group records into notes, saved as local Markdown files once you've reviewed them. It isn't available in the current version.
 
 > [!NOTE]
 > All five tools share the open `~/.hikoo` specification. Continue to [Open Directory ~/.hikoo & Security Boundaries](/docs/open-directory-and-security/) for full directory structure, Vault isolation, OS write sandboxes, and licensing details.
