@@ -347,8 +347,8 @@ test('generated site/docs and site/posts are strictly in sync with site/content 
   assert.equal(result.ok, true, `Content drift detected:\n${result.diffs.join('\n')}`);
   assert.equal(result.docCount, 7);
   assert.equal(result.postCount, 2);
-  assert.equal(result.totalPostCount, 26);
-  assert.equal(result.hiddenPostCount, 24);
+  assert.equal(result.totalPostCount, 6);
+  assert.equal(result.hiddenPostCount, 4);
 });
 
 test('hidden: true excludes posts from index, detail pages, prev/next pager, and feed while still validating source metadata and slugs', () => {
@@ -436,7 +436,7 @@ test('all bilingual docs and posts maintain identical heading anchors across zh 
   const postFiles = fs.readdirSync(postsDir).filter((f) => f.endsWith('.md')).sort();
 
   assert.equal(docFiles.length, 7);
-  assert.equal(postFiles.length, 26);
+  assert.equal(postFiles.length, 6);
 
   for (const [dir, files] of [[docsDir, docFiles], [postsDir, postFiles]]) {
     for (const file of files) {
